@@ -1905,6 +1905,34 @@
     </div>
     </div>
 
+    <!-- 調整名單（截止後仍可增減人員，僅活動權限者） -->
+    <div id="rosterAdjustModal" class="modal-backdrop" style="display:none; z-index: 2500;">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3>📝 調整名單</h3>
+                <button type="button" class="modal-close" onclick="closeRosterAdjustModal()">✖</button>
+            </div>
+            <div style="font-size:0.82rem;font-weight:800;color:var(--text-mid);margin:0 0 4px;" id="rosterAdjustTitle"></div>
+            <p id="rosterAdjustHint" style="font-size:0.76rem;color:var(--text-sub);margin:0 0 14px;line-height:1.6;"></p>
+
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                <input type="text" id="rosterAddInput" maxlength="12" placeholder="輸入名字新增" style="flex:1;min-width:150px;"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();addRosterByName();}">
+                <button type="button" class="signup-btn signup-btn-admin" style="padding:0 16px;min-height:46px;font-size:0.85rem;" onclick="addRosterByName()">＋ 新增</button>
+            </div>
+
+            <div style="font-size:0.76rem;font-weight:800;color:var(--text-mid);margin:0 0 6px;">目前名單</div>
+            <div id="rosterAdjustList" style="max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch;"></div>
+
+            <div style="font-size:0.76rem;font-weight:800;color:var(--text-mid);margin:14px 0 6px;">從登場訓練家快速加入</div>
+            <div class="evt-chips" id="rosterQuickChips"></div>
+
+            <div class="btn-action" style="margin-top:16px;">
+                <button type="button" class="action-btn btn-secondary" onclick="closeRosterAdjustModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 抽籤作業（獨立彈窗，不再放在建立活動裡） -->
     <div id="drawWorkModal" class="modal-backdrop" style="display:none; z-index: 2400;">
         <div class="modal-content" style="max-width: 560px;">
@@ -3401,7 +3429,7 @@
                         }
                         <div class="adm-people">${names}</div>
                         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-                            <button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;" onclick="loadEventRoster('${escapeJsStr(ev.key)}')">帶入抽籤</button>
+                            <button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;" onclick="openRosterAdjustModal('${escapeJsStr(ev.key)}')">📝 調整名單</button>
                             <button class="reg-del" onclick="closeEventSignup('${escapeJsStr(ev.key)}')">關閉報名</button>
                             <button class="reg-del" style="background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border);" onclick="closeEventSignupAndClear('${escapeJsStr(ev.key)}')">關閉並清空報名</button>
                             <button class="reg-del" style="background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border);font-weight:900;" onclick="openDeleteEventModal('${escapeJsStr(ev.key)}')">🗑 刪除活動</button>
@@ -3833,6 +3861,166 @@
                     showToast('設定失敗');
                 }
             });
+        };
+
+        /* ==================== 調整名單（截止後仍可增減） ====================
+           原本這顆按鈕只是「帶入抽籤」—— 把這場設成抽籤作業的選取場次，
+           但抽籤作業本來就會讓你選場次，所以功能重複、按了像沒反應。
+
+           改成真正需要的功能：報名開放後（甚至截止鎖定後）由有活動權限的人
+           直接增減這場的人員，不必叫人重新報名。 */
+        let __rosterAdjustKey = null;
+
+        /* 名單異動一律先備份，出事能還原 */
+        async function backupEventRoster(key, reason) {
+            const ev = (eventState.open || {})[key];
+            if (!ev) return;
+            try {
+                await set(ref(db, `eventBackups/${key.replace(/[.#$/\[\]]/g, '_')}/before-${reason}-${Date.now()}`), {
+                    eventDate: key,
+                    baseMembers: ev.baseMembers || null,
+                    registrations: (regState.events && regState.events[key]) ? regState.events[key] : null,
+                    at: Date.now(),
+                    by: myNickname() || (authState.user && authState.user.displayName) || 'admin',
+                    reason: reason
+                });
+            } catch (e) {
+                console.warn('名單備份失敗:', e && e.code ? e.code : e);
+            }
+        }
+
+        window.openRosterAdjustModal = function(key) {
+            if (!can('activity')) { showToast('你沒有調整名單的權限'); return; }
+            const k = key || selectedEventKey();
+            if (!k) return showToast('請先選擇活動');
+            const ev = (eventState.open || {})[k];
+            if (!ev) return showToast('這場活動已不存在');
+            __rosterAdjustKey = k;
+
+            document.getElementById('rosterAdjustTitle').textContent = fmtEventKey(k);
+            const locked = isSignupLocked(k);
+            document.getElementById('rosterAdjustHint').innerHTML = locked
+                ? '🔒 這場已截止或已抽籤，名單已定案。<br>你仍可在此增減人員，每次異動都會自動備份。'
+                : '⏳ 報名進行中。你可以在這裡幫任何人加入或移除，他們不用自己操作。';
+            document.getElementById('rosterAddInput').value = '';
+            renderRosterAdjust();
+            document.getElementById('rosterAdjustModal').style.display = 'flex';
+            setTimeout(() => { try { document.getElementById('rosterAddInput').focus(); } catch (e) {} }, 250);
+        };
+
+        window.closeRosterAdjustModal = function() {
+            document.getElementById('rosterAdjustModal').style.display = 'none';
+            __rosterAdjustKey = null;
+        };
+
+        /* 目前名單：基本名單 + 自行報名（同名不重複） */
+        function rosterRowsFor(key) {
+            const ev = (eventState.open || {})[key] || {};
+            const base = baseNamesOf(ev).map(n => String(n).trim()).filter(Boolean);
+            const baseSet = new Set(base);
+            const regs = regListOf(key).filter(r => !baseSet.has(String((r.name || '').trim())));
+            const rows = base.map(n => ({ name: n, kind: 'base' }));
+            regs.forEach(r => {
+                const nm = String((r.name || '').trim());
+                if (nm) rows.push({ name: nm, kind: 'reg', uid: r.uid });
+            });
+            return rows;
+        }
+
+        function renderRosterAdjust() {
+            const key = __rosterAdjustKey;
+            if (!key) return;
+            const listEl = document.getElementById('rosterAdjustList');
+            if (!listEl) return;
+            const rows = rosterRowsFor(key);
+
+            if (!rows.length) {
+                listEl.innerHTML = '<div class="empty-text" style="padding:14px 0;">這場還沒有人</div>';
+            } else {
+                listEl.innerHTML = rows.map(r => {
+                    const tag = r.kind === 'base'
+                        ? '<span style="font-size:0.66rem;color:var(--text-faint);margin-left:6px;">預選</span>'
+                        : '<span style="font-size:0.66rem;color:var(--poke-blue);margin-left:6px;">自行報名</span>';
+                    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px solid var(--border-soft);">
+                        <div style="min-width:0;">
+                            <span style="font-weight:700;">${escapeHtml(r.name)}</span>${tag}
+                        </div>
+                        <button type="button" class="reg-del" style="white-space:nowrap;flex:none;"
+                                onclick="removeRosterPerson('${escapeJsStr(r.name)}','${r.kind}','${escapeJsStr(r.uid || '')}')">移除</button>
+                    </div>`;
+                }).join('');
+            }
+
+            const present = new Set(rows.map(r => r.name));
+            const avail = (state.defaultPresetNames || []).filter(n => !present.has(String(n).trim()));
+            const chipBox = document.getElementById('rosterQuickChips');
+            if (chipBox) {
+                chipBox.innerHTML = avail.length
+                    ? avail.map(n => `<span class="evt-chip" data-name="${escapeHtml(n)}"
+                            onclick="addRosterPerson('${escapeJsStr(n)}')">${escapeHtml(n)}</span>`).join('')
+                    : '<span style="font-size:0.76rem;color:var(--text-faint);">全部訓練家都已在名單中</span>';
+            }
+        }
+
+        window.addRosterPerson = async function(name) {
+            const key = __rosterAdjustKey;
+            if (!key) return;
+            if (!can('activity')) { showToast('你沒有調整名單的權限'); return; }
+            const nm = String(name || '').trim();
+            if (!nm) return;
+            const err = nameError(nm);
+            if (err) { showToast(err); return; }
+            if (rosterRowsFor(key).some(r => r.name === nm)) { showToast(`「${nm}」已經在名單中`); return; }
+
+            try {
+                await backupEventRoster(key, 'add');
+                await set(ref(db, `openEvents/${key}/baseMembers/${nm}`), true);
+                showToast(`已加入「${nm}」`);
+                const inp = document.getElementById('rosterAddInput');
+                if (inp) inp.value = '';
+                setTimeout(renderRosterAdjust, 400);
+            } catch (e) {
+                console.error('加入名單失敗:', e);
+                showToast('加入失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            }
+        };
+
+        window.addRosterByName = function() {
+            const inp = document.getElementById('rosterAddInput');
+            if (!inp) return;
+            window.addRosterPerson(inp.value);
+        };
+
+        window.removeRosterPerson = async function(name, kind, uid) {
+            const key = __rosterAdjustKey;
+            if (!key) return;
+            if (!can('activity')) { showToast('你沒有調整名單的權限'); return; }
+            const nm = String(name || '').trim();
+            window.showConfirm(
+                `確定把「${nm}」從 ${fmtEventKey(key)} 的名單移除嗎？`,
+                async () => {
+                    try {
+                        await backupEventRoster(key, 'remove');
+                        if (kind === 'reg' && uid) {
+                            await remove(ref(db, `registrations/${key}/${uid}`));
+                        } else {
+                            if (/[.#$\[\]\/]/.test(nm)) {
+                                showToast('名字含特殊字元，請改由該成員自行取消');
+                                return;
+                            }
+                            await remove(ref(db, `openEvents/${key}/baseMembers/${nm}`));
+                        }
+                        showToast(`已移除「${nm}」`);
+                        setTimeout(renderRosterAdjust, 400);
+                    } catch (e) {
+                        console.error('移除名單失敗:', e);
+                        showToast('移除失敗：' + (e && e.code ? e.code : '未知錯誤'));
+                    }
+                },
+                null,
+                '⚠️ 調整名單',
+                { okText: '確定移除', cancelText: '取消', danger: true }
+            );
         };
 
         window.loadEventRoster = function(key) {

@@ -1,0 +1,33 @@
+name: 自動抽籤
+
+# 為什麼每 10 分鐘跑一次而不是「剛好截止那一刻」：
+# GitHub Actions 的 cron 只有 UTC、而且常延遲 5-15 分鐘，沒辦法精準對時。
+# 改成「每 10 分鐘檢查一次，看到期的就抽」，最差延遲約 10-15 分鐘，
+# 對「截止後自動抽籤」這個需求完全夠用，也不必為每場活動動態建排程。
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:        # 也可以手動按「Run workflow」立刻跑一次
+
+# 同一時間只跑一個，避免兩個 job 同時搶抽同一場
+concurrency:
+  group: auto-draw
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 金鑰用 GitHub Secrets 存放，不寫進 repo
+      - name: 自動抽籤
+        env:
+          FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/auto-draw.mjs
