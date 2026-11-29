@@ -1701,6 +1701,8 @@
         html[data-layout="zen"] .hub-item { border: none; border-top: 1px solid var(--border-soft); border-radius: 0; padding: 14px 0; margin-bottom: 0; }
         html[data-layout="zen"] .hub-btn { background: transparent !important; color: var(--text-strong) !important; border: 1px solid var(--border-line); border-radius: 2px; }
 </style>
+    <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
     <!-- 全域 Toast 提示容器 -->
@@ -2745,7 +2747,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getDatabase, ref, set, onValue, off, remove, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithCredential, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
@@ -2773,6 +2775,12 @@
         };
 
         const firebaseConfig = USE_TEST_DB ? TEST_CONFIG : PROD_CONFIG;
+
+        /* GSI 用的 OAuth 用戶端 ID（與 Firebase 同一個 Google 專案）
+           注意：必須在 Google Cloud Console → 憑證 → 這個 OAuth 用戶端
+           的「授權 JavaScript 來源」加入本站網域，GSI 才會放行。
+           測試庫目前沿用正式庫的 client id，若之後要分開再改這裡。 */
+        const GOOGLE_CLIENT_ID = '469257467016-4vkuqusr1cgp7undme974mm4p4h48lbf.apps.googleusercontent.com';
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
@@ -3117,62 +3125,143 @@
             });
         }
 
-        window.signInWithGoogle = async function() {
-            /* iOS Safari / 無痕模式 / 被追蹤防護擋住的瀏覽器，
-               signInWithPopup 幾乎一定被擋（彈窗被視為第三方視窗），
-               所以改用「整頁跳轉」的 redirect 流程。 */
-            const useRedirect = shouldUseRedirect();
+        /* ==================== Google 登入 ====================
+           三層策略（重要：iPhone Safari 的方案）：
+             1. GSI（Google Identity Services）取得 access_token
+                → 再以 signInWithCredential() 交換 Firebase 憑証
+                完全不靠第三方 Cookie／跨網域 iframe，Safari 16.1+ 不會擋。
+             2. 若 GSI 無法使用（origin 未授權、腳本未載入…）→ 改用彈窗
+             3. 彈窗也失敗 → 最後才用整頁轉址（iPhone 上通常拿不到結果）
+           ---------------------------------------------------------- */
 
-            try {
-                await setPersistence(auth, browserLocalPersistence);
-            } catch (e) {
-                console.warn('設定登入保存方式失敗:', e);
-            }
+        let gsiTokenClient = null;
 
-            if (useRedirect) {
-                showToast('正在前往 Google 登入…');
-                try {
-                    await signInWithRedirect(auth, googleProvider);
-                } catch (e) {
-                    handleAuthError(e);
+        /* GSI 是否已可用：必須先在 Google Cloud Console 把本站網域加到
+           OAuth 用戶端的「授權 JavaScript 來源」，GSI 才會放行。
+           還沒加之前一律走彈窗，避免使用者卡在 GSI 的錯誤窗。
+           加好之後把這個改成 true，iPhone 就會走最穩的 GSI。 */
+        const GSI_ORIGIN_REGISTERED = false;
+
+        /* 以 GSI 取得 Google access_token；失敗一律 reject，讓外層接力 */
+        function gsiGetAccessToken() {
+            return new Promise((resolve, reject) => {
+                if (!(window.google && google.accounts && google.accounts.oauth2)) {
+                    reject(new Error('gsi-unavailable'));
+                    return;
                 }
-                return;
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    reject(new Error('gsi-timeout'));
+                }, 20000);
+                try {
+                    gsiTokenClient = google.accounts.oauth2.initTokenClient({
+                        client_id: GOOGLE_CLIENT_ID,
+                        scope: 'openid email profile',
+                        callback: (resp) => {
+                            if (settled) return;
+                            settled = true;
+                            clearTimeout(timer);
+                            if (resp && resp.access_token) {
+                                resolve(resp.access_token);
+                            } else {
+                                const err = new Error((resp && resp.error) || 'gsi-no-token');
+                                err.gsiError = (resp && resp.error) || 'unknown';
+                                reject(err);
+                            }
+                        },
+                    });
+                    gsiTokenClient.requestAccessToken({ prompt: '' });
+                } catch (e) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    reject(e);
+                }
+            });
+        }
+
+        /* GSI 登入（需 GOOGLE_CLIENT_ID 的授權來源已含本站網域） */
+        async function signInViaGsi() {
+            const token = await gsiGetAccessToken();
+            const credential = GoogleAuthProvider.credential(null, token);
+            return await signInWithCredential(auth, credential);
+        }
+
+        window.signInWithGoogle = async function() {
+            /* 重要：這段一個 await 都不能有！
+               Safari 只看「點擊当下」是否有同步彈出視窗，
+               中間插任何 await（例如 setPersistence）都會弄丟手勢，
+               彈窗就會被當成非使用者觸發而直接擋掉。
+               所以持久化設定改為不等待（Firebase 預設就是 local）。 */
+            setPersistence(auth, browserLocalPersistence).catch((e) => {
+                console.warn('設定登入保存方式失敗:', e);
+            });
+
+            /* ---------- 第 1 層：GSI（授權來源加好之後，iPhone 首選） ---------- */
+            if (GSI_ORIGIN_REGISTERED) {
+                try {
+                    showToast('正在開啟 Google 登入…');
+                    const result = await signInViaGsi();
+                    if (result && result.user) {
+                        showToast(`歡迎，${result.user.displayName || '使用者'}！`);
+                    }
+                    return;
+                } catch (e) {
+                    const ge = (e && e.gsiError) || (e && e.message) || '';
+                    console.warn('GSI 登入未完成，改用備援流程:', ge, e);
+                    if (ge === 'access_denied' || ge === 'popup_closed' || ge === 'popup_closed_by_user') {
+                        return; // 使用者自己取消
+                    }
+                }
             }
 
+            /* ---------- 第 2 層：彈窗（必須在手勢內同步發起） ---------- */
             try {
                 const result = await signInWithPopup(auth, googleProvider);
                 if (result && result.user) {
                     showToast(`歡迎，${result.user.displayName || '使用者'}！`);
                 }
+                return;
             } catch (e) {
-                const code = e && e.code ? e.code : '';
-                /* 彈窗被擋／被取消 → 自動改用整頁跳轉再試一次 */
-                if (code === 'auth/popup-blocked' ||
-                    code === 'auth/popup-closed-by-user' ||
-                    code === 'auth/cancelled-popup-request' ||
-                    code === 'auth/operation-not-supported-in-this-environment') {
-                    showToast('這個瀏覽器不支援彈窗登入，改用另一種方式…');
-                    try {
-                        await signInWithRedirect(auth, googleProvider);
-                    } catch (e2) {
-                        handleAuthError(e2);
-                    }
+                const code = (e && e.code) || '';
+                if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+                    showToast('登入已取消');
                     return;
                 }
-                handleAuthError(e);
+                if (code === 'auth/unauthorized-domain') {
+                    showToast('這個網域還沒加入 Firebase 授權網域');
+                    console.error('登入失敗:', e);
+                    return;
+                }
+                console.warn('彈窗登入失敗，改用其他方式:', code, e);
+            }
+
+            /* ---------- 第 3 層：GSI（若尚未開啟） ---------- */
+            if (GSI_ORIGIN_REGISTERED) {
+                try {
+                    showToast('這個瀏覽器不支援彈窗，改用另一種方式…');
+                    const result = await signInViaGsi();
+                    if (result && result.user) {
+                        showToast(`歡迎，${result.user.displayName || '使用者'}！`);
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('GSI 備援也失敗:', (e && e.gsiError) || (e && e.message) || e);
+                }
+            }
+
+            /* ---------- 第 4 層：整頁轉址（最後手段） ---------- */
+            try {
+                showToast('改用整頁跳轉登入…');
+                try { sessionStorage.setItem('gk_redirect_pending', '1'); } catch (e) {}
+                await signInWithRedirect(auth, googleProvider);
+            } catch (e2) {
+                try { sessionStorage.removeItem('gk_redirect_pending'); } catch (e) {}
+                handleAuthError(e2);
             }
         };
-
-        /* 判斷是否該直接用整頁跳轉 */
-        function shouldUseRedirect() {
-            const ua = navigator.userAgent || '';
-            const isIOS = /iPad|iPhone|iPod/.test(ua) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS 13+
-            const isSafari = /Safari/.test(ua) && !/Chrome|CriOS|Edg/.test(ua);
-            const isInApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(ua);
-            const isStandalone = window.navigator.standalone === true; // 加到主畫面
-            return isIOS || isSafari || isInApp || isStandalone;
-        }
 
         function handleAuthError(e) {
             const code = e && e.code ? e.code : 'unknown';
@@ -3184,7 +3273,9 @@
                 'auth/network-request-failed': '網路連線失敗，請檢查網路',
                 'auth/operation-not-allowed': 'Google 登入尚未在 Firebase 啟用',
                 'auth/web-storage-unsupported': '這個瀏覽器封鎖了儲存空間（可能開著無痕模式），請關閉無痕再試',
-                'auth/operation-not-supported-in-this-environment': '這個環境不支援 Google 登入，請用 Safari 或 Chrome 開啟'
+                'auth/operation-not-supported-in-this-environment': '這個環境不支援 Google 登入，請用 Safari 或 Chrome 開啟',
+                'auth/internal-error': '登入過程發生錯誤，請再試一次',
+                'auth/argument-error': '登入設定有誤，請聯絡管理員'
             };
             showToast(map[code] || `登入失敗（${code}）`);
             console.error('登入失敗:', e);
@@ -3215,8 +3306,20 @@
         getRedirectResult(auth).then((result) => {
             if (result && result.user) {
                 showToast(`歡迎，${result.user.displayName || '使用者'}！`);
+                return;
+            }
+            /* 有轉址紀錄但沒拿到使用者 → 大多是瀏覽器擋掉跨網域儲存空間。
+               以前這裡默默無語，使用者只覺得「跳回首頁」，所以明講原因。 */
+            let pending = false;
+            try {
+                pending = sessionStorage.getItem('gk_redirect_pending') === '1';
+                sessionStorage.removeItem('gk_redirect_pending');
+            } catch (e) {}
+            if (pending) {
+                showToast('登入未完成：這個瀏覽器擋住了跨網站登入，請再按一次登入');
             }
         }).catch((e) => {
+            try { sessionStorage.removeItem('gk_redirect_pending'); } catch (err) {}
             const code = e && e.code ? e.code : '';
             if (code) handleAuthError(e);
         });
