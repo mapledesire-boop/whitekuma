@@ -941,18 +941,48 @@
 
         /* 6. 彈窗：手機全螢幕感、可捲動、底部安全區 */
         @media (max-width: 560px) {
-            .modal-backdrop { padding: 0; align-items: stretch; }
+            /* 手機：長內容（清單、表單）用滿版，短內容（確認、提示）留在下方。
+               一律拉滿 100dvh 會讓只有兩行字的確認視窗上面一小塊、下面一大片空白，
+               按鈕飄在拇指搆不到的位置。 */
+            .modal-backdrop { padding: 0; align-items: flex-end; }
+
             .modal-content {
-                max-width: 100%; width: 100%; max-height: 100dvh; height: 100dvh;
-                border-radius: 0; margin-top: 0;
-                padding: 16px 14px calc(24px + env(safe-area-inset-bottom)) 14px;
+                max-width: 100%; width: 100%;
+                max-height: 92dvh;
+                border-radius: 20px 20px 0 0;
+                margin-top: 0;
+                padding: 16px 14px calc(16px + env(safe-area-inset-bottom)) 14px;
+                animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
             }
+            /* 內容多的視窗才撐滿，短視窗依內容高度自動收合 */
+            .modal-content.is-tall { height: 92dvh; border-radius: 0; }
+
             .modal-header {
                 position: sticky; top: 0; background: var(--card-bg); z-index: 2;
-                padding-bottom: 10px; margin-bottom: 4px;
+                padding-bottom: 10px; margin-bottom: 10px;
                 border-bottom: 1px solid var(--surface-3);
             }
-            .modal-close { min-width: 44px; min-height: 44px; }
+            .modal-close {
+                min-width: 44px; min-height: 44px;
+                display: inline-flex; align-items: center; justify-content: center;
+            }
+
+            /* 底部動作列：貼齊底部安全區，單手可及 */
+            .modal-content .btn-action {
+                position: sticky; bottom: 0;
+                background: var(--card-bg);
+                padding-top: 10px; padding-bottom: 2px;
+                margin-top: 12px;
+                z-index: 3;
+            }
+
+            /* 手機上主按鈕放大，減少誤觸 */
+            .modal-content .btn-action .action-btn { min-height: 50px; }
+        }
+
+        @keyframes sheetUp {
+            from { transform: translateY(14px); opacity: 0.6; }
+            to   { transform: translateY(0); opacity: 1; }
         }
 
         /* 7. 長文字與表格不出現橫向捲動 */
@@ -4625,6 +4655,67 @@
 
         renderDrawBoxVisibility();
 
+        /* 手機彈窗高度自適應：
+           內容比視窗高 → 加 is-tall 撐滿（清單、表單）
+           內容較短     → 維持貼底收合（確認、提示）
+           用 ResizeObserver 監聽，視窗內容動態變多（例如展開權限清單）也會自動切換。 */
+        const __modalFitObserver = (typeof ResizeObserver !== 'undefined')
+            ? new ResizeObserver((entries) => {
+                entries.forEach((entry) => {
+                    const c = entry.target;
+                    const box = c.closest('.modal-backdrop');
+                    if (!box || box.style.display === 'none') return;
+                    /* 確認視窗固定短版，不參與自動判斷 */
+                    if (box.id === 'customConfirmModal') return;
+                    const natural = c.scrollHeight;
+                    const avail = window.innerHeight * 0.72;
+                    c.classList.toggle('is-tall', natural > avail);
+                });
+            })
+            : null;
+
+        function fitModalHeight(box) {
+            if (!box) return;
+            const c = box.querySelector('.modal-content');
+            if (!c) return;
+            if (box.id === 'customConfirmModal') { c.classList.remove('is-tall'); return; }
+            /* 先移除再量，否則舊的 92dvh 會蓋掉真實高度 */
+            c.classList.remove('is-tall');
+            const natural = c.scrollHeight;
+            const avail = window.innerHeight * 0.72;
+            const tall = natural > avail;
+            c.classList.toggle('is-tall', tall);
+            if (__modalFitObserver) {
+                __modalFitObserver.disconnect();
+                __modalFitObserver.observe(c);
+            }
+        }
+        window.fitModalHeight = fitModalHeight;
+
+        /* 任何 .modal-backdrop 被設成 display:flex 時自動適配高度。
+           不必逐一改 20 幾個開窗函式，也就不會漏掉新加的視窗。 */
+        (function watchModalOpen() {
+            const seen = new WeakSet();
+            const scan = () => {
+                document.querySelectorAll('.modal-backdrop').forEach((box) => {
+                    const shown = box.style.display && box.style.display !== 'none';
+                    if (shown && !seen.has(box)) {
+                        seen.add(box);
+                        requestAnimationFrame(() => fitModalHeight(box));
+                    } else if (!shown && seen.has(box)) {
+                        seen.delete(box);
+                        const c = box.querySelector('.modal-content');
+                        if (c) c.classList.remove('is-tall');
+                    }
+                });
+            };
+            /* 開窗多半是直接改 style.display，用 MutationObserver 最可靠 */
+            const mo = new MutationObserver(() => scan());
+            mo.observe(document.body, { attributes: true, attributeFilter: ['style'], subtree: true });
+            document.addEventListener('DOMContentLoaded', scan);
+            scan();
+        })();
+
         window.showToast = function(msg) {
             const container = document.getElementById('toastContainer');
             if (!container) return;
@@ -4657,7 +4748,11 @@
             okBtn.classList.toggle('btn-primary', !opts.danger);
 
             state.activeConfirmCallback = { onConfirm, onCancel };
-            document.getElementById('customConfirmModal').style.display = 'flex';
+            const m = document.getElementById('customConfirmModal');
+            /* 確認視窗內容短，永遠用「貼底收合」的手機樣式，不要撐成滿版 */
+            const c = m.querySelector('.modal-content');
+            if (c) c.classList.remove('is-tall');
+            m.style.display = 'flex';
         };
 
         window.closeConfirmModal = function(isConfirmed) {
