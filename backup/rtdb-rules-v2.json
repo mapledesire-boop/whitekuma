@@ -1,0 +1,114 @@
+{
+  "rules": {
+    ".read": "true",
+    ".write": "false",
+    "admins": {
+      ".read": "auth != null",
+      ".write": "false"
+    },
+    "permissions": {
+      ".read": "auth != null",
+      ".write": "false"
+    },
+    "members": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true",
+        "nickname": {
+          ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('nickname').val() === true"
+        }
+      }
+    },
+    "openEvents": {
+      ".read": "true",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true",
+        "baseMembers": {
+          "$name": {
+            ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true || (auth != null && newData.val() === null && root.child('members').child(auth.uid).child('nickname').val() === $name)"
+          }
+        }
+      }
+    },
+    "registrations": {
+      ".read": "true",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true",
+        "$uid": {
+          ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+        }
+      }
+    },
+    "drawLocks": {
+      ".read": "true",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+      }
+    },
+    "historyRounds": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true || root.child('permissions').child(auth.uid).child('history').val() === true || root.child('permissions').child(auth.uid).child('matchusage').val() === true"
+    },
+    "historyBackups": {
+      ".read": "auth != null",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('history').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+      }
+    },
+    "eventBackups": {
+      ".read": "auth != null",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+      }
+    },
+    "matchPoolsData": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('pool').val() === true || root.child('permissions').child(auth.uid).child('matchusage').val() === true"
+    },
+    "upcomingMatchUsage": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('pool').val() === true || root.child('permissions').child(auth.uid).child('matchusage').val() === true"
+    },
+    "vehicleConfig": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('vehicle').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+    },
+    "rookieProtectionGroups": {
+      ".read": "auth != null",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('rookie').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+    },
+    "trainerPresets": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('trainer').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true"
+    },
+    "restaurantReviews": {
+      ".read": "true",
+      "$restaurant": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true",
+        "$review": {
+          ".write": "auth.uid === data.child('uid').val() || auth.uid === newData.child('uid').val() || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+        }
+      }
+    },
+    "customRestaurants": {
+      ".read": "true",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+      }
+    },
+    "pinnedRestaurants": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+    },
+    "hiddenRestaurants": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+    },
+    "settings": {
+      ".read": "true",
+      "$key": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || (auth != null && $key === 'theme' && root.child('permissions').child(auth.uid).child('theme').val() === true)"
+      }
+    }
+  }
+}

@@ -1072,7 +1072,7 @@
             --bg-color: #FDF4F6; --card-bg: #FFFFFF; --on-text-main: #FFFFFF; --on-accent: #FFFFFF; --surface-2: #FDF4F6; --surface-3: #FAE7EC;
             --text-main: #3A2430; --text-strong: #2A1824; --text-mid: #6E495C; --text-sub: #866174; --text-faint: #7F6A75;
             --border-line: #F3DCE3; --border-soft: #F3DCE3;
-            --poke-red: #B75579; --poke-red-text: #B55578; --poke-red-hover: #A84E6F; --poke-red-strong: #9A4766;
+            --poke-red: #B75579; --poke-red-text: #A84868; --poke-red-hover: #A84E6F; --poke-red-strong: #9A4766;
             --poke-blue: #7265A1; --poke-blue-light: #F2EFFB; --poke-blue-border: #DAD3F0; --poke-blue-strong: #6554A5;
             --poke-green: #38795B; --poke-green-light: #E8F6EF;
             --poke-yellow: #F7C948; --poke-yellow-hover: #E0B232;
@@ -6075,7 +6075,9 @@
                 if (r.eventDate !== newRound.eventDate) return false;
                 const rsrc = Number(r.sourceOpenedAt || 0);
                 if (src > 0 && rsrc > 0) return rsrc === src;
-                if (src > 0 && rsrc === 0) return false;  // 舊紀錄不屬於這場新活動
+                /* 舊紀錄沒有 sourceOpenedAt：eventDate 已含時間，同一時間不可能有兩場，
+                   所以直接視為同一場並取代。若判成「不同場」，同一天會留下兩張卡片。 */
+                if (src > 0 && rsrc === 0) return true;
                 return true;                               // 無法區分，退回日期比對
             });
             if (idx >= 0) rounds[idx] = newRound;
