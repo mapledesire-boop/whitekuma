@@ -1,4 +1,4 @@
-/* 截止時間到了就自動抽籤（GitHub Actions 排程執行）
+/* 截止時間到了就自動抽籤（由排程執行）
 
    為什麼需要這支：網站是純靜態的，沒有後端。原本的自動抽籤寫在前端
    （maybeAutoDraw），條件是「有抽籤權限的人剛好開著頁面」才會觸發。
@@ -6,14 +6,15 @@
 
    這支腳本用 Firebase REST API 直接讀 openEvents / registrations，
    跑跟網頁完全相同的配對演算法，把結果寫進 historyRounds，
-   然後清掉 openEvents / registrations / drawLocks —— 與網頁的行為一致。
+   然後移除 openEvents / registrations。
 
    安全設計
    1. 只處理「有設截止日且已過」、「人數足夠」、「尚未有結果」的場次。
-   2. 用 drawLocks 交易搶鎖，與網頁的 tryClaimDraw 同一把鎖，
+   2. 用 ETag compare-and-set 搶 drawLocks，與網頁的 tryClaimDraw 同一把鎖，
       即使管理員同時開著網頁也不會重複抽。
    3. 任何一場失敗都只記錄、不中斷其他場次。
-   4. 沒有 service account 時直接跳過，不會誤寫。 */
+   4. 沒有 service account 時直接跳過，不會誤寫。
+   5. 抽籤鎖會保留（見檔案末尾說明），作為「這��已處理」的持久標記。 */
 import fs from 'fs';
 import crypto from 'crypto';
 import { loadDrawPairingAlgorithm } from './extract-algo.mjs';
