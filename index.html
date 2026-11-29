@@ -3140,7 +3140,7 @@
            OAuth 用戶端的「授權 JavaScript 來源」，GSI 才會放行。
            還沒加之前一律走彈窗，避免使用者卡在 GSI 的錯誤窗。
            加好之後把這個改成 true，iPhone 就會走最穩的 GSI。 */
-        const GSI_ORIGIN_REGISTERED = false;
+        const GSI_ORIGIN_REGISTERED = true;   // 2026-11-29：已於 Cloud Console 加入授權 JavaScript 來源
 
         /* 以 GSI 取得 Google access_token；失敗一律 reject，讓外層接力 */
         function gsiGetAccessToken() {
