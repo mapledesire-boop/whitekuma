@@ -1319,7 +1319,6 @@
     <div class="box">
         <div class="section-header">
             <h3>📖 訓練家對戰圖鑑</h3>
-            <button type="button" id="btnClearCloud" class="btn-danger" data-perm="history" onclick="clearCloudHistory()">🗑 清空紀錄</button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
             <button type="button" class="btn-category-trigger" style="border: 2px solid var(--poke-blue); color: var(--poke-blue);" onclick="openUpcomingBattlesModal()">
@@ -1403,6 +1402,12 @@
                 <div class="hub-title" style="color:var(--danger-text);">🧹 資料健檢</div>
                 <div class="hub-sub">清理「活動區與對戰圖鑑重複」的殘留（僅總管理員）</div>
                 <button type="button" class="hub-btn" style="background:var(--danger-text);" onclick="closeAdminHub(); openDataCheckModal();">進入</button>
+            </div>
+
+            <div class="hub-item" id="itemClearHistory" style="border-color:var(--danger-border);background:var(--danger-bg);">
+                <div class="hub-title" style="color:var(--danger-text);">🗑 清空對戰紀錄</div>
+                <div class="hub-sub">刪除所有歷史對戰紀錄與卡池設定（需二次確認，會自動備份）</div>
+                <button type="button" class="hub-btn" style="background:var(--danger-text);" onclick="closeAdminHub(); clearCloudHistory();">進入</button>
             </div>
         </div>
     </div>
@@ -2615,7 +2620,8 @@
             { perm: 'rookie', icon: '🔰', label: '新手保護期', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openRookieProtectionModal' },
             { perm: 'vehicle', icon: '🚗', label: '車輛管理', color: 'var(--poke-blue)', bg: 'var(--poke-blue-light)', fn: 'openVehicleManagementModal' },
             { perm: 'pool', icon: '🎯', label: '對戰場次管理', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openPoolManagementModal' },
-            { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' }
+            { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
+            { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' }
         ];
 
         function renderMyAdminBox() {
@@ -2641,7 +2647,8 @@
                 itemRookie: ['rookie'],
                 itemVehicle: ['vehicle'],
                 itemPool: ['pool'],
-                itemTheme: ['theme']
+                itemTheme: ['theme'],
+                itemClearHistory: ['history']
             };
             Object.keys(map).forEach(id => {
                 const el = document.getElementById(id);
@@ -7135,6 +7142,8 @@
         const CLEAR_CONFIRM_WORD = '清空紀錄';
         const BACKUP_KEEP = 5;
         const MAX_ROUNDS = 100;
+        let clearCountdownTimer = null;
+        let clearCountdownLeft = 0;
 
         window.clearCloudHistory = function() {
             if (!requirePerm('history', '歷史紀錄編輯')) return;
@@ -7156,6 +7165,8 @@
         };
 
         window.closeClearRecordsModal = function() {
+            if (clearCountdownTimer) { clearInterval(clearCountdownTimer); clearCountdownTimer = null; }
+            clearCountdownLeft = 0;
             document.getElementById('clearRecordsModal').style.display = 'none';
         };
 
@@ -7164,8 +7175,28 @@
             const btn = document.getElementById('clearRecSubmitBtn');
             if (!inp || !btn) return;
             const ok = inp.value.trim() === CLEAR_CONFIRM_WORD;
-            btn.disabled = !ok;
-            btn.textContent = ok ? '🗑️ 確定清空' : '請輸入「清空紀錄」';
+            if (clearCountdownTimer) { clearInterval(clearCountdownTimer); clearCountdownTimer = null; }
+            clearCountdownLeft = 0;
+            if (!ok) {
+                btn.disabled = true;
+                btn.textContent = '請輸入「清空紀錄」';
+                return;
+            }
+            /* 防誤觸第二道：輸入正確後仍要等 3 秒，避免貼上後手滑直接按下去 */
+            clearCountdownLeft = 3;
+            btn.disabled = true;
+            btn.textContent = `確認清空（${clearCountdownLeft}）`;
+            clearCountdownTimer = setInterval(() => {
+                clearCountdownLeft--;
+                if (clearCountdownLeft > 0) {
+                    btn.textContent = `確認清空（${clearCountdownLeft}）`;
+                } else {
+                    clearInterval(clearCountdownTimer);
+                    clearCountdownTimer = null;
+                    btn.disabled = false;
+                    btn.textContent = '🗑️ 確定清空';
+                }
+            }, 1000);
         };
 
         /* 備份：存到 historyBackups/<timestamp>，保留最近 5 份 */
@@ -7198,8 +7229,24 @@
                 return;
             }
             const btn = document.getElementById('clearRecSubmitBtn');
-            if (btn) { btn.disabled = true; btn.textContent = '備份中…'; }
+            if (btn) { btn.disabled = true; btn.textContent = '確認中…'; }
             const alsoRest = !!(document.getElementById('clearRecAlsoRest') || {}).checked;
+            /* 防誤觸第三道：真正刪除前再跳一次最後確認 */
+            const histN = (state.historyRounds || []).length;
+            const okFinal = await new Promise(resolve => {
+                window.showConfirm(
+                    `最後確認：即將永久刪除 ${histN} 筆歷史對戰紀錄${alsoRest ? '，以及所有自訂餐廳清單' : ''}。\n\n備份會保留，但刪除後圖鑑會立刻清空。確定要繼續嗎？`,
+                    () => resolve(true),
+                    () => resolve(false),
+                    '⚠️ 不可復原',
+                    { danger: true, okText: '確認刪除', cancelText: '取消' }
+                );
+            });
+            if (!okFinal) {
+                if (btn) { btn.disabled = false; btn.textContent = '🗑️ 確定清空'; }
+                return;
+            }
+            if (btn) btn.textContent = '備份中…';
             try {
                 // 1. 先備份
                 await writeHistoryBackup('clear');
