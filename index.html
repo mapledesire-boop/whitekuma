@@ -2280,7 +2280,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue, remove, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getDatabase, ref, set, onValue, off, remove, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
@@ -2468,6 +2468,30 @@
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
         const memberState = { members: null, ready: false };
+
+        /* ===== 需要登入才能讀的節點：登入後才綁監聽，登出即卸載 =====
+           未登入時若先建立監聽，規則會拒絕（members/.read = auth != null），
+           Firebase 會把該監聽永久移除，登入後也收不到資料，
+           導致「暱稱每次登入都要重選」。 */
+        const gatedBindings = new Map();   // key -> unsubscribe()
+        function bindGatedListener(key, refObj, cb) {
+            const prev = gatedBindings.get(key);
+            if (prev) { try { prev(); } catch (e) {} gatedBindings.delete(key); }
+            const unsub = onValue(refObj, cb);
+            gatedBindings.set(key, unsub);
+        }
+        function unbindGatedListeners() {
+            gatedBindings.forEach((unsub) => { try { unsub(); } catch (e) {} });
+            gatedBindings.clear();
+        }
+
+        /* 登入後才綁定這些監聽；登出時全部卸載 */
+        function bindAuthGatedListeners() {
+            if (!authState.user) return;
+            bindGatedListener('permissions', DB_REFS.permissions, onPermissionsSnap);
+            bindGatedListener('members', DB_REFS.members, onMembersSnap);
+            bindGatedListener('rookieProtection', DB_REFS.rookieProtection, onRookieSnap);
+        }
         const eventState = { open: null };
         const settingsState = { drawMode: 'manual', theme: 'classic', ready: false };
         const regState = { events: null, myEventKey: null };
@@ -2735,10 +2759,21 @@
             authState.user = user;
             authState.ready = false;
             renderAuthBar();
+            if (user) {
+                /* 登入後才綁定需要權限的監聽（未登入先綁會被規則拒絕且永久失效） */
+                bindAuthGatedListeners();
+            } else {
+                /* 登出：卸載監聽並清空狀態，避免以舊資料誤判暱稱已綁定 */
+                unbindGatedListeners();
+                permState.all = null; permState.ready = false;
+                memberState.members = null; memberState.ready = false;
+                authState.perms = {};
+            }
             await refreshAdminFlag(user);
             authState.ready = true;
             renderAuthBar();
             renderDrawBoxVisibility();
+            renderNicknameGate();
             document.dispatchEvent(new CustomEvent('authready', { detail: { user, isAdmin: authState.isAdmin } }));
         });
 
@@ -3490,7 +3525,7 @@
 
         let permState = { all: null, ready: false };
 
-        onValue(DB_REFS.permissions, (snap) => {
+        function onPermissionsSnap(snap) {
             permState.all = snap.val() || {};
             permState.ready = true;
             const pm = document.getElementById('permissionModal');
@@ -3500,7 +3535,7 @@
                 PERM_KEYS.forEach(k => { authState.perms[k] = mine[k] === true; });
                 applyPermVisibility();
             }
-        });
+        }
 
         function renderPermMemberList() {
             const box = document.getElementById('permMemberList');
@@ -4074,7 +4109,9 @@
             const u = authState.user;
             // 未登入、或已有綁定暱稱 → 隱藏
             if (!u || nicknameIsMapped()) { gate.style.display = 'none'; return; }
-            // 已登入但還沒選暱稱 → 顯示
+            // 成員資料還沒載入完 → 先不顯示，避免誤判成「未綁定」而閃出視窗
+            if (!memberState.ready) { gate.style.display = 'none'; return; }
+            // 已登入、資料已載入、確實還沒選暱稱 → 顯示
             gate.style.display = 'flex';
             const sel = document.getElementById('nicknameSelect');
             if (!sel) return;
@@ -4175,7 +4212,7 @@
             }
         }
 
-        onValue(DB_REFS.members, (snap) => {
+        function onMembersSnap(snap) {
             memberState.members = snap.val() || {};
             const first = !memberState.ready;
             memberState.ready = true;
@@ -4186,7 +4223,7 @@
             const nm = document.getElementById('nicknameMapModal');
             if (nm && nm.style.display !== 'none') renderMemberAdminList();
             else renderMemberAdminList();
-        });
+        }
 
         /* ==================== 報名系統 ==================== */
 
@@ -7976,11 +8013,11 @@
             refreshRestaurantPickers();
         });
 
-        onValue(DB_REFS.rookieProtection, (snapshot) => {
+        function onRookieSnap(snapshot) {
             const data = snapshot.val();
             state.rookieProtectionGroups = data ? Object.values(data) : [];
             updateRookieBadge();
-        });
+        }
 
         onValue(DB_REFS.history, (snapshot) => {
             const data = snapshot.val();
