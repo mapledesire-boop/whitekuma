@@ -1918,7 +1918,7 @@
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
                 <input type="text" id="rosterAddInput" maxlength="12" placeholder="輸入名字新增" style="flex:1;min-width:150px;"
                        onkeydown="if(event.key==='Enter'){event.preventDefault();addRosterByName();}">
-                <button type="button" class="signup-btn signup-btn-admin" style="padding:0 16px;min-height:46px;font-size:0.85rem;" onclick="addRosterByName()">＋ 新增</button>
+                <button type="button" class="signup-btn signup-btn-admin" style="padding:0 18px;min-height:50px;min-width:88px;font-size:0.9rem;font-weight:800;" onclick="addRosterByName()">＋ 新增</button>
             </div>
 
             <div style="font-size:0.76rem;font-weight:800;color:var(--text-mid);margin:0 0 6px;">目前名單</div>
@@ -3945,7 +3945,7 @@
                         <div style="min-width:0;">
                             <span style="font-weight:700;">${escapeHtml(r.name)}</span>${tag}
                         </div>
-                        <button type="button" class="reg-del" style="white-space:nowrap;flex:none;"
+                        <button type="button" class="reg-del" style="white-space:nowrap;flex:none;min-height:44px;min-width:66px;font-size:0.82rem;font-weight:800;padding:0 12px;"
                                 onclick="removeRosterPerson('${escapeJsStr(r.name)}','${r.kind}','${escapeJsStr(r.uid || '')}')">移除</button>
                     </div>`;
                 }).join('');
@@ -3956,7 +3956,7 @@
             const chipBox = document.getElementById('rosterQuickChips');
             if (chipBox) {
                 chipBox.innerHTML = avail.length
-                    ? avail.map(n => `<span class="evt-chip" data-name="${escapeHtml(n)}"
+                    ? avail.map(n => `<span class="evt-chip" data-name="${escapeHtml(n)}" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;"
                             onclick="addRosterPerson('${escapeJsStr(n)}')">${escapeHtml(n)}</span>`).join('')
                     : '<span style="font-size:0.76rem;color:var(--text-faint);">全部訓練家都已在名單中</span>';
             }
