@@ -1250,6 +1250,181 @@
         .theme-name { font-size: 0.82rem; font-weight: 900; color: var(--text-main); display:flex; align-items:center; gap:4px; }
         .theme-tick { margin-left:auto; color: var(--poke-purple); font-size: 0.9rem; }
         .theme-desc { font-size: 0.7rem; color: var(--text-sub); margin-top: 2px; line-height: 1.35; }
+
+        /* ==================== 版面（Layout）軸線 ====================
+           與配色主題（Theme）獨立。配色決定顏色，版面決定結構。
+           兩者可自由混搭：html[data-layout="x"] × html[data-theme="y"]
+           ＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ */
+
+        /* ---- 共用：版面切換鈕 ---- */
+        .layout-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .layout-card {
+            display: flex; align-items: center; gap: 12px; width: 100%;
+            border: 2px solid var(--border-line); border-radius: 14px;
+            background: var(--card-bg); padding: 10px 12px; cursor: pointer;
+            transition: var(--transition); text-align: left; min-height: 62px;
+        }
+        .layout-card:active { transform: scale(0.98); }
+        .layout-card.on { border-color: var(--poke-purple); box-shadow: 0 0 0 3px var(--poke-purple-light); }
+        .layout-thumb {
+            flex: 0 0 auto; width: 46px; height: 46px; border-radius: 10px;
+            background: var(--surface-3); border: 1px solid var(--border-line);
+            display: grid; gap: 3px; padding: 5px; overflow: hidden;
+        }
+        .layout-thumb i { background: var(--text-faint); opacity: 0.45; border-radius: 2px; display: block; }
+        .layout-thumb i.accent { background: var(--poke-purple); opacity: 0.75; }
+        .layout-meta { flex: 1 1 auto; min-width: 0; }
+        .layout-name { font-size: 0.85rem; font-weight: 900; color: var(--text-main); display: flex; align-items: center; gap: 4px; }
+        .layout-tick { margin-left: auto; color: var(--poke-purple); font-size: 0.9rem; }
+        .layout-desc { font-size: 0.7rem; color: var(--text-sub); margin-top: 3px; line-height: 1.4; }
+
+        /* ---- 縮圖：各版面的結構示意 ---- */
+        .layout-thumb.l-classic { grid-template-columns: 1fr; }
+        .layout-thumb.l-classic i { height: 8px; }
+        .layout-thumb.l-large { grid-template-columns: 1fr; }
+        .layout-thumb.l-large i { height: 16px; border-radius: 3px; }
+        .layout-thumb.l-cards { grid-template-columns: 1fr 1fr; }
+        .layout-thumb.l-cards i { height: 20px; border-radius: 4px; }
+        .layout-thumb.l-magazine { grid-template-columns: 1.4fr 1fr; }
+        .layout-thumb.l-magazine i { height: 40px; }
+        .layout-thumb.l-wide { grid-template-columns: repeat(3, 1fr); }
+        .layout-thumb.l-wide i { height: 40px; }
+
+        /* ============================================================
+           版面 1：經典直立（預設，維持原本行為，不加任何覆寫）
+           ============================================================ */
+
+        /* ============================================================
+           版面 2：大字易讀
+           專為長輩與手機小螢幕設計：放大所有字級與觸控目標，
+           加大行距與區塊間距，寧可多捲動也不要看不清楚。
+           ============================================================ */
+        html[data-layout="large"] body {
+            font-size: 1.08rem; line-height: 1.72; padding-left: 10px; padding-right: 10px;
+        }
+        html[data-layout="large"] .header-title { font-size: 1.6rem; }
+        html[data-layout="large"] .subtitle { font-size: 0.95rem; }
+        html[data-layout="large"] .section-header h3 { font-size: 1.18rem; }
+        html[data-layout="large"] .box { padding: 18px 16px 20px 16px; margin-bottom: 18px; border-radius: var(--radius); }
+        /* 所有小字級一律提升到看得清楚的大小 */
+        html[data-layout="large"] .auth-chip,
+        html[data-layout="large"] .btn-usage-badge,
+        html[data-layout="large"] .top-summary-bar { font-size: 1rem; }
+        html[data-layout="large"] .btn-pool-trigger,
+        html[data-layout="large"] .btn-category-trigger {
+            font-size: 1.08rem; min-height: 60px; padding: 16px 18px;
+            flex-wrap: wrap; row-gap: 4px;
+        }
+        /* 大字版面下，按鈕左側文字允許自然換行但不留孤字 */
+        html[data-layout="large"] .btn-pool-trigger > span:first-child,
+        html[data-layout="large"] .btn-category-trigger > span:first-child {
+            flex: 1 1 auto; min-width: 0; text-align: left; line-height: 1.45;
+        }
+        html[data-layout="large"] .btn-pool-trigger > span:last-child,
+        html[data-layout="large"] .btn-category-trigger > span:last-child {
+            flex: 0 0 auto; white-space: nowrap;
+        }
+        html[data-layout="large"] .action-btn,
+        html[data-layout="large"] .hub-btn { font-size: 1.02rem; min-height: 52px; }
+        html[data-layout="large"] .hub-sub,
+        html[data-layout="large"] .empty-text { font-size: 0.96rem; }
+        html[data-layout="large"] .modal-content { padding: 20px 18px 26px 18px; }
+        html[data-layout="large"] .modal-header h3 { font-size: 1.2rem; }
+        html[data-layout="large"] input,
+        html[data-layout="large"] select,
+        html[data-layout="large"] textarea { font-size: 17px; min-height: 48px; }
+        html[data-layout="large"] .theme-name,
+        html[data-layout="large"] .layout-name { font-size: 0.98rem; }
+        html[data-layout="large"] .theme-desc,
+        html[data-layout="large"] .layout-desc { font-size: 0.86rem; }
+        /* 徽章數字放大，避免「0 筆」看不清楚 */
+        html[data-layout="large"] #upcomingBattlesBadgeCount,
+        html[data-layout="large"] #historyBattlesBadgeCount { font-size: 0.95rem; }
+
+        /* ============================================================
+           版面 3：卡片磚牆
+           區塊改成明顯卡片：有色頂條、圓角加大、間距放寬，
+           適合一眼掃視。手機單欄，平板以上兩欄。
+           ============================================================ */
+        html[data-layout="cards"] body { max-width: 500px; }
+        html[data-layout="cards"] .box {
+            border-radius: 20px; border: 2px solid var(--border-line);
+            border-top: 5px solid var(--poke-blue);
+            box-shadow: 0 6px 20px -6px rgba(15,23,42,0.12);
+            padding: 16px 16px 18px 16px; margin-bottom: 16px;
+        }
+        html[data-layout="cards"] #signupBox { border-top-color: var(--poke-green); }
+        html[data-layout="cards"] #adminHubBox { border-top-color: var(--text-main); }
+        html[data-layout="cards"] #myAdminBox { border-top-color: var(--poke-purple); }
+        html[data-layout="cards"] .btn-pool-trigger,
+        html[data-layout="cards"] .btn-category-trigger { border-radius: 16px; }
+        html[data-layout="cards"] .top-summary-bar { border-radius: 16px; }
+        @media (min-width: 700px) {
+            html[data-layout="cards"] body { max-width: 720px; }
+            html[data-layout="cards"] .header-container,
+            html[data-layout="cards"] .auth-bar,
+            html[data-layout="cards"] .top-summary-bar { grid-column: 1 / -1; }
+        }
+
+        /* ============================================================
+           版面 4：雜誌主視覺
+           標題區放大成主視覺橫幅，區塊標題用大寫感與左側色條，
+           整體偏展示感。適合大螢幕與分享截圖。
+           ============================================================ */
+        html[data-layout="magazine"] body { max-width: 560px; }
+        html[data-layout="magazine"] .header-container {
+            background: linear-gradient(135deg, var(--poke-blue) 0%, var(--poke-purple) 100%);
+            border-radius: 22px; padding: 24px 18px 20px; margin: 0 0 16px 0;
+            box-shadow: 0 12px 32px -8px rgba(42,117,187,0.4);
+        }
+        html[data-layout="magazine"] .header-title {
+            color: #FFFFFF; font-size: 1.65rem; letter-spacing: 1px;
+        }
+        html[data-layout="magazine"] .subtitle { color: rgba(255,255,255,0.92); }
+        html[data-layout="magazine"] .header-img { width: 52px; height: 52px; }
+        html[data-layout="magazine"] .box {
+            border: none; border-left: 6px solid var(--poke-blue);
+            border-radius: 6px 18px 18px 6px;
+            box-shadow: 0 4px 18px -6px rgba(15,23,42,0.14);
+        }
+        html[data-layout="magazine"] #signupBox { border-left-color: var(--poke-green); }
+        html[data-layout="magazine"] #adminHubBox { border-left-color: var(--text-main); }
+        html[data-layout="magazine"] #myAdminBox { border-left-color: var(--poke-purple); }
+        html[data-layout="magazine"] .section-header h3 {
+            font-size: 1.08rem; letter-spacing: 0.5px;
+            border-left: 4px solid var(--poke-red); padding-left: 8px; margin-left: -2px;
+        }
+        html[data-layout="magazine"] .top-summary-bar {
+            border-radius: 6px 18px 18px 6px; border-left: 6px solid var(--poke-yellow);
+        }
+        @media (min-width: 760px) {
+            html[data-layout="magazine"] body { max-width: 780px; }
+        }
+
+        /* ============================================================
+           版面 5：寬幅儀表板
+           平板／桌面把區塊排成兩欄網格，資訊密度最高。
+           手機維持單欄但精簡間距。
+           ============================================================ */
+        html[data-layout="wide"] body { max-width: 500px; padding-top: 10px; }
+        html[data-layout="wide"] .box { padding: 14px 14px 16px; margin-bottom: 12px; }
+        @media (min-width: 720px) {
+            html[data-layout="wide"] body {
+                max-width: 1080px;
+                display: grid; grid-template-columns: 1fr 1fr;
+                gap: 14px; align-items: start;
+                padding: 16px 20px calc(40px + env(safe-area-inset-bottom)) 20px;
+            }
+            html[data-layout="wide"] .header-container,
+            html[data-layout="wide"] .auth-bar,
+            html[data-layout="wide"] .top-summary-bar,
+            html[data-layout="wide"] #toastContainer { grid-column: 1 / -1; }
+            html[data-layout="wide"] .header-container { margin: 0; }
+            html[data-layout="wide"] .box { margin-bottom: 0; }
+            html[data-layout="wide"] #upcomingHistoryBox { grid-column: 1 / -1; }
+            html[data-layout="wide"] #signupBox { grid-column: 1 / -1; }
+            html[data-layout="wide"] .box { align-self: start; }
+        }
 </style>
 </head>
 <body>
@@ -1442,6 +1617,15 @@
                 選一個順眼的風格，全站立即套用。設定會存在資料庫，所有裝置同步。
             </p>
             <div id="themeGrid" class="theme-grid"></div>
+
+            <div style="margin-top:22px;padding-top:16px;border-top:2px dashed var(--border-line);">
+                <div style="font-size:0.88rem;font-weight:900;color:var(--text-main);margin-bottom:4px;">📐 版面配置</div>
+                <div style="font-size:0.76rem;color:var(--text-sub);margin-bottom:12px;line-height:1.5;">
+                    排版結構，與上面的配色各自獨立，可以自由混搭。
+                </div>
+                <div id="layoutGrid" class="layout-grid"></div>
+            </div>
+
             <div style="display:flex;gap:10px;margin-top:16px;">
                 <button type="button" class="action-btn" style="background:var(--surface-3);color:var(--text-mid);" onclick="resetTheme()">恢復預設</button>
                 <button type="button" class="action-btn btn-primary" onclick="closeThemeModal()">完成</button>
@@ -2498,7 +2682,7 @@
             bindGatedListener('rookieProtection', DB_REFS.rookieProtection, onRookieSnap);
         }
         const eventState = { open: null };
-        const settingsState = { drawMode: 'manual', theme: 'classic', ready: false };
+        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false };
         const regState = { events: null, myEventKey: null };
 
         function renderAuthBar() {
@@ -3082,6 +3266,44 @@
           { id:'mist',    name:'微光柔霧', desc:'霧面玻璃感，柔和', sw:['#6B7BF7','#9B7BF0','#F4C95D','#F2F4F8','#1B2436'] }
         ];
         const THEME_KEY = 'theme';
+        const LAYOUT_KEY = 'layout';
+
+        /* 版面（結構）軸線，與配色 THEMES 完全獨立 */
+        const LAYOUTS = [
+          { id:'classic',  name:'經典直立', desc:'原本的單欄滑動，最熟悉、最不會出錯', thumb:'l-classic', blocks:[8] },
+          { id:'large',    name:'大字易讀', desc:'放大字級與按鈕，行距寬鬆，長輩與小螢幕首選', thumb:'l-large', blocks:[16,16,16] },
+          { id:'cards',    name:'卡片磚牆', desc:'彩色頂條卡片，區塊一眼分明', thumb:'l-cards', blocks:[20,20,20,20] },
+          { id:'magazine', name:'雜誌主視覺', desc:'放大標題橫幅，展示感強，適合截圖分享', thumb:'l-magazine', blocks:[40,40] },
+          { id:'wide',     name:'寬幅儀表板', desc:'平板／桌面自動排成兩欄，資訊密度最高', thumb:'l-wide', blocks:[40,40,40] }
+        ];
+
+        function applyLayout(id) {
+            const valid = LAYOUTS.some(l => l.id === id) ? id : 'classic';
+            document.documentElement.setAttribute('data-layout', valid);
+            try { localStorage.setItem('bw-layout', valid); } catch(e) {}
+            return valid;
+        }
+
+        function layoutThumb(l) {
+            const cells = [];
+            l.blocks.forEach((h, i) => {
+                cells.push(`<i class="${i === 0 ? 'accent' : ''}" style="height:${h}px"></i>`);
+            });
+            return `<div class="layout-thumb ${l.thumb}">${cells.join('')}</div>`;
+        }
+
+        function paintLayoutGrid(current) {
+            const grid = document.getElementById('layoutGrid');
+            if (!grid) return;
+            grid.innerHTML = LAYOUTS.map(l => `
+                <button type="button" class="layout-card${l.id===current?' on':''}" onclick="pickLayout('${l.id}')">
+                    ${layoutThumb(l)}
+                    <div class="layout-meta">
+                        <div class="layout-name">${escapeHtml(l.name)}${l.id===current?'<span class="layout-tick">✓</span>':''}</div>
+                        <div class="layout-desc">${escapeHtml(l.desc)}</div>
+                    </div>
+                </button>`).join('');
+        }
 
         /* 舊主題 id 對照（forest 已由 pinetree 取代） */
         const THEME_ALIAS = { forest: 'pinetree' };
@@ -3110,6 +3332,7 @@
         window.openThemeModal = function() {
             if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
             paintThemeGrid(settingsState.theme || 'classic');
+            paintLayoutGrid(settingsState.layout || 'classic');
             document.getElementById('themeModal').style.display = 'flex';
         };
         window.closeThemeModal = function() {
@@ -3121,11 +3344,20 @@
             paintThemeGrid(settingsState.theme);
             saveTheme(settingsState.theme);
         };
+        window.pickLayout = function(id) {
+            if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
+            settingsState.layout = applyLayout(id);
+            paintLayoutGrid(settingsState.layout);
+            saveLayout(settingsState.layout);
+        };
         window.resetTheme = function() {
             if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
             settingsState.theme = applyTheme('classic');
+            settingsState.layout = applyLayout('classic');
             paintThemeGrid('classic');
+            paintLayoutGrid('classic');
             saveTheme('classic');
+            saveLayout('classic');
         };
 
         async function saveTheme(id) {
@@ -3140,21 +3372,39 @@
             }
         }
 
+        async function saveLayout(id) {
+            if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
+            if (!settingsState.ready) { showToast('設定尚未載入，請稍後再試'); return; }
+            try {
+                await set(ref(db, 'settings/' + LAYOUT_KEY), id);
+                showToast('版面配置已切換 ✓');
+            } catch (e) {
+                console.error(e);
+                showToast('儲存失敗：' + (e.message || e));
+            }
+        }
+
         /* 啟動時先套用本機記住的樣式，避免閃爍 */
         (function initTheme() {
             let local = null;
             try { local = localStorage.getItem('bw-theme'); } catch(e) {}
             applyTheme(local || 'classic');
+            let lay = null;
+            try { lay = localStorage.getItem('bw-layout'); } catch(e) {}
+            applyLayout(lay || 'classic');
         })();
 
         onValue(DB_REFS.settings, (snap) => {
             const v = snap.val() || {};
             settingsState.drawMode = v.drawMode === 'auto' ? 'auto' : 'manual';
             settingsState.theme = applyTheme(v.theme || 'classic');
+            settingsState.layout = applyLayout(v.layout || 'classic');
             settingsState.ready = true;
             renderDrawModeUI();
             const grid = document.getElementById('themeGrid');
             if (grid) paintThemeGrid(settingsState.theme);
+            const lgrid = document.getElementById('layoutGrid');
+            if (lgrid) paintLayoutGrid(settingsState.layout);
         });
 
         function fmtDeadline(ms) {
