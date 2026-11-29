@@ -4263,7 +4263,7 @@
             if (isInRoster(key)) {
                 /* 名單在抽籤後就定案，之後只能請管理員處理 */
                 if (isSignupLocked(key)) {
-                    showToast('這場已經抽籤，名單已定案\n要異動請找管理員');
+                    showToast('名單已定案，要異動請找管理員');
                     return;
                 }
                 const selfJoined = amIRegistered(key);
@@ -4464,12 +4464,18 @@
             if (!authState.user) {
                 badge = '👋 未登入'; badgeClass = 'muted'; ind = '→'; indClass = 'muted';
                 hint2 = '點一下登入後報名';
+            } else if (locked) {
+                /* 過了截止就是定案：不管已報名或未報名，都不能自己增減。
+                   這個分支要放在 joined 前面，否則已報名的人會看到「點一下取消報名」，
+                   點了卻被擋，等於騙人。 */
+                badge = st2.joined ? '✅ 已報名・已抽籤' : '🎲 已抽籤';
+                badgeClass = st2.joined ? 'ok' : 'muted';
+                ind = st2.joined ? '✓' : '🔒';
+                indClass = st2.joined ? 'ok' : 'muted';
+                hint2 = '名單已定案，要異動請找管理員';
             } else if (st2.joined) {
                 badge = '✅ 已報名'; badgeClass = 'ok'; ind = '✓'; indClass = 'ok';
                 hint2 = '點一下取消報名';
-            } else if (locked) {
-                badge = '🎲 已抽籤'; badgeClass = 'muted'; ind = '🔒'; indClass = 'muted';
-                hint2 = '名單已定案，要異動請找管理員';
             } else {
                 badge = '🙋 未報名'; badgeClass = 'wait'; ind = '＋'; indClass = 'wait';
                 hint2 = '點一下報名';
@@ -4518,13 +4524,15 @@
             if (!nickname) { showToast('請先登入後再報名'); return; }
             const key = eventKey || selectedEventKey();
             if (!key) { showToast('目前沒有開放的活動'); return; }
-            if (isInRoster(key)) {
-                showToast('你已經在這場名單裡了');
+            /* 截止抽籤後名單定案：不管在不在名單裡，一律請找管理員。
+               這個檢查要放在「已在名單」前面，否則已報名的人會收到
+               「你已經在這場名單裡了」，而不是「名單已定案」。 */
+            if (isSignupLocked(key)) {
+                showToast('這場已經抽籤，名單已定案\n要異動請找管理員');
                 return;
             }
-            /* 截止抽籤後名單定案，不能自己報名，要加入請找管理員 */
-            if (isSignupLocked(key)) {
-                showToast('這場已經抽籤，名單已定案\n要加入請找管理員');
+            if (isInRoster(key)) {
+                showToast('你已經在這場名單裡了');
                 return;
             }
             try {
