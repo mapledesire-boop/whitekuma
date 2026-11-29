@@ -3413,6 +3413,7 @@
             if (!input) return;
             const nick = String(input.value || '').trim();
             if (nick.length > 12) { showToast('暱稱最多 12 個字'); return; }
+            if (nick && nameError(nick)) { showToast(nameError(nick)); return; }
             if (nick && nicknameTaken(nick, uid)) { showToast(`「${nick}」已被其他成員使用`); return; }
             set(ref(db, `members/${uid}/nickname`), nick)
                 .then(() => showToast(nick ? `已對應為「${nick}」` : '已清除對應，將沿用 Google 名稱'))
@@ -5753,6 +5754,7 @@
             const input = document.getElementById('newTrainerInput');
             const val = input.value.trim();
             if (!val) return;
+            if (!checkNameOrToast(val)) return;
             if (state.defaultPresetNames.includes(val)) return showToast("該訓練家已存在於清單中！");
             state.defaultPresetNames.push(val);
             set(DB_REFS.trainerPresets, state.defaultPresetNames);
@@ -6009,9 +6011,38 @@
         }
 
         /* 把名單轉成寫入用的物件格式 */
+        /* 名字會直接當成 Firebase 的 key（baseMembers/{名字}），
+           含有會破壞路徑的字元就會寫入失敗或建出錯誤結構。
+           dot . sharp # dollar $ bracket [ ] slash / 是 Firebase 的路徑保留字，
+           一律在建檔時擋掉，而不是等寫入時才出錯。 */
+        const NAME_BAD_CHARS = /[.#$/\[\]]/;
+        function nameError(name) {
+            const n = String(name || '').trim();
+            if (!n) return '名字不能空白';
+            if (NAME_BAD_CHARS.test(n)) return `「${n}」含有特殊字元（. # $ [ ] /），請改用其他名字`;
+            if (n.length > 12) return '名字最多 12 個字';
+            return null;
+        }
+        /* 回傳 true 代表通過；失敗時已經顯示提示 */
+        function checkNameOrToast(name, label) {
+            const err = nameError(name);
+            if (err) { showToast(err); return false; }
+            return true;
+        }
+
         function baseMembersPayload(names) {
             const o = {};
-            (names || []).forEach(n => { const v = String(n).trim(); if (v) o[v] = true; });
+            (names || []).forEach(n => {
+                const v = String(n).trim();
+                if (!v) return;
+                /* 最後一道防線：名稱要當 key，含路徑保留字一律不寫入，
+                   否則 Firebase 會把它當分隔符而建出錯誤的樹狀結構。 */
+                if (NAME_BAD_CHARS.test(v)) {
+                    console.warn('略過含特殊字元的名字:', v);
+                    return;
+                }
+                o[v] = true;
+            });
             return o;
         }
 
