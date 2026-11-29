@@ -990,6 +990,14 @@
         .result-item, .review-content, .reg-row-name, .signup-chip { word-break: break-word; overflow-wrap: anywhere; }
         img { max-width: 100%; height: auto; }
 
+        /* 7b. iOS 鍵盤彈出時把聚焦的輸入框捲到可見範圍。
+           手機上鍵盤會蓋掉畫面下半部，使用者常常看不到正在打字的欄位。 */
+        @media (max-width: 560px) {
+            .modal-content input,
+            .modal-content select,
+            .modal-content textarea { scroll-margin-bottom: 40vh; scroll-margin-top: 72px; }
+        }
+
         /* 8. 日期列 + 行事曆按鈕不擠壓 */
         .result-date-row { display: flex !important; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
         .result-date-row > div { min-width: 0; flex: 1 1 auto; }
@@ -4715,6 +4723,22 @@
             document.addEventListener('DOMContentLoaded', scan);
             scan();
         })();
+
+        /* 手機上聚焦輸入框時，確保它不會被鍵盤或底部動作列蓋住 */
+        document.addEventListener('focusin', (e) => {
+            const el = e.target;
+            if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+            if (window.innerWidth > 560) return;
+            const modal = el.closest('.modal-content');
+            if (!modal) return;
+            setTimeout(() => {
+                try {
+                    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                } catch (err) {
+                    el.scrollIntoView();
+                }
+            }, 260);   /* 等 iOS 鍵盤動畫結束再捲，否則會被鍵盤復原蓋回去 */
+        }, true);
 
         window.showToast = function(msg) {
             const container = document.getElementById('toastContainer');
