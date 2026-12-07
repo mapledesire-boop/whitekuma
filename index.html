@@ -1780,6 +1780,12 @@
             min-width: 78px; flex: none;
         }
         .ms-diet-edit { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 200px; }
+        .ms-diet-value {
+            flex: 1; min-width: 0; font-size: 0.88rem; color: var(--text-main);
+            background: var(--surface-3); border: 1.5px solid var(--border-soft);
+            border-radius: 10px; padding: 8px 10px; word-break: break-word;
+        }
+        .ms-diet-value.empty { color: var(--text-faint); font-style: italic; }
         /* 用餐統計專區 */
         .ms-event-block {
             border: 1.5px solid var(--border-soft); background: var(--surface-2);
@@ -1957,6 +1963,12 @@
                 <div class="hub-title" style="color:var(--poke-purple);">👨‍👩‍👧 親屬綁定</div>
                 <div class="hub-sub">綁定代填對象，讓成員一次填完自己與家人的報名／用餐</div>
                 <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openFamilyModal();">進入</button>
+            </div>
+
+            <div class="hub-item" id="itemDietAdmin" data-perm="meal" style="border-color:var(--warn-text);background:var(--warn-bg);">
+                <div class="hub-title" style="color:var(--warn-text);">📋 所有人忌口管理</div>
+                <div class="hub-sub">統一管理每位成員的長期忌口（餐廳訂位用）</div>
+                <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openDietAdminModal();">進入</button>
             </div>
 
             <div class="hub-item" id="itemMealStats" style="border-color:var(--ok-text);background:var(--ok-bg);">
@@ -2703,6 +2715,46 @@
         </div>
     </div>
 
+    <!-- 忌口編輯彈窗（本人填自己的，管理者可填任何人的） -->
+    <div id="dietEditModal" class="modal-backdrop" style="display: none; z-index: 2300;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 id="dietEditTitle">✏️ 填寫忌口</h3>
+                <button type="button" class="modal-close" onclick="closeDietEditModal()">✖</button>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.7;">
+                成員：<b id="dietEditPerson" style="color:var(--text-strong);"></b><br>
+                範圍：<span id="dietEditEvent" style="color:var(--text-mid);"></span>
+            </div>
+            <div class="input-group">
+                <label>忌口內容（可留空＝不設忌口）</label>
+                <input type="text" id="dietEditInput" maxlength="60" placeholder="例：素食、不吃辣、不吃香菜">
+            </div>
+            <p style="font-size:0.76rem;color:var(--text-faint);margin:0 0 4px 0;line-height:1.6;">
+                這是長期設定，所有場次都會帶出來。需要只針對單場的備註，請在該場的用餐統計裡填。
+            </p>
+            <div style="display:flex;gap:8px;margin-top:14px;">
+                <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveDietNote()">✅ 儲存</button>
+                <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeDietEditModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 所有人忌口管理（僅有 meal 權限的管理者） -->
+    <div id="dietAdminModal" class="modal-backdrop" style="display: none; z-index: 2100;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>📋 所有人忌口管理</h3>
+                <button type="button" class="modal-close" onclick="closeDietAdminModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                這是<strong>長期忌口設定</strong>，所有場次都會帶出來。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">各場次的臨時備註請到該場的「用餐統計」裡調整。</span>
+            </p>
+            <div id="dietAdminList"><div class="empty-text">載入中…</div></div>
+        </div>
+    </div>
+
     <!-- 用餐／報名填寫視窗（點報名卡片彈出） -->
     <div id="mealEntryModal" class="modal-backdrop" style="display: none; z-index: 2200;">
         <div class="modal-content" style="max-width: 560px;">
@@ -3303,7 +3355,8 @@
             { perm: 'pool', icon: '🎯', label: '對戰場次管理', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openPoolManagementModal' },
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
             { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
-            { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' }
+            { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
+            { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' }
         ];
 
         function renderMyAdminBox() {
@@ -3331,6 +3384,7 @@
                 itemPool: ['pool'],
                 itemTheme: ['theme'],
                 itemFamily: ['family'],
+                itemDietAdmin: ['meal'],
                 itemClearHistory: ['history']
             };
             Object.keys(map).forEach(id => {
@@ -6157,6 +6211,47 @@
             return out;
         }
 
+        /* ==================== 所有人忌口管理（後台專區） ====================
+           有 meal 權限的管理者可以改任何人的長期忌口。 */
+        window.openDietAdminModal = function() {
+            if (!requirePerm('meal', '用餐統計管理')) return;
+            document.getElementById('dietAdminModal').style.display = 'flex';
+            renderAllDietAdmin();
+        };
+
+        window.closeDietAdminModal = function() {
+            document.getElementById('dietAdminModal').style.display = 'none';
+        };
+
+        function renderAllDietAdmin() {
+            const box = document.getElementById('dietAdminList');
+            if (!box) return;
+            const members = memberState.members || {};
+            const uids = Object.keys(members).sort((a, b) => {
+                const na = String((members[a] || {}).nickname || '');
+                const nb = String((members[b] || {}).nickname || '');
+                return na.localeCompare(nb, 'zh-Hant');
+            });
+            if (!uids.length) {
+                box.innerHTML = '<div class="empty-text">尚無成員資料</div>';
+                return;
+            }
+            const diet = mealState.diet || {};
+            box.innerHTML = uids.map(uid => {
+                const m = members[uid] || {};
+                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+                const note = dietOf(uid);
+                return `<div class="ms-person-row">
+                    <div class="ms-person-name">${escapeHtml(who)}</div>
+                    <div class="ms-diet-edit">
+                        <span class="ms-diet-value${note ? '' : ' empty'}">${note ? escapeHtml(note) : '未設定'}</span>
+                        <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                onclick="openDietEditModal('${escapeJsStr(uid)}', null)">✏️ 更改</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
         function renderMealStats() {
             const box = document.getElementById('mealStatsList');
             if (!box) return;
@@ -6182,7 +6277,9 @@
                         <span class="ms-diet-text">${escapeHtml(p.note)}</span>
                     </div>`).join('');
 
-                /* 每個人的忌口列：本人可自行填寫，管理員可改所有人的 */
+                /* 每個人的忌口列：按鈕觸發編輯彈窗。
+                   只有「自己」或「有 meal 權限的管理者」能編輯自己的那一列；
+                   管理者的「所有人忌口管理」在後台另外一個專區。 */
                 const dietList = people.map(p => {
                     const isMe = myUid && p.key === myUid;
                     const mine = dietOf(p.key);
@@ -6191,13 +6288,9 @@
                     return `<div class="ms-person-row">
                         <div class="ms-person-name">${escapeHtml(p.name)}${isMe ? ' <span style="font-size:0.7rem;color:var(--poke-blue);">（我）</span>' : ''}</div>
                         <div class="ms-diet-edit">
-                            <input type="text" placeholder="忌口（可留空）" value="${escapeHtml(shown || '')}"
-                                   data-person="${escapeHtml(p.key)}"
-                                   data-event="${escapeHtml(k)}"
-                                   ${canEditThis ? '' : 'disabled'}
-                                   style="flex:1;min-width:0;font-size:1rem;padding:8px 10px;border:1.5px solid var(--border-soft);border-radius:10px;background:var(--surface-2);color:var(--text-main);">
-                            ${canEditThis ? `<button type="button" class="action-btn btn-primary" style="flex:none;padding:8px 14px;font-size:0.8rem;"
-                                    onclick="saveDietNote('${escapeHtml(p.key)}')">儲存</button>` : ''}
+                            <span class="ms-diet-value${shown ? '' : ' empty'}">${shown ? escapeHtml(shown) : '未填寫'}</span>
+                            ${canEditThis ? `<button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                    onclick="openDietEditModal('${escapeJsStr(p.key)}','${escapeJsStr(k)}')">✏️ 填寫忌口</button>` : ''}
                         </div>
                     </div>`;
                 }).join('');
@@ -6229,7 +6322,7 @@
 
                         <div style="margin-top:14px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
                             <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">
-                                🍽️ 用餐人員忌口（每人可自行填寫${canEdit ? '，管理者也可代為修改' : ''}）
+                                🍽️ 用餐人員忌口（${canEdit ? '管理者可直接修改，或到後台的「所有人忌口管理」統一管理' : '點右邊按鈕填寫自己的忌口'}）
                             </div>
                             ${dietList || '<div class="empty-text">這場沒有標記用餐的人</div>'}
                         </div>
@@ -6238,31 +6331,68 @@
             }).join('');
         }
 
-        /* 儲存某個人的忌口：
-           同時更新「這場的備註」與「長期設定」，下次報名視窗會帶出來。 */
-        window.saveDietNote = async function(personKey) {
-            const input = document.querySelector(`#mealStatsList input[data-person="${CSS.escape(personKey)}"]`);
-            if (!input) { showToast('找不到欄位'); return; }
-            const key = input.getAttribute('data-event');
-            if (!key) { showToast('找不到場次'); return; }
-            const val = (input.value || '').trim();
-            const btn = input.parentElement.querySelector('button');
+        /* ===== 忌口編輯彈窗 =====
+           兩種入口：
+             用餐統計裡的「✏️ 填寫忌口」→ 只能編輯自己（本人）
+             後台的「所有人忌口管理」→ 管理者可編輯任何人的長期忌口
+           長期忌口存 dietSettings；用餐統計裡的「當場備註」則另外存 mealStatus。 */
+
+        let __dietEditPerson = null;
+        let __dietEditEvent = null;
+
+        window.openDietEditModal = function(personKey, eventKey) {
+            const myUid = authState.user ? authState.user.uid : null;
+            const isSelf = myUid === personKey;
+            const isAdmin = can('meal') || authState.isAdmin;
+            /* 用餐統計的入口只允許改自己；管理者的全人編輯走另外的專區 */
+            if (!isSelf && !isAdmin) { showToast('只能填寫自己的忌口'); return; }
+
+            __dietEditPerson = personKey;
+            __dietEditEvent = eventKey || null;
+            const cur = dietOf(personKey);
+            const name = memberNameOf(personKey);
+            document.getElementById('dietEditTitle').textContent = '✏️ ' + name + ' 的忌口';
+            document.getElementById('dietEditInput').value = cur || '';
+            document.getElementById('dietEditPerson').textContent = name;
+            document.getElementById('dietEditEvent').textContent = eventKey ? fmtEventKey(eventKey) : '長期設定';
+            document.getElementById('dietEditModal').style.display = 'flex';
+            setTimeout(() => { const el = document.getElementById('dietEditInput'); if (el) el.focus(); }, 120);
+        };
+
+        window.closeDietEditModal = function() {
+            document.getElementById('dietEditModal').style.display = 'none';
+            __dietEditPerson = null;
+            __dietEditEvent = null;
+        };
+
+        window.saveDietNote = async function() {
+            const personKey = __dietEditPerson;
+            if (!personKey) { showToast('請先選擇要修改的人'); return; }
+            const eventKey = __dietEditEvent;
+            const val = (document.getElementById('dietEditInput').value || '').trim();
+            const btn = document.querySelector('#dietEditModal .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
-                const cur = mealOf(key, personKey);
-                await set(ref(db, `mealStatus/${key}/${personKey}`), { meal: cur.meal, note: val });
+                /* 長期設定（所有場次共用） */
                 if (val) {
                     await set(ref(db, `dietSettings/${personKey}`), { note: val, updatedAt: Date.now() });
                 } else {
                     await remove(ref(db, `dietSettings/${personKey}`));
                 }
+                /* 若是從某場的用餐統計進來，順便更新那一場的備註 */
+                if (eventKey) {
+                    const cur = mealOf(eventKey, personKey);
+                    await set(ref(db, `mealStatus/${eventKey}/${personKey}`), { meal: cur.meal, note: val });
+                }
                 showToast('✅ 已儲存忌口');
+                closeDietEditModal();
                 renderMealStats();
+                renderAllDietAdmin();
             } catch (e) {
                 console.error('儲存忌口失敗:', e);
                 showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = '儲存'; }
+                if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
             }
         };
 
@@ -6297,14 +6427,16 @@
             document.getElementById('familyModal').style.display = 'none';
         };
 
-        /* 成員清單（含暱稱），供下拉選單使用 */
+        /* 下拉選單：只列「已經有暱稱」的成員。
+           這個功能本來就是為這些成員而設——有人能幫忙代填。
+           還沒設定暱稱的人不出現（管理員可在「暱稱對應」專區補設定）。 */
         function familyMemberOptions() {
             const all = memberState.members || {};
             return Object.keys(all)
                 .map(uid => {
                     const m = all[uid] || {};
-                    const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
-                    return { uid, who };
+                    const nick = String(m.nickname || '').trim();
+                    return { uid, who: nick };
                 })
                 .filter(x => x.who)
                 .sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
@@ -6487,6 +6619,8 @@
 
         function onDietSettingsSnap(snap) {
             mealState.diet = snap.val() || {};
+            const da = document.getElementById('dietAdminModal');
+            if (da && da.style.display !== 'none') renderAllDietAdmin();
         }
 
         function onFamilyLinksSnap(snap) {
