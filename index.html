@@ -2738,7 +2738,7 @@
                 <input type="text" id="dietEditInput" maxlength="60" placeholder="例：素食、不吃辣、不吃香菜">
             </div>
             <p style="font-size:0.76rem;color:var(--text-faint);margin:0 0 4px 0;line-height:1.6;">
-                這是長期設定，所有場次都會帶出來。需要只針對單場的備註，請在該場的用餐統計裡填。
+                這是長期設定，所有場次都會自動帶出來。除非更改，否則一直有效。
             </p>
             <div style="display:flex;gap:8px;margin-top:14px;">
                 <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveDietNote()">✅ 儲存</button>
@@ -2771,8 +2771,8 @@
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
                 「參加活動」＝會被抽籤配對；「用餐」＝有吃這餐。兩個可以不同。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐與忌口仍然可以隨時更改。<br>
-                忌口是長期設定，設定後下次會自動帶出來，除非更改不會消失。</span>
+                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐仍然可以隨時更改。<br>
+                忌口是長期設定，請到「🍽️ 用餐統計」裡填寫。</span>
             </p>
             <div id="mealEntryList"></div>
             <div class="meal-summary" id="mealEntrySummary">
@@ -5568,7 +5568,7 @@
                 badgeClass = 'wait';
                 ind = '＋';
                 indClass = 'wait';
-                hint = '點一下報名';
+                hint = '點一下選擇報名與用餐';
             }
 
             return { key, locked, joined, byAdmin, dlText, remain, total, badge, badgeClass, ind, indClass, hint, meInRoster };
@@ -5589,7 +5589,7 @@
             const disabled = '';
             const card = `<button type="button" class="sg-ev-card${st.joined ? ' is-joined' : ''}${st.locked ? ' is-locked' : ''}"
                         data-evkey="${escapeHtml(st.key)}"
-                        onclick="openMealEntryModal('${escapeJsStr(st.key)}')"${disabled}
+                        onclick="signupCardAction('${escapeJsStr(st.key)}')"${disabled}
                         aria-label="${escapeHtml(fmtEventKey(st.key) + ' ' + st.badge)}">
                 <div class="sg-ev-main">
                     <div class="sg-ev-head">
@@ -5673,6 +5673,23 @@
 
             /* 卡片下方不再有抽籤提醒列，無需維護 */
         }
+
+        /* 報名卡的點擊行為：
+             未報名 → 彈出「報名與用餐」視窗，讓本人選活動／用餐
+             已報名 → 維持原本的流程：跳警示視窗確認後取消報名
+           截止後的名單已定案，任何情況都只提示找管理員。 */
+        window.signupCardAction = function(key) {
+            if (!authState.user) { signInWithGoogle(); return; }
+            if (isSignupLocked(key)) {
+                showToast('名單已定案，要異動請找管理員');
+                return;
+            }
+            if (isInRoster(key)) {
+                window.toggleSignup(key);   /* 已報名 → 警示 + 取消報名 */
+                return;
+            }
+            window.openMealEntryModal(key);  /* 未報名 → 彈出視窗選活動／用餐 */
+        };
 
         /* 切換：未報名 → 直接報名；已報名/被預選 → 先跳確認視窗再取消 */
         window.toggleSignup = async function (key) {
@@ -5896,15 +5913,16 @@
                 hint2 = '點一下取消報名';
             } else {
                 badge = '🙋 未報名'; badgeClass = 'wait'; ind = '＋'; indClass = 'wait';
-                hint2 = '點一下報名';
+                hint2 = '點一下選擇報名與用餐';
             }
 
-            /* 點卡片一律開「報名與用餐」視窗：
-               用餐狀態本來就需要一個填寫窗口，統一入口比較好教長輩。
-               未登入仍然導向登入。 */
+            /* 點卡片：
+               已報名 → 跳警示視窗確認後取消報名（維持原本行為）
+               未報名 → 開「報名與用餐」視窗選活動／用餐
+               未登入 → 導向登入 */
             const cardClick = !authState.user
                 ? 'signInWithGoogle()'
-                : `openMealEntryModal('${kJs}')`;
+                : `signupCardAction('${kJs}')`;
 
             const infoHtml = infoBits.length
                 ? `<div class="sg-ev-sub">${infoBits.join('　')}</div>`
@@ -5990,31 +6008,38 @@
             const myNick = myNickname() || (authState.user.displayName || '').trim() || '我';
             const people = [];
 
-            /* 本人 */
+            /* 本人：預設「參加活動 + 用餐」都打勾，
+               除非先前已經有紀錄，就沿用原本的狀態。 */
+            const myMeal = mealOf(key, uid);
+            const myAct = activityJoinedIn(key, uid);
+            const myHasRecord = myMeal.has || myAct;
             people.push({
                 key: uid,
                 name: myNick,
                 tag: '我',
                 isMe: true,
-                activity: activityJoinedIn(key, uid),
-                meal: mealOf(key, uid).meal,
-                note: mealOf(key, uid).note,
+                activity: myHasRecord ? myAct : true,
+                meal: myHasRecord ? myMeal.meal : true,
+                note: myMeal.note,
                 diet: dietOf(uid)
             });
 
-            /* 可代填的親屬（不顯示稱謂關係，避免稱謂弄錯尷尬） */
+            /* 可代填的親屬（不顯示稱謂關係，避免稱謂弄錯尷尬）
+               預設「不參加、也不用餐」，除非先前已經有紀錄。 */
             myProxyFamily().forEach(fm => {
                 const pk = fm.personKey;
                 if (pk === uid) return;   /* 已綁到自己就跳過 */
                 const m = mealOf(key, pk);
                 const nm = String(fm.nickname || fm.realName || fm.outsideName || fm.email || '成員').trim();
+                const act = activityJoinedIn(key, pk);
+                const hasRecord = m.has || act;
                 people.push({
                     key: pk,
                     name: nm,
                     tag: '代填',
                     isMe: false,
-                    activity: activityJoinedIn(key, pk),
-                    meal: m.meal,
+                    activity: hasRecord ? act : false,
+                    meal: hasRecord ? m.meal : false,
                     note: m.note,
                     diet: dietOf(pk)
                 });
@@ -6069,14 +6094,6 @@
                                 onclick="toggleMealEntry(${i},'meal')"
                                 aria-pressed="${p.meal}">
                             🍽️ 用餐${p.meal ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
-                        </button>
-                    </div>
-                    <div class="meal-note-row">
-                        <span class="meal-note-tag${p.diet ? '' : ' empty'}">${p.diet ? '長期忌口：' + escapeHtml(p.diet) : '尚未設定忌口'}</span>
-                        <button type="button"
-                                class="meal-diet-btn"
-                                onclick="openDietEditModal('${escapeJsStr(p.key)}','${escapeJsStr(__mealEntryKey || '')}')">
-                            ✏️ ${p.diet ? '更改忌口' : '填寫忌口'}
                         </button>
                     </div>
                 </div>`;
@@ -6214,10 +6231,13 @@
                 if (!meal) return;
                 const m = (memberState.members || {})[pk] || {};
                 const name = String(m.nickname || m.realName || m.outsideName || m.email || '成員').trim();
+                /* 忌口以「長期設定」為準（除非沒設定才退回當場備註） */
+                const longTerm = dietOf(pk);
+                const eventNote = (v && typeof v === 'object') ? (v.note || '') : '';
                 out.push({
                     key: pk,
                     name,
-                    note: (v && typeof v === 'object') ? (v.note || '') : ''
+                    note: longTerm || eventNote
                 });
             });
             return out;
@@ -6296,11 +6316,30 @@
             const myUid = authState.user ? authState.user.uid : null;
             const canEdit = can('meal') || authState.isAdmin;
 
+            /* 「我的忌口」永遠在最上方，不受「這一場有沒有用餐」影響。
+               忌口是長期設定，填一次就一直帶著，除非自己更改。 */
+            let myDietBox = '';
+            if (myUid) {
+                const mine = dietOf(myUid);
+                myDietBox = `<div style="border:1.5px solid var(--ok-text);background:var(--ok-bg);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
+                    <div style="font-weight:800;color:var(--text-strong);margin-bottom:8px;">✏️ 我的忌口</div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <span class="ms-diet-value${mine ? '' : ' empty'}">${mine ? escapeHtml(mine) : '尚未設定'}</span>
+                        <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.82rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                onclick="openDietEditModal('${escapeJsStr(myUid)}', null)">${mine ? '更改忌口' : '填寫忌口'}</button>
+                    </div>
+                    <div style="font-size:0.74rem;color:var(--text-faint);margin-top:7px;line-height:1.5;">
+                        長期設定，填一次之後每次都會帶出來，除非更改才會變動。<br>
+                        管理員在「📋 所有人忌口管理」可以查看與修改所有人的忌口。
+                    </div>
+                </div>`;
+            }
+
             if (!keys.length) {
-                box.innerHTML = '<div class="empty-text">還沒有任何用餐資料<br><span style="font-size:0.78rem;">成員在報名視窗裡選「用餐」後就會出現在這裡</span></div>';
+                box.innerHTML = myDietBox + '<div class="empty-text">還沒有任何用餐資料<br><span style="font-size:0.78rem;">成員在報名視窗裡選「用餐」後就會出現在這裡</span></div>';
                 return;
             }
-            box.innerHTML = keys.map(k => {
+            box.innerHTML = myDietBox + keys.map(k => {
                 const people = mealPeopleOf(k);
                 const actCount = rosterRowsFor(k).length;
                 /* 忌口代號：A、B、C…（依名單順序），不對外顯示真實姓名 */
@@ -6318,15 +6357,14 @@
                    管理者的「所有人忌口管理」在後台另外一個專區。 */
                 const dietList = people.map(p => {
                     const isMe = myUid && p.key === myUid;
-                    const mine = dietOf(p.key);
-                    const shown = p.note || mine;
+                    const shown = dietOf(p.key) || p.note;
                     const canEditThis = canEdit || isMe;
                     return `<div class="ms-person-row">
                         <div class="ms-person-name">${escapeHtml(p.name)}${isMe ? ' <span style="font-size:0.7rem;color:var(--poke-blue);">（我）</span>' : ''}</div>
                         <div class="ms-diet-edit">
-                            <span class="ms-diet-value${shown ? '' : ' empty'}">${shown ? escapeHtml(shown) : '未填寫'}</span>
+                            <span class="ms-diet-value${shown ? '' : ' empty'}">${shown ? escapeHtml(shown) : '未設定'}</span>
                             ${canEditThis ? `<button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                                    onclick="openDietEditModal('${escapeJsStr(p.key)}','${escapeJsStr(k)}')">✏️ 填寫忌口</button>` : ''}
+                                    onclick="openDietEditModal('${escapeJsStr(p.key)}', null)">✏️ 更改</button>` : ''}
                         </div>
                     </div>`;
                 }).join('');
@@ -6358,7 +6396,7 @@
 
                         <div style="margin-top:14px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
                             <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">
-                                🍽️ 用餐人員忌口（${canEdit ? '管理者可直接修改，或到後台的「所有人忌口管理」統一管理' : '點右邊按鈕填寫自己的忌口'}）
+                                🍽️ 用餐人員忌口（長期設定${canEdit ? '，管理者可直接修改' : ''}）
                             </div>
                             ${dietList || '<div class="empty-text">這場沒有標記用餐的人</div>'}
                         </div>
@@ -6395,7 +6433,7 @@
             document.getElementById('dietEditTitle').textContent = '✏️ ' + name + ' 的忌口';
             document.getElementById('dietEditInput').value = cur || '';
             document.getElementById('dietEditPerson').textContent = name;
-            document.getElementById('dietEditEvent').textContent = eventKey ? fmtEventKey(eventKey) : '長期設定';
+            document.getElementById('dietEditEvent').textContent = '長期設定（所有場次通用）';
             document.getElementById('dietEditModal').style.display = 'flex';
             setTimeout(() => { const el = document.getElementById('dietEditInput'); if (el) el.focus(); }, 120);
         };
@@ -6414,26 +6452,17 @@
             const btn = document.querySelector('#dietEditModal .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
-                /* 長期設定（所有場次共用） */
+                /* 長期設定（所有場次共用）——只有這一份是權威來源，
+                   不另外寫每場的備註，避免兩邊不一致。 */
                 if (val) {
                     await set(ref(db, `dietSettings/${personKey}`), { note: val, updatedAt: Date.now() });
                 } else {
                     await remove(ref(db, `dietSettings/${personKey}`));
                 }
-                /* 若是從某場的用餐統計進來，順便更新那一場的備註 */
-                if (eventKey) {
-                    const cur = mealOf(eventKey, personKey);
-                    await set(ref(db, `mealStatus/${eventKey}/${personKey}`), { meal: cur.meal, note: val });
-                }
                 showToast('✅ 已儲存忌口');
                 closeDietEditModal();
                 renderMealStats();
                 renderAllDietAdmin();
-                /* 填寫視窗若開著，重新帶出剛更新的忌口 */
-                if (typeof __mealEntryDraft !== 'undefined' && __mealEntryDraft) {
-                    __mealEntryDraft.forEach(d => { d.diet = dietOf(d.key); });
-                    renderMealEntryList();
-                }
             } catch (e) {
                 console.error('儲存忌口失敗:', e);
                 showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
@@ -6445,7 +6474,9 @@
         /* 複製給餐廳：只含人數、忌口代號與代號對照，不含真實姓名 */
         window.copyMealSummary = function(eventKey) {
             const people = mealPeopleOf(eventKey);
-            const diets = people.filter(p => p.note);
+            /* 忌口一律取長期設定（dietSettings），確保匯出結果與設定一致 */
+            const diets = people.map(p => ({ key: p.key, note: dietOf(p.key) || p.note }))
+                                .filter(p => p.note);
             const lines = [];
             lines.push(`【${fmtEventKey(eventKey)} 用餐】`);
             lines.push(`用餐人數：${people.length} 人`);
