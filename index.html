@@ -3049,6 +3049,8 @@
             familyLinks: ref(db, 'familyLinks'),
             /* 長期忌口設定（每個人一份，可隨時改） */
             dietSettings: ref(db, 'dietSettings'),
+            /* 沒有 Google 帳號的成員（只有暱稱），personKey = f:<fid> */
+            familyMembers: ref(db, 'familyMembers'),
             /* 每場一次的抽籤鎖：避免兩個管理員同時開著頁面時重複抽籤 */
             drawLocks: ref(db, 'drawLocks')
         };
@@ -3216,6 +3218,7 @@
             bindGatedListener('mealStatus', DB_REFS.mealStatus, onMealStatusSnap);
             bindGatedListener('dietSettings', DB_REFS.dietSettings, onDietSettingsSnap);
             bindGatedListener('familyLinks', DB_REFS.familyLinks, onFamilyLinksSnap);
+            bindGatedListener('familyMembers', DB_REFS.familyMembers, onFamilyMembersSnap);
         }
         const eventState = { open: null };
         const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false };
@@ -3228,7 +3231,7 @@
              familyLinks/<uidA>/<uidB>         A 可代填 B（雙向：同時寫 B→A）
            personKey 一律是成員 uid。
            用餐狀態完全不影響報名截止與抽籤鎖定。 */
-        const mealState = { status: null, familyLinks: null, diet: null };
+        const mealState = { status: null, familyLinks: null, familyMembers: null, diet: null };
         let __mealEntryKey = null;
         let __mealEntryDraft = null;   /* 編輯中的暫存，確定後才寫入 */
 
@@ -5962,15 +5965,29 @@
         /* 我可以代填的成員（雙向綁定，所以 A 能填 B、B 也能填 A）。
            familyLinks/<我的uid>/<對方uid> = true
            對方的暱稱從 members 讀取。 */
+        /* 我可以代填的成員清單。
+           personKey 可能是 uid（自己也有帳號）或是 f:<fid>（沒有 Google 帳號）。 */
         function myProxyFamily() {
             const uid = authState.user ? authState.user.uid : null;
             if (!uid) return [];
             const links = mealState.familyLinks || {};
             const members = memberState.members || {};
+            const fms = mealState.familyMembers || {};
             const mine = links[uid] || {};
             return Object.keys(mine)
-                .map(pk => ({ personKey: pk, ...(members[pk] || {}) }))
-                .filter(fm => fm.nickname || fm.email);
+                .map(pk => {
+                    if (pk.indexOf('f:') === 0) {
+                        const fm = fms[pk.slice(2)] || fms[pk] || {};
+                        return {
+                            personKey: pk,
+                            nickname: String(fm.name || '').trim(),
+                            realName: String(fm.name || '').trim(),
+                            email: ''
+                        };
+                    }
+                    return { personKey: pk, ...(members[pk] || {}) };
+                })
+                .filter(fm => fm.nickname || fm.email || fm.realName);
         }
 
         /* 某人的長期忌口設定 */
@@ -5994,6 +6011,10 @@
         function activityJoinedIn(eventKey, personKey) {
             const node = (regState.events || {})[eventKey];
             if (!node) return false;
+            if (String(personKey).indexOf('f:') === 0) {
+                /* 沒有帳號的代填對象：報名紀錄寫在 f:<fid> 這個 key 上 */
+                return !!node[personKey];
+            }
             return !!node[personKey];
         }
 
@@ -6342,8 +6363,28 @@
                 </div>`;
             });
 
-            /* 只有暱稱、還沒綁帳號的名單 → 列出但先不能編輯 */
+            /* 已建立的「無帳號代填對象」（familyMembers，personKey = f:<fid>）
+               → 可以編輯它們的忌口（key 就是 personKey） */
+            const fms = mealState.familyMembers || {};
             const bound = new Set(uids.map(u => String((members[u] || {}).nickname || '').trim()));
+            Object.keys(fms).forEach(fid => {
+                const pk = fid.indexOf('f:') === 0 ? fid : ('f:' + fid);
+                const fm = fms[fid] || {};
+                const nick = String(fm.name || '').trim();
+                if (!nick) return;
+                bound.add(nick);
+                const note = dietOf(pk);
+                rows.push(`<div class="ms-person-row">
+                    <div class="ms-person-name">${escapeHtml(nick)} <span style="font-size:0.68rem;color:var(--text-faint);font-weight:400;">（無帳號）</span></div>
+                    <div class="ms-diet-edit">
+                        <span class="ms-diet-value${note ? '' : ' empty'}">${note ? escapeHtml(note) : '未設定'}</span>
+                        <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                onclick="openDietEditModal('${escapeJsStr(pk)}', null)">✏️ 更改</button>
+                    </div>
+                </div>`);
+            });
+
+            /* 連代填對象都還沒建立的暱稱 → 列出但先不能編輯 */
             const unbound = [];
             const pushUnbound = (n) => {
                 const nick = String(n || '').trim();
@@ -6360,7 +6401,7 @@
                 rows.push(unbound.map(nick => `<div class="ms-person-row">
                     <div class="ms-person-name" style="color:var(--text-faint);">${escapeHtml(nick)}</div>
                     <div class="ms-diet-edit">
-                        <span class="ms-diet-value empty">尚未綁定帳號</span>
+                        <span class="ms-diet-value empty">尚未建立代填對象</span>
                     </div>
                 </div>`).join(''));
             }
@@ -6555,15 +6596,28 @@
            依「是否有 uid」區分，避免把沒綁定的暱稱拿去寫 familyLinks。 */
         function familyMemberOptions() {
             const all = memberState.members || {};
-            const seen = new Map();   // who -> { uid, who }
+            const seen = new Map();   // who -> { key, who, hasAccount }
 
+            /* 1) 已綁 Google 帳號的成員 → key = uid */
             Object.keys(all).forEach(uid => {
                 const m = all[uid] || {};
                 const nick = String(m.nickname || '').trim();
-                if (nick && !seen.has(nick)) seen.set(nick, { uid, who: nick });
+                if (nick && !seen.has(nick)) seen.set(nick, { key: uid, who: nick, hasAccount: true });
             });
 
-            /* 還沒有人綁定的暱稱（只出現在名單、沒出現在 members） */
+            /* 2) 已建立的「無帳號代填對象」→ key = f:<fid> */
+            const fms = mealState.familyMembers || {};
+            Object.keys(fms).forEach(fid => {
+                const fm = fms[fid] || {};
+                const nick = String(fm.name || '').trim();
+                if (!nick) return;
+                /* familyMembers 的 key 是不含 f: 前綴的 fid，personKey 要加回去 */
+                const pk = fid.indexOf('f:') === 0 ? fid : ('f:' + fid);
+                if (!seen.has(nick)) seen.set(nick, { key: pk, who: nick, hasAccount: false });
+            });
+
+            /* 3) 只出現在名單、還沒建立過代填對象的暱稱
+               （trainerPresets / 各場 baseMembers）→ 選了會自動建立 f:<fid> */
             const extra = [];
             const pushExtra = (name) => {
                 const nick = String(name || '').trim();
@@ -6579,13 +6633,20 @@
             });
 
             const list = Array.from(seen.values());
-            extra.forEach(nick => list.push({ uid: '', who: nick }));
+            extra.forEach(nick => list.push({ key: '', who: nick, hasAccount: false, isNew: true }));
             return list.sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
         }
 
+        /* 顯示名稱：有帳號看 members，沒有帳號看 familyMembers（f:<fid>） */
         function memberNameOf(uid) {
-            const m = (memberState.members || {})[uid] || {};
-            return m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+            const key = String(uid || '');
+            if (key.indexOf('f:') === 0) {
+                const fms = mealState.familyMembers || {};
+                const fm = fms[key.slice(2)] || fms[key] || {};
+                return String(fm.name || '成員').trim();
+            }
+            const m = (memberState.members || {})[key] || {};
+            return m.nickname || m.realName || m.outsideName || m.email || key.slice(0, 10);
         }
 
         function renderFamilyList() {
@@ -6612,7 +6673,9 @@
                 <div class="fm-row">
                     <div style="min-width:0;flex:1;">
                         <div class="fm-name">
-                            ${escapeHtml(memberNameOf(pr.a))} <span style="color:var(--text-faint);font-weight:400;">⇄</span> ${escapeHtml(memberNameOf(pr.b))}
+                            ${escapeHtml(memberNameOf(pr.a))}${String(pr.a).indexOf('f:') === 0 ? ' <span style="font-size:0.68rem;color:var(--text-faint);font-weight:400;">（無帳號）</span>' : ''}
+                            <span style="color:var(--text-faint);font-weight:400;">⇄</span>
+                            ${escapeHtml(memberNameOf(pr.b))}${String(pr.b).indexOf('f:') === 0 ? ' <span style="font-size:0.68rem;color:var(--text-faint);font-weight:400;">（無帳號）</span>' : ''}
                         </div>
                         <div class="fm-sub">互為代填：任一方都能幫另一方填報名與用餐</div>
                     </div>
@@ -6621,9 +6684,10 @@
                 </div>`).join('');
 
             const optHtml = opts.map(o => {
-                /* 已有帳號 → value 放 uid；只有暱稱、還沒綁帳號 → value 放暱稱標記 */
-                const val = o.uid || ('__nick__:' + o.who);
-                const tag = o.uid ? '' : '（尚未綁定帳號）';
+                /* 已有帳號 → value = uid；已建立的無帳號對象 → value = f:<fid>；
+                   還沒建立過的暱稱 → value = __new__:<暱稱>，儲存時自動建立。 */
+                const val = o.key || ('__new__:' + o.who);
+                const tag = o.hasAccount ? '' : '（無帳號）';
                 return `<option value="${escapeHtml(val)}">${escapeHtml(o.who + tag)}</option>`;
             }).join('');
 
@@ -6649,23 +6713,43 @@
         }
 
         /* 建立雙向關係：A→B 與 B→A 都寫 */
+        /* 把下拉選項的值轉成可用的 personKey。
+           還沒建立過的暱稱（__new__:暱稱）→ 在這裡自動建立 familyMembers 記錄，
+           拿到 f:<fid>。這樣「沒綁 Google 帳號的人」也能被綁定代填。 */
+        async function resolveFamilyPersonKey(raw) {
+            const v = String(raw || '');
+            if (!v) return '';
+            if (v.startsWith('__new__:')) {
+                const who = v.slice('__new__:'.length).trim();
+                if (!who) return '';
+                /* fid 是 personKey（含 f: 前綴），存到 familyMembers 時去掉前綴，
+                   讀回來時再加回去，兩邊才對得上。 */
+                const fid = 'f:fm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+                await set(ref(db, `familyMembers/${fid.slice(2)}`), {
+                    name: who,
+                    linkedUid: '',
+                    note: '',
+                    createdAt: Date.now()
+                });
+                return fid;
+            }
+            return v;
+        }
+
         window.saveFamilyPair = async function() {
             if (!requirePerm('family', '親屬綁定')) return;
-            const a = document.getElementById('fmSelectA').value;
-            const b = document.getElementById('fmSelectB').value;
-            if (!a || !b) { showToast('請選擇兩位成員'); return; }
-            if (a === b) { showToast('不能選同一位'); return; }
-            /* 還沒綁定帳號的暱稱沒有 uid，無法建立代填關係 */
-            const nickOnly = [a, b].find(v => v.startsWith('__nick__:'));
-            if (nickOnly) {
-                const who = nickOnly.slice(8);
-                showToast('「' + who + '」尚未綁定帳號，請先到「🏷️ 暱稱對應」專區設定後再綁定');
-                return;
-            }
+            const rawA = document.getElementById('fmSelectA').value;
+            const rawB = document.getElementById('fmSelectB').value;
+            if (!rawA || !rawB) { showToast('請選擇兩位成員'); return; }
+            if (rawA === rawB) { showToast('不能選同一位'); return; }
 
             const btn = document.querySelector('#familyList .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
+                const a = await resolveFamilyPersonKey(rawA);
+                const b = await resolveFamilyPersonKey(rawB);
+                if (!a || !b) { showToast('請選擇兩位成員'); return; }
+                if (a === b) { showToast('不能選同一位'); return; }
                 await set(ref(db, `familyLinks/${a}/${b}`), true);
                 await set(ref(db, `familyLinks/${b}/${a}`), true);
                 showToast('✅ 已建立互為代填');
@@ -6684,10 +6768,23 @@
             window.showConfirm(
                 `確定要解除「${memberNameOf(a)}」與「${memberNameOf(b)}」的互為代填嗎？`,
                 async () => {
-                    await remove(ref(db, `familyLinks/${a}/${b}`));
-                    await remove(ref(db, `familyLinks/${b}/${a}`));
-                    showToast('已解除');
-                    renderFamilyList();
+                    try {
+                        await remove(ref(db, `familyLinks/${a}/${b}`));
+                        await remove(ref(db, `familyLinks/${b}/${a}`));
+                        /* 無帳號的對象（f:<fid>）解除後就沒用了，
+                           一併清掉 familyMembers 紀錄，避免留下孤兒資料。 */
+                        for (const k of [a, b]) {
+                            if (String(k).indexOf('f:') === 0) {
+                                await remove(ref(db, `familyMembers/${String(k).slice(2)}`));
+                                await remove(ref(db, `dietSettings/${k}`));
+                            }
+                        }
+                        showToast('已解除');
+                        renderFamilyList();
+                    } catch (e) {
+                        console.error('解除失敗:', e);
+                        showToast('❌ 解除失敗：' + (e && e.message ? e.message : '未知錯誤'));
+                    }
                 }
             );
         };
@@ -6773,6 +6870,10 @@
             mealState.diet = snap.val() || {};
             const da = document.getElementById('dietAdminModal');
             if (da && da.style.display !== 'none') renderAllDietAdmin();
+        }
+
+        function onFamilyMembersSnap(snap) {
+            mealState.familyMembers = snap.val() || {};
         }
 
         function onFamilyLinksSnap(snap) {
