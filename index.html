@@ -1769,6 +1769,17 @@
         }
         .fm-name { font-weight: 800; color: var(--text-strong); font-size: 0.92rem; }
         .fm-sub { font-size: 0.74rem; color: var(--text-faint); margin-top: 3px; }
+        /* 用餐統計專區：每人的忌口列 */
+        .ms-person-row {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            padding: 8px 0; border-bottom: 1px dashed var(--border-soft);
+        }
+        .ms-person-row:last-child { border-bottom: none; }
+        .ms-person-name {
+            font-weight: 800; color: var(--text-strong); font-size: 0.88rem;
+            min-width: 78px; flex: none;
+        }
+        .ms-diet-edit { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 200px; }
         /* 用餐統計專區 */
         .ms-event-block {
             border: 1.5px solid var(--border-soft); background: var(--surface-2);
@@ -2685,26 +2696,10 @@
                 <button type="button" class="modal-close" onclick="closeFamilyModal()">✖</button>
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                綁定後，這位成員就能在報名視窗裡一次填完自己與親屬的
-                「參加活動／用餐／忌口」。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">只有綁定關係會顯示，統計輸出不會出現稱謂或真實姓名。</span>
+                選擇兩個暱稱建立「互為代填」關係，雙方都能幫對方填報名與用餐。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">統計輸出不會出現稱謂或真實姓名。</span>
             </p>
             <div id="familyList"><div class="empty-text">載入中…</div></div>
-        </div>
-    </div>
-
-    <!-- 新增／編輯代填對象的表單 -->
-    <div id="familyFormModal" class="modal-backdrop" style="display: none; z-index: 2300;">
-        <div class="modal-content" style="max-width: 440px;">
-            <div class="modal-header">
-                <h3 id="familyFormTitle">➕ 新增代填對象</h3>
-                <button type="button" class="modal-close" onclick="closeFamilyForm()">✖</button>
-            </div>
-            <div id="familyFormBox"></div>
-            <div style="display:flex;gap:8px;margin-top:16px;">
-                <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveFamilyForm()">✅ 儲存</button>
-                <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeFamilyForm()">取消</button>
-            </div>
         </div>
     </div>
 
@@ -2989,8 +2984,7 @@
             settings: ref(db, 'settings'),
             /* 用餐統計：每場每人的「用餐／忌口」狀態，與報名截止、抽籤完全獨立 */
             mealStatus: ref(db, 'mealStatus'),
-            /* 代填親屬（僅管理員可編輯） */
-            familyMembers: ref(db, 'familyMembers'),
+            /* 親屬互代填（成員與成員之間雙向綁定，僅管理員可編輯） */
             familyLinks: ref(db, 'familyLinks'),
             /* 長期忌口設定（每個人一份，可隨時改） */
             dietSettings: ref(db, 'dietSettings'),
@@ -3160,7 +3154,6 @@
             /* 用餐統計與親屬綁定也需要登入才讀得到，所以一樣走 gated */
             bindGatedListener('mealStatus', DB_REFS.mealStatus, onMealStatusSnap);
             bindGatedListener('dietSettings', DB_REFS.dietSettings, onDietSettingsSnap);
-            bindGatedListener('familyMembers', DB_REFS.familyMembers, onFamilyMembersSnap);
             bindGatedListener('familyLinks', DB_REFS.familyLinks, onFamilyLinksSnap);
         }
         const eventState = { open: null };
@@ -3169,13 +3162,12 @@
 
         /* ==================== 用餐統計 ＋ 代填親屬 ====================
            三層資料，彼此獨立：
-             mealStatus/<eventKey>/<personKey>  每場每人的用餐與忌口
-             dietSettings/<personKey>           長期忌口設定（可隨時改）
-             familyMembers/<fid>                代填對象（有沒有 Google 帳號都可以）
-             familyLinks/<ownerUid>/<fid>       誰可以代填誰
-           personKey 規則：有自己的帳號 → 帳號 uid；沒有 → f:<fid>。
+             mealStatus/<eventKey>/<personKey>  每場每人的用餐狀態與當場備註
+             dietSettings/<personKey>           長期忌口設定（每個人可自行填寫）
+             familyLinks/<uidA>/<uidB>         A 可代填 B（雙向：同時寫 B→A）
+           personKey 一律是成員 uid。
            用餐狀態完全不影響報名截止與抽籤鎖定。 */
-        const mealState = { status: null, familyMembers: null, familyLinks: null, diet: null };
+        const mealState = { status: null, familyLinks: null, diet: null };
         let __mealEntryKey = null;
         let __mealEntryDraft = null;   /* 編輯中的暫存，確定後才寫入 */
 
@@ -5886,27 +5878,18 @@
 
         /* ==================== 用餐統計 ＋ 代填親屬（核心邏輯） ==================== */
 
-        /* 親屬的 personKey：familyLinks 裡就直接用這個 key，
-           規則才能用一次比對放行（不需要 regex）。
-           有自己的帳號就用 uid，沒有就用 f:<fid>。 */
-        function familyPersonKey(fm) {
-            if (!fm) return '';
-            if (fm.personKey) return String(fm.personKey);
-            return '';
-        }
-
-        /* 我可以代填的親屬清單（familyLinks 只由管理員維護，使用者只能選） */
+        /* 我可以代填的成員（雙向綁定，所以 A 能填 B、B 也能填 A）。
+           familyLinks/<我的uid>/<對方uid> = true
+           對方的暱稱從 members 讀取。 */
         function myProxyFamily() {
             const uid = authState.user ? authState.user.uid : null;
             if (!uid) return [];
             const links = mealState.familyLinks || {};
-            const members = mealState.familyMembers || {};
+            const members = memberState.members || {};
             const mine = links[uid] || {};
-            /* familyMembers 與 familyLinks 用同一個 key（personKey），
-               所以直接用 links 的 key 對照 members，不用再剝 f: 前綴。 */
             return Object.keys(mine)
-                .map(pk => ({ ...(members[pk] || {}), personKey: pk }))
-                .filter(fm => fm.name);
+                .map(pk => ({ personKey: pk, ...(members[pk] || {}) }))
+                .filter(fm => fm.nickname || fm.email);
         }
 
         /* 某人的長期忌口設定 */
@@ -5930,16 +5913,6 @@
         function activityJoinedIn(eventKey, personKey) {
             const node = (regState.events || {})[eventKey];
             if (!node) return false;
-            if (personKey.indexOf('f:') === 0) {
-                const fm = (mealState.familyMembers || {})[personKey];
-                if (!fm) return false;
-                const nm = String(fm.name || '').trim();
-                return Object.keys(node).some(uid => {
-                    const r = node[uid] || {};
-                    if (r.proxyFor === personKey) return true;
-                    return !!nm && String(r.name || '').trim() === nm;
-                });
-            }
             return !!node[personKey];
         }
 
@@ -5969,12 +5942,13 @@
 
             /* 可代填的親屬（不顯示稱謂關係，避免稱謂弄錯尷尬） */
             myProxyFamily().forEach(fm => {
-                const pk = familyPersonKey(fm);
+                const pk = fm.personKey;
                 if (pk === uid) return;   /* 已綁到自己就跳過 */
                 const m = mealOf(key, pk);
+                const nm = String(fm.nickname || fm.realName || fm.outsideName || fm.email || '成員').trim();
                 people.push({
                     key: pk,
-                    name: String(fm.name).trim(),
+                    name: nm,
                     tag: '代填',
                     isMe: false,
                     activity: activityJoinedIn(key, pk),
@@ -6012,9 +5986,6 @@
                 : '';
 
             box.innerHTML = hint + people.map((p, i) => {
-                const dietTag = p.diet
-                    ? `<span class="meal-note-tag">長期忌口：${escapeHtml(p.diet)}</span>`
-                    : '';
                 return `<div class="meal-person${p.key === (authState.user && authState.user.uid) ? ' me' : ''}">
                     <div class="meal-person-head">
                         <span class="meal-person-name">${escapeHtml(p.name)}</span>
@@ -6038,13 +6009,10 @@
                             🍽️ 用餐${p.meal ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
                         </button>
                     </div>
-                    <div class="meal-note-row">
-                        <input type="text" placeholder="忌口備註（例：素食、不吃辣）"
-                               value="${escapeHtml(p.note || '')}"
-                               oninput="onMealNoteInput(${i}, this.value)"
-                               aria-label="${escapeHtml(p.name)} 的忌口備註">
-                        ${dietTag}
-                    </div>
+                    ${p.diet ? `<div class="meal-note-row">
+                        <span class="meal-note-tag">長期忌口：${escapeHtml(p.diet)}</span>
+                        <span style="font-size:0.72rem;color:var(--text-faint);">（在用餐統計裡修改）</span>
+                    </div>` : ''}
                 </div>`;
             }).join('');
 
@@ -6058,12 +6026,6 @@
             if (!p) return;
             p[field] = !p[field];
             renderMealEntryList();
-        };
-
-        window.onMealNoteInput = function(idx, val) {
-            if (!__mealEntryDraft) return;
-            const p = __mealEntryDraft[idx];
-            if (p) p.note = val;
         };
 
         function updateMealEntrySummary() {
@@ -6084,53 +6046,30 @@
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
                 const mealPayload = {};
-                let changed = 0;
                 for (const p of __mealEntryDraft) {
-                    /* 只用餐、沒有參加活動的人也要記錄，所以一律寫 mealStatus */
-                    if (p.meal || p.note) {
-                        mealPayload[p.key] = { meal: !!p.meal, note: p.note || '' };
-                        changed++;
-                    }
+                    /* 只用餐、沒有參加活動的人也要記錄，所以一律寫 mealStatus。
+                       忌口不在這裡填（改到用餐統計專區統一管理）。 */
+                    const cur = mealOf(key, p.key);
+                    mealPayload[p.key] = { meal: !!p.meal, note: cur.note || '' };
                 }
-                if (changed) {
-                    await set(ref(db, `mealStatus/${key}`), mealPayload);
-                }
+                await set(ref(db, `mealStatus/${key}`), mealPayload);
 
-                /* 活動報名：本人寫自己的 uid，親屬寫 f:<fid> 合成 key */
+                /* 活動報名：自己寫自己的 uid，親屬寫對方的 uid（代填） */
                 for (const p of __mealEntryDraft) {
                     const joined = activityJoinedIn(key, p.key);
                     if (p.activity && !joined) {
-                        if (p.key.indexOf('f:') === 0) {
-                            await set(ref(db, `registrations/${key}/${p.key}`), {
-                                name: p.name,
-                                createdAt: Date.now(),
-                                proxyFor: p.key,
-                                by: uid
-                            });
-                        } else {
-                            const u = authState.user;
-                            await set(ref(db, `registrations/${key}/${p.key}`), {
-                                name: p.name,
-                                email: u.email || '',
-                                photo: u.photoURL || '',
-                                createdAt: Date.now()
-                            });
-                        }
+                        const u = authState.user;
+                        const isProxy = p.key !== uid;
+                        await set(ref(db, `registrations/${key}/${p.key}`), {
+                            name: p.name,
+                            email: isProxy ? '' : (u.email || ''),
+                            photo: isProxy ? '' : (u.photoURL || ''),
+                            createdAt: Date.now(),
+                            proxyFor: isProxy ? p.key : '',
+                            by: isProxy ? uid : ''
+                        });
                     } else if (!p.activity && joined) {
                         await remove(ref(db, `registrations/${key}/${p.key}`));
-                    }
-                }
-
-                /* 長期忌口同步：填了備註就存成長期設定，下次帶出；
-                   清空備註也把長期設定清掉，避免「看不到舊忌口但其實還設定著」。 */
-                for (const p of __mealEntryDraft) {
-                    const d = dietOf(p.key);
-                    if (p.note !== d) {
-                        if (p.note) {
-                            await set(ref(db, `dietSettings/${p.key}`), { note: p.note, updatedAt: Date.now() });
-                        } else {
-                            await remove(ref(db, `dietSettings/${p.key}`));
-                        }
                     }
                 }
 
@@ -6202,20 +6141,13 @@
         /* 找出這場所有「要用餐」的人，依登入順序排列 */
         function mealPeopleOf(eventKey) {
             const st = (mealState.status || {})[eventKey] || {};
-            const members = mealState.familyMembers || {};
             const out = [];
             Object.keys(st).forEach(pk => {
                 const v = st[pk];
                 const meal = (v && typeof v === 'object') ? (v.meal === true) : (v === true);
                 if (!meal) return;
-                let name = '';
-                if (pk.indexOf('f:') === 0) {
-                    const fm = members[pk.slice(2)] || {};
-                    name = String(fm.name || '親屬').trim();
-                } else {
-                    const m = (memberState.members || {})[pk] || {};
-                    name = String(m.nickname || m.realName || m.outsideName || m.email || '成員').trim();
-                }
+                const m = (memberState.members || {})[pk] || {};
+                const name = String(m.nickname || m.realName || m.outsideName || m.email || '成員').trim();
                 out.push({
                     key: pk,
                     name,
@@ -6230,6 +6162,9 @@
             if (!box) return;
             const st = mealState.status || {};
             const keys = Object.keys(st).sort().reverse();
+            const myUid = authState.user ? authState.user.uid : null;
+            const canEdit = can('meal') || authState.isAdmin;
+
             if (!keys.length) {
                 box.innerHTML = '<div class="empty-text">還沒有任何用餐資料<br><span style="font-size:0.78rem;">成員在報名視窗裡選「用餐」後就會出現在這裡</span></div>';
                 return;
@@ -6246,6 +6181,26 @@
                         <span class="ms-diet-code">${codeOf[p.key]}</span>
                         <span class="ms-diet-text">${escapeHtml(p.note)}</span>
                     </div>`).join('');
+
+                /* 每個人的忌口列：本人可自行填寫，管理員可改所有人的 */
+                const dietList = people.map(p => {
+                    const isMe = myUid && p.key === myUid;
+                    const mine = dietOf(p.key);
+                    const shown = p.note || mine;
+                    const canEditThis = canEdit || isMe;
+                    return `<div class="ms-person-row">
+                        <div class="ms-person-name">${escapeHtml(p.name)}${isMe ? ' <span style="font-size:0.7rem;color:var(--poke-blue);">（我）</span>' : ''}</div>
+                        <div class="ms-diet-edit">
+                            <input type="text" placeholder="忌口（可留空）" value="${escapeHtml(shown || '')}"
+                                   data-person="${escapeHtml(p.key)}"
+                                   data-event="${escapeHtml(k)}"
+                                   ${canEditThis ? '' : 'disabled'}
+                                   style="flex:1;min-width:0;font-size:1rem;padding:8px 10px;border:1.5px solid var(--border-soft);border-radius:10px;background:var(--surface-2);color:var(--text-main);">
+                            ${canEditThis ? `<button type="button" class="action-btn btn-primary" style="flex:none;padding:8px 14px;font-size:0.8rem;"
+                                    onclick="saveDietNote('${escapeHtml(p.key)}')">儲存</button>` : ''}
+                        </div>
+                    </div>`;
+                }).join('');
 
                 return `<div class="ms-event-block">
                     <div class="ms-event-head">
@@ -6271,10 +6226,45 @@
                         </div>` : ''}
                         <button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
                                 onclick="copyMealSummary('${escapeJsStr(k)}')">📋 複製給餐廳</button>
+
+                        <div style="margin-top:14px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
+                            <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">
+                                🍽️ 用餐人員忌口（每人可自行填寫${canEdit ? '，管理者也可代為修改' : ''}）
+                            </div>
+                            ${dietList || '<div class="empty-text">這場沒有標記用餐的人</div>'}
+                        </div>
                     ` : '<div class="empty-text">這場沒有標記用餐的人</div>'}
                 </div>`;
             }).join('');
         }
+
+        /* 儲存某個人的忌口：
+           同時更新「這場的備註」與「長期設定」，下次報名視窗會帶出來。 */
+        window.saveDietNote = async function(personKey) {
+            const input = document.querySelector(`#mealStatsList input[data-person="${CSS.escape(personKey)}"]`);
+            if (!input) { showToast('找不到欄位'); return; }
+            const key = input.getAttribute('data-event');
+            if (!key) { showToast('找不到場次'); return; }
+            const val = (input.value || '').trim();
+            const btn = input.parentElement.querySelector('button');
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                const cur = mealOf(key, personKey);
+                await set(ref(db, `mealStatus/${key}/${personKey}`), { meal: cur.meal, note: val });
+                if (val) {
+                    await set(ref(db, `dietSettings/${personKey}`), { note: val, updatedAt: Date.now() });
+                } else {
+                    await remove(ref(db, `dietSettings/${personKey}`));
+                }
+                showToast('✅ 已儲存忌口');
+                renderMealStats();
+            } catch (e) {
+                console.error('儲存忌口失敗:', e);
+                showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '儲存'; }
+            }
+        };
 
         /* 複製給餐廳：只含人數、忌口代號與代號對照，不含真實姓名 */
         window.copyMealSummary = function(eventKey) {
@@ -6294,6 +6284,8 @@
         };
 
         /* ==================== 親屬綁定專區 ====================
+           設計：兩個下拉各選一個「暱稱」，建立雙向互代填關係。
+             下拉 A 選「圓圓」、下拉 B 選「花」 → 圓圓能代填花、花也能代填圓圓。
            只有有 family 權限的管理者可以編輯。 */
         window.openFamilyModal = function() {
             if (!requirePerm('family', '親屬綁定')) return;
@@ -6305,205 +6297,115 @@
             document.getElementById('familyModal').style.display = 'none';
         };
 
+        /* 成員清單（含暱稱），供下拉選單使用 */
+        function familyMemberOptions() {
+            const all = memberState.members || {};
+            return Object.keys(all)
+                .map(uid => {
+                    const m = all[uid] || {};
+                    const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+                    return { uid, who };
+                })
+                .filter(x => x.who)
+                .sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
+        }
+
+        function memberNameOf(uid) {
+            const m = (memberState.members || {})[uid] || {};
+            return m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+        }
+
         function renderFamilyList() {
             const box = document.getElementById('familyList');
             if (!box) return;
-            const members = mealState.familyMembers || {};
             const links = mealState.familyLinks || {};
-            const allMembers = memberState.members || {};
+            const opts = familyMemberOptions();
 
-            const fids = Object.keys(members).sort((a, b) =>
-                String(members[a].name || '').localeCompare(String(members[b].name || ''), 'zh-Hant'));
+            /* 收集所有已綁定的配對（A→B 與 B→A 視為同一組） */
+            const pairs = [];
+            const seen = new Set();
+            Object.keys(links).forEach(a => {
+                const mine = links[a] || {};
+                Object.keys(mine).forEach(b => {
+                    if (!mine[b]) return;
+                    const k = [a, b].sort().join('|');
+                    if (seen.has(k)) return;
+                    seen.add(k);
+                    pairs.push({ a, b });
+                });
+            });
 
-            if (!fids.length) {
-                box.innerHTML = `<div class="empty-text">還沒有綁定任何親屬</div>
-                    <button type="button" class="action-btn btn-primary" style="width:100%;min-height:48px;font-size:1rem;"
-                            onclick="addFamilyMember()">➕ 新增代填對象</button>`;
-                return;
-            }
-
-            /* 每個成員的代填清單 */
-            const ownerRows = Object.keys(allMembers).map(uid => {
-                const mine = links[uid] || {};
-                const fidsOfMine = Object.keys(mine);
-                if (!fidsOfMine.length) return '';
-                const m = allMembers[uid] || {};
-                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
-                const names = fidsOfMine.map(pk => {
-                    const fm = members[pk] || {};
-                    return `<span class="signup-chip" style="margin:2px;">${escapeHtml(fm.name || '未命名')}</span>`;
-                }).join('');
-                return `<div class="fm-row">
+            const pairRows = pairs.map(pr => `
+                <div class="fm-row">
                     <div style="min-width:0;flex:1;">
-                        <div class="fm-name">${escapeHtml(who)} <span style="font-size:0.72rem;color:var(--text-faint);">可代填</span></div>
-                        <div style="margin-top:4px;">${names}</div>
+                        <div class="fm-name">
+                            ${escapeHtml(memberNameOf(pr.a))} <span style="color:var(--text-faint);font-weight:400;">⇄</span> ${escapeHtml(memberNameOf(pr.b))}
+                        </div>
+                        <div class="fm-sub">互為代填：任一方都能幫另一方填報名與用餐</div>
                     </div>
                     <button type="button" class="action-btn btn-danger" style="flex:none;font-size:0.76rem;padding:6px 12px;"
-                            onclick="unlinkFamily('${escapeJsStr(uid)}')">✖ 全部解除</button>
-                </div>`;
-            }).filter(Boolean).join('');
+                            onclick="unlinkFamilyPair('${escapeJsStr(pr.a)}','${escapeJsStr(pr.b)}')">✖ 解除</button>
+                </div>`).join('');
+
+            const optHtml = opts.map(o =>
+                `<option value="${escapeHtml(o.uid)}">${escapeHtml(o.who)}</option>`).join('');
 
             box.innerHTML = `
-                <button type="button" class="action-btn btn-primary" style="width:100%;min-height:48px;font-size:1rem;margin-bottom:14px;"
-                        onclick="addFamilyMember()">➕ 新增代填對象</button>
-                ${fids.map(fid => {
-                    const fm = members[fid] || {};
-                    const linked = fm.linkedUid ? (allMembers[fm.linkedUid] || {}) : null;
-                    const ownerNames = Object.keys(links).filter(uid => links[uid] && links[uid][fid])
-                        .map(uid => (allMembers[uid] || {}).nickname || (allMembers[uid] || {}).email || uid.slice(0, 10));
-                    return `<div class="fm-row">
-                        <div style="min-width:0;flex:1;">
-                            <div class="fm-name">${escapeHtml(fm.name || '未命名')}</div>
-                            <div class="fm-sub">
-                                ${linked ? '已有自己的帳號（' + escapeHtml(linked.nickname || linked.email || '') + '）'
-                                         : '沒有自己的帳號'}
-                                ${ownerNames.length ? '　・可代填：' + escapeHtml(ownerNames.join('、')) : '　・尚未指定代填者'}
-                            </div>
-                        </div>
-                        <div style="display:flex;gap:6px;flex:none;">
-                            <button type="button" class="action-btn" style="font-size:0.76rem;padding:6px 10px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                                    onclick="editFamilyMember('${escapeJsStr(fid)}')">✏️ 編輯</button>
-                            <button type="button" class="action-btn btn-danger" style="font-size:0.76rem;padding:6px 10px;"
-                                    onclick="deleteFamilyMember('${escapeJsStr(fid)}')">🗑</button>
-                        </div>
-                    </div>`;
-                }).join('')}
-                <div style="margin-top:18px;">
-                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">👤 代填關係</div>
-                    ${ownerRows || '<div class="empty-text">尚未建立任何代填關係</div>'}
-                </div>`;
+                <div style="border:1.5px solid var(--poke-purple-border);background:var(--poke-purple-light);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
+                    <div style="font-weight:800;color:var(--text-strong);margin-bottom:8px;">➕ 新增互為代填</div>
+                    <div class="input-group" style="margin-bottom:8px;">
+                        <label>第一位</label>
+                        <select id="fmSelectA"><option value="">— 選擇暱稱 —</option>${optHtml}</select>
+                    </div>
+                    <div style="text-align:center;color:var(--text-faint);font-weight:800;margin:2px 0 8px;">⇄ 互為代填 ⇄</div>
+                    <div class="input-group" style="margin-bottom:10px;">
+                        <label>第二位</label>
+                        <select id="fmSelectB"><option value="">— 選擇暱稱 —</option>${optHtml}</select>
+                    </div>
+                    <button type="button" class="action-btn btn-primary" style="width:100%;min-height:48px;font-size:1rem;"
+                            onclick="saveFamilyPair()">✅ 建立互為代填</button>
+                </div>
+
+                <div style="font-size:0.82rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">👨‍👩‍👧 已綁定關係（${pairs.length} 組）</div>
+                ${pairRows || '<div class="empty-text">尚未建立任何代填關係</div>'}
+            `;
         }
 
-        /* 新增／編輯代填對象：用正式表單，不用 prompt（長輩在手机上會搞不定） */
-        window.addFamilyMember = function() {
+        /* 建立雙向關係：A→B 與 B→A 都寫 */
+        window.saveFamilyPair = async function() {
             if (!requirePerm('family', '親屬綁定')) return;
-            openFamilyForm(null);
-        };
+            const a = document.getElementById('fmSelectA').value;
+            const b = document.getElementById('fmSelectB').value;
+            if (!a || !b) { showToast('請選擇兩位成員'); return; }
+            if (a === b) { showToast('不能選同一位'); return; }
 
-        function openFamilyForm(fid) {
-            const allMembers = memberState.members || {};
-            const fm = fid ? ((mealState.familyMembers || {})[fid] || {}) : {};
-            const ownerOptions = Object.keys(allMembers).map(uid => {
-                const m = allMembers[uid] || {};
-                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
-                const selected = (fid && fm._ownerUid === uid) ? ' selected' : '';
-                return `<option value="${escapeHtml(uid)}"${selected}>${escapeHtml(who)}</option>`;
-            }).join('');
-
-            const box = document.getElementById('familyFormBox');
-            box.innerHTML = `
-                <div class="input-group">
-                    <label>代填對象的暱稱（要唯一）</label>
-                    <input type="text" id="fmNameInput" maxlength="12" placeholder="例：媽媽" value="${escapeHtml(fm.name || '')}">
-                </div>
-                <div class="input-group">
-                    <label>由誰代填</label>
-                    <select id="fmOwnerSelect">
-                        <option value="">— 請選擇 —</option>
-                        ${ownerOptions}
-                    </select>
-                </div>
-                <div style="font-size:0.76rem;color:var(--text-faint);line-height:1.6;">
-                    代填對象可以沒有自己的 Google 帳號。<br>
-                    綁定後，這位成員就能在報名視窗裡一次填完兩個人的狀態。
-                </div>`;
-            document.getElementById('familyFormTitle').textContent = fid ? '✏️ 編輯代填對象' : '➕ 新增代填對象';
-            document.getElementById('familyFormModal').style.display = 'flex';
-            setTimeout(() => { const el = document.getElementById('fmNameInput'); if (el) el.focus(); }, 120);
-        }
-
-        window.closeFamilyForm = function() {
-            document.getElementById('familyFormModal').style.display = 'none';
-        };
-
-        window.saveFamilyForm = async function() {
-            if (!requirePerm('family', '親屬綁定')) return;
-            const nameEl = document.getElementById('fmNameInput');
-            const ownerEl = document.getElementById('fmOwnerSelect');
-            const trimmed = (nameEl.value || '').trim();
-            if (!trimmed) { showToast('請輸入暱稱'); return; }
-            if (familyNameTaken(trimmed)) { showToast('這個暱稱已經有人用了，請換一個'); return; }
-            const ownerUid = ownerEl.value || '';
-            if (!ownerUid) { showToast('請選擇由誰代填'); return; }
-
-            const btn = document.querySelector('#familyFormModal .btn-primary');
+            const btn = document.querySelector('#familyList .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
-                /* personKey 當成 familyMembers 與 familyLinks 的共同 key，
-                   規則才能用一次比對放行（不需要 regex）。 */
-                const fid = 'f:fm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-                await set(ref(db, `familyMembers/${fid}`), {
-                    name: trimmed,
-                    linkedUid: '',
-                    note: '',
-                    createdAt: Date.now()
-                });
-                await set(ref(db, `familyLinks/${ownerUid}/${fid}`), true);
-                showToast('✅ 已新增代填對象');
-                closeFamilyForm();
+                await set(ref(db, `familyLinks/${a}/${b}`), true);
+                await set(ref(db, `familyLinks/${b}/${a}`), true);
+                showToast('✅ 已建立互為代填');
                 renderFamilyList();
             } catch (e) {
-                console.error('儲存代填對象失敗:', e);
+                console.error('建立代填關係失敗:', e);
                 showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
             } finally {
-                if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
+                if (btn) { btn.disabled = false; btn.textContent = '✅ 建立互為代填'; }
             }
         };
 
-        /* 暱稱唯一性：親屬暱稱不能撞到成員暱稱或其他親屬暱稱 */
-        function familyNameTaken(name, exceptFid) {
-            const trimmed = String(name || '').trim();
-            if (!trimmed) return true;
-            const members = memberState.members || {};
-            const takenByMember = Object.keys(members).some(uid => {
-                const m = members[uid] || {};
-                return String(m.nickname || '').trim() === trimmed;
-            });
-            if (takenByMember) return true;
-            const fms = mealState.familyMembers || {};
-            return Object.keys(fms).some(pk => {
-                if (pk === exceptFid) return false;
-                return String((fms[pk] || {}).name || '').trim() === trimmed;
-            });
-        }
-
-        function findMemberUidByName(name) {
-            const members = memberState.members || {};
-            const trimmed = String(name || '').trim();
-            const hit = Object.keys(members).find(uid => {
-                const m = members[uid] || {};
-                return [m.nickname, m.realName, m.outsideName, m.email].some(v => String(v || '').trim() === trimmed);
-            });
-            return hit || null;
-        }
-
-        window.editFamilyMember = function(fid) {
+        /* 解除配對：兩邊都刪 */
+        window.unlinkFamilyPair = function(a, b) {
             if (!requirePerm('family', '親屬綁定')) return;
-            openFamilyForm(fid);
-        };
-
-        window.deleteFamilyMember = function(fid) {
-            if (!requirePerm('family', '親屬綁定')) return;
-            window.showConfirm('確定要刪除這個代填對象嗎？\n\n（已填過的用餐紀錄不會受影響）', async () => {
-                await remove(ref(db, `familyMembers/${fid}`));
-                const links = mealState.familyLinks || {};
-                for (const uid of Object.keys(links)) {
-                    if (links[uid] && links[uid][fid]) {
-                        await remove(ref(db, `familyLinks/${uid}/${fid}`));
-                    }
+            window.showConfirm(
+                `確定要解除「${memberNameOf(a)}」與「${memberNameOf(b)}」的互為代填嗎？`,
+                async () => {
+                    await remove(ref(db, `familyLinks/${a}/${b}`));
+                    await remove(ref(db, `familyLinks/${b}/${a}`));
+                    showToast('已解除');
+                    renderFamilyList();
                 }
-                showToast('已刪除');
-                renderFamilyList();
-            });
-        };
-
-        window.unlinkFamily = function(ownerUid) {
-            if (!requirePerm('family', '親屬綁定')) return;
-            window.showConfirm('確定要解除這位成員的所有代填關係嗎？', async () => {
-                await remove(ref(db, `familyLinks/${ownerUid}`));
-                showToast('已解除');
-                renderFamilyList();
-            });
+            );
         };
 
         window.removeRegistration = async function(eventKey, uid) {
@@ -6585,12 +6487,6 @@
 
         function onDietSettingsSnap(snap) {
             mealState.diet = snap.val() || {};
-        }
-
-        function onFamilyMembersSnap(snap) {
-            mealState.familyMembers = snap.val() || {};
-            const fl = document.getElementById('familyList');
-            if (fl && fl.style.display !== 'none') renderFamilyList();
         }
 
         function onFamilyLinksSnap(snap) {
