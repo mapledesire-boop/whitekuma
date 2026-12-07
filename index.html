@@ -352,6 +352,7 @@
             background: var(--poke-purple-light); border-radius: 999px; padding: 2px 10px;
         }
         .sg-roster { display: flex; flex-wrap: wrap; gap: 6px; }
+        .signup-chips { display: flex; flex-wrap: wrap; gap: 6px; }
         .sg-roster .signup-chip { font-size: 0.8rem; }
         .sg-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
         .sg-actions .signup-btn { width: 100%; text-align: center; justify-content: center; min-height: 46px; font-size: 0.92rem; }
@@ -2700,8 +2701,8 @@
                 <button type="button" class="modal-close" onclick="closeMealStatsModal()">✖</button>
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                餐廳訂位用。忌口以代號輸出（A/B/C…），方便對照座位。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">輸出不含真實姓名，只有人數與忌口代號。</span>
+                顯示抽籤完成、且還沒過期的活動與參加名單。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">忌口只有管理員看得到，並可輸出該場忌口給餐廳訂位。</span>
             </p>
             <div id="mealStatsList"><div class="empty-text">載入中…</div></div>
         </div>
@@ -6222,6 +6223,66 @@
         };
 
         /* 找出這場所有「要用餐」的人，依登入順序排列 */
+        /* ===== 用餐統計的資料來源：抽籤完成後的場次 =====
+           抽籤後 openEvents / registrations 會被移除，名單只剩圖鑑裡的 historyRounds。
+           所以這裡改以 historyRounds 為準：
+             只顯示「已抽籤」的場次
+             活動日期過後自動移除
+             每場顯示該活動參加的人員名單（teams 展開 + 輪空者）
+
+           回傳格式：{ key, date, restaurant, people:[{name, uid}] } */
+        function drawnMealEvents() {
+            const rounds = state.historyRounds || [];
+            const todayStr = getTodayDateString();
+            return rounds
+                .filter(r => {
+                    const d = String(r.eventDate || '').split('T')[0];
+                    /* 活動日期過後就移除 */
+                    return d && d >= todayStr;
+                })
+                .map(r => {
+                    const names = [];
+                    (r.teams || []).forEach(team => {
+                        (Array.isArray(team) ? team : String(team).split(',')).forEach(n => {
+                            const nm = String(n || '').trim();
+                            if (nm) names.push(nm);
+                        });
+                    });
+                    /* 輪空（bye）的人也算參加 */
+                    if (r.bye) {
+                        (Array.isArray(r.bye) ? r.bye : String(r.bye).split(','))
+                            .forEach(n => { const nm = String(n || '').trim(); if (nm) names.push(nm); });
+                    }
+                    /* 去重（保持順序） */
+                    const seen = new Set();
+                    const people = names.filter(n => {
+                        if (seen.has(n)) return false;
+                        seen.add(n);
+                        return true;
+                    }).map(nm => ({ name: nm, uid: uidOfNickname(nm) }));
+                    return {
+                        key: r.eventDate,
+                        date: String(r.eventDate || ''),
+                        restaurant: String(r.restaurantName || '').trim(),
+                        mealTime: r.mealTime || '',
+                        people
+                    };
+                })
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        }
+
+        /* 暱稱 → uid（找不到就回 null，例如還沒綁帳號的暱稱） */
+        function uidOfNickname(nickname) {
+            const want = String(nickname || '').trim();
+            if (!want) return null;
+            const members = memberState.members || {};
+            const hit = Object.keys(members).find(uid => {
+                const m = members[uid] || {};
+                return String(m.nickname || '').trim() === want;
+            });
+            return hit || null;
+        }
+
         function mealPeopleOf(eventKey) {
             const st = (mealState.status || {})[eventKey] || {};
             const out = [];
@@ -6311,12 +6372,11 @@
         function renderMealStats() {
             const box = document.getElementById('mealStatsList');
             if (!box) return;
-            const st = mealState.status || {};
-            const keys = Object.keys(st).sort().reverse();
             const myUid = authState.user ? authState.user.uid : null;
             const canEdit = can('meal') || authState.isAdmin;
+            const events = drawnMealEvents();
 
-            /* 「我的忌口」永遠在最上方，不受「這一場有沒有用餐」影響。
+            /* 「我的忌口」永遠在最上方，不受場次多寡影響。
                忌口是長期設定，填一次就一直帶著，除非自己更改。 */
             let myDietBox = '';
             if (myUid) {
@@ -6335,72 +6395,44 @@
                 </div>`;
             }
 
-            if (!keys.length) {
-                box.innerHTML = myDietBox + '<div class="empty-text">還沒有任何用餐資料<br><span style="font-size:0.78rem;">成員在報名視窗裡選「用餐」後就會出現在這裡</span></div>';
+            if (!events.length) {
+                box.innerHTML = myDietBox + '<div class="empty-text">目前沒有已抽籤的活動<br><span style="font-size:0.78rem;">抽籤完成後，這裡會顯示該場的參加名單</span></div>';
                 return;
             }
-            box.innerHTML = myDietBox + keys.map(k => {
-                const people = mealPeopleOf(k);
-                const actCount = rosterRowsFor(k).length;
-                /* 忌口代號：A、B、C…（依名單順序），不對外顯示真實姓名 */
-                const diets = people.filter(p => p.note);
-                const codeOf = {};
-                diets.forEach((p, i) => { codeOf[p.key] = String.fromCharCode(65 + i); });
-                const dietRows = diets.map(p =>
-                    `<div class="ms-diet-row">
-                        <span class="ms-diet-code">${codeOf[p.key]}</span>
-                        <span class="ms-diet-text">${escapeHtml(p.note)}</span>
-                    </div>`).join('');
 
-                /* 每個人的忌口列：按鈕觸發編輯彈窗。
-                   只有「自己」或「有 meal 權限的管理者」能編輯自己的那一列；
-                   管理者的「所有人忌口管理」在後台另外一個專區。 */
-                const dietList = people.map(p => {
-                    const isMe = myUid && p.key === myUid;
-                    const shown = dietOf(p.key) || p.note;
-                    const canEditThis = canEdit || isMe;
-                    return `<div class="ms-person-row">
-                        <div class="ms-person-name">${escapeHtml(p.name)}${isMe ? ' <span style="font-size:0.7rem;color:var(--poke-blue);">（我）</span>' : ''}</div>
-                        <div class="ms-diet-edit">
-                            <span class="ms-diet-value${shown ? '' : ' empty'}">${shown ? escapeHtml(shown) : '未設定'}</span>
-                            ${canEditThis ? `<button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                                    onclick="openDietEditModal('${escapeJsStr(p.key)}', null)">✏️ 更改</button>` : ''}
-                        </div>
-                    </div>`;
-                }).join('');
+            box.innerHTML = myDietBox + events.map(ev => {
+                /* 該場參加的人員名單 */
+                const people = ev.people || [];
+                const chips = people.length
+                    ? people.map(p => `<span class="signup-chip${p.uid && p.uid === myUid ? ' me' : ''}">${p.uid && p.uid === myUid ? '⭐ ' : ''}${escapeHtml(p.name)}</span>`).join('')
+                    : '<span class="signup-empty">沒有參加名單</span>';
+
+                /* 忌口文字：一般登入者看不到，只有管理員（meal 權限）看得到。
+                   一律以「長期設定」為準。 */
+                const withDiet = people.map(p => ({ ...p, diet: dietOf(p.uid) }))
+                                     .filter(p => p.diet);
+                const dietBlock = canEdit && withDiet.length
+                    ? `<div style="margin-top:12px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
+                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">🍽️ 忌口（管理員專用）</div>
+                        ${withDiet.map(p => `<div class="ms-diet-row">
+                            <span class="ms-diet-text">${escapeHtml(p.name)}：${escapeHtml(p.diet)}</span>
+                        </div>`).join('')}
+                    </div>`
+                    : '';
 
                 return `<div class="ms-event-block">
                     <div class="ms-event-head">
-                        <span style="font-weight:900;color:var(--text-strong);">📅 ${escapeHtml(fmtEventKey(k))}</span>
-                        <span class="ms-count">🍽️ 用餐 ${people.length} 人</span>
+                        <span style="font-weight:900;color:var(--text-strong);">📅 ${escapeHtml(fmtEventKey(ev.date))}</span>
+                        <span class="ms-count">👥 參加 ${people.length} 人</span>
                     </div>
-                    <div style="font-size:0.76rem;color:var(--text-faint);margin-bottom:6px;">
-                        參加活動 ${actCount} 人（與用餐名單分開計算）
+                    ${ev.restaurant ? `<div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:6px;">🍽️ ${escapeHtml(ev.restaurant)}${ev.mealTime ? '　⏰ ' + escapeHtml(String(ev.mealTime)) : ''}</div>` : ''}
+                    <div class="ms-table-wrap">
+                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">參加名單</div>
+                        <div class="signup-chips">${chips}</div>
                     </div>
-                    ${people.length ? `
-                        <div class="ms-table-wrap">
-                            <table class="ms-table">
-                                <thead><tr><th>用餐人數</th><th>忌口代號</th></tr></thead>
-                                <tbody><tr>
-                                    <td><b>${people.length} 人</b></td>
-                                    <td>${dietRows ? diets.map(p => escapeHtml(codeOf[p.key])).join('、') : '無'}</td>
-                                </tr></tbody>
-                            </table>
-                        </div>
-                        ${dietRows ? `<div style="margin-top:10px;">
-                            <div style="font-size:0.78rem;font-weight:800;color:var(--text-mid);margin-bottom:4px;">忌口明細（代號對照）</div>
-                            ${dietRows}
-                        </div>` : ''}
-                        <button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                                onclick="copyMealSummary('${escapeJsStr(k)}')">📋 複製給餐廳</button>
-
-                        <div style="margin-top:14px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
-                            <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">
-                                🍽️ 用餐人員忌口（長期設定${canEdit ? '，管理者可直接修改' : ''}）
-                            </div>
-                            ${dietList || '<div class="empty-text">這場沒有標記用餐的人</div>'}
-                        </div>
-                    ` : '<div class="empty-text">這場沒有標記用餐的人</div>'}
+                    ${dietBlock}
+                    ${canEdit ? `<button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                            onclick="copyMealSummary('${escapeJsStr(ev.key)}')">📋 複製該場忌口給餐廳</button>` : ''}
                 </div>`;
             }).join('');
         }
@@ -6472,22 +6504,30 @@
         };
 
         /* 複製給餐廳：只含人數、忌口代號與代號對照，不含真實姓名 */
+        /* 輸出該場忌口給餐廳：只有管理員（meal 權限）可以用。
+           一般登入者看不到忌口文字，也拿不到這份輸出。 */
         window.copyMealSummary = function(eventKey) {
-            const people = mealPeopleOf(eventKey);
-            /* 忌口一律取長期設定（dietSettings），確保匯出結果與設定一致 */
-            const diets = people.map(p => ({ key: p.key, note: dietOf(p.key) || p.note }))
-                                .filter(p => p.note);
-            const lines = [];
-            lines.push(`【${fmtEventKey(eventKey)} 用餐】`);
-            lines.push(`用餐人數：${people.length} 人`);
-            if (diets.length) {
-                lines.push(`忌口：`);
-                diets.forEach((p, i) => {
-                    lines.push(`  ${String.fromCharCode(65 + i)}. ${p.note}`);
-                });
+            if (!can('meal') && !authState.isAdmin) {
+                showToast('只有管理員可以輸出忌口');
+                return;
             }
-            const text = lines.join('\n');
-            copyToClipboard(text);
+            const ev = drawnMealEvents().find(e => e.key === eventKey);
+            if (!ev) { showToast('找不到這場活動'); return; }
+            const withDiet = (ev.people || []).map(p => ({ name: p.name, diet: dietOf(p.uid) }))
+                                          .filter(p => p.diet);
+            const lines = [];
+            lines.push(`【${fmtEventKey(ev.date)} 忌口】`);
+            if (ev.restaurant) lines.push(`餐廳：${ev.restaurant}`);
+            lines.push(`參加人數：${(ev.people || []).length} 人`);
+            lines.push('');
+            if (withDiet.length) {
+                lines.push('忌口：');
+                withDiet.forEach(p => lines.push(`  ${p.name}：${p.diet}`));
+            } else {
+                lines.push('（本次無特殊忌口）');
+            }
+            copyToClipboard(lines.join('\n'));
+            showToast('✅ 已複製該場忌口');
         };
 
         /* ==================== 親屬綁定專區 ====================
