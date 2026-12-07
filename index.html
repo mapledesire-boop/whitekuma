@@ -1786,6 +1786,13 @@
             border-radius: 10px; padding: 8px 10px; word-break: break-word;
         }
         .ms-diet-value.empty { color: var(--text-faint); font-style: italic; }
+        .meal-diet-btn {
+            flex: none; min-height: 40px; padding: 0 14px; font-size: 0.8rem; font-weight: 800;
+            background: var(--surface-3); color: var(--text-mid);
+            border: 1.5px solid var(--border-soft); border-radius: 10px; cursor: pointer;
+        }
+        .meal-diet-btn:active { transform: scale(0.97); }
+        .meal-note-tag.empty { color: var(--text-faint); font-style: italic; }
         /* 用餐統計專區 */
         .ms-event-block {
             border: 1.5px solid var(--border-soft); background: var(--surface-2);
@@ -2764,7 +2771,8 @@
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
                 「參加活動」＝會被抽籤配對；「用餐」＝有吃這餐。兩個可以不同。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐與忌口仍然可以隨時更改。</span>
+                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐與忌口仍然可以隨時更改。<br>
+                忌口是長期設定，設定後下次會自動帶出來，除非更改不會消失。</span>
             </p>
             <div id="mealEntryList"></div>
             <div class="meal-summary" id="mealEntrySummary">
@@ -6014,7 +6022,7 @@
 
             __mealEntryDraft = people.map(p => ({
                 key: p.key, name: p.name, isMe: p.isMe, tag: p.tag,
-                activity: p.activity, meal: p.meal, note: p.note
+                activity: p.activity, meal: p.meal, note: p.note, diet: p.diet
             }));
 
             document.getElementById('mealEntryTitle').textContent =
@@ -6063,10 +6071,14 @@
                             🍽️ 用餐${p.meal ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
                         </button>
                     </div>
-                    ${p.diet ? `<div class="meal-note-row">
-                        <span class="meal-note-tag">長期忌口：${escapeHtml(p.diet)}</span>
-                        <span style="font-size:0.72rem;color:var(--text-faint);">（在用餐統計裡修改）</span>
-                    </div>` : ''}
+                    <div class="meal-note-row">
+                        <span class="meal-note-tag${p.diet ? '' : ' empty'}">${p.diet ? '長期忌口：' + escapeHtml(p.diet) : '尚未設定忌口'}</span>
+                        <button type="button"
+                                class="meal-diet-btn"
+                                onclick="openDietEditModal('${escapeJsStr(p.key)}','${escapeJsStr(__mealEntryKey || '')}')">
+                            ✏️ ${p.diet ? '更改忌口' : '填寫忌口'}
+                        </button>
+                    </div>
                 </div>`;
             }).join('');
 
@@ -6232,12 +6244,10 @@
                 const nb = String((members[b] || {}).nickname || '');
                 return na.localeCompare(nb, 'zh-Hant');
             });
-            if (!uids.length) {
-                box.innerHTML = '<div class="empty-text">尚無成員資料</div>';
-                return;
-            }
             const diet = mealState.diet || {};
-            box.innerHTML = uids.map(uid => {
+
+            /* 已綁帳號的成員 → 可編輯 */
+            const rows = uids.map(uid => {
                 const m = members[uid] || {};
                 const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
                 const note = dietOf(uid);
@@ -6249,7 +6259,33 @@
                                 onclick="openDietEditModal('${escapeJsStr(uid)}', null)">✏️ 更改</button>
                     </div>
                 </div>`;
-            }).join('');
+            });
+
+            /* 只有暱稱、還沒綁帳號的名單 → 列出但先不能編輯 */
+            const bound = new Set(uids.map(u => String((members[u] || {}).nickname || '').trim()));
+            const unbound = [];
+            const pushUnbound = (n) => {
+                const nick = String(n || '').trim();
+                if (!nick || bound.has(nick) || unbound.includes(nick)) return;
+                unbound.push(nick);
+            };
+            (state.defaultPresetNames || []).forEach(pushUnbound);
+            const events = eventState.open || {};
+            Object.keys(events).forEach(ev => {
+                Object.keys((events[ev] || {}).baseMembers || {}).forEach(pushUnbound);
+            });
+            if (unbound.length) {
+                rows.push(`<div style="font-size:0.78rem;font-weight:800;color:var(--text-faint);margin:10px 0 4px 0;">尚未綁定帳號的暱稱（${unbound.length} 位）</div>`);
+                rows.push(unbound.map(nick => `<div class="ms-person-row">
+                    <div class="ms-person-name" style="color:var(--text-faint);">${escapeHtml(nick)}</div>
+                    <div class="ms-diet-edit">
+                        <span class="ms-diet-value empty">尚未綁定帳號</span>
+                    </div>
+                </div>`).join(''));
+            }
+
+            box.innerHTML = rows.length ? rows.join('')
+                : '<div class="empty-text">尚無成員資料</div>';
         }
 
         function renderMealStats() {
@@ -6344,8 +6380,13 @@
             const myUid = authState.user ? authState.user.uid : null;
             const isSelf = myUid === personKey;
             const isAdmin = can('meal') || authState.isAdmin;
-            /* 用餐統計的入口只允許改自己；管理者的全人編輯走另外的專區 */
-            if (!isSelf && !isAdmin) { showToast('只能填寫自己的忌口'); return; }
+            /* 互為代填的成員也可以幫對方填忌口 */
+            const links = mealState.familyLinks || {};
+            const isProxy = !!(links[myUid] && links[myUid][personKey]);
+            if (!isSelf && !isAdmin && !isProxy) {
+                showToast('只能填寫自己的忌口');
+                return;
+            }
 
             __dietEditPerson = personKey;
             __dietEditEvent = eventKey || null;
@@ -6388,6 +6429,11 @@
                 closeDietEditModal();
                 renderMealStats();
                 renderAllDietAdmin();
+                /* 填寫視窗若開著，重新帶出剛更新的忌口 */
+                if (typeof __mealEntryDraft !== 'undefined' && __mealEntryDraft) {
+                    __mealEntryDraft.forEach(d => { d.diet = dietOf(d.key); });
+                    renderMealEntryList();
+                }
             } catch (e) {
                 console.error('儲存忌口失敗:', e);
                 showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
@@ -6430,16 +6476,40 @@
         /* 下拉選單：只列「已經有暱稱」的成員。
            這個功能本來就是為這些成員而設——有人能幫忙代填。
            還沒設定暱稱的人不出現（管理員可在「暱稱對應」專區補設定）。 */
+        /* 親屬（互為代填）下拉的名單來源：
+           1) members 裡已綁定暱稱的成員 → 有 uid，才能建立 familyLinks
+           2) trainerPresets（訓練家／暱稱總名單）裡的其他暱稱 → 還沒有人用過的，
+              讓管理員可以先把名單備好（這些會顯示但還沒有 uid）
+           3) openEvents 各場 baseMembers 出現過的暱稱 → 也一併列出
+           依「是否有 uid」區分，避免把沒綁定的暱稱拿去寫 familyLinks。 */
         function familyMemberOptions() {
             const all = memberState.members || {};
-            return Object.keys(all)
-                .map(uid => {
-                    const m = all[uid] || {};
-                    const nick = String(m.nickname || '').trim();
-                    return { uid, who: nick };
-                })
-                .filter(x => x.who)
-                .sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
+            const seen = new Map();   // who -> { uid, who }
+
+            Object.keys(all).forEach(uid => {
+                const m = all[uid] || {};
+                const nick = String(m.nickname || '').trim();
+                if (nick && !seen.has(nick)) seen.set(nick, { uid, who: nick });
+            });
+
+            /* 還沒有人綁定的暱稱（只出現在名單、沒出現在 members） */
+            const extra = [];
+            const pushExtra = (name) => {
+                const nick = String(name || '').trim();
+                if (!nick || seen.has(nick)) return;
+                if (extra.includes(nick)) return;
+                extra.push(nick);
+            };
+            (state.defaultPresetNames || []).forEach(pushExtra);
+            const events = eventState.open || {};
+            Object.keys(events).forEach(ev => {
+                const bm = (events[ev] || {}).baseMembers || {};
+                Object.keys(bm).forEach(pushExtra);
+            });
+
+            const list = Array.from(seen.values());
+            extra.forEach(nick => list.push({ uid: '', who: nick }));
+            return list.sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
         }
 
         function memberNameOf(uid) {
@@ -6479,8 +6549,12 @@
                             onclick="unlinkFamilyPair('${escapeJsStr(pr.a)}','${escapeJsStr(pr.b)}')">✖ 解除</button>
                 </div>`).join('');
 
-            const optHtml = opts.map(o =>
-                `<option value="${escapeHtml(o.uid)}">${escapeHtml(o.who)}</option>`).join('');
+            const optHtml = opts.map(o => {
+                /* 已有帳號 → value 放 uid；只有暱稱、還沒綁帳號 → value 放暱稱標記 */
+                const val = o.uid || ('__nick__:' + o.who);
+                const tag = o.uid ? '' : '（尚未綁定帳號）';
+                return `<option value="${escapeHtml(val)}">${escapeHtml(o.who + tag)}</option>`;
+            }).join('');
 
             box.innerHTML = `
                 <div style="border:1.5px solid var(--poke-purple-border);background:var(--poke-purple-light);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
@@ -6510,6 +6584,13 @@
             const b = document.getElementById('fmSelectB').value;
             if (!a || !b) { showToast('請選擇兩位成員'); return; }
             if (a === b) { showToast('不能選同一位'); return; }
+            /* 還沒綁定帳號的暱稱沒有 uid，無法建立代填關係 */
+            const nickOnly = [a, b].find(v => v.startsWith('__nick__:'));
+            if (nickOnly) {
+                const who = nickOnly.slice(8);
+                showToast('「' + who + '」尚未綁定帳號，請先到「🏷️ 暱稱對應」專區設定後再綁定');
+                return;
+            }
 
             const btn = document.querySelector('#familyList .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
