@@ -8208,8 +8208,31 @@
                 if (placeMatch && placeMatch[1]) return placeMatch[1].replace(/\+/g, ' ');
                 const queryMatch = decodedUrl.match(/[?&]query=([^&]+)/);
                 if (queryMatch && queryMatch[1]) return queryMatch[1].replace(/\+/g, ' ').replace(/ 台灣$/, '');
+                /* 搜尋型連結用 q / destination 參數帶餐廳名稱，
+                   例如 https://maps.google.com/?q=台中逢甲 */
+                const qMatch = decodedUrl.match(/[?&](?:q|destination)=([^&]+)/);
+                if (qMatch && qMatch[1]) return qMatch[1].replace(/\+/g, ' ');
             } catch (e) {}
             return "Google 地圖連結";
+        }
+
+        /* 短網址（maps.app.goo.gl / goo.gl/maps）在網址裡看不出餐廳名稱，
+           必須即時向 Google 追一次轉址，才能拿到真正的 place 名稱。
+           失敗時回傳 null，呼叫端要自己決定怎麼處理。 */
+        async function resolvePlaceNameFromShortUrl(url) {
+            if (!/https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.com\/maps\/short)/i.test(url)) return null;
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 8000);
+                const resp = await fetch(url, { redirect: 'follow', signal: ctrl.signal });
+                clearTimeout(timer);
+                const finalUrl = resp.url || url;
+                const name = extractPlaceNameFromUrl(finalUrl);
+                return (name && name !== "Google 地圖連結") ? name : null;
+            } catch (e) {
+                console.warn('短網址解析失敗:', e);
+                return null;
+            }
         }
 
         function parseRestaurantInput(inputVal) {
@@ -8485,25 +8508,60 @@
 
         window.closeRestaurantReviewModal = function() { document.getElementById('restaurantReviewModal').style.display = 'none'; };
 
-        window.addNewRestaurantFromReviewModal = function() {
+        window.addNewRestaurantFromReviewModal = async function() {
             const inputEl = document.getElementById('addNewRestaurantInput');
             const val = inputEl.value.trim();
             if (!val) return showToast("請輸入餐廳名稱或 Google Map 連結！");
-            const parsed = parseRestaurantInput(val);
-            const restName = parsed.name || val;
-            if (restName && restName !== "Google 地圖連結") {
+            if (!requirePerm('review', '餐廳評價管理')) return;
+
+            const btn = document.querySelector('#restaurantReviewModal .input-with-btn .btn-paste');
+            if (btn) btn.disabled = true;
+            showToast('正在新增餐廳…');
+            try {
+                let parsed = parseRestaurantInput(val);
+                let restName = parsed.name || val;
+
+                /* 短網址解析不出名稱 → 即時追一次轉址再試一次 */
+                if (restName === "Google 地圖連結") {
+                    const resolved = await resolvePlaceNameFromShortUrl(parsed.url || val);
+                    if (resolved) restName = resolved;
+                }
+
+                if (!restName || restName === "Google 地圖連結") {
+                    /* 仍然解析不出名稱：至少讓它進得了選單，
+                       名稱先用網址本身，使用者之後可在「編輯餐廳名稱 / 連結」改成正式名稱。
+                       舊版在這裡直接 return，等於整個功能卡死。 */
+                    restName = val;
+                    console.warn('無法從輸入解析餐廳名稱，先以原文加入：', val);
+                }
+
                 unhideRestaurantName(restName);
+
                 if (!state.customRestaurants.includes(restName)) {
-                    state.customRestaurants.push(restName);
-                    set(DB_REFS.customRestaurants, state.customRestaurants);
+                    const next = [...state.customRestaurants, restName];
+                    state.customRestaurants = next;
+                    try {
+                        await set(DB_REFS.customRestaurants, next);
+                    } catch (e) {
+                        /* 寫入失敗要還原本機狀態並明確提示，
+                           不能假裝成功（舊版沒有 await，錯誤被吞掉，
+                           使用者只看到「已成功新增」但重新整理就沒了）。 */
+                        state.customRestaurants = next.slice(0, -1);
+                        console.error('新增餐廳寫入失敗:', e);
+                        showToast('❌ 新增失敗：' + (e && e.message ? e.message : '權限不足'));
+                        return;
+                    }
                 }
                 populateReviewRestaurantSelect();
                 document.getElementById('reviewRestaurantSelect').value = restName;
                 onReviewRestaurantSelectChange();
                 inputEl.value = '';
                 showToast(`✅ 已成功新增餐廳「${restName}」！`);
-            } else {
-                showToast("無法解析有效的餐廳名稱！");
+            } catch (e) {
+                console.error('新增餐廳失敗:', e);
+                showToast('❌ 新增失敗：' + (e && e.message ? e.message : '未知錯誤'));
+            } finally {
+                if (btn) btn.disabled = false;
             }
         };
 
