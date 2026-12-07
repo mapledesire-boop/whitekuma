@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
-  ================= 開發版 (DEV BUILD) =================
-  這個檔案只連「測試資料庫」，絕對不會寫到正式站。
-  上線前請勿把此檔覆蓋到 GitHub Pages 的 index.html。
+  ================= 正式版 (PROD BUILD) =================
+  實際資料庫由程式碼中的 USE_TEST_DB 決定（目前 false = 正式庫）。
+  切換測試庫只要改那一行，不要動整份檔案。
   =====================================================
 -->
 
@@ -1700,6 +1700,99 @@
         html[data-layout="zen"] .signup-chip { background: transparent; border: 1px solid var(--border-line); border-radius: 2px; }
         html[data-layout="zen"] .hub-item { border: none; border-top: 1px solid var(--border-soft); border-radius: 0; padding: 14px 0; margin-bottom: 0; }
         html[data-layout="zen"] .hub-btn { background: transparent !important; color: var(--text-strong) !important; border: 1px solid var(--border-line); border-radius: 2px; }
+
+        /* ==================== 用餐統計 ＋ 代填親屬 ====================
+           目標：手機上一次點擊就能改狀態，所以按鈕要大、色差要明顯。
+           設計原則：不用 checkbox / 下拉，用「點擊變色」的大按鈕。 */
+        .meal-person {
+            border: 1.5px solid var(--border-soft);
+            background: var(--surface-2);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .meal-person.me { border-color: var(--poke-blue-border); background: var(--poke-blue-light); }
+        .meal-person-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+        }
+        .meal-person-name { font-weight: 900; font-size: 1rem; color: var(--text-strong); }
+        .meal-person-tag {
+            font-size: 0.68rem; padding: 2px 8px; border-radius: 999px;
+            border: 1px solid var(--border-soft); background: var(--surface-3); color: var(--text-sub);
+        }
+        .meal-person-tag.proxy { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+        /* 兩個狀態按鈕：參加活動 / 用餐。中間用「或」隔開，避免以為必須同選 */
+        .meal-toggles { display: flex; align-items: stretch; gap: 8px; }
+        .meal-tg {
+            flex: 1; min-height: 52px;
+            border: 2px solid var(--border-soft); border-radius: 12px;
+            background: var(--surface-3); color: var(--text-sub);
+            font-size: 0.95rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            cursor: pointer; transition: transform .08s ease, background .15s ease, color .15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .meal-tg:active { transform: scale(0.97); }
+        .meal-tg.on-activity { border-color: var(--poke-blue); background: var(--poke-blue); color: #fff; }
+        .meal-tg.on-meal { border-color: var(--ok-text); background: var(--ok-text); color: #fff; }
+        .meal-tg-note { font-size: 0.72rem; opacity: .85; }
+        .meal-tg-sep { flex: none; align-self: center; color: var(--text-faint); font-size: 0.76rem; font-weight: 800; }
+        /* 忌口欄位 */
+        .meal-note-row { margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+        .meal-note-row input {
+            flex: 1; min-width: 0; font-size: 1rem; padding: 9px 11px;
+            border: 1.5px solid var(--border-soft); border-radius: 10px;
+            background: var(--surface-2); color: var(--text-main);
+        }
+        .meal-note-row input:focus-visible { outline: 2px solid var(--poke-blue); outline-offset: 1px; }
+        .meal-note-tag {
+            font-size: 0.68rem; white-space: nowrap; color: var(--warn-text);
+            background: var(--warn-bg); border: 1px solid var(--warn-border);
+            border-radius: 999px; padding: 2px 8px;
+        }
+        /* 底部即時統計 */
+        .meal-summary {
+            display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+            background: var(--surface-3); border: 1.5px solid var(--border-soft);
+            border-radius: 12px; padding: 10px; margin: 12px 0;
+            font-size: 0.9rem; font-weight: 800;
+        }
+        .meal-summary .s-act { color: var(--poke-blue); }
+        .meal-summary .s-meal { color: var(--ok-text); }
+        /* 親屬綁定專區 */
+        .fm-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; flex-wrap: wrap;
+            border: 1.5px solid var(--border-soft); background: var(--surface-2);
+            border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        }
+        .fm-name { font-weight: 800; color: var(--text-strong); font-size: 0.92rem; }
+        .fm-sub { font-size: 0.74rem; color: var(--text-faint); margin-top: 3px; }
+        /* 用餐統計專區 */
+        .ms-event-block {
+            border: 1.5px solid var(--border-soft); background: var(--surface-2);
+            border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+        }
+        .ms-event-head {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+        }
+        .ms-count { font-weight: 900; color: var(--ok-text); font-size: 1.05rem; }
+        .ms-diet-row {
+            display: flex; gap: 8px; align-items: baseline;
+            border-top: 1px dashed var(--border-soft); padding-top: 7px; margin-top: 7px;
+            font-size: 0.84rem;
+        }
+        .ms-diet-code { font-weight: 900; color: var(--warn-text); flex: none; }
+        .ms-diet-text { color: var(--text-main); word-break: break-word; }
+        /* 手機：統計表格橫向捲動，不要硬塞 */
+        .ms-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .ms-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 420px; }
+        .ms-table th, .ms-table td {
+            text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft);
+        }
+        .ms-table th { color: var(--text-mid); font-size: 0.76rem; font-weight: 800; }
 </style>
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -1764,6 +1857,17 @@
         <button type="button" class="btn-pool-trigger" style="border-color: var(--orange); color: var(--warn-text);" onclick="openRestaurantReviewModal()">
             <span>🍽️ 進入餐廳評價專區</span>
             <span>查看星級與留言 ➔</span>
+        </button>
+    </div>
+
+    <!-- 用餐統計入口（所有登入者都能看） -->
+    <div class="box" id="mealStatsBox" style="margin-top: 14px; border-color: var(--ok-text); background: var(--ok-bg);">
+        <div class="section-header" style="margin-bottom: 8px;">
+            <h3 style="color: var(--ok-text);">🍽️ 用餐統計</h3>
+        </div>
+        <button type="button" class="btn-pool-trigger" style="border-color: var(--ok-text); color: var(--ok-text);" onclick="openMealStatsModal()">
+            <span>📊 查看用餐人數與忌口</span>
+            <span>訂位用 ➔</span>
         </button>
     </div>
 
@@ -1836,6 +1940,18 @@
                 <div class="hub-title" style="color:var(--poke-purple);">🎯 對戰場次管理</div>
                 <div class="hub-sub">總場次 <strong id="mainTotalMatchesBadge" style="color:var(--poke-purple);">0</strong> 場</div>
                 <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openPoolManagementModal();">進入</button>
+            </div>
+
+            <div class="hub-item" id="itemFamily" data-perm="family" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
+                <div class="hub-title" style="color:var(--poke-purple);">👨‍👩‍👧 親屬綁定</div>
+                <div class="hub-sub">綁定代填對象，讓成員一次填完自己與家人的報名／用餐</div>
+                <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openFamilyModal();">進入</button>
+            </div>
+
+            <div class="hub-item" id="itemMealStats" style="border-color:var(--ok-text);background:var(--ok-bg);">
+                <div class="hub-title" style="color:var(--ok-text);">🍽️ 用餐統計</div>
+                <div class="hub-sub">看每場用餐人數與忌口名單（可直接複製給餐廳）</div>
+                <button type="button" class="hub-btn" style="background:var(--ok-text);" onclick="closeAdminHub(); openMealStatsModal();">進入</button>
             </div>
 
             <div class="hub-item" id="itemPerms" data-perm="admin" style="border-color:var(--text-main);background:var(--surface-3);">
@@ -2546,6 +2662,75 @@
         </div>
     </div>
 
+    <!-- 用餐統計彈窗（登入者皆可看） -->
+    <div id="mealStatsModal" class="modal-backdrop" style="display: none; z-index: 2100;">
+        <div class="modal-content" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3>🍽️ 用餐統計</h3>
+                <button type="button" class="modal-close" onclick="closeMealStatsModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                餐廳訂位用。忌口以代號輸出（A/B/C…），方便對照座位。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">輸出不含真實姓名，只有人數與忌口代號。</span>
+            </p>
+            <div id="mealStatsList"><div class="empty-text">載入中…</div></div>
+        </div>
+    </div>
+
+    <!-- 親屬綁定專區（僅有權限者） -->
+    <div id="familyModal" class="modal-backdrop" style="display: none; z-index: 2100;">
+        <div class="modal-content" style="max-width: 620px;">
+            <div class="modal-header">
+                <h3>👨‍👩‍👧 親屬綁定專區</h3>
+                <button type="button" class="modal-close" onclick="closeFamilyModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                綁定後，這位成員就能在報名視窗裡一次填完自己與親屬的
+                「參加活動／用餐／忌口」。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">只有綁定關係會顯示，統計輸出不會出現稱謂或真實姓名。</span>
+            </p>
+            <div id="familyList"><div class="empty-text">載入中…</div></div>
+        </div>
+    </div>
+
+    <!-- 新增／編輯代填對象的表單 -->
+    <div id="familyFormModal" class="modal-backdrop" style="display: none; z-index: 2300;">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 id="familyFormTitle">➕ 新增代填對象</h3>
+                <button type="button" class="modal-close" onclick="closeFamilyForm()">✖</button>
+            </div>
+            <div id="familyFormBox"></div>
+            <div style="display:flex;gap:8px;margin-top:16px;">
+                <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveFamilyForm()">✅ 儲存</button>
+                <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeFamilyForm()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用餐／報名填寫視窗（點報名卡片彈出） -->
+    <div id="mealEntryModal" class="modal-backdrop" style="display: none; z-index: 2200;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 id="mealEntryTitle">🙋 報名與用餐</h3>
+                <button type="button" class="modal-close" onclick="closeMealEntryModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                「參加活動」＝會被抽籤配對；「用餐」＝有吃這餐。兩個可以不同。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐與忌口仍然可以隨時更改。</span>
+            </p>
+            <div id="mealEntryList"></div>
+            <div class="meal-summary" id="mealEntrySummary">
+                <span class="s-act">🎲 參加活動 0 人</span>
+                <span class="s-meal">🍽️ 用餐 0 人</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveMealEntry()">✅ 確認送出</button>
+                <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeMealEntryModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
     <div id="poolModal" class="modal-backdrop" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
@@ -2802,6 +2987,13 @@
             openEvents: ref(db, 'openEvents'),
             permissions: ref(db, 'permissions'),
             settings: ref(db, 'settings'),
+            /* 用餐統計：每場每人的「用餐／忌口」狀態，與報名截止、抽籤完全獨立 */
+            mealStatus: ref(db, 'mealStatus'),
+            /* 代填親屬（僅管理員可編輯） */
+            familyMembers: ref(db, 'familyMembers'),
+            familyLinks: ref(db, 'familyLinks'),
+            /* 長期忌口設定（每個人一份，可隨時改） */
+            dietSettings: ref(db, 'dietSettings'),
             /* 每場一次的抽籤鎖：避免兩個管理員同時開著頁面時重複抽籤 */
             drawLocks: ref(db, 'drawLocks')
         };
@@ -2923,7 +3115,7 @@
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -2935,7 +3127,9 @@
             review: '⭐ 餐廳評價管理',
             history: '📜 歷史紀錄編輯',
             trainer: '👥 登場訓練家管理',
-            theme: '🎨 版面風格'
+            theme: '🎨 版面風格',
+            family: '👨‍👩‍👧 親屬綁定',
+            meal: '🍽️ 用餐統計管理'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -2963,10 +3157,27 @@
             bindGatedListener('permissions', DB_REFS.permissions, onPermissionsSnap);
             bindGatedListener('members', DB_REFS.members, onMembersSnap);
             bindGatedListener('rookieProtection', DB_REFS.rookieProtection, onRookieSnap);
+            /* 用餐統計與親屬綁定也需要登入才讀得到，所以一樣走 gated */
+            bindGatedListener('mealStatus', DB_REFS.mealStatus, onMealStatusSnap);
+            bindGatedListener('dietSettings', DB_REFS.dietSettings, onDietSettingsSnap);
+            bindGatedListener('familyMembers', DB_REFS.familyMembers, onFamilyMembersSnap);
+            bindGatedListener('familyLinks', DB_REFS.familyLinks, onFamilyLinksSnap);
         }
         const eventState = { open: null };
         const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false };
         const regState = { events: null, myEventKey: null };
+
+        /* ==================== 用餐統計 ＋ 代填親屬 ====================
+           三層資料，彼此獨立：
+             mealStatus/<eventKey>/<personKey>  每場每人的用餐與忌口
+             dietSettings/<personKey>           長期忌口設定（可隨時改）
+             familyMembers/<fid>                代填對象（有沒有 Google 帳號都可以）
+             familyLinks/<ownerUid>/<fid>       誰可以代填誰
+           personKey 規則：有自己的帳號 → 帳號 uid；沒有 → f:<fid>。
+           用餐狀態完全不影響報名截止與抽籤鎖定。 */
+        const mealState = { status: null, familyMembers: null, familyLinks: null, diet: null };
+        let __mealEntryKey = null;
+        let __mealEntryDraft = null;   /* 編輯中的暫存，確定後才寫入 */
 
         function renderAuthBar() {
             const bar = document.getElementById('authBar');
@@ -3099,7 +3310,8 @@
             { perm: 'vehicle', icon: '🚗', label: '車輛管理', color: 'var(--poke-blue)', bg: 'var(--poke-blue-light)', fn: 'openVehicleManagementModal' },
             { perm: 'pool', icon: '🎯', label: '對戰場次管理', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openPoolManagementModal' },
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
-            { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' }
+            { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
+            { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' }
         ];
 
         function renderMyAdminBox() {
@@ -3126,6 +3338,7 @@
                 itemVehicle: ['vehicle'],
                 itemPool: ['pool'],
                 itemTheme: ['theme'],
+                itemFamily: ['family'],
                 itemClearHistory: ['history']
             };
             Object.keys(map).forEach(id => {
@@ -5322,7 +5535,7 @@
             const disabled = '';
             const card = `<button type="button" class="sg-ev-card${st.joined ? ' is-joined' : ''}${st.locked ? ' is-locked' : ''}"
                         data-evkey="${escapeHtml(st.key)}"
-                        onclick="toggleSignup('${escapeJsStr(st.key)}')"${disabled}
+                        onclick="openMealEntryModal('${escapeJsStr(st.key)}')"${disabled}
                         aria-label="${escapeHtml(fmtEventKey(st.key) + ' ' + st.badge)}">
                 <div class="sg-ev-main">
                     <div class="sg-ev-head">
@@ -5632,9 +5845,12 @@
                 hint2 = '點一下報名';
             }
 
+            /* 點卡片一律開「報名與用餐」視窗：
+               用餐狀態本來就需要一個填寫窗口，統一入口比較好教長輩。
+               未登入仍然導向登入。 */
             const cardClick = !authState.user
                 ? 'signInWithGoogle()'
-                : `toggleSignup('${kJs}')`;
+                : `openMealEntryModal('${kJs}')`;
 
             const infoHtml = infoBits.length
                 ? `<div class="sg-ev-sub">${infoBits.join('　')}</div>`
@@ -5667,6 +5883,269 @@
             renderSignupStylesOnce();
             if (Math.abs(window.scrollY - __sy) > 1) window.scrollTo(0, __sy);
         }
+
+        /* ==================== 用餐統計 ＋ 代填親屬（核心邏輯） ==================== */
+
+        /* 親屬的 personKey：familyLinks 裡就直接用這個 key，
+           規則才能用一次比對放行（不需要 regex）。
+           有自己的帳號就用 uid，沒有就用 f:<fid>。 */
+        function familyPersonKey(fm) {
+            if (!fm) return '';
+            if (fm.personKey) return String(fm.personKey);
+            return '';
+        }
+
+        /* 我可以代填的親屬清單（familyLinks 只由管理員維護，使用者只能選） */
+        function myProxyFamily() {
+            const uid = authState.user ? authState.user.uid : null;
+            if (!uid) return [];
+            const links = mealState.familyLinks || {};
+            const members = mealState.familyMembers || {};
+            const mine = links[uid] || {};
+            /* familyMembers 與 familyLinks 用同一個 key（personKey），
+               所以直接用 links 的 key 對照 members，不用再剝 f: 前綴。 */
+            return Object.keys(mine)
+                .map(pk => ({ ...(members[pk] || {}), personKey: pk }))
+                .filter(fm => fm.name);
+        }
+
+        /* 某人的長期忌口設定 */
+        function dietOf(personKey) {
+            const d = mealState.diet || {};
+            const v = d[personKey];
+            return (v && typeof v === 'object') ? (v.note || '') : (v || '');
+        }
+
+        /* 某人在某場的用餐狀態 */
+        function mealOf(eventKey, personKey) {
+            const st = mealState.status || {};
+            const ev = st[eventKey] || {};
+            const v = ev[personKey];
+            if (!v) return { meal: false, note: '', has: false };
+            if (typeof v === 'boolean') return { meal: !!v, note: '', has: true };
+            return { meal: v.meal === true, note: v.note || '', has: true };
+        }
+
+        /* 我在這場的活動報名狀態（含被代填的親屬） */
+        function activityJoinedIn(eventKey, personKey) {
+            const node = (regState.events || {})[eventKey];
+            if (!node) return false;
+            if (personKey.indexOf('f:') === 0) {
+                const fm = (mealState.familyMembers || {})[personKey];
+                if (!fm) return false;
+                const nm = String(fm.name || '').trim();
+                return Object.keys(node).some(uid => {
+                    const r = node[uid] || {};
+                    if (r.proxyFor === personKey) return true;
+                    return !!nm && String(r.name || '').trim() === nm;
+                });
+            }
+            return !!node[personKey];
+        }
+
+        /* ==================== 用餐／報名填寫視窗 ==================== */
+
+        window.openMealEntryModal = function(eventKey) {
+            if (!authState.user) { signInWithGoogle(); return; }
+            const key = eventKey || selectedEventKey();
+            if (!key) { showToast('目前沒有開放的活動'); return; }
+            __mealEntryKey = key;
+
+            const uid = authState.user.uid;
+            const myNick = myNickname() || (authState.user.displayName || '').trim() || '我';
+            const people = [];
+
+            /* 本人 */
+            people.push({
+                key: uid,
+                name: myNick,
+                tag: '我',
+                isMe: true,
+                activity: activityJoinedIn(key, uid),
+                meal: mealOf(key, uid).meal,
+                note: mealOf(key, uid).note,
+                diet: dietOf(uid)
+            });
+
+            /* 可代填的親屬（不顯示稱謂關係，避免稱謂弄錯尷尬） */
+            myProxyFamily().forEach(fm => {
+                const pk = familyPersonKey(fm);
+                if (pk === uid) return;   /* 已綁到自己就跳過 */
+                const m = mealOf(key, pk);
+                people.push({
+                    key: pk,
+                    name: String(fm.name).trim(),
+                    tag: '代填',
+                    isMe: false,
+                    activity: activityJoinedIn(key, pk),
+                    meal: m.meal,
+                    note: m.note,
+                    diet: dietOf(pk)
+                });
+            });
+
+            __mealEntryDraft = people.map(p => ({
+                key: p.key, name: p.name, isMe: p.isMe, tag: p.tag,
+                activity: p.activity, meal: p.meal, note: p.note
+            }));
+
+            document.getElementById('mealEntryTitle').textContent =
+                '🙋 ' + fmtEventKey(key) + '　報名與用餐';
+            renderMealEntryList();
+            document.getElementById('mealEntryModal').style.display = 'flex';
+        };
+
+        window.closeMealEntryModal = function() {
+            document.getElementById('mealEntryModal').style.display = 'none';
+            __mealEntryKey = null;
+            __mealEntryDraft = null;
+        };
+
+        function renderMealEntryList() {
+            const box = document.getElementById('mealEntryList');
+            if (!box || !__mealEntryDraft) return;
+            const people = __mealEntryDraft;
+
+            const hint = people.length === 1
+                ? `<div style="font-size:0.82rem;color:var(--text-sub);margin-bottom:8px;">
+                    你的用餐狀態會直接影響餐廳訂位人數。</div>`
+                : '';
+
+            box.innerHTML = hint + people.map((p, i) => {
+                const dietTag = p.diet
+                    ? `<span class="meal-note-tag">長期忌口：${escapeHtml(p.diet)}</span>`
+                    : '';
+                return `<div class="meal-person${p.key === (authState.user && authState.user.uid) ? ' me' : ''}">
+                    <div class="meal-person-head">
+                        <span class="meal-person-name">${escapeHtml(p.name)}</span>
+                        ${p.isMe ? '<span class="meal-person-tag">我</span>'
+                             : '<span class="meal-person-tag proxy">代填</span>'}
+                    </div>
+                    <div class="meal-toggles">
+                        <button type="button"
+                                class="meal-tg${p.activity ? ' on-activity' : ''}"
+                                data-idx="${i}" data-field="activity"
+                                onclick="toggleMealEntry(${i},'activity')"
+                                aria-pressed="${p.activity}">
+                            🎲 參加活動${p.activity ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
+                        </button>
+                        <span class="meal-tg-sep">或</span>
+                        <button type="button"
+                                class="meal-tg${p.meal ? ' on-meal' : ''}"
+                                data-idx="${i}" data-field="meal"
+                                onclick="toggleMealEntry(${i},'meal')"
+                                aria-pressed="${p.meal}">
+                            🍽️ 用餐${p.meal ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
+                        </button>
+                    </div>
+                    <div class="meal-note-row">
+                        <input type="text" placeholder="忌口備註（例：素食、不吃辣）"
+                               value="${escapeHtml(p.note || '')}"
+                               oninput="onMealNoteInput(${i}, this.value)"
+                               aria-label="${escapeHtml(p.name)} 的忌口備註">
+                        ${dietTag}
+                    </div>
+                </div>`;
+            }).join('');
+
+            updateMealEntrySummary();
+        }
+
+        /* 點擊變色：再點一次就是取消 */
+        window.toggleMealEntry = function(idx, field) {
+            if (!__mealEntryDraft) return;
+            const p = __mealEntryDraft[idx];
+            if (!p) return;
+            p[field] = !p[field];
+            renderMealEntryList();
+        };
+
+        window.onMealNoteInput = function(idx, val) {
+            if (!__mealEntryDraft) return;
+            const p = __mealEntryDraft[idx];
+            if (p) p.note = val;
+        };
+
+        function updateMealEntrySummary() {
+            const el = document.getElementById('mealEntrySummary');
+            if (!el || !__mealEntryDraft) return;
+            const act = __mealEntryDraft.filter(p => p.activity).length;
+            const meal = __mealEntryDraft.filter(p => p.meal).length;
+            el.innerHTML = `<span class="s-act">🎲 參加活動 ${act} 人</span>
+                            <span class="s-meal">🍽️ 用餐 ${meal} 人</span>`;
+        }
+
+        /* 送出：活動報名寫 registrations，用餐／忌口寫 mealStatus */
+        window.saveMealEntry = async function() {
+            const key = __mealEntryKey;
+            if (!key || !__mealEntryDraft) return;
+            const uid = authState.user.uid;
+            const btn = document.querySelector('#mealEntryModal .btn-primary');
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                const mealPayload = {};
+                let changed = 0;
+                for (const p of __mealEntryDraft) {
+                    /* 只用餐、沒有參加活動的人也要記錄，所以一律寫 mealStatus */
+                    if (p.meal || p.note) {
+                        mealPayload[p.key] = { meal: !!p.meal, note: p.note || '' };
+                        changed++;
+                    }
+                }
+                if (changed) {
+                    await set(ref(db, `mealStatus/${key}`), mealPayload);
+                }
+
+                /* 活動報名：本人寫自己的 uid，親屬寫 f:<fid> 合成 key */
+                for (const p of __mealEntryDraft) {
+                    const joined = activityJoinedIn(key, p.key);
+                    if (p.activity && !joined) {
+                        if (p.key.indexOf('f:') === 0) {
+                            await set(ref(db, `registrations/${key}/${p.key}`), {
+                                name: p.name,
+                                createdAt: Date.now(),
+                                proxyFor: p.key,
+                                by: uid
+                            });
+                        } else {
+                            const u = authState.user;
+                            await set(ref(db, `registrations/${key}/${p.key}`), {
+                                name: p.name,
+                                email: u.email || '',
+                                photo: u.photoURL || '',
+                                createdAt: Date.now()
+                            });
+                        }
+                    } else if (!p.activity && joined) {
+                        await remove(ref(db, `registrations/${key}/${p.key}`));
+                    }
+                }
+
+                /* 長期忌口同步：填了備註就存成長期設定，下次帶出；
+                   清空備註也把長期設定清掉，避免「看不到舊忌口但其實還設定著」。 */
+                for (const p of __mealEntryDraft) {
+                    const d = dietOf(p.key);
+                    if (p.note !== d) {
+                        if (p.note) {
+                            await set(ref(db, `dietSettings/${p.key}`), { note: p.note, updatedAt: Date.now() });
+                        } else {
+                            await remove(ref(db, `dietSettings/${p.key}`));
+                        }
+                    }
+                }
+
+                showToast('✅ 已儲存');
+                closeMealEntryModal();
+                patchSignupCard(key);
+                const ms = document.getElementById('mealStatsModal');
+                if (ms && ms.style.display !== 'none') renderMealStats();
+            } catch (e) {
+                console.error('儲存失敗:', e);
+                showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '✅ 確認送出'; }
+            }
+        };
 
         window.joinEvent = async function(eventKey) {
             const u = authState.user;
@@ -5706,6 +6185,325 @@
 
         window.closeRegAdminModal = function() {
             document.getElementById('regAdminModal').style.display = 'none';
+        };
+
+        /* ==================== 用餐統計專區 ====================
+           登入者皆可查看。忌口以 A/B/C 代號輸出（不含真實姓名）。 */
+        window.openMealStatsModal = function() {
+            if (!authState.user) { signInWithGoogle(); return; }
+            document.getElementById('mealStatsModal').style.display = 'flex';
+            renderMealStats();
+        };
+
+        window.closeMealStatsModal = function() {
+            document.getElementById('mealStatsModal').style.display = 'none';
+        };
+
+        /* 找出這場所有「要用餐」的人，依登入順序排列 */
+        function mealPeopleOf(eventKey) {
+            const st = (mealState.status || {})[eventKey] || {};
+            const members = mealState.familyMembers || {};
+            const out = [];
+            Object.keys(st).forEach(pk => {
+                const v = st[pk];
+                const meal = (v && typeof v === 'object') ? (v.meal === true) : (v === true);
+                if (!meal) return;
+                let name = '';
+                if (pk.indexOf('f:') === 0) {
+                    const fm = members[pk.slice(2)] || {};
+                    name = String(fm.name || '親屬').trim();
+                } else {
+                    const m = (memberState.members || {})[pk] || {};
+                    name = String(m.nickname || m.realName || m.outsideName || m.email || '成員').trim();
+                }
+                out.push({
+                    key: pk,
+                    name,
+                    note: (v && typeof v === 'object') ? (v.note || '') : ''
+                });
+            });
+            return out;
+        }
+
+        function renderMealStats() {
+            const box = document.getElementById('mealStatsList');
+            if (!box) return;
+            const st = mealState.status || {};
+            const keys = Object.keys(st).sort().reverse();
+            if (!keys.length) {
+                box.innerHTML = '<div class="empty-text">還沒有任何用餐資料<br><span style="font-size:0.78rem;">成員在報名視窗裡選「用餐」後就會出現在這裡</span></div>';
+                return;
+            }
+            box.innerHTML = keys.map(k => {
+                const people = mealPeopleOf(k);
+                const actCount = rosterRowsFor(k).length;
+                /* 忌口代號：A、B、C…（依名單順序），不對外顯示真實姓名 */
+                const diets = people.filter(p => p.note);
+                const codeOf = {};
+                diets.forEach((p, i) => { codeOf[p.key] = String.fromCharCode(65 + i); });
+                const dietRows = diets.map(p =>
+                    `<div class="ms-diet-row">
+                        <span class="ms-diet-code">${codeOf[p.key]}</span>
+                        <span class="ms-diet-text">${escapeHtml(p.note)}</span>
+                    </div>`).join('');
+
+                return `<div class="ms-event-block">
+                    <div class="ms-event-head">
+                        <span style="font-weight:900;color:var(--text-strong);">📅 ${escapeHtml(fmtEventKey(k))}</span>
+                        <span class="ms-count">🍽️ 用餐 ${people.length} 人</span>
+                    </div>
+                    <div style="font-size:0.76rem;color:var(--text-faint);margin-bottom:6px;">
+                        參加活動 ${actCount} 人（與用餐名單分開計算）
+                    </div>
+                    ${people.length ? `
+                        <div class="ms-table-wrap">
+                            <table class="ms-table">
+                                <thead><tr><th>用餐人數</th><th>忌口代號</th></tr></thead>
+                                <tbody><tr>
+                                    <td><b>${people.length} 人</b></td>
+                                    <td>${dietRows ? diets.map(p => escapeHtml(codeOf[p.key])).join('、') : '無'}</td>
+                                </tr></tbody>
+                            </table>
+                        </div>
+                        ${dietRows ? `<div style="margin-top:10px;">
+                            <div style="font-size:0.78rem;font-weight:800;color:var(--text-mid);margin-bottom:4px;">忌口明細（代號對照）</div>
+                            ${dietRows}
+                        </div>` : ''}
+                        <button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                onclick="copyMealSummary('${escapeJsStr(k)}')">📋 複製給餐廳</button>
+                    ` : '<div class="empty-text">這場沒有標記用餐的人</div>'}
+                </div>`;
+            }).join('');
+        }
+
+        /* 複製給餐廳：只含人數、忌口代號與代號對照，不含真實姓名 */
+        window.copyMealSummary = function(eventKey) {
+            const people = mealPeopleOf(eventKey);
+            const diets = people.filter(p => p.note);
+            const lines = [];
+            lines.push(`【${fmtEventKey(eventKey)} 用餐】`);
+            lines.push(`用餐人數：${people.length} 人`);
+            if (diets.length) {
+                lines.push(`忌口：`);
+                diets.forEach((p, i) => {
+                    lines.push(`  ${String.fromCharCode(65 + i)}. ${p.note}`);
+                });
+            }
+            const text = lines.join('\n');
+            copyToClipboard(text);
+        };
+
+        /* ==================== 親屬綁定專區 ====================
+           只有有 family 權限的管理者可以編輯。 */
+        window.openFamilyModal = function() {
+            if (!requirePerm('family', '親屬綁定')) return;
+            document.getElementById('familyModal').style.display = 'flex';
+            renderFamilyList();
+        };
+
+        window.closeFamilyModal = function() {
+            document.getElementById('familyModal').style.display = 'none';
+        };
+
+        function renderFamilyList() {
+            const box = document.getElementById('familyList');
+            if (!box) return;
+            const members = mealState.familyMembers || {};
+            const links = mealState.familyLinks || {};
+            const allMembers = memberState.members || {};
+
+            const fids = Object.keys(members).sort((a, b) =>
+                String(members[a].name || '').localeCompare(String(members[b].name || ''), 'zh-Hant'));
+
+            if (!fids.length) {
+                box.innerHTML = `<div class="empty-text">還沒有綁定任何親屬</div>
+                    <button type="button" class="action-btn btn-primary" style="width:100%;min-height:48px;font-size:1rem;"
+                            onclick="addFamilyMember()">➕ 新增代填對象</button>`;
+                return;
+            }
+
+            /* 每個成員的代填清單 */
+            const ownerRows = Object.keys(allMembers).map(uid => {
+                const mine = links[uid] || {};
+                const fidsOfMine = Object.keys(mine);
+                if (!fidsOfMine.length) return '';
+                const m = allMembers[uid] || {};
+                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+                const names = fidsOfMine.map(pk => {
+                    const fm = members[pk] || {};
+                    return `<span class="signup-chip" style="margin:2px;">${escapeHtml(fm.name || '未命名')}</span>`;
+                }).join('');
+                return `<div class="fm-row">
+                    <div style="min-width:0;flex:1;">
+                        <div class="fm-name">${escapeHtml(who)} <span style="font-size:0.72rem;color:var(--text-faint);">可代填</span></div>
+                        <div style="margin-top:4px;">${names}</div>
+                    </div>
+                    <button type="button" class="action-btn btn-danger" style="flex:none;font-size:0.76rem;padding:6px 12px;"
+                            onclick="unlinkFamily('${escapeJsStr(uid)}')">✖ 全部解除</button>
+                </div>`;
+            }).filter(Boolean).join('');
+
+            box.innerHTML = `
+                <button type="button" class="action-btn btn-primary" style="width:100%;min-height:48px;font-size:1rem;margin-bottom:14px;"
+                        onclick="addFamilyMember()">➕ 新增代填對象</button>
+                ${fids.map(fid => {
+                    const fm = members[fid] || {};
+                    const linked = fm.linkedUid ? (allMembers[fm.linkedUid] || {}) : null;
+                    const ownerNames = Object.keys(links).filter(uid => links[uid] && links[uid][fid])
+                        .map(uid => (allMembers[uid] || {}).nickname || (allMembers[uid] || {}).email || uid.slice(0, 10));
+                    return `<div class="fm-row">
+                        <div style="min-width:0;flex:1;">
+                            <div class="fm-name">${escapeHtml(fm.name || '未命名')}</div>
+                            <div class="fm-sub">
+                                ${linked ? '已有自己的帳號（' + escapeHtml(linked.nickname || linked.email || '') + '）'
+                                         : '沒有自己的帳號'}
+                                ${ownerNames.length ? '　・可代填：' + escapeHtml(ownerNames.join('、')) : '　・尚未指定代填者'}
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:6px;flex:none;">
+                            <button type="button" class="action-btn" style="font-size:0.76rem;padding:6px 10px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                    onclick="editFamilyMember('${escapeJsStr(fid)}')">✏️ 編輯</button>
+                            <button type="button" class="action-btn btn-danger" style="font-size:0.76rem;padding:6px 10px;"
+                                    onclick="deleteFamilyMember('${escapeJsStr(fid)}')">🗑</button>
+                        </div>
+                    </div>`;
+                }).join('')}
+                <div style="margin-top:18px;">
+                    <div style="font-size:0.82rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">👤 代填關係</div>
+                    ${ownerRows || '<div class="empty-text">尚未建立任何代填關係</div>'}
+                </div>`;
+        }
+
+        /* 新增／編輯代填對象：用正式表單，不用 prompt（長輩在手机上會搞不定） */
+        window.addFamilyMember = function() {
+            if (!requirePerm('family', '親屬綁定')) return;
+            openFamilyForm(null);
+        };
+
+        function openFamilyForm(fid) {
+            const allMembers = memberState.members || {};
+            const fm = fid ? ((mealState.familyMembers || {})[fid] || {}) : {};
+            const ownerOptions = Object.keys(allMembers).map(uid => {
+                const m = allMembers[uid] || {};
+                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 10);
+                const selected = (fid && fm._ownerUid === uid) ? ' selected' : '';
+                return `<option value="${escapeHtml(uid)}"${selected}>${escapeHtml(who)}</option>`;
+            }).join('');
+
+            const box = document.getElementById('familyFormBox');
+            box.innerHTML = `
+                <div class="input-group">
+                    <label>代填對象的暱稱（要唯一）</label>
+                    <input type="text" id="fmNameInput" maxlength="12" placeholder="例：媽媽" value="${escapeHtml(fm.name || '')}">
+                </div>
+                <div class="input-group">
+                    <label>由誰代填</label>
+                    <select id="fmOwnerSelect">
+                        <option value="">— 請選擇 —</option>
+                        ${ownerOptions}
+                    </select>
+                </div>
+                <div style="font-size:0.76rem;color:var(--text-faint);line-height:1.6;">
+                    代填對象可以沒有自己的 Google 帳號。<br>
+                    綁定後，這位成員就能在報名視窗裡一次填完兩個人的狀態。
+                </div>`;
+            document.getElementById('familyFormTitle').textContent = fid ? '✏️ 編輯代填對象' : '➕ 新增代填對象';
+            document.getElementById('familyFormModal').style.display = 'flex';
+            setTimeout(() => { const el = document.getElementById('fmNameInput'); if (el) el.focus(); }, 120);
+        }
+
+        window.closeFamilyForm = function() {
+            document.getElementById('familyFormModal').style.display = 'none';
+        };
+
+        window.saveFamilyForm = async function() {
+            if (!requirePerm('family', '親屬綁定')) return;
+            const nameEl = document.getElementById('fmNameInput');
+            const ownerEl = document.getElementById('fmOwnerSelect');
+            const trimmed = (nameEl.value || '').trim();
+            if (!trimmed) { showToast('請輸入暱稱'); return; }
+            if (familyNameTaken(trimmed)) { showToast('這個暱稱已經有人用了，請換一個'); return; }
+            const ownerUid = ownerEl.value || '';
+            if (!ownerUid) { showToast('請選擇由誰代填'); return; }
+
+            const btn = document.querySelector('#familyFormModal .btn-primary');
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                /* personKey 當成 familyMembers 與 familyLinks 的共同 key，
+                   規則才能用一次比對放行（不需要 regex）。 */
+                const fid = 'f:fm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+                await set(ref(db, `familyMembers/${fid}`), {
+                    name: trimmed,
+                    linkedUid: '',
+                    note: '',
+                    createdAt: Date.now()
+                });
+                await set(ref(db, `familyLinks/${ownerUid}/${fid}`), true);
+                showToast('✅ 已新增代填對象');
+                closeFamilyForm();
+                renderFamilyList();
+            } catch (e) {
+                console.error('儲存代填對象失敗:', e);
+                showToast('❌ 儲存失敗：' + (e && e.message ? e.message : '未知錯誤'));
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
+            }
+        };
+
+        /* 暱稱唯一性：親屬暱稱不能撞到成員暱稱或其他親屬暱稱 */
+        function familyNameTaken(name, exceptFid) {
+            const trimmed = String(name || '').trim();
+            if (!trimmed) return true;
+            const members = memberState.members || {};
+            const takenByMember = Object.keys(members).some(uid => {
+                const m = members[uid] || {};
+                return String(m.nickname || '').trim() === trimmed;
+            });
+            if (takenByMember) return true;
+            const fms = mealState.familyMembers || {};
+            return Object.keys(fms).some(pk => {
+                if (pk === exceptFid) return false;
+                return String((fms[pk] || {}).name || '').trim() === trimmed;
+            });
+        }
+
+        function findMemberUidByName(name) {
+            const members = memberState.members || {};
+            const trimmed = String(name || '').trim();
+            const hit = Object.keys(members).find(uid => {
+                const m = members[uid] || {};
+                return [m.nickname, m.realName, m.outsideName, m.email].some(v => String(v || '').trim() === trimmed);
+            });
+            return hit || null;
+        }
+
+        window.editFamilyMember = function(fid) {
+            if (!requirePerm('family', '親屬綁定')) return;
+            openFamilyForm(fid);
+        };
+
+        window.deleteFamilyMember = function(fid) {
+            if (!requirePerm('family', '親屬綁定')) return;
+            window.showConfirm('確定要刪除這個代填對象嗎？\n\n（已填過的用餐紀錄不會受影響）', async () => {
+                await remove(ref(db, `familyMembers/${fid}`));
+                const links = mealState.familyLinks || {};
+                for (const uid of Object.keys(links)) {
+                    if (links[uid] && links[uid][fid]) {
+                        await remove(ref(db, `familyLinks/${uid}/${fid}`));
+                    }
+                }
+                showToast('已刪除');
+                renderFamilyList();
+            });
+        };
+
+        window.unlinkFamily = function(ownerUid) {
+            if (!requirePerm('family', '親屬綁定')) return;
+            window.showConfirm('確定要解除這位成員的所有代填關係嗎？', async () => {
+                await remove(ref(db, `familyLinks/${ownerUid}`));
+                showToast('已解除');
+                renderFamilyList();
+            });
         };
 
         window.removeRegistration = async function(eventKey, uid) {
@@ -5765,6 +6563,41 @@
             const ea = document.getElementById('eventAdminModal');
             if (ea && ea.style.display !== 'none') renderEventAdminList();
         });
+
+        /* 用餐狀態監聽：用餐與報名截止、抽籤完全獨立。
+           注意：這幾個節點的 .read 需要登入，所以一定要走 bindAuthGatedListeners，
+           在登入前綁會被規則拒絕而且 Firebase 會永久移除該監聽。 */
+        function onMealStatusSnap(snap) {
+            mealState.status = snap.val() || {};
+            const ms = document.getElementById('mealStatsModal');
+            if (ms && ms.style.display !== 'none') renderMealStats();
+            /* 填寫視窗開著時同步最新狀態（例如另一個裝置剛改過） */
+            const me = document.getElementById('mealEntryModal');
+            if (me && me.style.display !== 'none' && __mealEntryKey) {
+                const key = __mealEntryKey;
+                __mealEntryDraft = (__mealEntryDraft || []).map(p => {
+                    const m = mealOf(key, p.key);
+                    return { ...p, meal: m.meal, note: m.note };
+                });
+                renderMealEntryList();
+            }
+        }
+
+        function onDietSettingsSnap(snap) {
+            mealState.diet = snap.val() || {};
+        }
+
+        function onFamilyMembersSnap(snap) {
+            mealState.familyMembers = snap.val() || {};
+            const fl = document.getElementById('familyList');
+            if (fl && fl.style.display !== 'none') renderFamilyList();
+        }
+
+        function onFamilyLinksSnap(snap) {
+            mealState.familyLinks = snap.val() || {};
+            const fl = document.getElementById('familyList');
+            if (fl && fl.style.display !== 'none') renderFamilyList();
+        }
 
         /* 日期/時間改動時重算報名卡片 */
         document.addEventListener('change', (e) => {
