@@ -6237,14 +6237,20 @@
             const btn = document.querySelector('#mealEntryModal .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
             try {
-                const mealPayload = {};
+                /* 逐人寫入，不能用 set 覆寫整個場次。
+                   RTDB 規則只開放寫到 mealStatus/<場次>/<personKey>，
+                   set(ref(db, 'mealStatus/<場次>'), ...) 需要對整個場次節點有寫入權限 →
+                   一般成員（尤其代填親屬時）會被 PERMISSION_DENIED 擋掉。
+                   update 到子路徑才會依 $personKey 的規則逐筆檢查。 */
                 for (const p of __mealEntryDraft) {
                     /* 只用餐、沒有參加活動的人也要記錄，所以一律寫 mealStatus。
                        忌口不在這裡填（改到用餐統計專區統一管理）。 */
                     const cur = mealOf(key, p.key);
-                    mealPayload[p.key] = { meal: !!p.meal, note: cur.note || '' };
+                    await update(ref(db, `mealStatus/${key}/${p.key}`), {
+                        meal: !!p.meal,
+                        note: cur.note || ''
+                    });
                 }
-                await set(ref(db, `mealStatus/${key}`), mealPayload);
 
                 /* 活動報名：自己寫自己的 uid，親屬寫對方的 uid（代填） */
                 for (const p of __mealEntryDraft) {
