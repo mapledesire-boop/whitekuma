@@ -7203,7 +7203,7 @@
            有了 f:<fid> 之後，這個人的忌口、代填、聚餐名單才都能設定。
            （否則只能顯示「尚未建立」，永遠設不了忌口。） */
         window.createNoAccountMember = async function(nickname) {
-            if (!requirePerm('meal', '用餐統計管理')) return;
+            if (!requirePerm('meal', '用餐統計管理') && !can('mealregular')) return;
             const nm = String(nickname || '').trim();
             if (!nm) return;
             try {
@@ -7301,8 +7301,12 @@
         window.openDietEditModal = function(personKey, eventKey) {
             const myUid = authState.user ? authState.user.uid : null;
             const isSelf = myUid === personKey;
-            const isAdmin = can('meal') || authState.isAdmin;
-            /* 互為代填的成員也可以幫對方填忌口 */
+            /* 可以改別人忌口的身分：
+                 - 有用餐統計管理權限者
+                 - 有常客名單管理權限者（常客多半是無帳號成員，
+                   沒有自己登入的管道，必須由管理者代填忌口）
+                 - 互為代填的成員 */
+            const isAdmin = can('meal') || can('mealregular') || authState.isAdmin;
             const links = mealState.familyLinks || {};
             const isProxy = !!(links[myUid] && links[myUid][personKey]);
             if (!isSelf && !isAdmin && !isProxy) {
