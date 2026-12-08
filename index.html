@@ -532,6 +532,7 @@
         .adm-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; word-break: break-word; }
         .adm-chip.base { background: var(--poke-blue-light); color: var(--poke-blue); border: 1px solid var(--poke-blue-border); }
         .adm-chip.reg { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+        .adm-chip.meal { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
         .reg-event-date { font-weight: 900; font-size: 0.9rem; color: var(--text-strong); }
         .reg-row {
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1996,6 +1997,12 @@
                 <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openDietAdminModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemRegular" data-perm="family" style="border-color:var(--warn-text);background:var(--warn-bg);">
+                <div class="hub-title" style="color:var(--warn-text);">🍚 常客名單</div>
+                <div class="hub-sub">固定聚餐但不參加活動的人（長輩），可一鍵帶入每一場</div>
+                <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openRegularModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemMealRoster" data-perm="mealroster" style="border-color:var(--ok-text);background:var(--ok-bg);">
                 <div class="hub-title" style="color:var(--ok-text);">📝 用餐名單編輯</div>
                 <div class="hub-sub">在用餐統計裡增刪每一場的參加名單</div>
@@ -2742,8 +2749,14 @@
             </p>
             <div id="mealRosterList"><div class="empty-text">載入中…</div></div>
             <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
-                <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">加入成員</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                    <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);">加入成員</div>
+                    <button type="button" class="action-btn" id="mealRosterRegularBtn"
+                            style="min-height:44px;padding:0 14px;font-size:0.82rem;font-weight:800;background:var(--ok-bg);color:var(--ok-text);border:1.5px solid var(--ok-text);"
+                            onclick="addAllRegularsToRoster()">🍚 帶入全部常客</button>
+                </div>
                 <div id="mealRosterChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+                <div id="mealRosterRegularHint" style="font-size:0.76rem;color:var(--text-faint);margin-top:8px;line-height:1.6;"></div>
             </div>
             <div style="display:flex;gap:8px;margin-top:14px;">
                 <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveMealRoster()">✅ 儲存</button>
@@ -2788,6 +2801,35 @@
             <div style="display:flex;gap:8px;margin-top:14px;">
                 <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveDietNote()">✅ 儲存</button>
                 <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeDietEditModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 常客名單管理（僅有 mealroster 權限的管理者）
+         固定聚餐但「不參加活動」的人（多半是長輩） -->
+    <div id="regularModal" class="modal-backdrop" style="display: none; z-index: 2300;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>🍚 常客名單</h3>
+                <button type="button" class="modal-close" onclick="closeRegularModal()">✖</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.7;">
+                固定會來吃飯、但<b>不參加活動</b>的人（多半是長輩）。<br>
+                把他們加進來後，編輯每一場的用餐名單時可以「一鍵全部帶入」，<br>
+                餐廳訂位人數才不會漏算。
+            </p>
+            <div id="regularList"><div class="empty-text">載入中…</div></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
+                <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">新增常客</div>
+                <div style="display:flex;gap:8px;">
+                    <input type="text" id="regularNameInput" maxlength="12" placeholder="輸入暱稱，例：阿嬤"
+                           style="flex:1;min-height:48px;font-size:1rem;padding:0 14px;border-radius:12px;border:1.5px solid var(--border-soft);background:var(--surface-2);color:var(--text-strong);">
+                    <button type="button" class="action-btn btn-primary" style="flex:none;min-height:48px;padding:0 20px;font-size:1rem;"
+                            onclick="addRegularMember()">➕ 加入</button>
+                </div>
+                <div style="font-size:0.76rem;color:var(--text-faint);margin-top:8px;line-height:1.6;">
+                    加入後會同時建立為「無帳號成員」，忌口與代填都可以直接設定。
+                </div>
             </div>
         </div>
     </div>
@@ -3429,6 +3471,7 @@
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
             { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
             { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
+            { perm: 'family', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
             { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
             { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' }
         ];
@@ -4655,15 +4698,26 @@
                 const extraRegs = regs.filter(r => !baseSet.has(String((r.name || '').trim())));
                 const totalPeople = base.length + extraRegs.length;
 
+                /* 聚餐名單（只吃飯不參加活動的人，例如長輩）與活動名單分開計數。
+                   餐廳訂位看的是「活動名單 + 聚餐名單」，打球看的是「活動名單」。 */
+                const mealList = mealRosterOf(ev.key);
+                const mealNames = mealList.map(m => m.name);
+                const mealOnly = mealList.filter(m => !baseSet.has(String(m.name).trim()));
+
                 /* 名單：基本隊員在前，額外報名者在後，各自標記來源 */
                 const chipList = [
                     ...base.map(n => `<span class="adm-chip base">${escapeHtml(n)}</span>`),
-                    ...extraRegs.map(r => `<span class="adm-chip reg">${escapeHtml(r.name || '匿名')}</span>`)
+                    ...extraRegs.map(r => `<span class="adm-chip reg">${escapeHtml(r.name || '匿名')}</span>`),
+                    ...mealOnly.map(m => `<span class="adm-chip meal">🍚 ${escapeHtml(m.name)}</span>`)
                 ];
                 const names = chipList.length ? chipList.join('') : '尚無人報名';
                 const countText = base.length
                     ? `共 ${totalPeople} 人（基本 ${base.length}・報名 ${extraRegs.length}）`
                     : `共 ${totalPeople} 人`;
+                /* 聚餐人數獨立顯示：訂位要用這個數，不是活動人數 */
+                const mealCountText = mealOnly.length
+                    ? `<span style="font-size:0.74rem;color:var(--warn-text);font-weight:800;">🍚 聚餐 ${mealOnly.length} 人</span>`
+                    : '';
                 const isOpen = eventAdminOpenSet.has(ev.key);
                 const deadlineShort = ev.drawDeadline
                     ? (Date.now() >= Number(ev.drawDeadline) ? '已到期' : '剩 ' + remainText(ev.key))
@@ -4683,9 +4737,11 @@
                             ? `<div style="font-size:0.76rem;color:var(--orange-text);margin-top:6px;font-weight:700;">⏳ 截止 ${fmtDeadline(Number(ev.drawDeadline))}${Date.now() >= Number(ev.drawDeadline) ? '（已到期）' : `（剩 ${remainText(ev.key)}）`}</div>`
                             : `<div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap;"><span style="font-size:0.74rem;color:var(--danger-text);font-weight:700;">⚠️ 未設截止日</span><button class="signup-btn signup-btn-admin" style="padding:3px 10px;font-size:0.72rem;" onclick="setEventDeadline('${escapeJsStr(ev.key)}')">補設截止日</button></div>`
                         }
+                        ${mealCountText ? `<div style="margin-top:6px;">${mealCountText}</div>` : ''}
                         <div class="adm-people">${names}</div>
                         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
                             <button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;" onclick="openRosterAdjustModal('${escapeJsStr(ev.key)}')">📝 調整名單</button>
+                            ${canEditMealRoster() ? `<button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-text);" onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">🍚 聚餐名單</button>` : ''}
                             <button class="reg-del" onclick="closeEventSignup('${escapeJsStr(ev.key)}')">關閉報名</button>
                             <button class="reg-del" style="background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border);" onclick="closeEventSignupAndClear('${escapeJsStr(ev.key)}')">關閉並清空報名</button>
                             <button class="reg-del" style="background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border);font-weight:900;" onclick="openDeleteEventModal('${escapeJsStr(ev.key)}')">🗑 刪除活動</button>
@@ -6155,6 +6211,35 @@
                 });
             });
 
+            /* 有用餐管理權限者（管理員／有 meal 或 mealroster 權限），
+               可以額外代填「所有無帳號成員」（多半是長輩）——
+               他們沒有 Google 帳號，也不會自己報名，需要管理者服務。
+               這些人只吃飯不參加活動，所以活動預設不勾。 */
+            const canProxyAll = can('meal') || can('mealroster') || authState.isAdmin;
+            if (canProxyAll) {
+                const already = new Set(people.map(p => p.key));
+                regularMemberList().forEach(r => {
+                    if (already.has(r.personKey)) return;
+                    already.add(r.personKey);
+                    const m = mealOf(key, r.personKey);
+                    const act = activityJoinedIn(key, r.personKey);
+                    const hasRecord = m.has || act;
+                    people.push({
+                        key: r.personKey,
+                        name: r.name,
+                        tag: '代填',
+                        isMe: false,
+                        /* 常客＝固定聚餐但不參加活動：
+                           活動預設不勾（他們不打球），用餐預設勾上（他們就是來吃飯的），
+                           除非先前已經有紀錄就沿用原本的狀態。 */
+                        activity: hasRecord ? act : false,
+                        meal: hasRecord ? m.meal : true,
+                        note: m.note,
+                        diet: dietOf(r.personKey)
+                    });
+                });
+            }
+
             __mealEntryDraft = people.map(p => ({
                 key: p.key, name: p.name, isMe: p.isMe, tag: p.tag,
                 activity: p.activity, meal: p.meal, note: p.note, diet: p.diet
@@ -6336,7 +6421,13 @@
             return can('mealroster') || authState.isAdmin;
         }
 
-        /* 這一場目前的名單（優先用管理員編輯過的覆寫，否則用抽籤結果） */
+        /* 這一場目前的聚餐名單。
+           資料來源依序：
+             1. mealRosters/<key>          管理員編輯過的覆寫名單
+             2. openEvents/<key>.mealPeople 開放中活動的聚餐名單（抽籤前）
+             3. 抽籤結果（historyRounds）
+           第 2 項是為了「只吃飯不參加活動」的人：他們不會進 baseMembers，
+           所以在抽籤前也必須有地方登記，否則餐廳訂位會漏算。 */
         function mealRosterOf(eventKey) {
             const override = (mealState.rosters || {})[eventKey];
             if (override && typeof override === 'object') {
@@ -6351,6 +6442,22 @@
                     const o = override[pk] || {};
                     return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
                 }).filter(x => x.name);
+            }
+            /* 還沒抽籤的開放中活動：名單 = 基本名單 + 自行報名的人。
+               （這些人等一下會打球，但餐廳訂位也要算，所以先放進來） */
+            const openEv = (eventState.open || {})[eventKey];
+            if (openEv) {
+                const names = [];
+                baseNamesOf(openEv).forEach(n => { const t = String(n || '').trim(); if (t) names.push(t); });
+                regListOf(eventKey).forEach(r => {
+                    const t = String(r.name || '').trim();
+                    if (t && !names.includes(t)) names.push(t);
+                });
+                return names.map(nm => {
+                    const pk = personKeyOfName(nm);
+                    const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
+                    return { key: pk, name: nm, meal: m.has ? m.meal : true };
+                });
             }
             const ev = drawnMealEvents().find(e => e.key === eventKey);
             if (!ev) return [];
@@ -6372,7 +6479,7 @@
             const list = mealRosterOf(key);
             const draft = {};
             /* 用物件的插入順序保留名單順序 */
-            list.forEach(p => { if (p.name) draft[p.key || ('n:' + p.name)] = { name: p.name, meal: p.meal }; });
+            list.forEach(p => { if (p.name) draft[p.key || personKeyOfName(p.name)] = { name: p.name, meal: p.meal }; });
             __mealRosterDraft = draft;
             document.getElementById('mealRosterTitle').textContent = '📝 ' + fmtEventKey(key) + '　名單';
             /* 每次開啟都把儲存按鈕歸位，避免上一次卡住後就再也按不了 */
@@ -6432,7 +6539,52 @@
                             onclick="addMealRosterPerson('${escapeJsStr(n)}')">${escapeHtml(n)}</span>`).join('')
                     : '<span style="font-size:0.76rem;color:var(--text-faint);">所有成員都已在名單中</span>';
             }
+
+            /* 常客：固定聚餐但不參加活動的人（多半是長輩）。
+               管理者可以一鍵全部帶入，餐廳訂位人數才不會漏算。 */
+            const regs = regularMemberList();
+            const btn = document.getElementById('mealRosterRegularBtn');
+            const hint = document.getElementById('mealRosterRegularHint');
+            const presentNames = new Set(entries.map(e => String(e.name).trim()));
+            const notIn = regs.filter(r => !presentNames.has(r.name));
+            if (btn) {
+                if (!regs.length) {
+                    btn.style.display = 'none';
+                } else {
+                    btn.style.display = '';
+                    btn.disabled = notIn.length === 0;
+                    btn.textContent = notIn.length
+                        ? `🍚 帶入 ${notIn.length} 位常客`
+                        : '🍚 常客都在名單中了';
+                }
+            }
+            if (hint) {
+                hint.innerHTML = regs.length
+                    ? `常客（${regs.length} 位）：${regs.map(r => escapeHtml(r.name)).join('、')}`
+                    : '';
+            }
         }
+
+        /* 一鍵把常客全部帶入這場的用餐名單 */
+        window.addAllRegularsToRoster = function() {
+            if (!__mealRosterDraft) return;
+            const regs = regularMemberList();
+            if (!regs.length) { showToast('還沒有設定常客名單'); return; }
+            const present = new Set(Object.keys(__mealRosterDraft)
+                .map(k => String(__mealRosterDraft[k].name || '').trim()));
+            let added = 0;
+            regs.forEach(r => {
+                if (present.has(r.name)) return;
+                /* 用與 addMealRosterPerson 相同的 personKey 規則，
+                   否則同一人會出現兩個 key（忌口對不上）。 */
+                const pk = r.personKey || personKeyOfName(r.name);
+                __mealRosterDraft[pk] = { name: r.name, meal: true };
+                added++;
+            });
+            if (!added) { showToast('常客都已經在名單中了'); return; }
+            showToast(`✅ 已帶入 ${added} 位常客`);
+            renderMealRosterList();
+        };
 
         window.toggleMealRosterMeal = function(pk) {
             if (!__mealRosterDraft || !__mealRosterDraft[pk]) return;
@@ -6451,9 +6603,10 @@
                 showToast(`「${nm}」已經在名單中`);
                 return;
             }
-            /* 有帳號 → 用 uid；沒有 → 用 n:<暱稱> */
-            const uid = uidOfNickname(nm);
-            const pk = uid || ('n:' + nm);
+            /* personKey 統一解析：uid > f:<fid> > n:<暱稱>。
+               過去這裡只用 uidOfNickname()，所以「已建立代填對象的長輩」
+               會被記成 n:<暱稱>，和他在忌口管理裡的 f:<fid> 對不上。 */
+            const pk = personKeyOfName(nm);
             /* 這份清單就是用餐名單 → 進來就是用餐 */
             __mealRosterDraft[pk] = { name: nm, meal: true };
             renderMealRosterList();
@@ -6497,6 +6650,12 @@
                 }, ms))
             ]);
 
+            /* 統一存到 mealRosters/<key>。
+               為什麼不用 openEvents/<key>.mealPeople？
+               因為 openEvents/<key> 的寫入規則只認 activity / draw / admin 權限，
+               而「用餐名單編輯」是獨立的 mealroster 權限，
+               兩邊權限不一致會讓人存不進去。
+               而且抽籤後 openEvents 會被整個移除，聚餐名單本來就要獨立存在。 */
             try {
                 if (!payload.length) {
                     await withTimeout(remove(ref(db, `mealRosters/${key}`)), 12000);
@@ -6507,7 +6666,13 @@
                    才不會洗掉被移出名單的人、以及原有的忌口備註。 */
                 const updates = {};
                 payload.forEach(e => {
-                    if (!e.key || e.key.indexOf('n:') === 0) return;  /* 沒帳號的成員不寫 mealStatus */
+                    if (!e.key) return;
+                    /* 以前會跳過 n: 前綴（沒帳號的人），
+                       等於長輩的用餐完全不計入餐廳訂位人數。
+                       現在照樣寫：RTDB 規則對 mealStatus/<場次>/<personKey>
+                       只檢查「寫入者是本人 / 管理員 / 代理者」，
+                       管理員寫 f: 或 n: 都允許（規則層對 $personKey 只比對 uid，
+                       代理者則查 familyLinks）。 */
                     updates[`${e.key}/meal`] = e.meal;
                 });
                 if (Object.keys(updates).length) {
@@ -6548,6 +6713,122 @@
                     : '❌ 儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
                 if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
             }
+        };
+
+        /* ==================== 常客名單 ====================
+           固定聚餐但「不參加活動」的人（多半是長輩）。
+           存在 familyMembers/<fid>.regular = true，與無帳號成員共用同一筆資料。 */
+
+        window.openRegularModal = function() {
+            if (!requirePerm('family', '常客名單管理')) return;
+            document.getElementById('regularModal').style.display = 'flex';
+            renderRegularList();
+        };
+
+        window.closeRegularModal = function() {
+            document.getElementById('regularModal').style.display = 'none';
+        };
+
+        function renderRegularList() {
+            const box = document.getElementById('regularList');
+            if (!box) return;
+            const all = regularMembers();
+            const regs = all.filter(x => x.regular);
+            const others = all.filter(x => !x.regular);
+
+            if (!all.length) {
+                box.innerHTML = '<div class="empty-text" style="padding:14px 0;">還沒有常客<br>請在下方輸入暱稱加入</div>';
+                return;
+            }
+
+            const rowOf = (x, isReg) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px solid var(--border-soft);">
+                <div style="min-width:0;">
+                    <span style="font-weight:700;">${escapeHtml(x.name)}</span>
+                    ${isReg ? '' : '<span style="font-size:0.68rem;color:var(--text-faint);margin-left:6px;">（無帳號成員）</span>'}
+                </div>
+                <div style="display:flex;gap:6px;flex:none;">
+                    <button type="button" class="action-btn" style="min-height:44px;padding:0 14px;font-size:0.82rem;font-weight:800;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                            onclick="toggleRegularMember('${escapeJsStr(x.fid)}')">${isReg ? '移出常客' : '設為常客'}</button>
+                    <button type="button" class="reg-del" style="min-height:44px;min-width:66px;font-size:0.82rem;font-weight:800;padding:0 12px;"
+                            onclick="removeRegularMember('${escapeJsStr(x.fid)}')">移除</button>
+                </div>
+            </div>`;
+
+            let html = '';
+            html += `<div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:4px;">常客（${regs.length} 位）</div>`;
+            html += regs.length
+                ? regs.map(x => rowOf(x, true)).join('')
+                : '<div class="empty-text" style="padding:8px 0;">尚未設定常客</div>';
+            if (others.length) {
+                html += `<div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin:12px 0 4px 0;">其他無帳號成員（${others.length} 位）</div>`;
+                html += others.map(x => rowOf(x, false)).join('');
+            }
+            box.innerHTML = html;
+        }
+
+        window.toggleRegularMember = async function(fid) {
+            if (!requirePerm('family', '常客名單管理')) return;
+            const key = String(fid || '');
+            if (!key) return;
+            const raw = key.indexOf('f:') === 0 ? key.slice(2) : key;
+            const fm = (mealState.familyMembers || {})[raw] || {};
+            const next = fm.regular === true ? false : true;
+            try {
+                await update(ref(db, `familyMembers/${raw}`), { regular: next });
+                showToast(next ? '✅ 已設為常客' : '已移出常客名單');
+            } catch (e) {
+                console.error('設定常客失敗:', e);
+                showToast('❌ 設定失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            }
+        };
+
+        window.addRegularMember = async function() {
+            if (!requirePerm('family', '常客名單管理')) return;
+            const inp = document.getElementById('regularNameInput');
+            const nm = inp ? String(inp.value || '').trim() : '';
+            if (!nm) { showToast('請輸入暱稱'); return; }
+            const err = nameError(nm);
+            if (err) { showToast(err); return; }
+            /* 已經是無帳號成員 → 直接設為常客，不要重複建立 */
+            const exist = regularMembers().find(x => x.name === nm);
+            if (exist) {
+                if (exist.regular) { showToast(`「${nm}」已經是常客了`); return; }
+                await window.toggleRegularMember(exist.fid);
+                if (inp) inp.value = '';
+                return;
+            }
+            try {
+                await createFamilyMember(nm, { regular: true });
+                showToast(`✅ 已加入常客名單：${nm}`);
+                if (inp) inp.value = '';
+            } catch (e) {
+                console.error('加入常客失敗:', e);
+                showToast('❌ 加入失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            }
+        };
+
+        window.removeRegularMember = function(fid) {
+            if (!requirePerm('family', '常客名單管理')) return;
+            const key = String(fid || '');
+            const raw = key.indexOf('f:') === 0 ? key.slice(2) : key;
+            const fm = (mealState.familyMembers || {})[raw] || {};
+            const nm = String(fm.name || '').trim();
+            window.showConfirm(
+                `確定要把「${nm}」從名單中移除嗎？\n（他的忌口設定也會一起刪掉）`,
+                async () => {
+                    try {
+                        await remove(ref(db, `familyMembers/${raw}`));
+                        await remove(ref(db, `dietSettings/f:${raw}`));
+                        showToast('已移除');
+                    } catch (e) {
+                        console.error('移除常客失敗:', e);
+                        showToast('❌ 移除失敗：' + (e && e.message ? e.message : '未知錯誤'));
+                    }
+                },
+                null,
+                '⚠️ 移除常客',
+                { okText: '確定移除', cancelText: '取消', danger: true }
+            );
         };
 
         /* ==================== 用餐統計專區 ====================
@@ -6605,8 +6886,8 @@
                             uid: uidOfNickname(x.name),
                             /* personKey：有帳號用 uid，沒帳號用 n:<暱稱>。
                                忌口與「我的」判定都用它，不用 uid。 */
-                            personKey: x.key || uidOfNickname(x.name) || ('n:' + x.name),
-                            key: x.key || uidOfNickname(x.name) || ('n:' + x.name),
+                            personKey: x.key || personKeyOfName(x.name),
+                            key: x.key || personKeyOfName(x.name),
                             meal: x.meal
                         }));
                         return {
@@ -6638,7 +6919,7 @@
                         return true;
                     }).map(nm => {
                         const u = uidOfNickname(nm);
-                        return { name: nm, uid: u, personKey: u || ('n:' + nm), key: u || ('n:' + nm), meal: false };
+                        return { name: nm, uid: u, personKey: u || personKeyOfName(nm), key: u || personKeyOfName(nm), meal: false };
                     });
                     return {
                         key,
@@ -6671,8 +6952,9 @@
                 const v = st[pk];
                 const meal = (v && typeof v === 'object') ? (v.meal === true) : (v === true);
                 if (!meal) return;
-                const m = (memberState.members || {})[pk] || {};
-                const name = String(m.nickname || m.realName || m.outsideName || m.email || '成員').trim();
+                /* 名字：無帳號的人（f: / n:）不在 members 裡，要另外解析，
+                   否則長輩會全部顯示成「成員」。 */
+                const name = nameOfPersonKey(pk).trim() || '成員';
                 /* 忌口以「長期設定」為準（除非沒設定才退回當場備註） */
                 const longTerm = dietOf(pk);
                 const eventNote = (v && typeof v === 'object') ? (v.note || '') : '';
@@ -6734,8 +7016,11 @@
                 if (!nick) return;
                 bound.add(nick);
                 const note = dietOf(pk);
+                const regTag = fm.regular === true
+                    ? ' <span style="font-size:0.68rem;color:var(--warn-text);font-weight:400;">（常客）</span>'
+                    : '';
                 rows.push(`<div class="ms-person-row">
-                    <div class="ms-person-name">${escapeHtml(nick)} <span style="font-size:0.68rem;color:var(--text-faint);font-weight:400;">（無帳號）</span></div>
+                    <div class="ms-person-name">${escapeHtml(nick)}${regTag} <span style="font-size:0.68rem;color:var(--text-faint);font-weight:400;">（無帳號）</span></div>
                     <div class="ms-diet-edit">
                         <span class="ms-diet-value${note ? '' : ' empty'}">${note ? escapeHtml(note) : '未設定'}</span>
                         <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
@@ -6761,7 +7046,9 @@
                 rows.push(unbound.map(nick => `<div class="ms-person-row">
                     <div class="ms-person-name" style="color:var(--text-faint);">${escapeHtml(nick)}</div>
                     <div class="ms-diet-edit">
-                        <span class="ms-diet-value empty">尚未建立代填對象</span>
+                        <span class="ms-diet-value empty">尚未建立</span>
+                        <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.8rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                                onclick="createNoAccountMember('${escapeJsStr(nick)}')">➕ 建立</button>
                     </div>
                 </div>`).join(''));
             }
@@ -6769,6 +7056,22 @@
             box.innerHTML = rows.length ? rows.join('')
                 : '<div class="empty-text">尚無成員資料</div>';
         }
+
+        /* 從「尚未綁定帳號的暱稱」建立無帳號成員。
+           有了 f:<fid> 之後，這個人的忌口、代填、聚餐名單才都能設定。
+           （否則只能顯示「尚未建立」，永遠設不了忌口。） */
+        window.createNoAccountMember = async function(nickname) {
+            if (!requirePerm('meal', '用餐統計管理')) return;
+            const nm = String(nickname || '').trim();
+            if (!nm) return;
+            try {
+                await createFamilyMember(nm);
+                showToast(`✅ 已建立「${nm}」`);
+            } catch (e) {
+                console.error('建立成員失敗:', e);
+                showToast('❌ 建立失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            }
+        };
 
         function renderMealStats() {
             const box = document.getElementById('mealStatsList');
@@ -6920,8 +7223,12 @@
             }
             const ev = drawnMealEvents().find(e => e.key === eventKey);
             if (!ev) { showToast('找不到這場活動'); return; }
-            const withDiet = (ev.people || []).map(p => ({ name: p.name, diet: dietOf(p.uid) }))
-                                          .filter(p => p.diet);
+            /* 忌口要查 personKey（uid / f:<fid> / n:<暱稱>），
+               舊的寫法用 p.uid，對無帳號的長輩會查不到（uid 是 undefined）。 */
+            const withDiet = (ev.people || []).map(p => ({
+                name: p.name,
+                diet: dietOf(p.personKey || p.key || p.uid)
+            })).filter(p => p.diet);
             const lines = [];
             lines.push(`【${fmtEventKey(ev.date)} 忌口】`);
             if (ev.restaurant) lines.push(`餐廳：${ev.restaurant}`);
@@ -7003,6 +7310,49 @@
             return list.sort((a, b) => String(a.who).localeCompare(String(b.who), 'zh-Hant'));
         }
 
+        /* ===== personKey 解析（統一三種來源，避免同一人出現多組 key）=====
+           一個人在系統裡可能有三種身分：
+             1. 有 Google 帳號 → personKey = uid
+             2. 只有暱稱、且已建立「無帳號代填對象」→ personKey = f:<fid>
+             3. 只有暱稱、還沒建立代填對象 → personKey = n:<暱稱>
+           過去各處自行拼 key，會讓同一人同時存在 n:破鳳 與 f:fm_xxx，
+           導致忌口寫在 A、查詢卻讀 B（永遠對不上）。這裡統一收斂。 */
+
+        /* 暱稱 → personKey。優先序：uid > f:<fid> > n:<暱稱> */
+        function personKeyOfName(nickname) {
+            const want = String(nickname || '').trim();
+            if (!want) return '';
+            const uid = uidOfNickname(want);
+            if (uid) return uid;
+            const fms = mealState.familyMembers || {};
+            const fid = Object.keys(fms).find(k => String((fms[k] || {}).name || '').trim() === want);
+            if (fid) return fid.indexOf('f:') === 0 ? fid : ('f:' + fid);
+            return 'n:' + want;
+        }
+
+        /* personKey → 暱稱（顯示用） */
+        function nameOfPersonKey(personKey) {
+            const key = String(personKey || '');
+            if (!key) return '';
+            if (key.indexOf('f:') === 0) {
+                const fms = mealState.familyMembers || {};
+                const fm = fms[key.slice(2)] || fms[key] || {};
+                return String(fm.name || '').trim();
+            }
+            const m = (memberState.members || {})[key] || {};
+            const n = String(m.nickname || m.realName || m.outsideName || m.email || '').trim();
+            if (n) return n;
+            /* n:<暱稱> → 取暱稱 */
+            if (key.indexOf('n:') === 0) return key.slice(2);
+            return key.slice(0, 10);
+        }
+
+        /* 這個 personKey 是不是「沒有 Google 帳號的人」 */
+        function isNoAccountKey(personKey) {
+            const key = String(personKey || '');
+            return key.indexOf('f:') === 0 || key.indexOf('n:') === 0;
+        }
+
         /* 顯示名稱：有帳號看 members，沒有帳號看 familyMembers（f:<fid>） */
         function memberNameOf(uid) {
             const key = String(uid || '');
@@ -7082,22 +7432,30 @@
         /* 把下拉選項的值轉成可用的 personKey。
            還沒建立過的暱稱（__new__:暱稱）→ 在這裡自動建立 familyMembers 記錄，
            拿到 f:<fid>。這樣「沒綁 Google 帳號的人」也能被綁定代填。 */
+        /* 建立一個「只有暱稱、沒有 Google 帳號」的成員。
+           回傳 personKey（f:<fid>）。這是所有「無帳號成員」的單一來源：
+           親屬綁定、常客名單、忌口管理共用同一筆資料，不會各說各話。 */
+        async function createFamilyMember(name, extra) {
+            const who = String(name || '').trim();
+            if (!who) return '';
+            const fid = 'f:fm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+            const payload = Object.assign({
+                name: who,
+                linkedUid: '',
+                note: '',
+                createdAt: Date.now()
+            }, extra || {});
+            await set(ref(db, `familyMembers/${fid.slice(2)}`), payload);
+            return fid;
+        }
+
         async function resolveFamilyPersonKey(raw) {
             const v = String(raw || '');
             if (!v) return '';
             if (v.startsWith('__new__:')) {
                 const who = v.slice('__new__:'.length).trim();
                 if (!who) return '';
-                /* fid 是 personKey（含 f: 前綴），存到 familyMembers 時去掉前綴，
-                   讀回來時再加回去，兩邊才對得上。 */
-                const fid = 'f:fm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-                await set(ref(db, `familyMembers/${fid.slice(2)}`), {
-                    name: who,
-                    linkedUid: '',
-                    note: '',
-                    createdAt: Date.now()
-                });
-                return fid;
+                return await createFamilyMember(who);
             }
             return v;
         }
@@ -7240,6 +7598,33 @@
 
         function onFamilyMembersSnap(snap) {
             mealState.familyMembers = snap.val() || {};
+            const fl = document.getElementById('familyList');
+            if (fl && fl.style.display !== 'none') renderFamilyList();
+        }
+
+        /* ==================== 常客名單 ====================
+           固定聚餐但「不參加活動」的人（多半是長輩）。
+           存在 familyMembers/<fid>.regular = true 這個旗標上，
+           跟無帳號成員是同一筆資料 → personKey 一致、忌口一致、代填也可用。
+
+           這群人不放進 openEvents/baseMembers，
+           因為 baseMembers 會被拿來抽籤（他們不打球）。 */
+        function regularMembers() {
+            const fms = mealState.familyMembers || {};
+            return Object.keys(fms).map(fid => {
+                const fm = fms[fid] || {};
+                const pk = fid.indexOf('f:') === 0 ? fid : ('f:' + fid);
+                return {
+                    fid,
+                    personKey: pk,
+                    name: String(fm.name || '').trim(),
+                    regular: fm.regular === true
+                };
+            }).filter(x => x.name);
+        }
+
+        function regularMemberList() {
+            return regularMembers().filter(x => x.regular);
         }
 
         /* 管理員在用餐統計裡編輯過的名單（有覆寫就用覆寫，沒有就用抽籤結果） */
