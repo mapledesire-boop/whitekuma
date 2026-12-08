@@ -1997,7 +1997,7 @@
                 <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openDietAdminModal();">進入</button>
             </div>
 
-            <div class="hub-item" id="itemRegular" data-perm="family" style="border-color:var(--warn-text);background:var(--warn-bg);">
+            <div class="hub-item" id="itemRegular" data-perm="mealregular" style="border-color:var(--warn-text);background:var(--warn-bg);">
                 <div class="hub-title" style="color:var(--warn-text);">🍚 常客名單</div>
                 <div class="hub-sub">固定聚餐但不參加活動的人（長輩），可一鍵帶入每一場</div>
                 <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openRegularModal();">進入</button>
@@ -3281,7 +3281,7 @@
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -3296,7 +3296,9 @@
             theme: '🎨 版面風格',
             family: '👨‍👩‍👧 親屬綁定',
             meal: '🍽️ 用餐統計管理',
-            mealroster: '📝 用餐名單編輯'
+            mealroster: '📝 用餐名單編輯',
+            mealregular: '🍚 常客名單管理',
+            mealauto: '🔁 常態帶入切換'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -3489,7 +3491,7 @@
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
             { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
             { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
-            { perm: 'family', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
+            { perm: 'mealregular', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
             { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
             { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' }
         ];
@@ -6239,7 +6241,7 @@
                可以額外代填「所有無帳號成員」（多半是長輩）——
                他們沒有 Google 帳號，也不會自己報名，需要管理者服務。
                這些人只吃飯不參加活動，所以活動預設不勾。 */
-            const canProxyAll = can('meal') || can('mealroster') || authState.isAdmin;
+            const canProxyAll = can('meal') || can('mealroster') || can('mealregular') || can('mealauto') || authState.isAdmin;
             if (canProxyAll) {
                 const already = new Set(people.map(p => p.key));
                 regularMemberList().forEach(r => {
@@ -6442,7 +6444,9 @@
         let __mealRosterDraft = null;   /* { personKey: {name, meal} } */
 
         function canEditMealRoster() {
-            return can('mealroster') || authState.isAdmin;
+            /* mealauto（常態帶入切換）也能編輯名單：
+               開關歸他管，常客帶入後的名單也得由他存檔，否則權限會卡住。 */
+            return can('mealroster') || can('mealauto') || authState.isAdmin;
         }
 
         /* 這一場目前的聚餐名單。
@@ -6764,7 +6768,7 @@
            存在 familyMembers/<fid>.regular = true，與無帳號成員共用同一筆資料。 */
 
         window.openRegularModal = function() {
-            if (!requirePerm('family', '常客名單管理')) return;
+            if (!requirePerm('mealregular', '常客名單管理')) return;
             document.getElementById('regularModal').style.display = 'flex';
             renderRegularList();
             renderMealAutoRegularBtn();
@@ -6782,15 +6786,20 @@
             const btn = document.getElementById('regularAutoBtn');
             if (!btn) return;
             const on = settingsState.mealAutoRegular === true;
+            const may = can('mealauto');
             btn.textContent = on ? '✅ 已開啟' : '關閉中';
             btn.style.background = on ? 'var(--ok-bg)' : 'var(--surface-2)';
             btn.style.color = on ? 'var(--ok-text)' : 'var(--text-mid)';
             btn.style.borderColor = on ? 'var(--ok-text)' : 'var(--border-soft)';
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            /* 沒有切換權限的人可以看狀態，但不能按。 */
+            btn.disabled = !may;
+            btn.style.opacity = may ? '1' : '0.6';
+            btn.title = may ? '' : '你沒有「常態帶入切換」的權限';
         }
 
         window.toggleMealAutoRegular = async function() {
-            if (!authState.isAdmin) { showToast('只有總管理員可以切換這個設定'); return; }
+            if (!can('mealauto')) { showToast('你沒有「常態帶入切換」的權限'); return; }
             const btn = document.getElementById('regularAutoBtn');
             const next = !(settingsState.mealAutoRegular === true);
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
@@ -6856,7 +6865,7 @@
         }
 
         window.toggleRegularMember = async function(fid) {
-            if (!requirePerm('family', '常客名單管理')) return;
+            if (!requirePerm('mealregular', '常客名單管理')) return;
             const key = String(fid || '');
             if (!key) return;
             const raw = key.indexOf('f:') === 0 ? key.slice(2) : key;
@@ -6876,7 +6885,7 @@
         };
 
         window.addRegularMember = async function() {
-            if (!requirePerm('family', '常客名單管理')) return;
+            if (!requirePerm('mealregular', '常客名單管理')) return;
             const inp = document.getElementById('regularNameInput');
             const nm = inp ? String(inp.value || '').trim() : '';
             if (!nm) { showToast('請輸入暱稱'); return; }
@@ -6905,7 +6914,7 @@
         };
 
         window.removeRegularMember = function(fid) {
-            if (!requirePerm('family', '常客名單管理')) return;
+            if (!requirePerm('mealregular', '常客名單管理')) return;
             const key = String(fid || '');
             const raw = key.indexOf('f:') === 0 ? key.slice(2) : key;
             const fm = (mealState.familyMembers || {})[raw] || {};
