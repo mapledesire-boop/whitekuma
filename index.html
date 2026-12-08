@@ -6775,6 +6775,10 @@
             const next = fm.regular === true ? false : true;
             try {
                 await update(ref(db, `familyMembers/${raw}`), { regular: next });
+                /* 立即更新本機狀態並重畫，不等監聽回來（否則畫面會慢一拍）。 */
+                mealState.familyMembers = mealState.familyMembers || {};
+                if (mealState.familyMembers[raw]) mealState.familyMembers[raw].regular = next;
+                renderRegularList();
                 showToast(next ? '✅ 已設為常客' : '已移出常客名單');
             } catch (e) {
                 console.error('設定常客失敗:', e);
@@ -6798,7 +6802,11 @@
                 return;
             }
             try {
-                await createFamilyMember(nm, { regular: true });
+                const pk = await createFamilyMember(nm, { regular: true });
+                /* 立即更新本機狀態並重畫，不等監聽回來。 */
+                mealState.familyMembers = mealState.familyMembers || {};
+                mealState.familyMembers[String(pk).slice(2)] = { name: nm, linkedUid: '', note: '', regular: true, createdAt: Date.now() };
+                renderRegularList();
                 showToast(`✅ 已加入常客名單：${nm}`);
                 if (inp) inp.value = '';
             } catch (e) {
@@ -6819,6 +6827,10 @@
                     try {
                         await remove(ref(db, `familyMembers/${raw}`));
                         await remove(ref(db, `dietSettings/f:${raw}`));
+                        /* 立即更新本機狀態並重畫。 */
+                        mealState.familyMembers = mealState.familyMembers || {};
+                        delete mealState.familyMembers[raw];
+                        renderRegularList();
                         showToast('已移除');
                     } catch (e) {
                         console.error('移除常客失敗:', e);
@@ -7600,6 +7612,10 @@
             mealState.familyMembers = snap.val() || {};
             const fl = document.getElementById('familyList');
             if (fl && fl.style.display !== 'none') renderFamilyList();
+            /* 常客名單視窗也要跟著更新，
+               否則「已加入常客名單」的提示會出現，但畫面仍是舊的。 */
+            const rg = document.getElementById('regularModal');
+            if (rg && rg.style.display !== 'none') renderRegularList();
         }
 
         /* ==================== 常客名單 ====================
