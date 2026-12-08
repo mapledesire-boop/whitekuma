@@ -6471,27 +6471,59 @@
             }).filter(e => e.name);
             const btn = document.querySelector('#mealRosterModal .btn-primary');
             if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+
+            /* 寫入有逾時保護：Firebase 的 promise 在網路卡住時可能永遠不 resolve，
+               沒有 timeout 的話按鈕會一直停在「儲存中…」。 */
+            const withTimeout = (pr, ms) => Promise.race([
+                pr,
+                new Promise((_, rej) => setTimeout(() => {
+                    const err = new Error('timeout');
+                    err.code = 'TIMEOUT';
+                    rej(err);
+                }, ms))
+            ]);
+
             try {
                 if (!payload.length) {
-                    await remove(ref(db, `mealRosters/${key}`));
+                    await withTimeout(remove(ref(db, `mealRosters/${key}`)), 12000);
                 } else {
-                    await set(ref(db, `mealRosters/${key}`), payload);
+                    await withTimeout(set(ref(db, `mealRosters/${key}`), payload), 12000);
                 }
-                /* 同步寫 mealStatus，讓一般成員的「用餐／未用餐」狀態一致 */
-                const msPayload = {};
+                /* 同步 mealStatus：只更新「名單裡的人」，用 update 而不是 set，
+                   才不會洗掉被移出名單的人、以及原有的忌口備註。 */
+                const updates = {};
                 payload.forEach(e => {
-                    if (!e.key || e.key.indexOf('n:') === 0) return;  /* 沒有帳號的成員不寫 mealStatus */
-                    msPayload[e.key] = { meal: e.meal, note: '' };
+                    if (!e.key || e.key.indexOf('n:') === 0) return;  /* 沒帳號的成員不寫 mealStatus */
+                    updates[`${e.key}/meal`] = e.meal;
                 });
-                if (Object.keys(msPayload).length) {
-                    await set(ref(db, `mealStatus/${key}`), msPayload);
+                if (Object.keys(updates).length) {
+                    /* 注意：一定要 update 到子路徑。
+                       update(ref(db), ...) 是從根層寫入，根層 .write=false 會直接被拒，
+                       而且 Firebase 只發 warning 不會讓 promise reject →
+                       按鈕會永遠停在「儲存中…」。 */
+                    await withTimeout(update(ref(db, `mealStatus/${key}`), updates), 12000);
+                }
+
+                /* 寫入後讀回確認：Firebase 權限被拒時 promise 不會 reject，
+                   只會發 warning 然後靜靜地沒寫進去。
+                   讀回比對才不會讓畫面顯示「已儲存」但實際沒存。 */
+                const verify = await withTimeout(get(ref(db, `mealRosters/${key}`)), 8000);
+                const saved = verify.val();
+                const ok = Array.isArray(saved) ? saved.length === payload.length : !!saved;
+                if (!ok) {
+                    showToast('❌ 儲存沒有生效，請確認權限後再試');
+                    if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
+                    return;
                 }
                 showToast('✅ 已儲存名單');
                 closeMealRosterModal();
                 setTimeout(renderMealStats, 400);
             } catch (e) {
                 console.error('儲存名單失敗:', e);
-                showToast('❌ 儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
+                const isTimeout = e && e.code === 'TIMEOUT';
+                showToast(isTimeout
+                    ? '❌ 儲存逾時，請檢查網路後再試一次'
+                    : '❌ 儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
                 if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
             }
         };
@@ -6547,7 +6579,13 @@
                             });
                         }
                         const people = list.filter(x => x.name).map(x => ({
-                            name: x.name, uid: uidOfNickname(x.name), key: x.key, meal: x.meal
+                            name: x.name,
+                            uid: uidOfNickname(x.name),
+                            /* personKey：有帳號用 uid，沒帳號用 n:<暱稱>。
+                               忌口與「我的」判定都用它，不用 uid。 */
+                            personKey: x.key || uidOfNickname(x.name) || ('n:' + x.name),
+                            key: x.key || uidOfNickname(x.name) || ('n:' + x.name),
+                            meal: x.meal
                         }));
                         return {
                             key,
@@ -6576,7 +6614,10 @@
                         if (seen.has(n)) return false;
                         seen.add(n);
                         return true;
-                    }).map(nm => ({ name: nm, uid: uidOfNickname(nm), key: uidOfNickname(nm) || '', meal: false }));
+                    }).map(nm => {
+                        const u = uidOfNickname(nm);
+                        return { name: nm, uid: u, personKey: u || ('n:' + nm), key: u || ('n:' + nm), meal: false };
+                    });
                     return {
                         key,
                         date: key,
@@ -6742,12 +6783,16 @@
                 /* 該場參加的人員名單 */
                 const people = ev.people || [];
                 const chips = people.length
-                    ? people.map(p => `<span class="signup-chip${p.uid && p.uid === myUid ? ' me' : ''}">${p.uid && p.uid === myUid ? '⭐ ' : ''}${escapeHtml(p.name)}</span>`).join('')
+                    ? people.map(p => {
+                        const pk = p.personKey || p.key || p.uid;
+                        const isMe = pk && pk === myUid;
+                        return `<span class="signup-chip${isMe ? ' me' : ''}">${isMe ? '⭐ ' : ''}${escapeHtml(p.name)}</span>`;
+                    }).join('')
                     : '<span class="signup-empty">沒有參加名單</span>';
 
                 /* 忌口文字：一般登入者看不到，只有管理員（meal 權限）看得到。
                    一律以「長期設定」為準。 */
-                const withDiet = people.map(p => ({ ...p, diet: dietOf(p.uid) }))
+                const withDiet = people.map(p => ({ ...p, diet: dietOf(p.personKey || p.key || p.uid) }))
                                      .filter(p => p.diet);
                 const dietBlock = canEdit && withDiet.length
                     ? `<div style="margin-top:12px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
