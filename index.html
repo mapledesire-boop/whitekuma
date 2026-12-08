@@ -2818,6 +2818,24 @@
                 把他們加進來後，編輯每一場的用餐名單時可以「一鍵全部帶入」，<br>
                 餐廳訂位人數才不會漏算。
             </p>
+            <div style="border:1.5px solid var(--border-soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;background:var(--surface-3);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                    <div style="min-width:0;flex:1;">
+                        <div style="font-weight:800;color:var(--text-strong);">🍚 常態帶入全部常客</div>
+                        <div style="font-size:0.78rem;color:var(--text-sub);margin-top:4px;line-height:1.6;">
+                            開啟後，<b>每一場</b>的用餐名單都會自動加上所有常客，<br>
+                            不用每一場再手動按「帶入」。
+                        </div>
+                    </div>
+                    <button type="button" id="regularAutoBtn" onclick="toggleMealAutoRegular()"
+                            style="flex:none;min-height:48px;min-width:112px;padding:0 18px;border-radius:12px;font-size:0.95rem;font-weight:800;cursor:pointer;border:1.5px solid var(--border-soft);background:var(--surface-2);color:var(--text-mid);">
+                        載入中…
+                    </button>
+                </div>
+                <div style="font-size:0.74rem;color:var(--text-faint);margin-top:8px;line-height:1.6;">
+                    這是全站設定，開啟後對所有場次生效（管理員才能切換）。
+                </div>
+            </div>
             <div id="regularList"><div class="empty-text">載入中…</div></div>
             <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
                 <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">新增常客</div>
@@ -3324,7 +3342,7 @@
             bindGatedListener('mealRosters', DB_REFS.mealRosters, onMealRostersSnap);
         }
         const eventState = { open: null };
-        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false };
+        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false };
         const regState = { events: null, myEventKey: null };
 
         /* ==================== 用餐統計 ＋ 代填親屬 ====================
@@ -4406,7 +4424,13 @@
             settingsState.drawMode = v.drawMode === 'auto' ? 'auto' : 'manual';
             settingsState.theme = applyTheme(v.theme || 'classic');
             settingsState.layout = applyLayout(v.layout || 'classic');
+            /* 常態帶入全部常客：開啟後每一場的用餐名單都自動含常客 */
+            settingsState.mealAutoRegular = v.mealAutoRegular === true;
             settingsState.ready = true;
+            /* 這個開關會影響所有場次的名單 → 開著的畫面要重畫。 */
+            renderMealAutoRegularBtn();
+            const msx = document.getElementById('mealStatsModal');
+            if (msx && msx.style.display !== 'none') renderMealStats();
             renderDrawModeUI();
             const grid = document.getElementById('themeGrid');
             if (grid) paintThemeGrid(settingsState.theme);
@@ -6428,20 +6452,40 @@
              3. 抽籤結果（historyRounds）
            第 2 項是為了「只吃飯不參加活動」的人：他們不會進 baseMembers，
            所以在抽籤前也必須有地方登記，否則餐廳訂位會漏算。 */
+        /* 常態帶入全部常客：開關打開時，這一場的名單自動補上所有常客。
+           常客是「固定聚餐但不參加活動」的人，他們每一場都會來，
+           所以不該讓管理者每一場都手動加一次。 */
+        function appendRegularsTo(list, eventKey) {
+            if (!settingsState.mealAutoRegular) return list;
+            const regs = regularMemberList();
+            if (!regs.length) return list;
+            const out = list.slice();
+            const present = new Set(out.map(x => String(x.name || '').trim()));
+            regs.forEach(r => {
+                const nm = String(r.name || '').trim();
+                if (!nm || present.has(nm)) return;
+                present.add(nm);
+                const pk = r.personKey || personKeyOfName(nm);
+                const m = mealOf(eventKey, pk);
+                out.push({ key: pk, name: nm, meal: m.has ? m.meal : true });
+            });
+            return out;
+        }
+
         function mealRosterOf(eventKey) {
             const override = (mealState.rosters || {})[eventKey];
             if (override && typeof override === 'object') {
                 if (Array.isArray(override)) {
-                    return override.map(o => ({
+                    return appendRegularsTo(override.map(o => ({
                         key: String(o.key || ''),
                         name: String(o.name || '').trim(),
                         meal: o.meal === true
-                    })).filter(x => x.name);
+                    })).filter(x => x.name), eventKey);
                 }
-                return Object.keys(override).map(pk => {
+                return appendRegularsTo(Object.keys(override).map(pk => {
                     const o = override[pk] || {};
                     return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
-                }).filter(x => x.name);
+                }).filter(x => x.name), eventKey);
             }
             /* 還沒抽籤的開放中活動：名單 = 基本名單 + 自行報名的人。
                （這些人等一下會打球，但餐廳訂位也要算，所以先放進來） */
@@ -6453,21 +6497,21 @@
                     const t = String(r.name || '').trim();
                     if (t && !names.includes(t)) names.push(t);
                 });
-                return names.map(nm => {
+                return appendRegularsTo(names.map(nm => {
                     const pk = personKeyOfName(nm);
                     const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
                     return { key: pk, name: nm, meal: m.has ? m.meal : true };
-                });
+                }), eventKey);
             }
             const ev = drawnMealEvents().find(e => e.key === eventKey);
             if (!ev) return [];
             /* 從抽籤結果來的：用餐狀態一律以 mealStatus 為準。
                沒有紀錄的人預設「用餐」（名單上的人本來就是要吃這餐）。 */
-            return ev.people.map(p => {
+            return appendRegularsTo(ev.people.map(p => {
                 const pk = p.key || p.uid || '';
                 const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
                 return { key: pk, name: p.name, meal: m.has ? m.meal : true };
-            });
+            }), eventKey);
         }
 
         window.openMealRosterModal = function(eventKey) {
@@ -6723,13 +6767,58 @@
             if (!requirePerm('family', '常客名單管理')) return;
             document.getElementById('regularModal').style.display = 'flex';
             renderRegularList();
+            renderMealAutoRegularBtn();
         };
 
         window.closeRegularModal = function() {
             document.getElementById('regularModal').style.display = 'none';
         };
 
+        /* ===== 常態帶入全部常客（全站開關）=====
+           存在 settings/mealAutoRegular（true = 開）。
+           開啟後每一場的用餐名單都自動含常客，管理者不必逐場手動帶入。 */
+
+        function renderMealAutoRegularBtn() {
+            const btn = document.getElementById('regularAutoBtn');
+            if (!btn) return;
+            const on = settingsState.mealAutoRegular === true;
+            btn.textContent = on ? '✅ 已開啟' : '關閉中';
+            btn.style.background = on ? 'var(--ok-bg)' : 'var(--surface-2)';
+            btn.style.color = on ? 'var(--ok-text)' : 'var(--text-mid)';
+            btn.style.borderColor = on ? 'var(--ok-text)' : 'var(--border-soft)';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+
+        window.toggleMealAutoRegular = async function() {
+            if (!authState.isAdmin) { showToast('只有總管理員可以切換這個設定'); return; }
+            const btn = document.getElementById('regularAutoBtn');
+            const next = !(settingsState.mealAutoRegular === true);
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                await set(ref(db, 'settings/mealAutoRegular'), next);
+                /* 立即更新本機狀態並重畫，不等監聽回來。 */
+                settingsState.mealAutoRegular = next;
+                renderMealAutoRegularBtn();
+                showToast(next ? '✅ 已開啟：每一場都會自動帶入常客' : '已關閉');
+                /* 開關會影響所有畫面的名單，立刻重畫一次。 */
+                renderMealStats();
+                const ms = document.getElementById('mealStatsModal');
+                if (ms && ms.style.display !== 'none') renderMealStats();
+                if (document.getElementById('mealRosterModal') &&
+                    document.getElementById('mealRosterModal').style.display !== 'none') {
+                    renderMealRosterList();
+                }
+            } catch (e) {
+                console.error('切換常態帶入失敗:', e);
+                showToast('❌ 設定失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            } finally {
+                if (btn) btn.disabled = false;
+                renderMealAutoRegularBtn();
+            }
+        };
+
         function renderRegularList() {
+            renderMealAutoRegularBtn();
             const box = document.getElementById('regularList');
             if (!box) return;
             const all = regularMembers();
@@ -6893,15 +6982,31 @@
                                 return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
                             });
                         }
-                        const people = list.filter(x => x.name).map(x => ({
+                        let people = list.filter(x => x.name).map(x => ({
                             name: x.name,
                             uid: uidOfNickname(x.name),
-                            /* personKey：有帳號用 uid，沒帳號用 n:<暱稱>。
+                            /* personKey：有帳號用 uid，沒帳號用 f:<fid> 或 n:<暱稱>。
                                忌口與「我的」判定都用它，不用 uid。 */
                             personKey: x.key || personKeyOfName(x.name),
                             key: x.key || personKeyOfName(x.name),
                             meal: x.meal
                         }));
+                        /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
+                        if (settingsState.mealAutoRegular) {
+                            const have = new Set(people.map(pp => String(pp.name).trim()));
+                            regularMemberList().forEach(rg2 => {
+                                const nm = String(rg2.name || '').trim();
+                                if (!nm || have.has(nm)) return;
+                                have.add(nm);
+                                const pk = rg2.personKey || personKeyOfName(nm);
+                                const mm = mealOf(key, pk);
+                                people.push({
+                                    name: nm, uid: null,
+                                    personKey: pk, key: pk,
+                                    meal: mm.has ? mm.meal : true
+                                });
+                            });
+                        }
                         return {
                             key,
                             date: key,
@@ -6933,6 +7038,22 @@
                         const u = uidOfNickname(nm);
                         return { name: nm, uid: u, personKey: u || personKeyOfName(nm), key: u || personKeyOfName(nm), meal: false };
                     });
+                    /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
+                    if (settingsState.mealAutoRegular) {
+                        const have = new Set(people.map(pp => String(pp.name).trim()));
+                        regularMemberList().forEach(rg2 => {
+                            const nm = String(rg2.name || '').trim();
+                            if (!nm || have.has(nm)) return;
+                            have.add(nm);
+                            const pk = rg2.personKey || personKeyOfName(nm);
+                            const mm = mealOf(key, pk);
+                            people.push({
+                                name: nm, uid: null,
+                                personKey: pk, key: pk,
+                                meal: mm.has ? mm.meal : true
+                            });
+                        });
+                    }
                     return {
                         key,
                         date: key,
