@@ -1996,6 +1996,12 @@
                 <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openDietAdminModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemMealRoster" data-perm="mealroster" style="border-color:var(--ok-text);background:var(--ok-bg);">
+                <div class="hub-title" style="color:var(--ok-text);">📝 用餐名單編輯</div>
+                <div class="hub-sub">在用餐統計裡增刪每一場的參加名單</div>
+                <button type="button" class="hub-btn" style="background:var(--ok-text);" onclick="closeAdminHub(); openMealStatsModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemMealStats" style="border-color:var(--ok-text);background:var(--ok-bg);">
                 <div class="hub-title" style="color:var(--ok-text);">🍽️ 用餐統計</div>
                 <div class="hub-sub">看每場用餐人數與忌口名單（可直接複製給餐廳）</div>
@@ -2724,6 +2730,28 @@
         </div>
     </div>
 
+    <!-- 用餐名單編輯（僅有 mealroster 權限者） -->
+    <div id="mealRosterModal" class="modal-backdrop" style="display: none; z-index: 2300;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 id="mealRosterTitle">📝 編輯用餐名單</h3>
+                <button type="button" class="modal-close" onclick="closeMealRosterModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                調整這一場的參加名單。點右邊的「用餐／未用餐」可以切換；點「移除」把人移出名單。
+            </p>
+            <div id="mealRosterList"><div class="empty-text">載入中…</div></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
+                <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">加入成員</div>
+                <div id="mealRosterChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px;">
+                <button type="button" class="action-btn btn-primary" style="flex:1;min-height:48px;font-size:1rem;" onclick="saveMealRoster()">✅ 儲存</button>
+                <button type="button" class="action-btn" style="flex:none;min-height:48px;padding:0 18px;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="closeMealRosterModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 親屬綁定專區（僅有權限者） -->
     <div id="familyModal" class="modal-backdrop" style="display: none; z-index: 2100;">
         <div class="modal-content" style="max-width: 620px;">
@@ -3068,6 +3096,10 @@
             dietSettings: ref(db, 'dietSettings'),
             /* 沒有 Google 帳號的成員（只有暱稱），personKey = f:<fid> */
             familyMembers: ref(db, 'familyMembers'),
+            /* 用餐名單覆寫：管理員在「用餐統計」裡手動編輯後的名單。
+               存成 { <eventKey>: { <personKey>: {name, meal, note} } }。
+               沒有這個節點的場次就沿用抽籤結果（historyRounds）。 */
+            mealRosters: ref(db, 'mealRosters'),
             /* 每場一次的抽籤鎖：避免兩個管理員同時開著頁面時重複抽籤 */
             drawLocks: ref(db, 'drawLocks')
         };
@@ -3189,7 +3221,7 @@
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -3203,7 +3235,8 @@
             trainer: '👥 登場訓練家管理',
             theme: '🎨 版面風格',
             family: '👨‍👩‍👧 親屬綁定',
-            meal: '🍽️ 用餐統計管理'
+            meal: '🍽️ 用餐統計管理',
+            mealroster: '📝 用餐名單編輯'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -3236,6 +3269,7 @@
             bindGatedListener('dietSettings', DB_REFS.dietSettings, onDietSettingsSnap);
             bindGatedListener('familyLinks', DB_REFS.familyLinks, onFamilyLinksSnap);
             bindGatedListener('familyMembers', DB_REFS.familyMembers, onFamilyMembersSnap);
+            bindGatedListener('mealRosters', DB_REFS.mealRosters, onMealRostersSnap);
         }
         const eventState = { open: null };
         const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false };
@@ -3248,7 +3282,7 @@
              familyLinks/<uidA>/<uidB>         A 可代填 B（雙向：同時寫 B→A）
            personKey 一律是成員 uid。
            用餐狀態完全不影響報名截止與抽籤鎖定。 */
-        const mealState = { status: null, familyLinks: null, familyMembers: null, diet: null };
+        const mealState = { status: null, familyLinks: null, familyMembers: null, diet: null, rosters: null };
         let __mealEntryKey = null;
         let __mealEntryDraft = null;   /* 編輯中的暫存，確定後才寫入 */
 
@@ -3385,7 +3419,8 @@
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
             { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
             { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
-            { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' }
+            { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
+            { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' }
         ];
 
         function renderMyAdminBox() {
@@ -3414,6 +3449,7 @@
                 itemTheme: ['theme'],
                 itemFamily: ['family'],
                 itemDietAdmin: ['meal'],
+                itemMealRoster: ['mealroster'],
                 itemClearHistory: ['history']
             };
             Object.keys(map).forEach(id => {
@@ -6272,6 +6308,194 @@
             document.getElementById('regAdminModal').style.display = 'none';
         };
 
+        /* ==================== 用餐名單編輯（mealroster 權限） ====================
+           管理員可以在「用餐統計」裡直接增刪某一場的參加名單，
+           並切換每人「用餐／未用餐」。
+           編輯結果寫在 mealRosters/<eventKey>，不會動到抽籤紀錄(historyRounds)。 */
+
+        let __mealRosterKey = null;
+        let __mealRosterDraft = null;   /* { personKey: {name, meal} } */
+
+        function canEditMealRoster() {
+            return can('mealroster') || authState.isAdmin;
+        }
+
+        /* 這一場目前的名單（優先用管理員編輯過的覆寫，否則用抽籤結果） */
+        function mealRosterOf(eventKey) {
+            const override = (mealState.rosters || {})[eventKey];
+            if (override && typeof override === 'object') {
+                if (Array.isArray(override)) {
+                    return override.map(o => ({
+                        key: String(o.key || ''),
+                        name: String(o.name || '').trim(),
+                        meal: o.meal === true
+                    })).filter(x => x.name);
+                }
+                return Object.keys(override).map(pk => {
+                    const o = override[pk] || {};
+                    return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
+                }).filter(x => x.name);
+            }
+            const ev = drawnMealEvents().find(e => e.key === eventKey);
+            if (!ev) return [];
+            /* 從抽籤結果來的：用餐狀態一律以 mealStatus 為準。
+               沒有紀錄的人預設「用餐」（名單上的人本來就是要吃這餐）。 */
+            return ev.people.map(p => {
+                const pk = p.key || p.uid || '';
+                const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
+                return { key: pk, name: p.name, meal: m.has ? m.meal : true };
+            });
+        }
+
+        window.openMealRosterModal = function(eventKey) {
+            if (!authState.user) { signInWithGoogle(); return; }
+            if (!canEditMealRoster()) { showToast('你沒有編輯用餐名單的權限'); return; }
+            const key = eventKey || selectedEventKey();
+            if (!key) { showToast('請先選一場活動'); return; }
+            __mealRosterKey = key;
+            const list = mealRosterOf(key);
+            const draft = {};
+            /* 用物件的插入順序保留名單順序 */
+            list.forEach(p => { if (p.name) draft[p.key || ('n:' + p.name)] = { name: p.name, meal: p.meal }; });
+            __mealRosterDraft = draft;
+            document.getElementById('mealRosterTitle').textContent = '📝 ' + fmtEventKey(key) + '　名單';
+            renderMealRosterList();
+            document.getElementById('mealRosterModal').style.display = 'flex';
+        };
+
+        window.closeMealRosterModal = function() {
+            document.getElementById('mealRosterModal').style.display = 'none';
+            __mealRosterKey = null;
+            __mealRosterDraft = null;
+        };
+
+        function renderMealRosterList() {
+            const box = document.getElementById('mealRosterList');
+            if (!box || !__mealRosterDraft) return;
+            const entries = Object.keys(__mealRosterDraft).map(k => ({ pk: k, ...(__mealRosterDraft[k]) }));
+            if (!entries.length) {
+                box.innerHTML = '<div class="empty-text" style="padding:14px 0;">這場還沒有人<br>請從下方加入成員</div>';
+            } else {
+                box.innerHTML = entries.map(e => `
+                    <div class="meal-person" style="margin-bottom:8px;">
+                        <div class="meal-person-head" style="margin-bottom:0;">
+                            <span class="meal-person-name">${escapeHtml(e.name)}</span>
+                            <div style="display:flex;gap:6px;align-items:center;">
+                                <button type="button" class="meal-tg${e.meal ? ' on-meal' : ''}"
+                                        style="flex:none;min-height:40px;padding:0 14px;font-size:0.82rem;"
+                                        onclick="toggleMealRosterMeal('${escapeJsStr(e.pk)}')"
+                                        aria-pressed="${e.meal}">
+                                    🍽️ ${e.meal ? '用餐' : '未用餐'}
+                                </button>
+                                <button type="button" class="reg-del" style="flex:none;min-height:40px;min-width:56px;font-size:0.78rem;font-weight:800;padding:0 10px;"
+                                        onclick="removeMealRosterPerson('${escapeJsStr(e.pk)}')">移除</button>
+                            </div>
+                        </div>
+                    </div>`).join('');
+            }
+
+            /* 可加入的成員：所有暱稱（含沒綁帳號的） */
+            const present = new Set(entries.map(e => String(e.name).trim()));
+            const allNames = [];
+            const pushName = (n) => {
+                const nm = String(n || '').trim();
+                if (!nm || present.has(nm) || allNames.includes(nm)) return;
+                allNames.push(nm);
+            };
+            (state.defaultPresetNames || []).forEach(pushName);
+            Object.keys(memberState.members || {}).forEach(uid => {
+                const m = memberState.members[uid] || {};
+                pushName(m.nickname || m.realName || m.outsideName);
+            });
+            const fms = mealState.familyMembers || {};
+            Object.keys(fms).forEach(fid => {
+                const fm = fms[fid] || {};
+                pushName(fm.name);
+            });
+            const chipBox = document.getElementById('mealRosterChips');
+            if (chipBox) {
+                chipBox.innerHTML = allNames.length
+                    ? allNames.map(n => `<span class="evt-chip" data-name="${escapeHtml(n)}" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;"
+                            onclick="addMealRosterPerson('${escapeJsStr(n)}')">${escapeHtml(n)}</span>`).join('')
+                    : '<span style="font-size:0.76rem;color:var(--text-faint);">所有成員都已在名單中</span>';
+            }
+        }
+
+        window.toggleMealRosterMeal = function(pk) {
+            if (!__mealRosterDraft || !__mealRosterDraft[pk]) return;
+            const e = __mealRosterDraft[pk];
+            e.meal = !e.meal;
+            renderMealRosterList();
+        };
+
+        window.addMealRosterPerson = function(name) {
+            if (!__mealRosterDraft) return;
+            const nm = String(name || '').trim();
+            if (!nm) return;
+            const err = nameError(nm);
+            if (err) { showToast(err); return; }
+            if (Object.keys(__mealRosterDraft).some(k => String(__mealRosterDraft[k].name).trim() === nm)) {
+                showToast(`「${nm}」已經在名單中`);
+                return;
+            }
+            /* 有帳號 → 用 uid；沒有 → 用 n:<暱稱> */
+            const uid = uidOfNickname(nm);
+            const pk = uid || ('n:' + nm);
+            __mealRosterDraft[pk] = { name: nm, meal: true };
+            renderMealRosterList();
+        };
+
+        window.removeMealRosterPerson = function(pk) {
+            if (!__mealRosterDraft) return;
+            const e = __mealRosterDraft[pk];
+            if (!e) return;
+            window.showConfirm(
+                `確定把「${e.name}」從這場名單移除嗎？`,
+                async () => {
+                    delete __mealRosterDraft[pk];
+                    renderMealRosterList();
+                },
+                null,
+                '⚠️ 移除成員',
+                { okText: '確定移除', cancelText: '取消', danger: true }
+            );
+        };
+
+        window.saveMealRoster = async function() {
+            if (!__mealRosterKey || !__mealRosterDraft) return;
+            const key = __mealRosterKey;
+            /* 存成陣列：保留名單順序（物件的鍵會被 RTDB 重新排序） */
+            const payload = Object.keys(__mealRosterDraft).map(pk => {
+                const e = __mealRosterDraft[pk];
+                return { key: pk, name: e.name, meal: e.meal === true };
+            }).filter(e => e.name);
+            const btn = document.querySelector('#mealRosterModal .btn-primary');
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                if (!payload.length) {
+                    await remove(ref(db, `mealRosters/${key}`));
+                } else {
+                    await set(ref(db, `mealRosters/${key}`), payload);
+                }
+                /* 同步寫 mealStatus，讓一般成員的「用餐／未用餐」狀態一致 */
+                const msPayload = {};
+                payload.forEach(e => {
+                    if (!e.key || e.key.indexOf('n:') === 0) return;  /* 沒有帳號的成員不寫 mealStatus */
+                    msPayload[e.key] = { meal: e.meal, note: '' };
+                });
+                if (Object.keys(msPayload).length) {
+                    await set(ref(db, `mealStatus/${key}`), msPayload);
+                }
+                showToast('✅ 已儲存名單');
+                closeMealRosterModal();
+                setTimeout(renderMealStats, 400);
+            } catch (e) {
+                console.error('儲存名單失敗:', e);
+                showToast('❌ 儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
+                if (btn) { btn.disabled = false; btn.textContent = '✅ 儲存'; }
+            }
+        };
+
         /* ==================== 用餐統計專區 ====================
            登入者皆可查看。忌口以 A/B/C 代號輸出（不含真實姓名）。 */
         window.openMealStatsModal = function() {
@@ -6303,6 +6527,37 @@
                     return d && d >= todayStr;
                 })
                 .map(r => {
+                    const key = String(r.eventDate || '');
+                    /* 管理員在用餐統計裡手動編輯過的名單 → 用覆寫的名單 */
+                    const override = (mealState.rosters || {})[key];
+                    if (override && typeof override === 'object') {
+                        /* 陣列格式（新）：[{key,name,meal}] → 保留名單順序
+                           舊的物件格式也支援：{ <personKey>: {name,meal} } */
+                        let list;
+                        if (Array.isArray(override)) {
+                            list = override.map(o => ({
+                                key: String(o.key || ''),
+                                name: String(o.name || '').trim(),
+                                meal: o.meal === true
+                            }));
+                        } else {
+                            list = Object.keys(override).map(pk => {
+                                const o = override[pk] || {};
+                                return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
+                            });
+                        }
+                        const people = list.filter(x => x.name).map(x => ({
+                            name: x.name, uid: uidOfNickname(x.name), key: x.key, meal: x.meal
+                        }));
+                        return {
+                            key,
+                            date: key,
+                            restaurant: String(r.restaurantName || '').trim(),
+                            mealTime: r.mealTime || '',
+                            people,
+                            edited: true
+                        };
+                    }
                     const names = [];
                     (r.teams || []).forEach(team => {
                         (Array.isArray(team) ? team : String(team).split(',')).forEach(n => {
@@ -6321,13 +6576,14 @@
                         if (seen.has(n)) return false;
                         seen.add(n);
                         return true;
-                    }).map(nm => ({ name: nm, uid: uidOfNickname(nm) }));
+                    }).map(nm => ({ name: nm, uid: uidOfNickname(nm), key: uidOfNickname(nm) || '', meal: false }));
                     return {
-                        key: r.eventDate,
-                        date: String(r.eventDate || ''),
+                        key,
+                        date: key,
                         restaurant: String(r.restaurantName || '').trim(),
                         mealTime: r.mealTime || '',
-                        people
+                        people,
+                        edited: false
                     };
                 })
                 .sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -6456,6 +6712,7 @@
             if (!box) return;
             const myUid = authState.user ? authState.user.uid : null;
             const canEdit = can('meal') || authState.isAdmin;
+            const canEditRoster = can('mealroster') || authState.isAdmin;
             const events = drawnMealEvents();
 
             /* 「我的忌口」永遠在最上方，不受場次多寡影響。
@@ -6512,7 +6769,9 @@
                         <div class="signup-chips">${chips}</div>
                     </div>
                     ${dietBlock}
-                    ${canEdit ? `<button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                    ${canEditRoster ? `<button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
+                            onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">📝 編輯這場名單${ev.edited ? '（已編輯）' : ''}</button>` : ''}
+                    ${canEdit ? `<button type="button" class="action-btn" style="margin-top:8px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
                             onclick="copyMealSummary('${escapeJsStr(ev.key)}')">📋 複製該場忌口給餐廳</button>` : ''}
                 </div>`;
             }).join('');
@@ -6914,6 +7173,13 @@
 
         function onFamilyMembersSnap(snap) {
             mealState.familyMembers = snap.val() || {};
+        }
+
+        /* 管理員在用餐統計裡編輯過的名單（有覆寫就用覆寫，沒有就用抽籤結果） */
+        function onMealRostersSnap(snap) {
+            mealState.rosters = snap.val() || {};
+            const ms = document.getElementById('mealStatsModal');
+            if (ms && ms.style.display !== 'none') renderMealStats();
         }
 
         function onFamilyLinksSnap(snap) {
