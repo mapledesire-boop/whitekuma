@@ -2003,6 +2003,12 @@
                 <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openRegularModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemMealAuto" data-perm="mealauto" style="border-color:var(--ok-text);background:var(--ok-bg);">
+                <div class="hub-title" style="color:var(--ok-text);">🔁 常態帶入切換</div>
+                <div class="hub-sub">一鍵決定每一場是否自動帶入全部常客</div>
+                <button type="button" class="hub-btn" style="background:var(--ok-text);" onclick="closeAdminHub(); openRegularModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemMealRoster" data-perm="mealroster" style="border-color:var(--ok-text);background:var(--ok-bg);">
                 <div class="hub-title" style="color:var(--ok-text);">📝 用餐名單編輯</div>
                 <div class="hub-sub">在用餐統計裡增刪每一場的參加名單</div>
@@ -2837,7 +2843,7 @@
                 </div>
             </div>
             <div id="regularList"><div class="empty-text">載入中…</div></div>
-            <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
+            <div id="regularAddBox" style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-soft);">
                 <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:8px;">新增常客</div>
                 <div style="display:flex;gap:8px;">
                     <input type="text" id="regularNameInput" maxlength="12" placeholder="輸入暱稱，例：阿嬤"
@@ -3492,6 +3498,7 @@
             { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
             { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
             { perm: 'mealregular', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
+            { perm: 'mealauto', icon: '🔁', label: '常態帶入切換', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openRegularModal' },
             { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
             { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' }
         ];
@@ -6768,7 +6775,13 @@
            存在 familyMembers/<fid>.regular = true，與無帳號成員共用同一筆資料。 */
 
         window.openRegularModal = function() {
-            if (!requirePerm('mealregular', '常客名單管理')) return;
+            /* 常客名單維護需要 mealregular；
+               常態帶入開關需要 mealauto。
+               兩者擇一即可進入，進入後依權限顯示可操作的區塊。 */
+            if (!can('mealregular') && !can('mealauto')) {
+                showToast('你沒有「常客名單管理」或「常態帶入切換」的權限');
+                return;
+            }
             document.getElementById('regularModal').style.display = 'flex';
             renderRegularList();
             renderMealAutoRegularBtn();
@@ -6830,6 +6843,9 @@
             renderMealAutoRegularBtn();
             const box = document.getElementById('regularList');
             if (!box) return;
+            /* 只有 mealregular 權限者能增刪常客；
+               只有 mealauto 權限者只能切換開關、檢視名單。 */
+            const mayEdit = can('mealregular');
             const all = regularMembers();
             const regs = all.filter(x => x.regular);
             const others = all.filter(x => !x.regular);
@@ -6844,12 +6860,12 @@
                     <span style="font-weight:700;">${escapeHtml(x.name)}</span>
                     ${isReg ? '' : '<span style="font-size:0.68rem;color:var(--text-faint);margin-left:6px;">（無帳號成員）</span>'}
                 </div>
-                <div style="display:flex;gap:6px;flex:none;">
+                ${mayEdit ? `<div style="display:flex;gap:6px;flex:none;">
                     <button type="button" class="action-btn" style="min-height:44px;padding:0 14px;font-size:0.82rem;font-weight:800;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
                             onclick="toggleRegularMember('${escapeJsStr(x.fid)}')">${isReg ? '移出常客' : '設為常客'}</button>
                     <button type="button" class="reg-del" style="min-height:44px;min-width:66px;font-size:0.82rem;font-weight:800;padding:0 12px;"
                             onclick="removeRegularMember('${escapeJsStr(x.fid)}')">移除</button>
-                </div>
+                </div>` : ''}
             </div>`;
 
             let html = '';
@@ -6862,6 +6878,10 @@
                 html += others.map(x => rowOf(x, false)).join('');
             }
             box.innerHTML = html;
+
+            /* 沒有常客名單管理權限 → 隱藏新增區（只能看、只能切換開關） */
+            const addBox = document.getElementById('regularAddBox');
+            if (addBox) addBox.style.display = mayEdit ? '' : 'none';
         }
 
         window.toggleRegularMember = async function(fid) {
