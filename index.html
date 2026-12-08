@@ -400,8 +400,11 @@
         }
         .sg-ev-date {
             font-size: 0.98rem; font-weight: 900; color: var(--poke-blue);
-            line-height: 1.35; white-space: nowrap;
-            overflow: hidden; text-overflow: ellipsis;
+            line-height: 1.35;
+            /* 日期時間要看得完整，不可以省略號截掉時間。
+               空間不夠就換行（日期一行、時間一行）。 */
+            white-space: normal; overflow: visible; text-overflow: clip;
+            flex: 1 1 auto; min-width: 0;
         }
         .sg-ev-sub {
             display: flex; flex-wrap: wrap; align-items: center;
@@ -778,7 +781,7 @@
             position: sticky; top: 0; background: var(--card-bg); z-index: 10;
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); margin-top: -6px; padding-top: 6px;
         }
-        .modal-header h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+        .modal-header h3 { margin: 0; font-size: 1.05rem; font-weight: 900; line-height: 1.35; }
         .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-sub); padding: 4px 8px; line-height: 1; transition: var(--transition); }
         .modal-close:active { transform: scale(0.9); color: var(--poke-red); }
 
@@ -1701,6 +1704,15 @@
         html[data-layout="zen"] .signup-chip { background: transparent; border: 1px solid var(--border-line); border-radius: 2px; }
         html[data-layout="zen"] .hub-item { border: none; border-top: 1px solid var(--border-soft); border-radius: 0; padding: 14px 0; margin-bottom: 0; }
         html[data-layout="zen"] .hub-btn { background: transparent !important; color: var(--text-strong) !important; border: 1px solid var(--border-line); border-radius: 2px; }
+
+        /* 報名卡上的「用餐／未用餐」小標籤 */
+        .sg-ev-meal {
+            display: inline-flex; align-items: center;
+            margin-top: 6px; padding: 3px 10px;
+            border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+            border: 1.5px solid var(--border-soft); background: var(--surface-3); color: var(--text-sub);
+        }
+        .sg-ev-meal.on { border-color: var(--ok-text); background: var(--ok-bg); color: var(--ok-text); }
 
         /* ==================== 用餐統計 ＋ 代填親屬 ====================
            目標：手機上一次點擊就能改狀態，所以按鈕要大、色差要明顯。
@@ -2701,8 +2713,7 @@
                 <button type="button" class="modal-close" onclick="closeMealStatsModal()">✖</button>
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                顯示抽籤完成、且還沒過期的活動與參加名單。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">忌口只有管理員看得到，並可輸出該場忌口給餐廳訂位。</span>
+                顯示抽籤完成、且還沒過期的活動與參加名單。
             </p>
             <div id="mealStatsList"><div class="empty-text">載入中…</div></div>
         </div>
@@ -5540,8 +5551,10 @@
             const meInRoster = !!myUid &&
                 baseSet.has(String(myNickname() || '').trim());
             const byAdmin = meInRoster && !joined;
+            const mealLabel = myMealLabel(key);
 
             let badge, badgeClass, ind, indClass, hint;
+            /* mealLabel 直接沿用 myMealLabel 的結果（下面 return 時一起帶出） */
             if (locked) {
                 /* 截止 = 名單已定案，任何人都不再能自己增減 */
                 badge = joined ? '✅ 已報名・已抽籤' : '🎲 已抽籤';
@@ -5575,7 +5588,17 @@
                 hint = '點一下選擇報名與用餐';
             }
 
-            return { key, locked, joined, byAdmin, dlText, remain, total, badge, badgeClass, ind, indClass, hint, meInRoster };
+            return { key, locked, joined, byAdmin, dlText, remain, total, badge, badgeClass, ind, indClass, hint, meInRoster, mealLabel };
+        }
+
+        /* 我在這一場的用餐狀態 → 報名卡上顯示「用餐」或「未用餐」
+           資料來源：mealStatus/<eventKey>/<uid>.meal（由填寫視窗寫入） */
+        function myMealLabel(eventKey) {
+            const myUid = authState.user ? authState.user.uid : null;
+            if (!myUid) return null;
+            const m = mealOf(eventKey, myUid);
+            if (!m.has) return null;   /* 還沒選過就不顯示，避免還沒決定就被標成「未用餐」 */
+            return m.meal ? { text: '用餐', on: true } : { text: '未用餐', on: false };
         }
 
         function renderSignupEventCard(ev) {
@@ -5601,6 +5624,7 @@
                         <span class="sg-ev-badge ${st.badgeClass}" data-role="badge">${st.badge}</span>
                     </div>
                     <div class="sg-ev-sub" data-role="sub">${sub.join('　')}</div>
+                    ${st.mealLabel ? `<div class="sg-ev-meal${st.mealLabel.on ? ' on' : ''}" data-role="meal">🍽️ ${st.mealLabel.text}</div>` : '<div class="sg-ev-meal" data-role="meal" style="display:none;"></div>'}
                     ${st.dlText ? `<div class="sg-ev-dl" data-role="dl">🗓️ 報名截止　${escapeHtml(st.dlText)}</div>` : ''}
                     <div class="sg-ev-hint" data-role="hint">${escapeHtml(st.hint)}</div>
                 </div>
@@ -5629,6 +5653,18 @@
             if (ind) { ind.className = 'sg-ev-ind ' + st.indClass; ind.textContent = st.ind; }
             const hint = el.querySelector('[data-role="hint"]');
             if (hint) hint.textContent = st.hint;
+
+            /* 用餐／未用餐標籤 */
+            const mealEl = el.querySelector('[data-role="meal"]');
+            if (mealEl) {
+                if (st.mealLabel) {
+                    mealEl.textContent = '🍽️ ' + st.mealLabel.text;
+                    mealEl.className = 'sg-ev-meal' + (st.mealLabel.on ? ' on' : '');
+                    mealEl.style.display = '';
+                } else {
+                    mealEl.style.display = 'none';
+                }
+            }
 
             /* 名單與人數也要跟著更新，否則取消報名後卡片還顯示舊人數 */
             /* 多場次卡：人數寫在 sub 行，重算並替換 */
@@ -6073,7 +6109,7 @@
             }));
 
             document.getElementById('mealEntryTitle').textContent =
-                '🙋 ' + fmtEventKey(key) + '　報名與用餐';
+                '🙋 ' + fmtEventKey(key) + '　報名';
             renderMealEntryList();
             document.getElementById('mealEntryModal').style.display = 'flex';
         };
@@ -6109,7 +6145,6 @@
                                 aria-pressed="${p.activity}">
                             🎲 參加活動${p.activity ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
                         </button>
-                        <span class="meal-tg-sep">或</span>
                         <button type="button"
                                 class="meal-tg${p.meal ? ' on-meal' : ''}"
                                 data-idx="${i}" data-field="meal"
@@ -6430,8 +6465,7 @@
                                 onclick="openDietEditModal('${escapeJsStr(myUid)}', null)">${mine ? '更改忌口' : '填寫忌口'}</button>
                     </div>
                     <div style="font-size:0.74rem;color:var(--text-faint);margin-top:7px;line-height:1.5;">
-                        長期設定，填一次之後每次都會帶出來，除非更改才會變動。<br>
-                        管理員在「📋 所有人忌口管理」可以查看與修改所有人的忌口。
+                        長期設定，填一次之後每次都會帶出來，除非更改才會變動。
                     </div>
                 </div>`;
             }
@@ -6454,7 +6488,7 @@
                                      .filter(p => p.diet);
                 const dietBlock = canEdit && withDiet.length
                     ? `<div style="margin-top:12px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
-                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">🍽️ 忌口（管理員專用）</div>
+                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">🍽️ 忌口</div>
                         ${withDiet.map(p => `<div class="ms-diet-row">
                             <span class="ms-diet-text">${escapeHtml(p.name)}：${escapeHtml(p.diet)}</span>
                         </div>`).join('')}
