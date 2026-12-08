@@ -1747,8 +1747,13 @@
             -webkit-tap-highlight-color: transparent;
         }
         .meal-tg:active { transform: scale(0.97); }
-        .meal-tg.on-activity { border-color: var(--poke-blue); background: var(--poke-blue); color: #fff; }
-        .meal-tg.on-meal { border-color: var(--ok-text); background: var(--ok-text); color: #fff; }
+        /* 兩個按鈕用同一個顏色：看起來是一組，選哪個都一樣的視覺回饋 */
+        .meal-tg.on-activity,
+        .meal-tg.on-meal { border-color: var(--poke-blue); background: var(--poke-blue); color: #fff; }
+        /* 未選中的按鈕：灰底，和「已選」明顯區隔 */
+        .meal-tg:not(.on-activity):not(.on-meal) {
+            background: var(--surface-3); color: var(--text-sub); border-color: var(--border-soft);
+        }
         .meal-tg-note { font-size: 0.72rem; opacity: .85; }
         .meal-tg-sep { flex: none; align-self: center; color: var(--text-faint); font-size: 0.76rem; font-weight: 800; }
         /* 忌口欄位 */
@@ -2782,8 +2787,9 @@
                 <button type="button" class="modal-close" onclick="closeMealEntryModal()">✖</button>
             </div>
             <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                「參加活動」＝會被抽籤配對；「用餐」＝有吃這餐。兩個可以不同。<br>
-                <span style="font-size:0.76rem;color:var(--text-faint);">報名截止後，用餐仍然可以隨時更改。<br>
+                點一下按鈕就能切換，藍色代表已選。<br>
+                <span style="font-size:0.76rem;color:var(--text-faint);">「參加活動」＝會被抽籤配對；「用餐」＝有吃這餐。兩個可以不同。<br>
+                報名截止後，用餐仍然可以隨時更改。<br>
                 忌口是長期設定，請到「🍽️ 用餐統計」裡填寫。</span>
             </p>
             <div id="mealEntryList"></div>
@@ -6143,14 +6149,14 @@
                                 data-idx="${i}" data-field="activity"
                                 onclick="toggleMealEntry(${i},'activity')"
                                 aria-pressed="${p.activity}">
-                            🎲 參加活動${p.activity ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
+                            🎲 ${p.activity ? '參加活動' : '不參加'}
                         </button>
                         <button type="button"
                                 class="meal-tg${p.meal ? ' on-meal' : ''}"
                                 data-idx="${i}" data-field="meal"
                                 onclick="toggleMealEntry(${i},'meal')"
                                 aria-pressed="${p.meal}">
-                            🍽️ 用餐${p.meal ? '<span class="meal-tg-note">✓ 已選</span>' : ''}
+                            🍽️ ${p.meal ? '用餐' : '未用餐'}
                         </button>
                     </div>
                 </div>`;
