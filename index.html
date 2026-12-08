@@ -2039,11 +2039,6 @@
                 <button type="button" class="hub-btn" style="background:var(--danger-text);" onclick="closeAdminHub(); openDataCheckModal();">進入</button>
             </div>
 
-            <div class="hub-item" id="itemClearHistory" style="border-color:var(--danger-border);background:var(--danger-bg);">
-                <div class="hub-title" style="color:var(--danger-text);">🗑 清空對戰紀錄</div>
-                <div class="hub-sub">刪除所有歷史對戰紀錄與卡池設定（需二次確認，會自動備份）</div>
-                <button type="button" class="hub-btn" style="background:var(--danger-text);" onclick="closeAdminHub(); clearCloudHistory();">進入</button>
-            </div>
         </div>
     </div>
 
@@ -2425,6 +2420,18 @@
 
             <div id="historyBattlesListContainer">
                 <div class="empty-text">連線至 Firebase 中...</div>
+            </div>
+
+            <!-- 清空對戰紀錄：放在歷史紀錄裡，避免在其他畫面誤觸。
+                 仍有三道保險：輸入「清空紀錄」四字、刪除前自動備份、餐廳清單需另外勾選。 -->
+            <div id="historyClearZone" style="margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--border-soft);display:none;">
+                <button type="button" class="btn-danger" style="width:100%;min-height:48px;font-size:0.88rem;font-weight:800;"
+                        onclick="window.clearCloudHistory();">
+                    🗑 清空所有對戰紀錄
+                </button>
+                <div style="font-size:0.74rem;color:var(--text-faint);margin-top:6px;line-height:1.5;text-align:center;">
+                    會先自動備份，並要求輸入「清空紀錄」確認
+                </div>
             </div>
         </div>
     </div>
@@ -3495,7 +3502,6 @@
             { perm: 'vehicle', icon: '🚗', label: '車輛管理', color: 'var(--poke-blue)', bg: 'var(--poke-blue-light)', fn: 'openVehicleManagementModal' },
             { perm: 'pool', icon: '🎯', label: '對戰場次管理', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openPoolManagementModal' },
             { perm: 'theme', icon: '🎨', label: '版面風格', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openThemeModal' },
-            { perm: 'history', icon: '🗑', label: '清空對戰紀錄', color: 'var(--danger-text)', bg: 'var(--danger-bg)', fn: 'clearCloudHistory' },
             { perm: 'family', icon: '👨‍👩‍👧', label: '親屬綁定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openFamilyModal' },
             { perm: 'mealregular', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
             { perm: 'mealauto', icon: '🔁', label: '常態帶入切換', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openRegularModal' },
@@ -3529,8 +3535,7 @@
                 itemTheme: ['theme'],
                 itemFamily: ['family'],
                 itemDietAdmin: ['meal'],
-                itemMealRoster: ['mealroster'],
-                itemClearHistory: ['history']
+                itemMealRoster: ['mealroster']
             };
             Object.keys(map).forEach(id => {
                 const el = document.getElementById(id);
@@ -9674,6 +9679,9 @@
         window.openHistoryBattlesModal = function() {
             renderHistoryBattlesModal();
             document.getElementById('historyBattlesModal').style.display = 'flex';
+            /* 清空對戰紀錄只在這裡出現，且只給有歷史紀錄編輯權限的人 */
+            const zone = document.getElementById('historyClearZone');
+            if (zone) zone.style.display = can('history') ? '' : 'none';
         };
         window.closeHistoryBattlesModal = function() { document.getElementById('historyBattlesModal').style.display = 'none'; };
 
