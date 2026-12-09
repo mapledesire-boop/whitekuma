@@ -4614,7 +4614,7 @@
             const __regs = (regState.events || {})[key] || {};
             Object.keys(__regs).forEach(pk => {
                 const n = Number((__regs[pk] || {}).children || 0);
-                const nm = String((__regs[pk] || {}).name || '').trim();
+                const nm = String((__regs[pk] || {}).name || memberNameOf(pk) || '').trim();
                 if (n > 0 && nm) __childrenMap[nm] = n;
             });
             const newRound = {
@@ -5794,14 +5794,23 @@
             const all = regState.events || {};
             const node = all[eventKey];
             if (!node) return [];
-            return Object.keys(node).map(uid => ({ uid, ...(node[uid] || {}) }))
+            /* 只列真正報過名的（有名字）。
+               只寫了 children 子節點、還沒按報名的人不算在報名人數裡。 */
+            return Object.keys(node)
+                .filter(uid => ((node[uid] || {}).name || '').trim())
+                .map(uid => ({ uid, ...(node[uid] || {}) }))
                 .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         }
 
         function amIRegistered(eventKey) {
             if (!authState.user) return false;
             const node = (regState.events || {})[eventKey];
-            return !!(node && node[authState.user.uid]);
+            if (!node || !node[authState.user.uid]) return false;
+            /* 必須有名字才算真的報過名。
+               只寫了 children 子節點（先選兒童人數、還沒按報名）時，
+               節點雖然存在，但不是報名紀錄，
+               否則使用者會看到「你已經在這場名單裡了」而永遠報不了名。 */
+            return !!(node[authState.user.uid] || {}).name;
         }
 
         /* 我是否已在名單裡（已報名，或被列在基本名單中） */
@@ -5890,6 +5899,10 @@
             if (!limit) { showToast('你沒有設定兒童人數'); return; }
             const cnt = Math.max(0, Math.min(limit, Number(n) || 0));
             try {
+                /* 只寫 children 子節點，不要順便建立 name：
+                   選了「+1」不等於已報名。
+                   （先前若這裡連 name 一起寫，使用者只點了兒童按鈕
+                     卻沒按報名，就會被系統當成已報名而不能再報。） */
                 if (cnt === 0) {
                     await remove(ref(db, `registrations/${eventKey}/${uid}/children`));
                 } else {
@@ -6706,7 +6719,10 @@
                         };
                         /* 兒童數量：有帶才寫，沒帶就不留這個欄位 */
                         if (kids > 0) payload.children = kids;
-                        await set(ref(db, `registrations/${key}/${p.key}`), payload);
+                        /* 用 update 不用 set：
+                           set 會覆蓋整個節點，把使用者自己先選好的 children 洗掉。
+                           （代填時使用者可能已經在報名卡選了 +1/+2/+3。） */
+                        await update(ref(db, `registrations/${key}/${p.key}`), payload);
                     } else if (!p.activity && joined) {
                         await remove(ref(db, `registrations/${key}/${p.key}`));
                     } else if (p.activity && joined && kids > 0) {
@@ -6751,7 +6767,11 @@
                 return;
             }
             try {
-                await set(ref(db, `registrations/${key}/${u.uid}`), {
+                /* 用 update 而不是 set：
+                   先在兒童列選了「+1/+2/+3」再報名的話，
+                   set 會把整個節點覆蓋掉，children 就被洗掉了。
+                   update 只補報名欄位，已登記的兒童數會保留。 */
+                await update(ref(db, `registrations/${key}/${u.uid}`), {
                     name: nickname,
                     email: u.email || '',
                     photo: u.photoURL || '',
@@ -9720,7 +9740,10 @@
             Object.keys(regs).forEach(pk => {
                 const n = Number((regs[pk] || {}).children || 0);
                 if (n > 0) {
-                    const nm = String((regs[pk] || {}).name || '').trim();
+                    /* name 可能是空的（先選兒童人數、還沒按報名就報名成功的話
+                       會有 name，但保險起見抓不到就用會員名稱補，
+                       抓不到名字才會真的遺失這個人的兒童數） */
+                    const nm = String((regs[pk] || {}).name || memberNameOf(pk) || '').trim();
                     if (nm) childrenMap[nm] = n;
                 }
             });
