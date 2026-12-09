@@ -5876,7 +5876,7 @@
             const note = cur > 0
                 ? `<span class="sg-child-hint">已登記 ${cur} 位兒童</span>`
                 : '';
-            return `<div class="sg-child">
+            return `<div class="sg-child" data-childev="${escapeHtml(eventKey)}">
                 <span class="sg-child-label">👶 兒童</span>
                 ${btns}${clearBtn}${note}
             </div>`;
@@ -5899,7 +5899,20 @@
                 if (regState.events && regState.events[eventKey] && regState.events[eventKey][uid]) {
                     regState.events[eventKey][uid].children = cnt;
                 }
-                renderSignup();
+                /* 只換掉「這一場的」兒童列，不要整區重繪
+                   （整區重繪會把頁面捲動位置拉走，使用者以為跳頁）。
+                   用 data-childev 定位，不要用 .sg-child 抓第一個：
+                   多場次時每一張卡都有自己的兒童列。 */
+                const holder = document.createElement('div');
+                holder.innerHTML = childPickerHtml(eventKey);
+                const fresh = holder.firstElementChild;
+                const oldEl = document.querySelector(`.sg-child[data-childev="${eventKey}"]`);
+                if (fresh && oldEl && oldEl.parentNode) {
+                    oldEl.parentNode.replaceChild(fresh, oldEl);
+                } else if (fresh) {
+                    const card = document.querySelector(`.sg-ev-card[data-evkey="${eventKey}"]`);
+                    if (card && card.parentNode) card.parentNode.insertBefore(fresh, card.nextSibling);
+                }
                 showToast(cnt === 0 ? '已取消兒童登記' : `已登記 ${cnt} 位兒童`);
             } catch (e) {
                 console.error('設定兒童人數失敗:', e);
@@ -6405,6 +6418,7 @@
                     </div>
                     <span class="sg-ev-ind ${indClass}" data-role="ind">${ind}</span>
                 </button>
+                ${childPickerHtml(key)}
                 ${shareBlock}
                 ${mgmtBlock}`;
             renderSignupStylesOnce();
