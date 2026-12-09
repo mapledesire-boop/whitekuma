@@ -2771,9 +2771,10 @@
     <div id="regAdminModal" class="modal-backdrop" style="display: none;">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>📋 報名名單管理</h3>
+                <h3 id="regAdminTitle">📋 報名名單管理</h3>
                 <button type="button" class="modal-close" onclick="closeRegAdminModal()">✖</button>
             </div>
+            <p id="regAdminHint" style="font-size:0.82rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.6;"></p>
             <div id="regAdminList">
                 <div class="empty-text">載入中...</div>
             </div>
@@ -4837,6 +4838,7 @@
                         <div class="adm-people">${names}</div>
                         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
                             <button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;" onclick="openRosterAdjustModal('${escapeJsStr(ev.key)}')">📝 調整名單</button>
+                            <button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;background:var(--poke-blue-light);color:var(--poke-blue-strong);border-color:var(--poke-blue-border);" onclick="openRegAdminModal('${escapeJsStr(ev.key)}')">📋 報名名單</button>
                             ${canEditMealRoster() ? `<button class="signup-btn signup-btn-admin" style="padding:5px 12px;font-size:0.78rem;background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-text);" onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">🍚 聚餐名單</button>` : ''}
                             <button class="reg-del" onclick="closeEventSignup('${escapeJsStr(ev.key)}')">關閉報名</button>
                             <button class="reg-del" style="background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-border);" onclick="closeEventSignupAndClear('${escapeJsStr(ev.key)}')">關閉並清空報名</button>
@@ -6864,6 +6866,8 @@
 
         window.closeRegAdminModal = function() {
             document.getElementById('regAdminModal').style.display = 'none';
+            /* 清掉鎖定的場次，下次開啟不會還停在上一場 */
+            window.regAdminFocusKey = '';
         };
 
         /* ==================== 用餐名單編輯（mealroster 權限） ====================
@@ -8151,7 +8155,10 @@
             const box = document.getElementById('regAdminList');
             if (!box) return;
             const all = regState.events || {};
-            const keys = Object.keys(all).sort().reverse();
+            /* regAdminFocusKey 有值時只顯示那一場（從「活動開放管理」進來時） */
+            const keys = (window.regAdminFocusKey && all[window.regAdminFocusKey])
+                ? [window.regAdminFocusKey]
+                : Object.keys(all).sort().reverse();
             if (keys.length === 0) {
                 box.innerHTML = '<div class="empty-text">目前沒有任何報名紀錄</div>';
                 return;
@@ -8178,6 +8185,25 @@
                 </div>`;
             }).join('');
         }
+
+        /* 從「活動開放管理」按「📋 報名名單」進來：只看那一場的報名者。
+           這個視窗原本就存在但沒有入口，管理者因此無法移除
+           「還沒抽籤、正在收報名中」的某一位報名者。 */
+        window.openRegAdminModal = function(eventKey) {
+            if (!authState.user) { signInWithGoogle(); return; }
+            if (!requirePerm('activity', '活動建立')) return;
+            window.regAdminFocusKey = eventKey || '';
+            const titleEl = document.getElementById('regAdminTitle');
+            const hintEl = document.getElementById('regAdminHint');
+            if (titleEl) titleEl.textContent = eventKey
+                ? '📋 報名名單　' + fmtEventKey(eventKey)
+                : '📋 報名名單管理';
+            if (hintEl) hintEl.textContent = eventKey
+                ? '這一場目前報名的人。按「移除」可請對方退出這場（對方會看到自己不在名單裡）。'
+                : '所有場次的報名名單。';
+            document.getElementById('regAdminModal').style.display = 'flex';
+            renderRegAdminList();
+        };
 
         /* 監聽報名資料 */
         onValue(DB_REFS.registrations, (snap) => {
