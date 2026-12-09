@@ -509,6 +509,22 @@
             background: var(--orange-bg); color: var(--orange-text); border: 2px solid var(--orange-border);
         }
         .sg-mgmt-arrow { font-size: 0.78rem; font-weight: 800; opacity: 0.85; white-space: nowrap; }
+        /* 兒童人數選擇：放在報名卡「外面」（卡片本身是 button，不能包 button） */
+        .sg-child {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin: -4px 0 10px 0; padding: 8px 10px;
+            border: 1.5px solid var(--poke-purple); background: var(--poke-purple-light);
+            border-radius: 12px;
+        }
+        .sg-child-label { font-size: 0.78rem; font-weight: 800; color: var(--poke-purple); white-space: nowrap; }
+        .sg-child-btn {
+            min-height: 40px; min-width: 48px; padding: 0 12px;
+            font-size: 0.84rem; font-weight: 800;
+            background: var(--surface-3); color: var(--text-mid);
+            border: 1.5px solid var(--border-soft); border-radius: 10px;
+        }
+        .sg-child-btn.on { background: var(--poke-purple); color: #fff; border-color: var(--poke-purple); }
+        .sg-child-hint { font-size: 0.72rem; color: var(--text-faint); }
 
         /* 報名管理 */
         .reg-event-block {
@@ -2021,6 +2037,12 @@
                 <button type="button" class="hub-btn" style="background:var(--ok-text);" onclick="closeAdminHub(); openMealStatsModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemChild" data-perm="child" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
+                <div class="hub-title" style="color:var(--poke-purple);">👶 兒童設定</div>
+                <div class="hub-sub">指定哪些成員可以帶兒童參加，最多 3 位</div>
+                <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openChildSettingsModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemPerms" data-perm="admin" style="border-color:var(--text-main);background:var(--surface-3);">
                 <div class="hub-title" style="color:var(--text-main);">👤 成員權限管理</div>
                 <div class="hub-sub">指派誰可以抽籤、管暱稱、管車輛等（僅總管理員）</div>
@@ -2674,6 +2696,21 @@
         </div>
     </div>
 
+    <!-- 兒童設定專區（child 權限） -->
+    <div id="childSettingsModal" class="modal-backdrop" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👶 兒童設定</h3>
+                <button type="button" class="modal-close" onclick="closeChildSettingsModal()">✖</button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
+                選「👶 +1 / +2 / +3」的成員，報名時才會出現兒童數量的選項。<br>
+                沒設定的人（0 位）不會看到兒童按鈕，餐廳訂位也不會算兒童。
+            </p>
+            <div id="childMemberList"><div class="empty-text">載入中...</div></div>
+        </div>
+    </div>
+
     <!-- 暱稱對應專區（管理員） -->
     <div id="nicknameMapModal" class="modal-backdrop" style="display:none;">
         <div class="modal-content">
@@ -3160,6 +3197,8 @@
             members: ref(db, 'members'),
             openEvents: ref(db, 'openEvents'),
             permissions: ref(db, 'permissions'),
+            /* 管理者名單：admins/<uid> = true 代表全權限（等同總管理員） */
+            admins: ref(db, 'admins'),
             settings: ref(db, 'settings'),
             /* 用餐統計：每場每人的「用餐／忌口」狀態，與報名截止、抽籤完全獨立 */
             mealStatus: ref(db, 'mealStatus'),
@@ -3294,7 +3333,7 @@
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto', 'child'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -3311,7 +3350,8 @@
             meal: '🍽️ 用餐統計管理',
             mealroster: '📝 用餐名單編輯',
             mealregular: '🍚 常客名單管理',
-            mealauto: '🔁 常態帶入切換'
+            mealauto: '🔁 常態帶入切換',
+            child: '👶 兒童設定'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -3347,6 +3387,7 @@
         function bindAuthGatedListeners() {
             if (!authState.user) return;
             bindGatedListener('permissions', DB_REFS.permissions, onPermissionsSnap);
+            bindGatedListener('admins', DB_REFS.admins, onAdminsSnap);
             bindGatedListener('members', DB_REFS.members, onMembersSnap);
             bindGatedListener('rookieProtection', DB_REFS.rookieProtection, onRookieSnap);
             /* 用餐統計與親屬綁定也需要登入才讀得到，所以一樣走 gated */
@@ -3506,7 +3547,8 @@
             { perm: 'mealregular', icon: '🍚', label: '常客名單', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openRegularModal' },
             { perm: 'mealauto', icon: '🔁', label: '常態帶入切換', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openRegularModal' },
             { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
-            { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' }
+            { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' },
+            { perm: 'child', icon: '👶', label: '兒童設定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openChildSettingsModal' }
         ];
 
         function renderMyAdminBox() {
@@ -4567,6 +4609,14 @@
             const rd = ev.restaurant
                 ? parseRestaurantInput(String(ev.restaurant).trim())
                 : { name: '', url: '' };
+            /* 兒童人數：跟著這場存進圖鑑（registrations 抽完會被刪） */
+            const __childrenMap = {};
+            const __regs = (regState.events || {})[key] || {};
+            Object.keys(__regs).forEach(pk => {
+                const n = Number((__regs[pk] || {}).children || 0);
+                const nm = String((__regs[pk] || {}).name || '').trim();
+                if (n > 0 && nm) __childrenMap[nm] = n;
+            });
             const newRound = {
                 eventDate: key,
                 sourceOpenedAt: Number(ev.openedAt || 0),
@@ -4575,6 +4625,7 @@
                 mealTime: ev.mealTime || '',
                 teams: pairingRes.teams,
                 bye: pairingRes.bye,
+                children: __childrenMap,
                 usedMatchesCount: 0,
                 matchUsageText: '0 場',
                 baseCount: 0, bonusCount: 0, encoreCount: 0, beavoCount: 0,
@@ -4838,7 +4889,7 @@
 
         /* ==================== 成員權限管理 ==================== */
 
-        let permState = { all: null, ready: false };
+        let permState = { all: null, admins: {}, ready: false };
 
         function onPermissionsSnap(snap) {
             permState.all = snap.val() || {};
@@ -4851,6 +4902,44 @@
                 applyPermVisibility();
             }
         }
+
+        /* 監聽管理者名單（admins/<uid> = true 代表全權限） */
+        function onAdminsSnap(snap) {
+            permState.admins = snap.val() || {};
+            if (authState.user && !authState.isAdmin) {
+                const isAdmin = permState.admins[authState.user.uid] === true;
+                if (isAdmin) {
+                    authState.isAdmin = true;
+                    PERM_KEYS.forEach(k => { authState.perms[k] = true; });
+                    applyPermVisibility();
+                }
+            }
+            const pm = document.getElementById('permissionModal');
+            if (pm && pm.style.display !== 'none') renderPermMemberList();
+        }
+
+        window.toggleMemberAdmin = async function(uid) {
+            if (!authState.isAdmin) { showToast('只有總管理員可以指派管理者'); return; }
+            if (authState.user && authState.user.uid === uid) {
+                showToast('不能變更自己的管理者身分');
+                return;
+            }
+            const nowAdmin = permState.admins && permState.admins[uid] === true;
+            const who = (memberState.members || {})[uid] || {};
+            const name = who.nickname || who.realName || who.email || uid.slice(0, 10);
+            try {
+                if (nowAdmin) {
+                    await remove(ref(db, `admins/${uid}`));
+                    showToast(`已取消「${name}」的管理者身分`);
+                } else {
+                    await set(ref(db, `admins/${uid}`), true);
+                    showToast(`👑 已將「${name}」設為管理者（全部權限）`);
+                }
+            } catch (e) {
+                console.error('指派管理者失敗:', e);
+                showToast('操作失敗：' + (e && e.code ? e.code : (e && e.message ? e.message : '未知錯誤')));
+            }
+        };
 
         function renderPermMemberList() {
             const box = document.getElementById('permMemberList');
@@ -4874,14 +4963,21 @@
                     </label>`;
                 }).join('');
                 const isMe = authState.user && authState.user.uid === uid;
-                const isRoot = uid === (authState.user ? authState.user.uid : '');
+                /* 管理者（admins/<uid> = true）＝ 全權限，不必逐一勾選 */
+                const isAdminRow = permState.admins && permState.admins[uid] === true;
+                const adminBtn = (isAdminRow
+                    ? `<button type="button" class="action-btn" style="padding:4px 10px;font-size:0.72rem;white-space:nowrap;flex:none;background:var(--ok-bg);color:var(--ok-text);border:1.5px solid var(--ok-text);font-weight:800;" onclick="toggleMemberAdmin('${escapeJsStr(uid)}')">👑 已為管理者</button>`
+                    : `<button type="button" class="action-btn" style="padding:4px 10px;font-size:0.72rem;white-space:nowrap;flex:none;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);" onclick="toggleMemberAdmin('${escapeJsStr(uid)}')">👑 設為管理者</button>`);
                 return `<div class="perm-row">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                         <div style="min-width:0;flex:1;">
                             <div class="perm-who">${escapeHtml(who)}${isMe ? ' <span style="font-size:0.7rem;color:var(--poke-blue);">（你）</span>' : ''}</div>
                             <div class="perm-mail">${escapeHtml(m.email || '')}</div>
                         </div>
-                        <button type="button" class="btn-danger" style="padding:4px 10px;font-size:0.72rem;white-space:nowrap;flex:none;" onclick="removeMemberAccount('${escapeJsStr(uid)}')">🗑 刪除</button>
+                        <div style="display:flex;gap:6px;flex:none;align-items:flex-start;">
+                            ${adminBtn}
+                            <button type="button" class="btn-danger" style="padding:4px 10px;font-size:0.72rem;white-space:nowrap;flex:none;" onclick="removeMemberAccount('${escapeJsStr(uid)}')">🗑 刪除</button>
+                        </div>
                     </div>
                     <div class="perm-checks">${checks}</div>
                 </div>`;
@@ -4947,6 +5043,82 @@
         };
         window.closePermissionModal = function() {
             document.getElementById('permissionModal').style.display = 'none';
+        };
+
+        /* ==================== 兒童設定專區 ====================
+           資料：
+             members/<uid>/childCount   這位成員最多可帶幾位兒童（0/1/2/3）
+             registrations/<event>/<uid>/children  這一場實際帶幾位
+           只有 childCount > 0 的成員，報名時才會出現兒童數量的選單。 */
+
+        window.openChildSettingsModal = function() {
+            if (!authState.user) { signInWithGoogle(); return; }
+            if (!can('child')) { showToast('你沒有「兒童設定」的權限'); return; }
+            document.getElementById('childSettingsModal').style.display = 'flex';
+            renderChildMemberList();
+        };
+
+        window.closeChildSettingsModal = function() {
+            document.getElementById('childSettingsModal').style.display = 'none';
+        };
+
+        function childCountOf(uid) {
+            const m = (memberState.members || {})[uid] || {};
+            const n = Number(m.childCount || 0);
+            return (n >= 0 && n <= 3) ? n : 0;
+        }
+
+        function renderChildMemberList() {
+            const box = document.getElementById('childMemberList');
+            if (!box) return;
+            const all = memberState.members || {};
+            const uids = Object.keys(all).sort((a, b) => (all[a].joinedAt || 0) - (all[b].joinedAt || 0));
+            if (!uids.length) {
+                box.innerHTML = '<div class="empty-text">尚無成員登入紀錄<br>請成員先用 Google 登入一次</div>';
+                return;
+            }
+            box.innerHTML = uids.map(uid => {
+                const m = all[uid] || {};
+                const who = m.nickname || m.realName || m.outsideName || m.email || uid.slice(0, 12);
+                const cur = childCountOf(uid);
+                /* 四個數字按鈕：點一下就切換成該數量（不用輸入，長輩好操作） */
+                const btns = [0, 1, 2, 3].map(n => {
+                    const on = cur === n;
+                    const label = n === 0 ? '無' : ('+' + n);
+                    const bg = on ? 'var(--poke-purple)' : 'var(--surface-3)';
+                    const fg = on ? '#fff' : 'var(--text-mid)';
+                    return `<button type="button" class="action-btn" style="min-height:44px;min-width:52px;font-size:0.86rem;font-weight:800;background:${bg};color:${fg};border:1.5px solid ${on ? 'var(--poke-purple)' : 'var(--border-soft)'};"
+                            onclick="saveChildCount('${escapeJsStr(uid)}',${n})">${label}</button>`;
+                }).join('');
+                return `<div class="perm-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div style="min-width:0;flex:1;">
+                        <div class="perm-who">${escapeHtml(who)}</div>
+                        <div class="perm-mail">${escapeHtml(m.email || '')}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex:none;">${btns}</div>
+                </div>`;
+            }).join('');
+        }
+
+        window.saveChildCount = async function(uid, n) {
+            if (!can('child')) { showToast('你沒有「兒童設定」的權限'); return; }
+            const cnt = Math.max(0, Math.min(3, Number(n) || 0));
+            try {
+                if (cnt === 0) {
+                    await remove(ref(db, `members/${uid}/childCount`));
+                } else {
+                    await set(ref(db, `members/${uid}/childCount`), cnt);
+                }
+                /* 本機先更新，不等監聽回來（否則按下去看起來沒反應） */
+                if (memberState.members && memberState.members[uid]) {
+                    memberState.members[uid].childCount = cnt;
+                }
+                renderChildMemberList();
+                showToast(cnt === 0 ? '已設定為不帶兒童' : `已設定最多 ${cnt} 位兒童`);
+            } catch (e) {
+                console.error('儲存兒童設定失敗:', e);
+                showToast('儲存失敗：' + (e && e.code ? e.code : (e && e.message ? e.message : '未知錯誤')));
+            }
         };
 
         window.openNicknameMapModal = function() {
@@ -5538,6 +5710,8 @@
             const nm = document.getElementById('nicknameMapModal');
             if (nm && nm.style.display !== 'none') renderMemberAdminList();
             else renderMemberAdminList();
+            const cm = document.getElementById('childSettingsModal');
+            if (cm && cm.style.display !== 'none') renderChildMemberList();
         }
 
         /* ==================== 報名系統 ==================== */
@@ -5638,6 +5812,100 @@
             const nick = myNickname();
             return !!(nick && base.includes(String(nick).trim()));
         }
+
+        /* ==================== 兒童人數（報名時選） ====================
+           規則：
+             只有後台在「兒童設定」指定過（members/<uid>/childCount > 0）
+             的成員，報名時才會出現 👶 +1 / +2 / +3 的按鈕。
+             沒設定的人不會看到，也就不會算進餐廳訂位人數。 */
+
+        /* 我最多能帶幾位兒童（0 = 不顯示按鈕） */
+        function myChildLimit() {
+            const uid = authState.user ? authState.user.uid : null;
+            if (!uid) return 0;
+            return childCountOf(uid);
+        }
+
+        /* 某人在某場已登記的兒童數（不論是不是自己） */
+        function childrenCountOf(eventKey, personKey) {
+            const node = (regState.events || {})[eventKey];
+            if (!node || !personKey) return 0;
+            const v = node[personKey] ? node[personKey].children : 0;
+            const n = Number(v || 0);
+            return n > 0 ? n : 0;
+        }
+
+        /* 某人最多能帶幾位兒童（後台設定；無帳號成員看管理員設定） */
+        function childLimitOf(personKey) {
+            if (!personKey) return 0;
+            const uid = authState.user ? authState.user.uid : null;
+            if (personKey === uid) return myChildLimit();
+            /* f:<fid> 的無帳號成員：看 familyMembers 上有沒有帶 childCount */
+            if (String(personKey).indexOf('f:') === 0) {
+                const fid = String(personKey).slice(2);
+                const fm = (mealState.familyMembers || {})[fid] || {};
+                const n = Number(fm.childCount || 0);
+                return (n >= 0 && n <= 3) ? n : 0;
+            }
+            return childCountOf(personKey);
+        }
+
+        /* 我在這一場已登記的兒童數 */
+        function myChildrenCount(eventKey) {
+            const uid = authState.user ? authState.user.uid : null;
+            if (!uid) return 0;
+            const node = (regState.events || {})[eventKey];
+            const v = node && node[uid] ? node[uid].children : 0;
+            const n = Number(v || 0);
+            return n > 0 ? n : 0;
+        }
+
+        /* 兒童選擇列（只在有權限帶兒童且已登入時顯示） */
+        function childPickerHtml(eventKey) {
+            const limit = myChildLimit();
+            if (!limit) return '';
+            const locked = isSignupLocked(eventKey);
+            const cur = myChildrenCount(eventKey);
+            const btns = [1, 2, 3].filter(n => n <= limit).map(n =>
+                `<button type="button" class="sg-child-btn${cur === n ? ' on' : ''}"
+                        onclick="setMyChildren('${escapeJsStr(eventKey)}',${n})"
+                        ${locked ? 'disabled' : ''}>👶 +${n}</button>`).join('');
+            const clearBtn = cur > 0 && !locked
+                ? `<button type="button" class="sg-child-btn" onclick="setMyChildren('${escapeJsStr(eventKey)}',0)">不帶</button>`
+                : '';
+            const note = cur > 0
+                ? `<span class="sg-child-hint">已登記 ${cur} 位兒童</span>`
+                : '';
+            return `<div class="sg-child">
+                <span class="sg-child-label">👶 兒童</span>
+                ${btns}${clearBtn}${note}
+            </div>`;
+        }
+
+        window.setMyChildren = async function(eventKey, n) {
+            const uid = authState.user ? authState.user.uid : null;
+            if (!uid) { showToast('請先登入'); return; }
+            if (isSignupLocked(eventKey)) { showToast('這場名單已定案'); return; }
+            const limit = myChildLimit();
+            if (!limit) { showToast('你沒有設定兒童人數'); return; }
+            const cnt = Math.max(0, Math.min(limit, Number(n) || 0));
+            try {
+                if (cnt === 0) {
+                    await remove(ref(db, `registrations/${eventKey}/${uid}/children`));
+                } else {
+                    await set(ref(db, `registrations/${eventKey}/${uid}/children`), cnt);
+                }
+                /* 本機先更新，讓畫面立刻反應 */
+                if (regState.events && regState.events[eventKey] && regState.events[eventKey][uid]) {
+                    regState.events[eventKey][uid].children = cnt;
+                }
+                renderSignup();
+                showToast(cnt === 0 ? '已取消兒童登記' : `已登記 ${cnt} 位兒童`);
+            } catch (e) {
+                console.error('設定兒童人數失敗:', e);
+                showToast('設定失敗：' + (e && e.code ? e.code : (e && e.message ? e.message : '未知錯誤')));
+            }
+        };
 
         let __signupStyleInjected = false;
         function renderSignupStylesOnce() {
@@ -5776,8 +6044,9 @@
                 </div>
                 <span class="sg-ev-ind ${st.indClass}" data-role="ind">${st.ind}</span>
             </button>`;
-            /* 卡片下方不再放抽籤提醒（抽籤時間屬管理端資訊） */
-            return `<div class="sg-ev-wrap">${card}</div>`;
+            /* 卡片下方不再放抽籤提醒（抽籤時間屬管理端資訊）。
+               兒童選擇列放在卡片外面：卡片本身就是 button，不能把 button 塞進 button。 */
+            return `<div class="sg-ev-wrap">${card}${childPickerHtml(st.key)}</div>`;
         }
 
         /* 就地更新單張卡：只改這張的樣式與文字，不重繪整區（避免頁面滑動） */
@@ -6225,7 +6494,10 @@
                 activity: myHasRecord ? myAct : true,
                 meal: myHasRecord ? myMeal.meal : true,
                 note: myMeal.note,
-                diet: dietOf(uid)
+                diet: dietOf(uid),
+                /* 兒童：後台有設定才帶 */
+                childLimit: myChildLimit(),
+                children: childrenCountOf(key, uid)
             });
 
             /* 可代填的親屬（不顯示稱謂關係，避免稱謂弄錯尷尬）
@@ -6280,7 +6552,8 @@
 
             __mealEntryDraft = people.map(p => ({
                 key: p.key, name: p.name, isMe: p.isMe, tag: p.tag,
-                activity: p.activity, meal: p.meal, note: p.note, diet: p.diet
+                activity: p.activity, meal: p.meal, note: p.note, diet: p.diet,
+                childLimit: p.childLimit || 0, children: p.children || 0
             }));
 
             document.getElementById('mealEntryTitle').textContent =
@@ -6328,11 +6601,38 @@
                             🍽️ ${p.meal ? '用餐' : '未用餐'}
                         </button>
                     </div>
+                    ${childLineHtml(i, p)}
                 </div>`;
             }).join('');
 
             updateMealEntrySummary();
         }
+
+        /* 兒童選擇列：只有後台設定過「最多可帶 N 位兒童」的人才顯示 */
+        function childLineHtml(idx, p) {
+            const limit = Number(p.childLimit || 0);
+            if (!limit) return '';
+            const cur = Number(p.children || 0);
+            const btns = [1, 2, 3].filter(n => n <= limit).map(n =>
+                `<button type="button" class="sg-child-btn${cur === n ? ' on' : ''}"
+                        onclick="toggleMealChild(${idx},${n})">👶 +${n}</button>`).join('');
+            const clearBtn = cur > 0 ? `<button type="button" class="sg-child-btn" onclick="toggleMealChild(${idx},0)">不帶</button>` : '';
+            const note = cur > 0 ? `<span class="sg-child-hint">已登記 ${cur} 位</span>` : '';
+            return `<div class="sg-child" style="margin:8px 0 0 0;">
+                <span class="sg-child-label">👶 兒童</span>${btns}${clearBtn}${note}
+            </div>`;
+        }
+
+        window.toggleMealChild = function(idx, n) {
+            if (!__mealEntryDraft) return;
+            const p = __mealEntryDraft[idx];
+            if (!p) return;
+            const limit = Number(p.childLimit || 0);
+            if (!limit) { showToast('這位沒有設定兒童人數'); return; }
+            const cnt = Math.max(0, Math.min(limit, Number(n) || 0));
+            p.children = cnt;
+            renderMealEntryList();
+        };
 
         /* 點擊變色：再點一次就是取消 */
         window.toggleMealEntry = function(idx, field) {
@@ -6378,19 +6678,30 @@
                 /* 活動報名：自己寫自己的 uid，親屬寫對方的 uid（代填） */
                 for (const p of __mealEntryDraft) {
                     const joined = activityJoinedIn(key, p.key);
+                    const kids = Number(p.children || 0);
                     if (p.activity && !joined) {
                         const u = authState.user;
                         const isProxy = p.key !== uid;
-                        await set(ref(db, `registrations/${key}/${p.key}`), {
+                        const payload = {
                             name: p.name,
                             email: isProxy ? '' : (u.email || ''),
                             photo: isProxy ? '' : (u.photoURL || ''),
                             createdAt: Date.now(),
                             proxyFor: isProxy ? p.key : '',
                             by: isProxy ? uid : ''
-                        });
+                        };
+                        /* 兒童數量：有帶才寫，沒帶就不留這個欄位 */
+                        if (kids > 0) payload.children = kids;
+                        await set(ref(db, `registrations/${key}/${p.key}`), payload);
                     } else if (!p.activity && joined) {
                         await remove(ref(db, `registrations/${key}/${p.key}`));
+                    } else if (p.activity && joined && kids > 0) {
+                        /* 已經報名，只更新兒童數量（不動其他欄位） */
+                        await update(ref(db, `registrations/${key}/${p.key}/children`), kids);
+                    } else if (p.activity && joined && kids === 0
+                               && childrenCountOf(key, p.key) > 0) {
+                        /* 已經報名且把兒童數改成 0 → 清掉 */
+                        await remove(ref(db, `registrations/${key}/${p.key}/children`));
                     }
                 }
 
@@ -7016,6 +7327,15 @@
                                 return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
                             });
                         }
+                        /* 兒童數：優先看報名紀錄（還沒抽籤時），
+                           抽籤後 registrations 已刪，改看 round 裡存的 children 對照表。 */
+                        const childSrc = {};
+                        const regNode = (regState.events || {})[key] || {};
+                        Object.keys(regNode).forEach(pk => {
+                            const n = Number((regNode[pk] || {}).children || 0);
+                            if (n > 0) childSrc[pk] = n;
+                        });
+                        const roundKids = r.children || {};
                         let people = list.filter(x => x.name).map(x => ({
                             name: x.name,
                             uid: uidOfNickname(x.name),
@@ -7023,7 +7343,8 @@
                                忌口與「我的」判定都用它，不用 uid。 */
                             personKey: x.key || personKeyOfName(x.name),
                             key: x.key || personKeyOfName(x.name),
-                            meal: x.meal
+                            meal: x.meal,
+                            children: Number(childSrc[x.key || x.name] || roundKids[x.name] || 0)
                         }));
                         /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
                         if (settingsState.mealAutoRegular) {
@@ -7064,13 +7385,22 @@
                     }
                     /* 去重（保持順序） */
                     const seen = new Set();
+                    const roundKids = r.children || {};
+                    const regKids = {};
+                    const regNode2 = (regState.events || {})[key] || {};
+                    Object.keys(regNode2).forEach(pk => {
+                        const n = Number((regNode2[pk] || {}).children || 0);
+                        if (n > 0) regKids[pk] = n;
+                    });
                     const people = names.filter(n => {
                         if (seen.has(n)) return false;
                         seen.add(n);
                         return true;
                     }).map(nm => {
                         const u = uidOfNickname(nm);
-                        return { name: nm, uid: u, personKey: u || personKeyOfName(nm), key: u || personKeyOfName(nm), meal: false };
+                        const pk = u || personKeyOfName(nm);
+                        return { name: nm, uid: u, personKey: pk, key: pk, meal: false,
+                                 children: Number(regKids[pk] || roundKids[nm] || 0) };
                     });
                     /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
                     if (settingsState.mealAutoRegular) {
@@ -7295,11 +7625,19 @@
                     </div>`
                     : '';
 
+                /* 兒童統計：成人 = 參加名單人數，兒童 = 各位登記的兒童數加總。
+                   餐廳訂位要另外算，所以獨立顯示，不混在成人裡。 */
+                const kidsTotal = people.reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
+                const countLabel = kidsTotal > 0
+                    ? `👥 成人 ${people.length} 人　👶 兒童 ${kidsTotal} 位`
+                    : `👥 參加 ${people.length} 人`;
+
                 return `<div class="ms-event-block">
                     <div class="ms-event-head">
                         <span style="font-weight:900;color:var(--text-strong);">📅 ${escapeHtml(fmtEventKey(ev.date))}</span>
-                        <span class="ms-count">👥 參加 ${people.length} 人</span>
+                        <span class="ms-count">${countLabel}</span>
                     </div>
+                    ${kidsTotal > 0 ? `<div style="font-size:0.8rem;color:var(--poke-purple);font-weight:800;margin-bottom:6px;">👶 兒童 ${kidsTotal} 位（餐廳訂位人數需另加）</div>` : ''}
                     ${ev.restaurant ? `<div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:6px;">🍽️ ${escapeHtml(ev.restaurant)}${ev.mealTime ? '　⏰ ' + escapeHtml(String(ev.mealTime)) : ''}</div>` : ''}
                     <div class="ms-table-wrap">
                         <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">參加名單</div>
@@ -7401,9 +7739,13 @@
                 diet: dietOf(p.personKey || p.key || p.uid)
             })).filter(p => p.diet);
             const lines = [];
+            /* 餐廳最在意的是訂位人數：成人 + 兒童要分開寫清楚，
+               不然餐廳會只準備成人份的位子。 */
+            const kidsTotal = (ev.people || []).reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
             lines.push(`【${fmtEventKey(ev.date)} 忌口】`);
             if (ev.restaurant) lines.push(`餐廳：${ev.restaurant}`);
             lines.push(`參加人數：${(ev.people || []).length} 人`);
+            if (kidsTotal > 0) lines.push(`兒童人數：${kidsTotal} 位`);
             lines.push('');
             if (withDiet.length) {
                 lines.push('忌口：');
@@ -9355,6 +9697,20 @@
                 state.historyRounds = origHistory;
             }
 
+            /* 兒童人數要跟著這場一起存進圖鑑：
+               抽籤後 registrations 會被整節點移除，
+               兒童數若只存在 registrations 就會跟著消失，
+               餐廳訂位人數就會算錯。 */
+            const childrenMap = {};
+            const regs = (regState.events || {})[key] || {};
+            Object.keys(regs).forEach(pk => {
+                const n = Number((regs[pk] || {}).children || 0);
+                if (n > 0) {
+                    const nm = String((regs[pk] || {}).name || '').trim();
+                    if (nm) childrenMap[nm] = n;
+                }
+            });
+
             return {
                 ok: true,
                 restaurantData,
@@ -9369,7 +9725,9 @@
                     usedMatchesCount: 0,
                     matchUsageText: '0 場',
                     baseCount: 0, bonusCount: 0, encoreCount: 0, beavoCount: 0,
-                    baseDeductions: [], bonusDeductions: [], encoreDeductions: [], beavoDeductions: []
+                    baseDeductions: [], bonusDeductions: [], encoreDeductions: [], beavoDeductions: [],
+                    /* 兒童數：{ <暱稱>: 兒童數 } */
+                    children: childrenMap
                 }
             };
         }
