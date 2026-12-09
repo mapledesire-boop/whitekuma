@@ -8812,6 +8812,15 @@
 
         window.clearUpcomingUsageAndBonus = function() {
             if (!requirePerm('matchusage','本次場次設定')) return;
+            /* 二次確認：這個按鈕一按就把本場所有點數清零並全部歸還場地池，
+               沒有確認很容易誤觸（長輩操作多、又是手機）。 */
+            window.showConfirm(
+                '確定要清空本場所有設定嗎？\n\n・主委／加碼／安可／Bravo 的場次數會全部歸零\n・這些場次會依序歸還回場地池（之後可重新分配）',
+                () => doClearUpcomingUsageAndBonus()
+            );
+        };
+
+        function doClearUpcomingUsageAndBonus() {
             const usage = getUpcomingUsageValue();
             if (usage.base > 0) releaseMatchPools(usage.base, usage.baseDeductions.length > 0 ? usage.baseDeductions : usage.basePoolId);
             if (usage.bonus > 0) releaseMatchPools(usage.bonus, usage.bonusDeductions.length > 0 ? usage.bonusDeductions : usage.bonusPoolId);
