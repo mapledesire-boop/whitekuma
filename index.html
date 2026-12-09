@@ -2707,7 +2707,14 @@
                 選「👶 +1 / +2 / +3」的成員，報名時才會出現兒童數量的選項。<br>
                 沒設定的人（0 位）不會看到兒童按鈕，餐廳訂位也不會算兒童。
             </p>
+            <div style="font-size:0.92rem;font-weight:800;margin:4px 0 8px 0;color:var(--text-main);">
+                👤 有 Google 帳號的成員
+            </div>
             <div id="childMemberList"><div class="empty-text">載入中...</div></div>
+            <div style="font-size:0.92rem;font-weight:800;margin:18px 0 8px 0;color:var(--text-main);">
+                👵 沒有 Google 帳號的成員（由管理者代填）
+            </div>
+            <div id="childFamilyList"><div class="empty-text">載入中...</div></div>
         </div>
     </div>
 
@@ -5056,6 +5063,7 @@
             if (!can('child')) { showToast('你沒有「兒童設定」的權限'); return; }
             document.getElementById('childSettingsModal').style.display = 'flex';
             renderChildMemberList();
+            renderChildFamilyList();
         };
 
         window.closeChildSettingsModal = function() {
@@ -5099,6 +5107,66 @@
                 </div>`;
             }).join('');
         }
+
+        /* 沒有 Google 帳號的成員（長輩）：
+           兒童人數存在 familyMembers/<fid>/childCount，
+           管理者在代填視窗幫他們登記時會用到。 */
+        function familyChildCountOf(fid) {
+            const fm = (mealState.familyMembers || {})[fid] || {};
+            const n = Number(fm.childCount || 0);
+            return (n >= 0 && n <= 3) ? n : 0;
+        }
+
+        function renderChildFamilyList() {
+            const box = document.getElementById('childFamilyList');
+            if (!box) return;
+            const fms = mealState.familyMembers || {};
+            const fids = Object.keys(fms).sort((a, b) => (fms[a].createdAt || 0) - (fms[b].createdAt || 0));
+            if (!fids.length) {
+                box.innerHTML = '<div class="empty-text">尚無無帳號成員<br>（請管理者在「家屬」專區新增）</div>';
+                return;
+            }
+            box.innerHTML = fids.map(fid => {
+                const fm = fms[fid] || {};
+                const who = String(fm.name || '成員').trim();
+                const cur = familyChildCountOf(fid);
+                const btns = [0, 1, 2, 3].map(n => {
+                    const on = cur === n;
+                    const label = n === 0 ? '無' : ('+' + n);
+                    const bg = on ? 'var(--poke-purple)' : 'var(--surface-3)';
+                    const fg = on ? '#fff' : 'var(--text-mid)';
+                    return `<button type="button" class="action-btn" style="min-height:44px;min-width:52px;font-size:0.86rem;font-weight:800;background:${bg};color:${fg};border:1.5px solid ${on ? 'var(--poke-purple)' : 'var(--border-soft)'};"
+                            onclick="saveFamilyChildCount('${escapeJsStr(fid)}',${n})">${label}</button>`;
+                }).join('');
+                return `<div class="perm-row" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div style="min-width:0;flex:1;">
+                        <div class="perm-who">${escapeHtml(who)}</div>
+                        <div class="perm-mail">無 Google 帳號・管理者代填</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex:none;">${btns}</div>
+                </div>`;
+            }).join('');
+        }
+
+        window.saveFamilyChildCount = async function(fid, n) {
+            if (!can('child')) { showToast('你沒有「兒童設定」的權限'); return; }
+            const cnt = Math.max(0, Math.min(3, Number(n) || 0));
+            try {
+                if (cnt === 0) {
+                    await remove(ref(db, `familyMembers/${fid}/childCount`));
+                } else {
+                    await set(ref(db, `familyMembers/${fid}/childCount`), cnt);
+                }
+                if (mealState.familyMembers && mealState.familyMembers[fid]) {
+                    mealState.familyMembers[fid].childCount = cnt;
+                }
+                renderChildFamilyList();
+                showToast(cnt === 0 ? '已設定為不帶兒童' : `已設定最多 ${cnt} 位兒童`);
+            } catch (e) {
+                console.error('儲存兒童設定失敗:', e);
+                showToast('儲存失敗：' + (e && e.code ? e.code : (e && e.message ? e.message : '未知錯誤')));
+            }
+        };
 
         window.saveChildCount = async function(uid, n) {
             if (!can('child')) { showToast('你沒有「兒童設定」的權限'); return; }
@@ -6544,7 +6612,10 @@
                     activity: hasRecord ? act : false,
                     meal: hasRecord ? m.meal : false,
                     note: m.note,
-                    diet: dietOf(pk)
+                    diet: dietOf(pk),
+                    /* 兒童：後台有設定才帶（無帳號成員看 familyMembers.childCount） */
+                    childLimit: childLimitOf(pk),
+                    children: childrenCountOf(key, pk)
                 });
             });
 
@@ -6572,7 +6643,10 @@
                         activity: hasRecord ? act : false,
                         meal: hasRecord ? m.meal : true,
                         note: m.note,
-                        diet: dietOf(r.personKey)
+                        diet: dietOf(r.personKey),
+                        /* 兒童：後台有設定才帶 */
+                        childLimit: childLimitOf(r.personKey),
+                        children: childrenCountOf(key, r.personKey)
                     });
                 });
             }
