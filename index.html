@@ -1868,11 +1868,11 @@
             gap: 8px; flex-wrap: wrap; margin-bottom: 4px;
         }
         .ms-event-date {
-            font-weight: 900; color: var(--text-strong); font-size: 0.94rem;
+            font-weight: 900; color: var(--text-strong); font-size: 1rem;
             letter-spacing: -0.01em;
         }
         .ms-count {
-            font-weight: 900; color: var(--ok-text); font-size: 0.8rem;
+            font-weight: 900; color: var(--ok-text); font-size: 0.86rem;
             background: var(--ok-bg); border: 1px solid var(--ok-border);
             border-radius: 999px; padding: 2px 9px; white-space: nowrap;
         }
@@ -1886,11 +1886,11 @@
             background: var(--poke-blue-light); border-radius: 8px; padding: 1px 7px;
         }
         .ms-people-label {
-            font-size: 0.72rem; font-weight: 800; color: var(--text-faint);
-            margin-bottom: 4px; letter-spacing: 0.02em;
+            font-size: 0.78rem; font-weight: 800; color: var(--text-faint);
+            margin-bottom: 5px; letter-spacing: 0.02em;
         }
         .ms-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-        .ms-chips .signup-chip { font-size: 0.76rem; padding: 3px 8px; }
+        .ms-chips .signup-chip { font-size: 0.86rem; padding: 5px 11px; }
         /* 卡片底部的小按鈕列 */
         .ms-act-row {
             display: flex; flex-wrap: wrap; gap: 6px;
@@ -1898,10 +1898,10 @@
             border-top: 1px dashed var(--border-soft);
         }
         .ms-act {
-            flex: none; min-height: 32px; padding: 0 10px;
-            font-size: 0.74rem; font-weight: 800; line-height: 1.2;
-            border-radius: 9px; cursor: pointer; font-family: inherit;
-            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            flex: none; min-height: 38px; padding: 0 12px;
+            font-size: 0.82rem; font-weight: 800; line-height: 1.2;
+            border-radius: 10px; cursor: pointer; font-family: inherit;
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
             border: 1.5px solid var(--border-soft); background: var(--surface-3);
             color: var(--text-mid); transition: var(--transition);
             -webkit-tap-highlight-color: transparent;
@@ -7840,13 +7840,13 @@
                     ? `👥 ${people.length} 人　👶 ${kidsTotal} 位`
                     : `👥 ${people.length} 人`;
 
-                /* 底部小按鈕列：全部縮到最小尺寸，一排塞兩顆 */
+                /* 底部按鈕列：順序＝編輯名單 → 忌口 → 複製（最常用的在最左邊） */
                 const acts = [];
-                if (canEdit) {
-                    acts.push(`<button type="button" class="ms-act ms-act-diet" onclick="openMealDietModal('${escapeJsStr(ev.key)}')">🍽️ 忌口${withDiet.length ? ` ${withDiet.length}` : ''}</button>`);
-                }
                 if (canEditRoster) {
                     acts.push(`<button type="button" class="ms-act ms-act-roster" onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">📝 編輯名單${ev.edited ? '✓' : ''}</button>`);
+                }
+                if (canEdit) {
+                    acts.push(`<button type="button" class="ms-act ms-act-diet" onclick="openMealDietModal('${escapeJsStr(ev.key)}')">🍽️ 忌口${withDiet.length ? ` ${withDiet.length}` : ''}</button>`);
                 }
                 if (canEdit) {
                     acts.push(`<button type="button" class="ms-act ms-act-copy" onclick="copyMealSummary('${escapeJsStr(ev.key)}')">📋 複製</button>`);
