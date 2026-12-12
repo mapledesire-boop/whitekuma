@@ -1852,6 +1852,95 @@
             text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft);
         }
         .ms-table th { color: var(--text-mid); font-size: 0.76rem; font-weight: 800; }
+
+        /* ===== 用餐統計卡片（手機版重新設計）=====
+           設計原則：
+             1. 忌口不直接攤在卡片上 → 改用「🍽️ 忌口」按鈕開彈窗，畫面乾淨
+             2. 所有按鈕縮小（min-height 32px、字級 0.74rem），一排可以塞兩顆
+             3. 「編輯名單」改成主色（藍），跟其他按鈕一眼分得出來
+             4. 卡片本身更緊湊：間距縮小、資訊分層 */
+        .ms-event-block {
+            border: 1.5px solid var(--border-soft); background: var(--surface-2);
+            border-radius: 14px; padding: 10px 12px 11px 12px; margin-bottom: 10px;
+        }
+        .ms-event-head {
+            display: flex; justify-content: space-between; align-items: baseline;
+            gap: 8px; flex-wrap: wrap; margin-bottom: 4px;
+        }
+        .ms-event-date {
+            font-weight: 900; color: var(--text-strong); font-size: 0.94rem;
+            letter-spacing: -0.01em;
+        }
+        .ms-count {
+            font-weight: 900; color: var(--ok-text); font-size: 0.8rem;
+            background: var(--ok-bg); border: 1px solid var(--ok-border);
+            border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+        }
+        .ms-event-meta {
+            display: flex; flex-wrap: wrap; gap: 4px 10px;
+            font-size: 0.76rem; color: var(--text-sub); margin-bottom: 6px;
+        }
+        .ms-kid-note {
+            display: inline-flex; align-items: center; gap: 3px;
+            font-size: 0.74rem; font-weight: 800; color: var(--poke-purple);
+            background: var(--poke-blue-light); border-radius: 8px; padding: 1px 7px;
+        }
+        .ms-people-label {
+            font-size: 0.72rem; font-weight: 800; color: var(--text-faint);
+            margin-bottom: 4px; letter-spacing: 0.02em;
+        }
+        .ms-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+        .ms-chips .signup-chip { font-size: 0.76rem; padding: 3px 8px; }
+        /* 卡片底部的小按鈕列 */
+        .ms-act-row {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-top: 9px; padding-top: 9px;
+            border-top: 1px dashed var(--border-soft);
+        }
+        .ms-act {
+            flex: none; min-height: 32px; padding: 0 10px;
+            font-size: 0.74rem; font-weight: 800; line-height: 1.2;
+            border-radius: 9px; cursor: pointer; font-family: inherit;
+            display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+            border: 1.5px solid var(--border-soft); background: var(--surface-3);
+            color: var(--text-mid); transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ms-act:active { transform: scale(0.96); }
+        .ms-act-diet { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+        .ms-act-roster {
+            background: var(--poke-blue-light); color: var(--poke-blue);
+            border-color: var(--poke-blue-border); font-weight: 900;
+        }
+        .ms-act-copy { background: var(--surface-3); color: var(--text-sub); }
+        /* 忌口彈窗內容 */
+        .ms-diet-list { display: flex; flex-direction: column; gap: 8px; }
+        .ms-diet-card {
+            border: 1.5px solid var(--border-soft); background: var(--surface-2);
+            border-radius: 12px; padding: 9px 11px;
+        }
+        .ms-diet-card-head {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+            font-weight: 900; color: var(--text-strong); font-size: 0.86rem;
+            margin-bottom: 3px;
+        }
+        .ms-diet-card-head .ms-diet-code {
+            font-size: 0.72rem; font-weight: 900; color: var(--warn-text);
+            background: var(--warn-bg); border: 1px solid var(--warn-border);
+            border-radius: 7px; padding: 1px 7px;
+        }
+        .ms-diet-card-text {
+            font-size: 0.84rem; color: var(--text-main); line-height: 1.55;
+            word-break: break-word;
+        }
+        /* 「我的忌口」小按鈕也縮小 */
+        .ms-my-diet-btn {
+            flex: none; min-height: 32px; padding: 0 11px; font-size: 0.76rem;
+            font-weight: 800; background: var(--surface-3); color: var(--text-mid);
+            border: 1.5px solid var(--border-soft); border-radius: 9px; cursor: pointer;
+            font-family: inherit; -webkit-tap-highlight-color: transparent;
+        }
+        .ms-my-diet-btn:active { transform: scale(0.96); }
 </style>
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2792,6 +2881,18 @@
                 顯示抽籤完成、且還沒過期的活動與參加名單。
             </p>
             <div id="mealStatsList"><div class="empty-text">載入中…</div></div>
+        </div>
+    </div>
+
+    <!-- 用餐統計：該場忌口彈窗（點卡片上的「🍽️ 忌口」才開） -->
+    <div id="mealDietModal" class="modal-backdrop" style="display: none; z-index: 2400;">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 id="mealDietTitle">🍽️ 忌口</h3>
+                <button type="button" class="modal-close" onclick="closeMealDietModal()">✖</button>
+            </div>
+            <p id="mealDietHint" style="font-size:0.8rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;"></p>
+            <div id="mealDietList"><div class="empty-text">載入中…</div></div>
         </div>
     </div>
 
@@ -7701,8 +7802,8 @@
                     <div style="font-weight:800;color:var(--text-strong);margin-bottom:8px;">✏️ 我的忌口</div>
                     <div style="display:flex;gap:8px;align-items:center;">
                         <span class="ms-diet-value${mine ? '' : ' empty'}">${mine ? escapeHtml(mine) : '尚未設定'}</span>
-                        <button type="button" class="action-btn" style="flex:none;padding:8px 14px;font-size:0.82rem;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                                onclick="openDietEditModal('${escapeJsStr(myUid)}', null)">${mine ? '更改忌口' : '填寫忌口'}</button>
+                        <button type="button" class="ms-my-diet-btn"
+                                onclick="openDietEditModal('${escapeJsStr(myUid)}', null)">${mine ? '✏️ 更改' : '✏️ 填寫'}</button>
                     </div>
                     <div style="font-size:0.74rem;color:var(--text-faint);margin-top:7px;line-height:1.5;">
                         長期設定，填一次之後每次都會帶出來，除非更改才會變動。
@@ -7727,44 +7828,90 @@
                     : '<span class="signup-empty">沒有參加名單</span>';
 
                 /* 忌口文字：一般登入者看不到，只有管理員（meal 權限）看得到。
-                   一律以「長期設定」為準。 */
+                   一律以「長期設定」為準。
+                   ★ 不再直接攤在卡片上（畫面太雜亂）→ 收進「🍽️ 忌口」彈窗。 */
                 const withDiet = people.map(p => ({ ...p, diet: dietOf(p.personKey || p.key || p.uid) }))
                                      .filter(p => p.diet);
-                const dietBlock = canEdit && withDiet.length
-                    ? `<div style="margin-top:12px;border-top:1.5px dashed var(--border-soft);padding-top:10px;">
-                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">🍽️ 忌口</div>
-                        ${withDiet.map(p => `<div class="ms-diet-row">
-                            <span class="ms-diet-text">${escapeHtml(p.name)}：${escapeHtml(p.diet)}</span>
-                        </div>`).join('')}
-                    </div>`
-                    : '';
 
                 /* 兒童統計：成人 = 參加名單人數，兒童 = 各位登記的兒童數加總。
                    餐廳訂位要另外算，所以獨立顯示，不混在成人裡。 */
                 const kidsTotal = people.reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
                 const countLabel = kidsTotal > 0
-                    ? `👥 成人 ${people.length} 人　👶 兒童 ${kidsTotal} 位`
-                    : `👥 參加 ${people.length} 人`;
+                    ? `👥 ${people.length} 人　👶 ${kidsTotal} 位`
+                    : `👥 ${people.length} 人`;
+
+                /* 底部小按鈕列：全部縮到最小尺寸，一排塞兩顆 */
+                const acts = [];
+                if (canEdit) {
+                    acts.push(`<button type="button" class="ms-act ms-act-diet" onclick="openMealDietModal('${escapeJsStr(ev.key)}')">🍽️ 忌口${withDiet.length ? ` ${withDiet.length}` : ''}</button>`);
+                }
+                if (canEditRoster) {
+                    acts.push(`<button type="button" class="ms-act ms-act-roster" onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">📝 編輯名單${ev.edited ? '✓' : ''}</button>`);
+                }
+                if (canEdit) {
+                    acts.push(`<button type="button" class="ms-act ms-act-copy" onclick="copyMealSummary('${escapeJsStr(ev.key)}')">📋 複製</button>`);
+                }
 
                 return `<div class="ms-event-block">
                     <div class="ms-event-head">
-                        <span style="font-weight:900;color:var(--text-strong);">📅 ${escapeHtml(fmtEventKey(ev.date))}</span>
+                        <span class="ms-event-date">📅 ${escapeHtml(fmtEventKey(ev.date))}</span>
                         <span class="ms-count">${countLabel}</span>
                     </div>
-                    ${kidsTotal > 0 ? `<div style="font-size:0.8rem;color:var(--poke-purple);font-weight:800;margin-bottom:6px;">👶 兒童 ${kidsTotal} 位（餐廳訂位人數需另加）</div>` : ''}
-                    ${ev.restaurant ? `<div style="font-size:0.78rem;color:var(--text-sub);margin-bottom:6px;">🍽️ ${escapeHtml(ev.restaurant)}${ev.mealTime ? '　⏰ ' + escapeHtml(String(ev.mealTime)) : ''}</div>` : ''}
-                    <div class="ms-table-wrap">
-                        <div style="font-size:0.8rem;font-weight:800;color:var(--text-mid);margin-bottom:6px;">參加名單</div>
-                        <div class="signup-chips">${chips}</div>
+                    <div class="ms-event-meta">
+                        ${ev.restaurant ? `<span>🍽️ ${escapeHtml(ev.restaurant)}</span>` : ''}
+                        ${ev.mealTime ? `<span>⏰ ${escapeHtml(String(ev.mealTime))}</span>` : ''}
+                        ${kidsTotal > 0 ? `<span class="ms-kid-note">👶 兒童 ${kidsTotal} 位（訂位需另加）</span>` : ''}
                     </div>
-                    ${dietBlock}
-                    ${canEditRoster ? `<button type="button" class="action-btn" style="margin-top:10px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                            onclick="openMealRosterModal('${escapeJsStr(ev.key)}')">📝 編輯這場名單${ev.edited ? '（已編輯）' : ''}</button>` : ''}
-                    ${canEdit ? `<button type="button" class="action-btn" style="margin-top:8px;width:100%;background:var(--surface-3);color:var(--text-mid);border:1.5px solid var(--border-soft);"
-                            onclick="copyMealSummary('${escapeJsStr(ev.key)}')">📋 複製該場忌口給餐廳</button>` : ''}
+                    <div class="ms-table-wrap">
+                        <div class="ms-people-label">參加名單</div>
+                        <div class="ms-chips">${chips}</div>
+                    </div>
+                    ${acts.length ? `<div class="ms-act-row">${acts.join('')}</div>` : ''}
                 </div>`;
             }).join('');
         }
+
+        /* ===== 該場忌口彈窗 =====
+           卡片上不直接顯示忌口（太雜亂），改用小按鈕開這個彈窗。
+           只有管理員（meal 權限）看得到忌口內容。 */
+        window.openMealDietModal = function(eventKey) {
+            if (!can('meal') && !authState.isAdmin) {
+                showToast('只有管理員可以查看忌口');
+                return;
+            }
+            const ev = drawnMealEvents().find(e => e.key === eventKey);
+            if (!ev) { showToast('找不到這場活動'); return; }
+
+            const withDiet = (ev.people || []).map(p => ({
+                name: p.name,
+                diet: dietOf(p.personKey || p.key || p.uid)
+            })).filter(p => p.diet);
+
+            document.getElementById('mealDietTitle').textContent = '🍽️ 忌口　' + fmtEventKey(ev.date);
+            document.getElementById('mealDietHint').innerHTML =
+                `這一場共 <b>${(ev.people || []).length}</b> 人，其中 <b>${withDiet.length}</b> 人有忌口。`
+                + (ev.restaurant ? `<br>餐廳：${escapeHtml(ev.restaurant)}${ev.mealTime ? '　⏰ ' + escapeHtml(String(ev.mealTime)) : ''}` : '');
+
+            const box = document.getElementById('mealDietList');
+            if (!withDiet.length) {
+                box.innerHTML = '<div class="empty-text">這場沒有特殊忌口 🎉</div>';
+            } else {
+                /* 忌口用 A/B/C 代號呈現，避免一長串文字看起來很雜亂 */
+                box.innerHTML = `<div class="ms-diet-list">${withDiet.map((p, i) => `
+                    <div class="ms-diet-card">
+                        <div class="ms-diet-card-head">
+                            <span class="ms-diet-code">${String.fromCharCode(65 + i)}</span>
+                            <span>${escapeHtml(p.name)}</span>
+                        </div>
+                        <div class="ms-diet-card-text">${escapeHtml(p.diet)}</div>
+                    </div>`).join('')}</div>`;
+            }
+            document.getElementById('mealDietModal').style.display = 'flex';
+        };
+
+        window.closeMealDietModal = function() {
+            document.getElementById('mealDietModal').style.display = 'none';
+        };
 
         /* ===== 忌口編輯彈窗 =====
            兩種入口：
