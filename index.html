@@ -7539,7 +7539,9 @@
                         edited: false
                     };
                 })
-                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+                /* 卡片排序：由近到遠（最近的場次在最上面，往下越遠）。
+                   日期字串是 ISO 格式（YYYY-MM-DDTHH:mm），可直接字串比較。 */
+                .sort((a, b) => String(a.date).localeCompare(String(b.date)));
         }
 
         /* 暱稱 → uid（找不到就回 null，例如還沒綁帳號的暱稱） */
