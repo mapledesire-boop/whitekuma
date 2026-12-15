@@ -11176,17 +11176,21 @@
             /* 排序：釘選 → 最近去過 → 名稱。
                日期用別名比對後的值（同名不同寫法算同一家），
                沒有日期的排後面，有日期的排前面並由新到舊。 */
+            /* 排序：先分「有日期 / 沒日期」兩區，有日期的永遠在前；
+               區內：最近去過 → 釘選 → 名稱。
+               註：釘選不再壓過日期排序，
+               否則「三個舊的釘選餐廳」會把最近去過的新餐廳擠到下面。 */
             return Array.from(set).sort((a, b) => {
-                const aPinned = state.pinnedRestaurants.includes(a);
-                const bPinned = state.pinnedRestaurants.includes(b);
-                if (aPinned && !bPinned) return -1;
-                if (!aPinned && bPinned) return 1;
-
                 const aDate = lastUsedDateForRestaurant(a) || '';
                 const bDate = lastUsedDateForRestaurant(b) || '';
                 if (!aDate && bDate) return -1;
                 if (aDate && !bDate) return 1;
                 if (aDate !== bDate) return bDate.localeCompare(aDate);   /* 新的排前面 */
+
+                const aPinned = state.pinnedRestaurants.includes(a);
+                const bPinned = state.pinnedRestaurants.includes(b);
+                if (aPinned && !bPinned) return -1;
+                if (!aPinned && bPinned) return 1;
                 return a.localeCompare(b, 'zh-Hant');
             });
         }
