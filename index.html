@@ -11,6 +11,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>白熊保齡球 🎳</title>
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="白熊保齡球">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -3249,6 +3255,84 @@
         </div>
     </div>
 
+    <!--
+      早期錯誤偵測（非 module，一定會執行）。
+      為什麼需要：主程式是 ES module，若瀏覽器不支援 module
+      （部分 iOS LINE／Facebook 內建瀏覽器、或 WebView 被限制），
+      module 整段不會執行，畫面就會是一片空白、沒有任何提示。
+      這段把「載入失敗」變成看得懂的訊息，並提供「用 Safari 開啟」的引導。
+    -->
+    <script>
+      (function () {
+        var marked = false;
+        function fail(msg) {
+          if (marked) return;
+          marked = true;
+          try {
+            var el = document.getElementById('authLoading');
+            if (el) {
+              el.innerHTML = '<span style="color:#D63C49;font-weight:900;">⚠️ 這個瀏覽器無法載入網頁</span>';
+            }
+            var box = document.createElement('div');
+            box.id = 'bootFailBox';
+            box.style.cssText = 'margin:14px 0;padding:14px;border:2px solid #D63C49;border-radius:14px;background:#FEF2F2;color:#7F1D1D;font-size:0.88rem;font-weight:700;line-height:1.7;';
+            var ua = navigator.userAgent || '';
+            var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            var isApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WeChat/i.test(ua);
+            var tip = (isIOS || isApp)
+              ? '請點下面「在 Safari 開啟」按鈕，或複製網址到 Safari 瀏覽器。<br>內建瀏覽器會封鎖網頁需要的模組功能，才會變成空白畫面。'
+              : '請確認網路連線正常後重新整理。';
+            box.innerHTML = '<div style="font-size:1rem;font-weight:900;margin-bottom:6px;">😵 網頁載入失敗</div>'
+              + '<div style="margin-bottom:8px;">' + (msg || '程式模組沒有載入。') + '</div>'
+              + '<div style="margin-bottom:10px;">' + tip + '</div>'
+              + '<button type="button" id="bootFailOpenBtn" style="display:none;min-height:44px;padding:0 16px;font-size:0.9rem;font-weight:900;border-radius:12px;border:2px solid #D63C49;background:#D63C49;color:#fff;">🔗 在 Safari 開啟</button>'
+              + '<button type="button" id="bootFailReloadBtn" style="min-height:44px;padding:0 16px;font-size:0.9rem;font-weight:900;border-radius:12px;border:2px solid #D63C49;background:#fff;color:#D63C49;margin-left:8px;">🔄 重新載入</button>';
+            var anchor = document.getElementById('authBar') || document.body;
+            anchor.appendChild(box);
+            var openBtn = document.getElementById('bootFailOpenBtn');
+            if (openBtn) {
+              openBtn.style.display = (isIOS || isApp) ? 'inline-flex' : 'none';
+              openBtn.onclick = function () {
+                /* 內建瀏覽器無法直接跳 Safari，先複製網址讓使用者貼到 Safari */
+                var u = location.href.split('#')[0];
+                try {
+                  if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(u).then(function () {
+                      fail('網址已複製，請開啟 Safari 後貼上。');
+                    }, function () {});
+                  }
+                } catch (e) {}
+                window.location.href = u;
+              };
+            }
+            var reloadBtn = document.getElementById('bootFailReloadBtn');
+            if (reloadBtn) reloadBtn.onclick = function () { location.reload(); };
+          } catch (e) {}
+        }
+        window.__bootFail = fail;
+        window.addEventListener('error', function (ev) {
+          if (ev && ev.target && ev.target.tagName === 'SCRIPT') {
+            fail('程式檔案載入失敗（可能是網路或內建瀏覽器限制）。');
+          }
+        }, true);
+        /* module 支援偵測：主流瀏覽器都支援，這裡只擋掉明確不支援的環境 */
+        try {
+          var probe = document.createElement('script');
+          probe.type = 'module';
+          probe.textContent = 'window.__moduleOK = true;';
+          document.head.appendChild(probe);
+          probe.remove();
+        } catch (e) {}
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            if (!window.__moduleOK && !window.__appBooted) {
+              fail('這個瀏覽器不支援網頁需要的模組功能（module）。');
+            }
+          }, 3500);
+        });
+      })();
+    </script>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getDatabase, ref, set, onValue, off, remove, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -4136,6 +4220,9 @@
         /* GSI implicit 流程轉址回來（URL fragment 有 access_token）→ 接住結果 */
         completeGsiRedirectIfAny();
 
+        /* 標記主程式已經跑起來（早期偵測腳本會看這個旗標判斷「有沒有載入成功」） */
+        window.__appBooted = true;
+
         onAuthStateChanged(auth, async (user) => {
             authState.user = user;
             authState.ready = false;
@@ -4214,7 +4301,8 @@
 
             const opts = names.map(n => {
                 const mark = pinned.includes(n) ? '📌 ' : '📍 ';
-                const d = lastUsedMap[n] ? ` (${lastUsedMap[n]})` : '';
+                const __d = lastUsedDateForRestaurant(n);
+                const d = __d ? ` (${__d})` : '';
                 const label = `${mark}${n}${d}`;
                 return `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(label)}</option>`;
             }).join('');
@@ -10973,6 +11061,42 @@
              為什麼需要獨立節點：historyRounds 只保留最近 100 筆過去紀錄，
              餐廳很久沒去就被裁掉，最後用餐日期會跟著消失（看起來像「不會更新」）。
              此外 historyRounds 只記「已抽籤」的場，開放中的場次不算數。 */
+        /* 餐廳名稱正規化：去掉空白與常見標點，用來比對「其實是同一家」的兩種寫法。
+           例如「席樂法式餐廳」與「席樂法式料理」——使用者只差一個詞，
+           系統卻把它當成兩家不同的餐廳，於是其中一家永遠沒有用餐日期。 */
+        function normalizeRestaurantName(name) {
+            return String(name || '').replace(/[\s\u3000・.．,，、;；:：()（）\[\]【】\-–—_~"'\u2018\u2019]/g, '').toLowerCase();
+        }
+
+        /* 找出與目標名稱「其實是同一家」的其他寫法（別名）。
+           比對規則：正規化後完全相同，或一方包含另一方且長度差 ≤ 3。 */
+        function findRestaurantNameAliases(target, allNames) {
+            const t = normalizeRestaurantName(target);
+            if (!t) return [];
+            return (allNames || []).filter(n => {
+                if (n === target) return false;
+                const nn = normalizeRestaurantName(n);
+                if (!nn) return false;
+                if (nn === t) return true;
+                if (nn.length < 2 || t.length < 2) return false;
+                const shorter = nn.length < t.length ? nn : t;
+                const longer = nn.length < t.length ? t : nn;
+                return longer.includes(shorter) && (longer.length - shorter.length) <= 3;
+            });
+        }
+
+        /* 這個名稱的「最後用餐日期」：把別名也算進來取最新。 */
+        function lastUsedDateForRestaurant(name) {
+            const map = getRestaurantLastUsedDatesMap();
+            if (!name) return '';
+            if (map[name]) return map[name];
+            const allNames = Object.keys(map);
+            const aliases = findRestaurantNameAliases(name, allNames);
+            let best = '';
+            aliases.forEach(a => { if (map[a] && (!best || map[a] > best)) best = map[a]; });
+            return best;
+        }
+
         function getRestaurantLastUsedDatesMap() {
             const lastUsedMap = {};
             /* 備援：歷史紀錄裡的日期（涵蓋舊資料與還沒回寫節點的場次） */
@@ -11034,18 +11158,20 @@
             state.historyRounds.forEach(r => pushName(r.restaurantName || r.restaurant));
             state.customRestaurants.forEach(pushName);
             state.pinnedRestaurants.forEach(pushName);
-            const lastUsedMap = getRestaurantLastUsedDatesMap();
+            /* 排序：釘選 → 最近去過 → 名稱。
+               日期用別名比對後的值（同名不同寫法算同一家），
+               沒有日期的排後面，有日期的排前面並由新到舊。 */
             return Array.from(set).sort((a, b) => {
                 const aPinned = state.pinnedRestaurants.includes(a);
                 const bPinned = state.pinnedRestaurants.includes(b);
                 if (aPinned && !bPinned) return -1;
                 if (!aPinned && bPinned) return 1;
 
-                const aDate = lastUsedMap[a] || '';
-                const bDate = lastUsedMap[b] || '';
+                const aDate = lastUsedDateForRestaurant(a) || '';
+                const bDate = lastUsedDateForRestaurant(b) || '';
                 if (!aDate && bDate) return -1;
                 if (aDate && !bDate) return 1;
-                if (aDate !== bDate) return aDate.localeCompare(bDate);
+                if (aDate !== bDate) return bDate.localeCompare(aDate);   /* 新的排前面 */
                 return a.localeCompare(b, 'zh-Hant');
             });
         }
@@ -11175,7 +11301,8 @@
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
                 const isPinned = state.pinnedRestaurants.includes(name);
                 const pinMark = isPinned ? '📌 ' : '📍 ';
-                const lastDate = lastUsedMap[name] ? `<span style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${lastUsedMap[name]})</span>` : '';
+                const __d = lastUsedDateForRestaurant(name);
+                const lastDate = __d ? `<span style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
 
                 let ratingBadge = '';
                 if (reviewsArr.length > 0) {
@@ -11334,7 +11461,9 @@
             restaurants.forEach(name => {
                 const isPinned = state.pinnedRestaurants.includes(name);
                 const pinMark = isPinned ? '📌 ' : '';
-                const dateText = lastUsedMap[name] ? ` (${lastUsedMap[name]})` : '';
+                /* 用別名比對後的日期：同名不同寫法也會顯示正確日期 */
+                const d = lastUsedDateForRestaurant(name);
+                const dateText = d ? ` (${d})` : '';
                 html += `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}${dateText}</option>`;
             });
             selectEl.innerHTML = html;
@@ -11397,10 +11526,10 @@
             if (nameText) nameText.innerText = restName;
             if (nameLink) nameLink.href = getRestaurantGoogleMapUrl(restName);
 
-            const lastUsedMap = getRestaurantLastUsedDatesMap();
+            const lastDate = lastUsedDateForRestaurant(restName);
             if (lastDateEl) {
-                lastDateEl.innerText = lastUsedMap[restName]
-                    ? `🗓️ 最後用餐日期：${formatDateWithDay(lastUsedMap[restName])}`
+                lastDateEl.innerText = lastDate
+                    ? `🗓️ 最後用餐日期：${formatDateWithDay(lastDate)}`
                     : `🗓️ 最後用餐日期：尚無用餐紀錄`;
             }
 
