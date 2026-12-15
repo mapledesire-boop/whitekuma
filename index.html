@@ -11068,8 +11068,20 @@
             return String(name || '').replace(/[\s\u3000・.．,，、;；:：()（）\[\]【】\-–—_~"'\u2018\u2019]/g, '').toLowerCase();
         }
 
+        /* 兩個字串的共同前綴長度 */
+        function commonPrefixLength(a, b) {
+            const len = Math.min(a.length, b.length);
+            let i = 0;
+            while (i < len && a[i] === b[i]) i++;
+            return i;
+        }
+
         /* 找出與目標名稱「其實是同一家」的其他寫法（別名）。
-           比對規則：正規化後完全相同，或一方包含另一方且長度差 ≤ 3。 */
+           比對規則（三種任一即算同一家）：
+             1. 正規化後完全相同（空白、標點差異）
+             2. 一方包含另一方，且長度差 ≤ 3
+             3. 共同前綴 ≥ 4 個字，且長度差 ≤ 2
+                → 處理「席樂法式餐廳」vs「席樂法式料理」這種尾字不同的情况 */
         function findRestaurantNameAliases(target, allNames) {
             const t = normalizeRestaurantName(target);
             if (!t) return [];
@@ -11079,9 +11091,12 @@
                 if (!nn) return false;
                 if (nn === t) return true;
                 if (nn.length < 2 || t.length < 2) return false;
+                const diff = Math.abs(nn.length - t.length);
                 const shorter = nn.length < t.length ? nn : t;
                 const longer = nn.length < t.length ? t : nn;
-                return longer.includes(shorter) && (longer.length - shorter.length) <= 3;
+                if (longer.includes(shorter) && diff <= 3) return true;
+                if (diff <= 2 && commonPrefixLength(nn, t) >= 4) return true;
+                return false;
             });
         }
 
