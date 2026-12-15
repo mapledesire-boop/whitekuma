@@ -3302,6 +3302,9 @@
             rookieProtection: ref(db, 'rookieProtectionGroups'),
             restaurantReviews: ref(db, 'restaurantReviews'),
             hiddenRestaurants: ref(db, 'hiddenRestaurants'),
+            /* 餐廳「最後用餐日期」權威紀錄：<encodedName> = { date, eventKey }
+               抽籤時寫入，不受 historyRounds 100 筆上限影響。 */
+            restaurantLastUsed: ref(db, 'restaurantLastUsed'),
             registrations: ref(db, 'registrations'),
             members: ref(db, 'members'),
             openEvents: ref(db, 'openEvents'),
@@ -3371,6 +3374,8 @@
             currentSessionResult: null,
             selectedTeamSize: 2,
             selectedRestaurantRaw: "",
+            /* 餐廳最後用餐日期（權威來源，抽籤時寫入） */
+            restaurantLastUsed: {},
             editingIndex: null,
             editingModalData: { eventDate: '', teams: [], bye: '', mealTime: '' },
             editingReviewTarget: { restName: '', reviewId: '' },
@@ -4744,6 +4749,8 @@
             renderCurrentResult(newRound);
             /* 同一場（eventDate 相同）一律取代，重開活動不會留下第二筆 */
             saveHistoryWithLimit(mergeRoundIntoHistory([...state.historyRounds], newRound));
+            /* 記錄這家餐廳的最後用餐日期（下拉選單要顯示） */
+            recordRestaurantLastUsed(newRound.restaurantName, key, String(key || '').split('T')[0]);
             showToast(`🤖 已自動完成 ${fmtEventKey(key)} 抽籤`);
             /* 抽完籤即歸檔：從活動區移除，之後只存在於對戰圖鑑。
                要再調整人員只能靠圖鑑的「編輯」。 */
@@ -10082,6 +10089,8 @@
             state.currentSessionResult = newRound;
             renderCurrentResult(newRound);
             saveHistoryWithLimit(mergeRoundIntoHistory([...state.historyRounds], newRound));
+            /* 記錄這家餐廳的最後用餐日期（下拉選單要顯示） */
+            recordRestaurantLastUsed(newRound.restaurantName, key, String(key || '').split('T')[0]);
             /* 抽完籤即歸檔：活動從活動區移除，只在對戰圖鑑留下紀錄 */
             try {
                 await remove(ref(db, `openEvents/${key}`));
@@ -10958,8 +10967,15 @@
             };
         }
 
+        /* 餐廳「最後用餐日期」對照表。
+           ★ 權威來源是 restaurantLastUsed（抽籤當下寫入的獨立節點），
+             歷史紀錄只當備援來源補舊資料。
+             為什麼需要獨立節點：historyRounds 只保留最近 100 筆過去紀錄，
+             餐廳很久沒去就被裁掉，最後用餐日期會跟著消失（看起來像「不會更新」）。
+             此外 historyRounds 只記「已抽籤」的場，開放中的場次不算數。 */
         function getRestaurantLastUsedDatesMap() {
             const lastUsedMap = {};
+            /* 備援：歷史紀錄裡的日期（涵蓋舊資料與還沒回寫節點的場次） */
             state.historyRounds.forEach(r => {
                 const name = r.restaurantName || r.restaurant;
                 if (name && name !== "Google 地圖連結" && r.eventDate) {
@@ -10969,7 +10985,44 @@
                     }
                 }
             });
+            /* 權威：獨立節點裡的最新紀錄（比較新就覆蓋） */
+            const store = state.restaurantLastUsed || {};
+            Object.keys(store).forEach(enc => {
+                const rec = store[enc] || {};
+                const name = rec.name;
+                if (!name || !rec.date) return;
+                if (!lastUsedMap[name] || rec.date > lastUsedMap[name]) {
+                    lastUsedMap[name] = rec.date;
+                }
+            });
             return lastUsedMap;
+        }
+
+        /* 抽籤完成時寫入「最後用餐日期」。
+           只在日期真的更新時才寫，避免每次抽籤都產生無謂的寫入。 */
+        function recordRestaurantLastUsed(name, eventKey, dateStr) {
+            if (!name || name === 'Google 地圖連結') return Promise.resolve();
+            const date = dateStr || String(eventKey || '').split('T')[0];
+            if (!date) return Promise.resolve();
+            const enc = encodeFirebaseKey(name);
+            const cur = (state.restaurantLastUsed || {})[enc];
+            if (cur && cur.date && cur.date >= date) return Promise.resolve();
+            /* 同名不同寫法（例如縮排差異）會產生兩個 key，這裡先清掉舊的 */
+            const staleKey = Object.keys(state.restaurantLastUsed || {}).find(k => {
+                const r2 = state.restaurantLastUsed[k] || {};
+                return r2.name === name && k !== enc;
+            });
+            const payload = { name: name, date: date, eventKey: eventKey || '', updatedAt: Date.now() };
+            try {
+                if (staleKey) {
+                    return update(ref(db, `restaurantLastUsed/${enc}`), payload)
+                        .then(() => remove(ref(db, `restaurantLastUsed/${staleKey}`)));
+                }
+                return update(ref(db, `restaurantLastUsed/${enc}`), payload);
+            } catch (e) {
+                console.warn('記錄餐廳最後用餐日期失敗:', e && e.code ? e.code : e);
+                return Promise.resolve();
+            }
         }
 
         function getAllRestaurants() {
@@ -11717,6 +11770,13 @@
             updatePoolsUI();
             if (document.getElementById('upcomingBattlesModal').style.display === 'flex') renderUpcomingBattlesModal();
             if (document.getElementById('historyBattlesModal').style.display === 'flex') renderHistoryBattlesModal();
+            refreshRestaurantPickers();
+        });
+
+        onValue(DB_REFS.restaurantLastUsed, (snapshot) => {
+            const data = snapshot.val();
+            state.restaurantLastUsed = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data)) : {};
+            /* 日期變了 → 所有餐廳下拉都要重畫，否則使用者看到的是舊日期 */
             refreshRestaurantPickers();
         });
 
