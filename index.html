@@ -813,10 +813,16 @@
             display: flex; justify-content: space-between; align-items: center;
             padding: 10px 14px; background: var(--surface-2); border: 1.5px solid var(--border-line);
             border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 800;
-            cursor: pointer; transition: var(--transition);
+            cursor: pointer; transition: var(--transition); gap: 8px;
         }
         .modal-rest-item:active { background: var(--border-line); }
-        .modal-rest-item .rest-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 8px; }
+        /* 餐廳名稱不能被截斷（日期與評價分出去之後仍要看得完整） */
+        .modal-rest-item .rest-name {
+            flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+            white-space: nowrap; margin-right: 8px;
+        }
+        .modal-rest-item .rest-date { flex: none; }
+        .modal-rest-item .rest-rating { flex: none; }
         .modal-rest-item .btn-del-rest {
             background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger);
             border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer;
@@ -11346,22 +11352,23 @@
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
                 const pinMark = withPin ? '📌 ' : '📍 ';
                 const __d = lastUsedDateForRestaurant(name);
-                const lastDate = __d ? `<span style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
+                const lastDate = __d ? `<span class="rest-date" style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
 
                 let ratingBadge = '';
                 if (reviewsArr.length > 0) {
                     const total = reviewsArr.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
                     const avg = (total / reviewsArr.length).toFixed(1);
-                    ratingBadge = `<span style="font-size:0.78rem; color:var(--orange-text); font-weight:900; margin-left:4px;">★${avg} (${reviewsArr.length})</span>`;
+                    ratingBadge = `<span class="rest-rating" style="font-size:0.78rem; color:var(--orange-text); font-weight:900; margin-left:4px;">★${avg} (${reviewsArr.length})</span>`;
                 }
+                /* 釘選按鈕只留圖示（省寬度給餐廳名稱），狀態用顏色區分 */
                 const pinBtn = withPin
-                    ? `<button type="button" class="btn-pin-rest pinned" style="min-height:30px;padding:2px 8px;font-size:0.78rem;border-radius:9px;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="取消釘選">📌 已釘選</button>`
-                    : `<button type="button" class="btn-pin-rest" style="min-height:30px;padding:2px 8px;font-size:0.78rem;border-radius:9px;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌 釘選</button>`;
+                    ? `<button type="button" class="btn-pin-rest pinned" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="已釘選（點一下取消）">📌</button>`
+                    : `<button type="button" class="btn-pin-rest" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;opacity:0.55;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌</button>`;
                 return `<div class="modal-rest-item" onclick="selectModalRestaurant('${escapedName}')">
                     <span class="rest-name">${pinMark}${escapeHtml(name)}${lastDate}${ratingBadge}</span>
                     <div style="display:flex; gap:4px; align-items:center;">
                         ${pinBtn}
-                        <button type="button" class="btn-edit" style="padding:2px 6px; font-size:0.75rem; min-height:28px;" onclick="event.stopPropagation(); openRestaurantReviewModal('${escapedName}')" title="查看與發表評價">⭐ 評價</button>
+                        <button type="button" class="btn-edit" style="padding:2px 8px; font-size:0.9rem; min-height:32px; flex:none;" onclick="event.stopPropagation(); openRestaurantReviewModal('${escapedName}')" title="查看與發表評價">⭐</button>
                         <button type="button" class="btn-del-rest" onclick="deleteRestaurant(event, '${escapedName}')" title="刪除此紀錄">🗑️</button>
                     </div>
                 </div>`;
