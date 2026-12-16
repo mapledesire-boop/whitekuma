@@ -4312,20 +4312,16 @@
             const lastUsedMap = (typeof getRestaurantLastUsedDatesMap === 'function')
                 ? getRestaurantLastUsedDatesMap() : {};
 
-            /* 只要餐廳名字（不分類、不帶日期）；順序：釘選 → 最近去過 → 還沒去過 */
+            /* 只要餐廳名稱（不分類、不帶日期、不加圖示）；順序：釘選 → 最近去過 → 還沒去過 */
             const pinNames = names.filter(n => pinned.includes(n));
             const restNames = names.filter(n => !pinned.includes(n));
-            const optFor = (n, withPin) => {
-                const mark = withPin ? '📌 ' : '';
-                const label = `${mark}${n}`;
-                return `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(label)}</option>`;
-            };
+            const optFor = (n) => `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(n)}</option>`;
             let opts = '';
-            opts += pinNames.map(n => optFor(n, true)).join('');
+            opts += pinNames.map(n => optFor(n)).join('');
             const visited = restNames.filter(n => !!lastUsedDateForRestaurant(n));
             const never = restNames.filter(n => !lastUsedDateForRestaurant(n));
-            opts += visited.map(n => optFor(n, false)).join('');
-            opts += never.map(n => optFor(n, false)).join('');
+            opts += visited.map(n => optFor(n)).join('');
+            opts += never.map(n => optFor(n)).join('');
 
             sel.innerHTML = '<option value="">— 從常用餐廳選擇 —</option>' + opts;
             if (cur && names.includes(cur)) sel.value = cur;
@@ -11347,7 +11343,8 @@
                 const encodedKey = encodeFirebaseKey(name);
                 const reviews = state.restaurantReviewsData[encodedKey] || state.restaurantReviewsData[name] || {};
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
-                const pinMark = withPin ? '📌 ' : '📍 ';
+                /* 只顯示餐廳名稱（釘選狀態由旁邊的 📌 按鈕表達） */
+                const pinMark = '';
                 /* 清單只顯示餐廳名字（日期放在評價視窗的摘要裡） */
                 const lastDate = '';
 
@@ -11520,20 +11517,17 @@
             const restaurants = getAllRestaurants();
             const lastUsedMap = getRestaurantLastUsedDatesMap();
 
-            /* 只要餐廳名字：不做分類標題、也不帶日期括號。
-               順序仍然是「釘選 → 最近去過（新→舊）→ 還沒去過」，
-               選好之後下面的摘要區才會顯示最後用餐日期。 */
+            /* 下拉選單裡「只要餐廳名稱」：不加分類標題、不帶日期、也不加圖示。
+               順序仍是「釘選 → 最近去過（新→舊）→ 還沒去過」，
+               選好之後下面的摘要區才會顯示日期與是否已釘選。 */
             let html = '<option value="">-- 請選擇餐廳 --</option>';
             const groups = getRestaurantGroupedLists();
-            const optFor = (name, withPin) => {
-                const pinMark = withPin ? '📌 ' : '';
-                return `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}</option>`;
-            };
-            html += groups.pinned.map(n => optFor(n, true)).join('');
+            const optFor = (name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
+            html += groups.pinned.map(n => optFor(n)).join('');
             const visited = groups.others.filter(n => !!lastUsedDateForRestaurant(n));
             const never = groups.others.filter(n => !lastUsedDateForRestaurant(n));
-            html += visited.map(n => optFor(n, false)).join('');
-            html += never.map(n => optFor(n, false)).join('');
+            html += visited.map(n => optFor(n)).join('');
+            html += never.map(n => optFor(n)).join('');
             selectEl.innerHTML = html;
             if (restaurants.includes(currentVal)) selectEl.value = currentVal;
         }
