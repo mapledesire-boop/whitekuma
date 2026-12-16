@@ -907,12 +907,15 @@
         .btn-del-rest:active { transform: scale(0.95); background: var(--danger-bg); }
 
         .btn-pin-rest {
-            padding: 4px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 800;
-            cursor: pointer; transition: var(--transition); border: 1.5px solid var(--border-line);
+            padding: 6px 14px; border-radius: 12px; font-size: 0.92rem; font-weight: 900;
+            cursor: pointer; transition: var(--transition); border: 2px solid var(--border-line);
             background: var(--surface-2); color: var(--text-mid); display: inline-flex; align-items: center;
-            gap: 4px; white-space: nowrap; min-height: 36px;
+            justify-content: center; gap: 5px; white-space: nowrap; min-height: 44px;
         }
-        .btn-pin-rest.pinned { background: var(--warn-bg); border-color: var(--orange); color: var(--warn-text); }
+        .btn-pin-rest.pinned {
+            background: var(--warn-bg); border-color: var(--orange); color: var(--warn-text);
+            box-shadow: 0 0 0 3px rgba(255, 203, 5, 0.22);
+        }
         .btn-pin-rest:active { transform: scale(0.95); }
 
         @media (max-width: 480px) {
@@ -4299,13 +4302,28 @@
             const lastUsedMap = (typeof getRestaurantLastUsedDatesMap === 'function')
                 ? getRestaurantLastUsedDatesMap() : {};
 
-            const opts = names.map(n => {
-                const mark = pinned.includes(n) ? '📌 ' : '📍 ';
+            /* 釘選獨立一區置頂，其餘依「最近去過」排序 */
+            const pinNames = names.filter(n => pinned.includes(n));
+            const restNames = names.filter(n => !pinned.includes(n));
+            const optFor = (n, withPin) => {
+                const mark = withPin ? '📌 ' : '';
                 const __d = lastUsedDateForRestaurant(n);
                 const d = __d ? ` (${__d})` : '';
                 const label = `${mark}${n}${d}`;
                 return `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(label)}</option>`;
-            }).join('');
+            };
+            let opts = '';
+            if (pinNames.length) {
+                opts += `<optgroup label="📌 釘選餐廳">` + pinNames.map(n => optFor(n, true)).join('') + `</optgroup>`;
+            }
+            const visited = restNames.filter(n => !!lastUsedDateForRestaurant(n));
+            const never = restNames.filter(n => !lastUsedDateForRestaurant(n));
+            if (visited.length) {
+                opts += `<optgroup label="🕐 最近去過過">` + visited.map(n => optFor(n, false)).join('') + `</optgroup>`;
+            }
+            if (never.length) {
+                opts += `<optgroup label="🍽️ 還沒去過">` + never.map(n => optFor(n, false)).join('') + `</optgroup>`;
+            }
 
             sel.innerHTML = '<option value="">— 從常用餐廳選擇 —</option>' + opts;
             if (cur && names.includes(cur)) sel.value = cur;
@@ -11173,26 +11191,32 @@
             state.historyRounds.forEach(r => pushName(r.restaurantName || r.restaurant));
             state.customRestaurants.forEach(pushName);
             state.pinnedRestaurants.forEach(pushName);
-            /* 排序：釘選 → 最近去過 → 名稱。
-               日期用別名比對後的值（同名不同寫法算同一家），
-               沒有日期的排後面，有日期的排前面並由新到舊。 */
             /* 排序：先分「有日期 / 沒日期」兩區，有日期的永遠在前；
-               區內：最近去過 → 釘選 → 名稱。
-               註：釘選不再壓過日期排序，
-               否則「三個舊的釘選餐廳」會把最近去過的新餐廳擠到下面。 */
-            return Array.from(set).sort((a, b) => {
+               區內：最近去過 → 名稱。
+               註：釘選不放進排序，而是用 <optgroup> 另開一區做置頂，
+               這樣「釘選」和「最近去過」兩個需求可以同時成立，
+               不用互相蓋掉（原本釘選壓過日期、或日期壓過釘選，都只有一個贏）。 */
+            const sorted = Array.from(set).sort((a, b) => {
                 const aDate = lastUsedDateForRestaurant(a) || '';
                 const bDate = lastUsedDateForRestaurant(b) || '';
                 if (!aDate && bDate) return -1;
                 if (aDate && !bDate) return 1;
                 if (aDate !== bDate) return bDate.localeCompare(aDate);   /* 新的排前面 */
-
-                const aPinned = state.pinnedRestaurants.includes(a);
-                const bPinned = state.pinnedRestaurants.includes(b);
-                if (aPinned && !bPinned) return -1;
-                if (!aPinned && bPinned) return 1;
                 return a.localeCompare(b, 'zh-Hant');
             });
+            return sorted;
+        }
+
+        /* 把餐廳清單分成「釘選 / 其他」兩組，給 <select> 用。
+           釘選的放在最上面獨立一區（置頂），其餘照日期排序。 */
+        function getRestaurantGroupedLists() {
+            const pinned = [];
+            const others = [];
+            getAllRestaurants().forEach(name => {
+                if (state.pinnedRestaurants.includes(name)) pinned.push(name);
+                else others.push(name);
+            });
+            return { pinned, others };
         }
 
         function getRestaurantGoogleMapUrl(restName) {
@@ -11312,14 +11336,15 @@
                 container.innerHTML = '<div class="empty-text">無歷史餐廳紀錄</div>';
                 return;
             }
-            const lastUsedMap = getRestaurantLastUsedDatesMap();
-            container.innerHTML = list.map(name => {
+            /* 釘選的餐廳獨立一區放最上面（置頂），其餘照「最近去過」排序 */
+            const pinnedFirst = list.filter(n => state.pinnedRestaurants.includes(n));
+            const restList = list.filter(n => !state.pinnedRestaurants.includes(n));
+            const rowFor = (name, withPin) => {
                 const escapedName = escapeJsStr(name);
                 const encodedKey = encodeFirebaseKey(name);
                 const reviews = state.restaurantReviewsData[encodedKey] || state.restaurantReviewsData[name] || {};
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
-                const isPinned = state.pinnedRestaurants.includes(name);
-                const pinMark = isPinned ? '📌 ' : '📍 ';
+                const pinMark = withPin ? '📌 ' : '📍 ';
                 const __d = lastUsedDateForRestaurant(name);
                 const lastDate = __d ? `<span style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
 
@@ -11329,14 +11354,36 @@
                     const avg = (total / reviewsArr.length).toFixed(1);
                     ratingBadge = `<span style="font-size:0.78rem; color:var(--orange-text); font-weight:900; margin-left:4px;">★${avg} (${reviewsArr.length})</span>`;
                 }
+                const pinBtn = withPin
+                    ? `<button type="button" class="btn-pin-rest pinned" style="min-height:30px;padding:2px 8px;font-size:0.78rem;border-radius:9px;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="取消釘選">📌 已釘選</button>`
+                    : `<button type="button" class="btn-pin-rest" style="min-height:30px;padding:2px 8px;font-size:0.78rem;border-radius:9px;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌 釘選</button>`;
                 return `<div class="modal-rest-item" onclick="selectModalRestaurant('${escapedName}')">
                     <span class="rest-name">${pinMark}${escapeHtml(name)}${lastDate}${ratingBadge}</span>
-                    <div style="display:flex; gap:4px;">
+                    <div style="display:flex; gap:4px; align-items:center;">
+                        ${pinBtn}
                         <button type="button" class="btn-edit" style="padding:2px 6px; font-size:0.75rem; min-height:28px;" onclick="event.stopPropagation(); openRestaurantReviewModal('${escapedName}')" title="查看與發表評價">⭐ 評價</button>
                         <button type="button" class="btn-del-rest" onclick="deleteRestaurant(event, '${escapedName}')" title="刪除此紀錄">🗑️</button>
                     </div>
                 </div>`;
-            }).join('');
+            };
+            let sectionHtml = '';
+            if (pinnedFirst.length) {
+                sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--warn-text);margin:6px 0 6px 0;">📌 釘選餐廳</div>`
+                    + pinnedFirst.map(n => rowFor(n, true)).join('');
+            }
+            if (restList.length) {
+                const visited = restList.filter(n => !!lastUsedDateForRestaurant(n));
+                const never = restList.filter(n => !lastUsedDateForRestaurant(n));
+                if (visited.length) {
+                    sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--text-sub);margin:10px 0 6px 0;">🕐 最近去過過</div>`
+                        + visited.map(n => rowFor(n, false)).join('');
+                }
+                if (never.length) {
+                    sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--text-sub);margin:10px 0 6px 0;">🍽️ 還沒去過</div>`
+                        + never.map(n => rowFor(n, false)).join('');
+                }
+            }
+            container.innerHTML = sectionHtml;
         }
 
         window.selectModalRestaurant = function(name) {
@@ -11477,14 +11524,26 @@
             const lastUsedMap = getRestaurantLastUsedDatesMap();
 
             let html = '<option value="">-- 請選擇餐廳 --</option>';
-            restaurants.forEach(name => {
-                const isPinned = state.pinnedRestaurants.includes(name);
-                const pinMark = isPinned ? '📌 ' : '';
-                /* 用別名比對後的日期：同名不同寫法也會顯示正確日期 */
+            /* 釘選的餐廳獨立一區放在最上面（置頂），其餘照「最近去過」排序 */
+            const groups = getRestaurantGroupedLists();
+            const optFor = (name, withPin) => {
                 const d = lastUsedDateForRestaurant(name);
                 const dateText = d ? ` (${d})` : '';
-                html += `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}${dateText}</option>`;
-            });
+                const pinMark = withPin ? '📌 ' : '';
+                return `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}${dateText}</option>`;
+            };
+            if (groups.pinned.length) {
+                html += `<optgroup label="📌 釘選餐廳">` + groups.pinned.map(n => optFor(n, true)).join('') + `</optgroup>`;
+            }
+            /* 有用餐紀錄的（依日期新到舊）／還沒去過的 */
+            const visited = groups.others.filter(n => !!lastUsedDateForRestaurant(n));
+            const never = groups.others.filter(n => !lastUsedDateForRestaurant(n));
+            if (visited.length) {
+                html += `<optgroup label="🕐 最近去過過">` + visited.map(n => optFor(n, false)).join('') + `</optgroup>`;
+            }
+            if (never.length) {
+                html += `<optgroup label="🍽️ 還沒去過">` + never.map(n => optFor(n, false)).join('') + `</optgroup>`;
+            }
             selectEl.innerHTML = html;
             if (restaurants.includes(currentVal)) selectEl.value = currentVal;
         }
@@ -11509,6 +11568,18 @@
                 btn.innerText = '📍 釘選';
             }
         }
+
+        /* 直接用名稱釘選/取消釘選（餐廳清單每一列的 📌 按鈕用） */
+        window.togglePinRestaurantByName = function(name) {
+            if (!requirePerm('review', '餐廳評價管理')) return;
+            if (!name) return;
+            const isPinned = state.pinnedRestaurants.includes(name);
+            let updatedPins = isPinned
+                ? state.pinnedRestaurants.filter(p => p !== name)
+                : [...state.pinnedRestaurants, name];
+            set(DB_REFS.pinnedRestaurants, updatedPins);
+            showToast(isPinned ? `已取消釘選「${name}」` : `📌 已將「${name}」釘選置頂！`);
+        };
 
         window.togglePinSelectedRestaurant = function() {
             if (!requirePerm('review', '餐廳評價管理')) return;
