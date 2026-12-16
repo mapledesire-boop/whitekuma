@@ -4312,28 +4312,20 @@
             const lastUsedMap = (typeof getRestaurantLastUsedDatesMap === 'function')
                 ? getRestaurantLastUsedDatesMap() : {};
 
-            /* 釘選獨立一區置頂，其餘依「最近去過」排序 */
+            /* 只要餐廳名字（不分類、不帶日期）；順序：釘選 → 最近去過 → 還沒去過 */
             const pinNames = names.filter(n => pinned.includes(n));
             const restNames = names.filter(n => !pinned.includes(n));
             const optFor = (n, withPin) => {
                 const mark = withPin ? '📌 ' : '';
-                const __d = lastUsedDateForRestaurant(n);
-                const d = __d ? ` (${__d})` : '';
-                const label = `${mark}${n}${d}`;
+                const label = `${mark}${n}`;
                 return `<option value="${escapeHtml(n)}"${n === cur ? ' selected' : ''}>${escapeHtml(label)}</option>`;
             };
             let opts = '';
-            if (pinNames.length) {
-                opts += `<optgroup label="📌 釘選餐廳">` + pinNames.map(n => optFor(n, true)).join('') + `</optgroup>`;
-            }
+            opts += pinNames.map(n => optFor(n, true)).join('');
             const visited = restNames.filter(n => !!lastUsedDateForRestaurant(n));
             const never = restNames.filter(n => !lastUsedDateForRestaurant(n));
-            if (visited.length) {
-                opts += `<optgroup label="🕐 最近去過過">` + visited.map(n => optFor(n, false)).join('') + `</optgroup>`;
-            }
-            if (never.length) {
-                opts += `<optgroup label="🍽️ 還沒去過">` + never.map(n => optFor(n, false)).join('') + `</optgroup>`;
-            }
+            opts += visited.map(n => optFor(n, false)).join('');
+            opts += never.map(n => optFor(n, false)).join('');
 
             sel.innerHTML = '<option value="">— 從常用餐廳選擇 —</option>' + opts;
             if (cur && names.includes(cur)) sel.value = cur;
@@ -11346,7 +11338,8 @@
                 container.innerHTML = '<div class="empty-text">無歷史餐廳紀錄</div>';
                 return;
             }
-            /* 釘選的餐廳獨立一區放最上面（置頂），其餘照「最近去過」排序 */
+            /* 只要餐廳名字：不加分類標題。
+               順序仍然是「釘選 → 最近去過 → 還沒去過」。 */
             const pinnedFirst = list.filter(n => state.pinnedRestaurants.includes(n));
             const restList = list.filter(n => !state.pinnedRestaurants.includes(n));
             const rowFor = (name, withPin) => {
@@ -11355,8 +11348,8 @@
                 const reviews = state.restaurantReviewsData[encodedKey] || state.restaurantReviewsData[name] || {};
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
                 const pinMark = withPin ? '📌 ' : '📍 ';
-                const __d = lastUsedDateForRestaurant(name);
-                const lastDate = __d ? `<span class="rest-date" style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
+                /* 清單只顯示餐廳名字（日期放在評價視窗的摘要裡） */
+                const lastDate = '';
 
                 let ratingBadge = '';
                 if (reviewsArr.length > 0) {
@@ -11379,20 +11372,13 @@
             };
             let sectionHtml = '';
             if (pinnedFirst.length) {
-                sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--warn-text);margin:6px 0 6px 0;">📌 釘選餐廳</div>`
-                    + pinnedFirst.map(n => rowFor(n, true)).join('');
+                sectionHtml += pinnedFirst.map(n => rowFor(n, true)).join('');
             }
             if (restList.length) {
                 const visited = restList.filter(n => !!lastUsedDateForRestaurant(n));
                 const never = restList.filter(n => !lastUsedDateForRestaurant(n));
-                if (visited.length) {
-                    sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--text-sub);margin:10px 0 6px 0;">🕐 最近去過過</div>`
-                        + visited.map(n => rowFor(n, false)).join('');
-                }
-                if (never.length) {
-                    sectionHtml += `<div style="font-size:0.78rem;font-weight:900;color:var(--text-sub);margin:10px 0 6px 0;">🍽️ 還沒去過</div>`
-                        + never.map(n => rowFor(n, false)).join('');
-                }
+                sectionHtml += visited.map(n => rowFor(n, false)).join('');
+                sectionHtml += never.map(n => rowFor(n, false)).join('');
             }
             container.innerHTML = sectionHtml;
         }
@@ -11534,27 +11520,20 @@
             const restaurants = getAllRestaurants();
             const lastUsedMap = getRestaurantLastUsedDatesMap();
 
+            /* 只要餐廳名字：不做分類標題、也不帶日期括號。
+               順序仍然是「釘選 → 最近去過（新→舊）→ 還沒去過」，
+               選好之後下面的摘要區才會顯示最後用餐日期。 */
             let html = '<option value="">-- 請選擇餐廳 --</option>';
-            /* 釘選的餐廳獨立一區放在最上面（置頂），其餘照「最近去過」排序 */
             const groups = getRestaurantGroupedLists();
             const optFor = (name, withPin) => {
-                const d = lastUsedDateForRestaurant(name);
-                const dateText = d ? ` (${d})` : '';
                 const pinMark = withPin ? '📌 ' : '';
-                return `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}${dateText}</option>`;
+                return `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}</option>`;
             };
-            if (groups.pinned.length) {
-                html += `<optgroup label="📌 釘選餐廳">` + groups.pinned.map(n => optFor(n, true)).join('') + `</optgroup>`;
-            }
-            /* 有用餐紀錄的（依日期新到舊）／還沒去過的 */
+            html += groups.pinned.map(n => optFor(n, true)).join('');
             const visited = groups.others.filter(n => !!lastUsedDateForRestaurant(n));
             const never = groups.others.filter(n => !lastUsedDateForRestaurant(n));
-            if (visited.length) {
-                html += `<optgroup label="🕐 最近去過過">` + visited.map(n => optFor(n, false)).join('') + `</optgroup>`;
-            }
-            if (never.length) {
-                html += `<optgroup label="🍽️ 還沒去過">` + never.map(n => optFor(n, false)).join('') + `</optgroup>`;
-            }
+            html += visited.map(n => optFor(n, false)).join('');
+            html += never.map(n => optFor(n, false)).join('');
             selectEl.innerHTML = html;
             if (restaurants.includes(currentVal)) selectEl.value = currentVal;
         }
