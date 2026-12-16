@@ -809,17 +809,21 @@
         .modal-close:active { transform: scale(0.9); color: var(--poke-red); }
 
         .modal-rest-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 220px; overflow-y: auto; }
+        /* 手機寬度：餐廳名稱一行、按鈕一行，避免互相擠壓 */
         .modal-rest-item {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; flex-wrap: wrap; align-items: center;
             padding: 10px 14px; background: var(--surface-2); border: 1.5px solid var(--border-line);
             border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 800;
             cursor: pointer; transition: var(--transition); gap: 8px;
         }
+        .modal-rest-item .rest-name { flex: 1 1 100%; }
         .modal-rest-item:active { background: var(--border-line); }
         /* 餐廳名稱不能被截斷（日期與評價分出去之後仍要看得完整） */
         .modal-rest-item .rest-name {
-            flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
-            white-space: nowrap; margin-right: 8px;
+            min-width: 0; margin-right: 0;
+            white-space: normal;          /* 名字可以換行，不截斷 */
+            overflow-wrap: anywhere;
+            line-height: 1.5;
         }
         .modal-rest-item .rest-date { flex: none; }
         .modal-rest-item .rest-rating { flex: none; }
@@ -11366,7 +11370,7 @@
                     : `<button type="button" class="btn-pin-rest" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;opacity:0.55;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌</button>`;
                 return `<div class="modal-rest-item" onclick="selectModalRestaurant('${escapedName}')">
                     <span class="rest-name">${pinMark}${escapeHtml(name)}${lastDate}${ratingBadge}</span>
-                    <div style="display:flex; gap:4px; align-items:center;">
+                    <div style="display:flex; gap:6px; align-items:center; margin-left:auto; flex:none;">
                         ${pinBtn}
                         <button type="button" class="btn-edit" style="padding:2px 8px; font-size:0.9rem; min-height:32px; flex:none;" onclick="event.stopPropagation(); openRestaurantReviewModal('${escapedName}')" title="查看與發表評價">⭐</button>
                         <button type="button" class="btn-del-rest" onclick="deleteRestaurant(event, '${escapedName}')" title="刪除此紀錄">🗑️</button>
