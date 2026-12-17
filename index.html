@@ -928,6 +928,18 @@
         }
         .btn-pin-rest:active { transform: scale(0.95); }
 
+        /* 黑名單按鈕：⛔ 加入/移出黑名單 */
+        .btn-black-rest {
+            padding: 6px 12px; border-radius: 12px; font-size: 0.92rem; font-weight: 900;
+            cursor: pointer; transition: var(--transition); border: 2px solid var(--border-line);
+            background: var(--surface-2); color: var(--text-mid); display: inline-flex; align-items: center;
+            justify-content: center; gap: 5px; white-space: nowrap; min-height: 44px;
+        }
+        .btn-black-rest.blacklisted {
+            background: var(--danger-bg); border-color: var(--danger); color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+        }
+
         @media (max-width: 480px) {
             body { padding: 10px 8px calc(80px + env(safe-area-inset-bottom)) 8px; }
             .box { padding: 14px 12px 16px 12px; margin-bottom: 12px; }
@@ -2246,6 +2258,7 @@
                         <option value="">-- 請選擇餐廳 --</option>
                     </select>
                     <button id="btnTogglePinRestaurant" type="button" class="btn-pin-rest" style="display: none;" onclick="togglePinSelectedRestaurant()">📌 釘選</button>
+                    <button id="btnToggleBlackRestaurant" type="button" class="btn-black-rest" style="display: none;" onclick="toggleBlackSelectedRestaurant()" title="加入黑名單（永遠排在最後）">⛔</button>
                     <button id="btnDeleteSelectedRestaurant" type="button" class="btn-del-rest" style="display: none; min-height:34px;" onclick="deleteSelectedRestaurant()" title="從選單移除此餐廳">🗑️</button>
                 </div>
             </div>
@@ -3399,6 +3412,8 @@
             rookieProtection: ref(db, 'rookieProtectionGroups'),
             restaurantReviews: ref(db, 'restaurantReviews'),
             hiddenRestaurants: ref(db, 'hiddenRestaurants'),
+            /* 餐廳黑名單：仍在清單中（不刪除），但永遠排在最後並標示 ⛔ */
+            blacklistRestaurants: ref(db, 'blacklistRestaurants'),
             /* 餐廳「最後用餐日期」權威紀錄：<encodedName> = { date, eventKey }
                抽籤時寫入，不受 historyRounds 100 筆上限影響。 */
             restaurantLastUsed: ref(db, 'restaurantLastUsed'),
@@ -3437,6 +3452,7 @@
             pinnedRestaurants: [],
             restaurantReviewsData: {},
             hiddenRestaurants: [],
+            blacklistRestaurants: [],
             isReviewAdminMode: false,
             rookieProtectionGroups: [],
             editingRookieData: [],
@@ -4315,7 +4331,8 @@
             /* 扁平清單：釘選圖示 + 名稱 + 最後用餐日期（不分區）。
                順序：釘選 → 沒用過的 → 用過的（最後用餐時間由遠至近） */
             const optFor = (n) => {
-                const mark = pinned.includes(n) ? '📌 ' : '';
+                const black = (state.blacklistRestaurants || []).includes(n);
+                const mark = black ? '⛔ ' : (pinned.includes(n) ? '📌 ' : '');
                 const __d = lastUsedDateForRestaurant(n);
                 const d = __d ? ` (${__d})` : '';
                 const label = `${mark}${n}${d}`;
@@ -11191,12 +11208,18 @@
             state.customRestaurants.forEach(pushName);
             state.pinnedRestaurants.forEach(pushName);
             /* 排序（方便選餐廳、降低重複率）：
-               1. 釘選的        → 最前面
-               2. 還沒用過的    → 接著
-               3. 用過的        → 依「最後用餐時間由遠至近」，越久沒去的越前面
-               （第 3 項刻意讓最久沒去的排最前，讓管理者優先挑冷門的店） */
+               1. 黑名單        → 永遠在最後（不刪除，只標示 ⛔）
+               2. 釘選的        → 最前面
+               3. 還沒用過的    → 接著
+               4. 用過的        → 依「最後用餐時間由遠至近」，越久沒去的越前面
+               （第 4 項刻意讓最久沒去的排最前，讓管理者優先挑冷門的店） */
             const pinnedSet = new Set(state.pinnedRestaurants || []);
+            const blackSet = new Set(state.blacklistRestaurants || []);
             const sorted = Array.from(set).sort((a, b) => {
+                const aBlack = blackSet.has(a);
+                const bBlack = blackSet.has(b);
+                if (aBlack !== bBlack) return aBlack ? 1 : -1;   /* 黑名單永遠最後 */
+
                 const aPinned = pinnedSet.has(a);
                 const bPinned = pinnedSet.has(b);
                 if (aPinned !== bPinned) return aPinned ? -1 : 1;
@@ -11340,9 +11363,10 @@
                 const reviews = state.restaurantReviewsData[encodedKey] || state.restaurantReviewsData[name] || {};
                 const reviewsArr = Object.values(reviews).filter(r => !r.isModerated);
                 /* 只顯示餐廳名稱（釘選狀態由旁邊的 📌 按鈕表達） */
-                /* 名稱 + 最後用餐日期；釘選的加 📌 圖示 */
-                const isPinned = state.pinnedRestaurants.includes(name);
-                const pinMark = isPinned ? '📌 ' : '';
+                /* 名稱 + 最後用餐日期；釘選的加 📌 圖示、黑名單加 ⛔ 圖示 */
+                const isBlack = (state.blacklistRestaurants || []).includes(name);
+                const isPinned = !isBlack && state.pinnedRestaurants.includes(name);
+                const pinMark = isBlack ? '⛔ ' : (isPinned ? '📌 ' : '');
                 const __d = lastUsedDateForRestaurant(name);
                 const lastDate = __d ? `<span class="rest-date" style="font-size:0.75rem; color:var(--text-sub); font-weight:700; margin-left:4px;">(${__d})</span>` : '';
 
@@ -11353,13 +11377,17 @@
                     ratingBadge = `<span class="rest-rating" style="font-size:0.78rem; color:var(--orange-text); font-weight:900; margin-left:4px;">★${avg} (${reviewsArr.length})</span>`;
                 }
                 /* 釘選按鈕只留圖示（省寬度給餐廳名稱），狀態用顏色區分 */
-                const pinBtn = withPin
+                const pinBtn = isBlack
+                    ? `<button type="button" class="btn-black-rest blacklisted" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;" onclick="event.stopPropagation(); toggleBlackRestaurantByName('${escapedName}')" title="黑名單（點一下移出）">⛔</button>`
+                    : (withPin
                     ? `<button type="button" class="btn-pin-rest pinned" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="已釘選（點一下取消）">📌</button>`
-                    : `<button type="button" class="btn-pin-rest" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;opacity:0.55;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌</button>`;
+                    : `<button type="button" class="btn-pin-rest" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;opacity:0.55;" onclick="event.stopPropagation(); togglePinRestaurantByName('${escapedName}')" title="釘選到最前面">📌</button>`);
+                const blackBtn = isBlack ? '' : `<button type="button" class="btn-black-rest" style="min-height:32px;padding:2px 8px;font-size:0.9rem;border-radius:9px;flex:none;opacity:0.55;" onclick="event.stopPropagation(); toggleBlackRestaurantByName('${escapedName}')" title="加入黑名單（永遠排在最後）">⛔</button>`;
                 return `<div class="modal-rest-item" onclick="selectModalRestaurant('${escapedName}')">
                     <span class="rest-name">${pinMark}${escapeHtml(name)}${lastDate}${ratingBadge}</span>
                     <div style="display:flex; gap:6px; align-items:center; margin-left:auto; flex:none;">
                         ${pinBtn}
+                        ${blackBtn}
                         <button type="button" class="btn-edit" style="padding:2px 8px; font-size:0.9rem; min-height:32px; flex:none;" onclick="event.stopPropagation(); openRestaurantReviewModal('${escapedName}')" title="查看與發表評價">⭐</button>
                         <button type="button" class="btn-del-rest" onclick="deleteRestaurant(event, '${escapedName}')" title="刪除此紀錄">🗑️</button>
                     </div>
@@ -11520,7 +11548,8 @@
                順序維持「釘選 → 最近去過（新→舊）→ 還沒去過」。 */
             let html = '<option value="">-- 請選擇餐廳 --</option>';
             const optFor = (name) => {
-                const pinMark = state.pinnedRestaurants.includes(name) ? '📌 ' : '';
+                const black = state.blacklistRestaurants.includes(name);
+                const pinMark = black ? '⛔ ' : (state.pinnedRestaurants.includes(name) ? '📌 ' : '');
                 const d = lastUsedDateForRestaurant(name);
                 const dateText = d ? ` (${d})` : '';
                 return `<option value="${escapeHtml(name)}">${pinMark}${escapeHtml(name)}${dateText}</option>`;
@@ -11534,10 +11563,12 @@
         function updatePinButtonState() {
             const btn = document.getElementById('btnTogglePinRestaurant');
             const delBtn = document.getElementById('btnDeleteSelectedRestaurant');
+            const blackBtn = document.getElementById('btnToggleBlackRestaurant');
             if (!btn) return;
             if (!state.selectedReviewRestaurant) {
                 btn.style.display = 'none';
                 if (delBtn) delBtn.style.display = 'none';
+                if (blackBtn) blackBtn.style.display = 'none';
                 return;
             }
             btn.style.display = 'inline-flex';
@@ -11550,12 +11581,46 @@
                 btn.classList.remove('pinned');
                 btn.innerText = '📍 釘選';
             }
+            /* 黑名單按鈕：⛔ 已在黑名單就變紅色 */
+            if (blackBtn) {
+                blackBtn.style.display = 'inline-flex';
+                const isBlack = (state.blacklistRestaurants || []).includes(state.selectedReviewRestaurant);
+                blackBtn.classList.toggle('blacklisted', isBlack);
+                blackBtn.innerText = isBlack ? '⛔ 黑名單' : '⛔';
+                blackBtn.title = isBlack ? '移出黑名單' : '加入黑名單（永遠排在最後）';
+            }
         }
+
+        /* 加入/移出餐廳黑名單：不清除資料，只標示並固定排在清單最後 */
+        window.toggleBlackSelectedRestaurant = function() {
+            if (!requirePerm('review', '餐廳評價管理')) return;
+            const name = state.selectedReviewRestaurant
+                || (document.getElementById('reviewRestaurantSelect') || {}).value;
+            if (!name) return showToast('請先選擇餐廳！');
+            const isBlack = (state.blacklistRestaurants || []).includes(name);
+            const updated = isBlack
+                ? state.blacklistRestaurants.filter(r => r !== name)
+                : [...(state.blacklistRestaurants || []), name];
+            state.blacklistRestaurants = updated;
+            set(DB_REFS.blacklistRestaurants, updated);
+            /* 加入黑名單時自動取消釘選（黑名單永遠最後，不能同時置頂） */
+            if (!isBlack && state.pinnedRestaurants.includes(name)) {
+                const newPins = state.pinnedRestaurants.filter(p => p !== name);
+                state.pinnedRestaurants = newPins;
+                set(DB_REFS.pinnedRestaurants, newPins);
+            }
+            showToast(isBlack ? `已將「${name}」移出黑名單` : `⛔ 已將「${name}」加入黑名單（永遠排在最後）`);
+            updatePinButtonState();
+            refreshRestaurantPickers();
+        };
 
         /* 直接用名稱釘選/取消釘選（餐廳清單每一列的 📌 按鈕用） */
         window.togglePinRestaurantByName = function(name) {
             if (!requirePerm('review', '餐廳評價管理')) return;
             if (!name) return;
+            if ((state.blacklistRestaurants || []).includes(name)) {
+                return showToast('⛔ 這家餐廳在黑名單中，請先移出黑名單');
+            }
             const isPinned = state.pinnedRestaurants.includes(name);
             let updatedPins = isPinned
                 ? state.pinnedRestaurants.filter(p => p !== name)
@@ -11564,10 +11629,33 @@
             showToast(isPinned ? `已取消釘選「${name}」` : `📌 已將「${name}」釘選置頂！`);
         };
 
+        /* 直接用名稱加入/移出黑名單（餐廳清單每一列的 ⛔ 按鈕用） */
+        window.toggleBlackRestaurantByName = function(name) {
+            if (!requirePerm('review', '餐廳評價管理')) return;
+            if (!name) return;
+            const isBlack = (state.blacklistRestaurants || []).includes(name);
+            const updated = isBlack
+                ? state.blacklistRestaurants.filter(r => r !== name)
+                : [...(state.blacklistRestaurants || []), name];
+            state.blacklistRestaurants = updated;
+            set(DB_REFS.blacklistRestaurants, updated);
+            /* 加入黑名單時自動取消釘選（黑名單永遠最後，不能同時置頂） */
+            if (!isBlack && state.pinnedRestaurants.includes(name)) {
+                const newPins = state.pinnedRestaurants.filter(p => p !== name);
+                state.pinnedRestaurants = newPins;
+                set(DB_REFS.pinnedRestaurants, newPins);
+            }
+            showToast(isBlack ? `已將「${name}」移出黑名單` : `⛔ 已將「${name}」加入黑名單（永遠排在最後）`);
+            refreshRestaurantPickers();
+        };
+
         window.togglePinSelectedRestaurant = function() {
             if (!requirePerm('review', '餐廳評價管理')) return;
             if (!state.selectedReviewRestaurant) return;
             const name = state.selectedReviewRestaurant;
+            if ((state.blacklistRestaurants || []).includes(name)) {
+                return showToast('⛔ 這家餐廳在黑名單中，請先移出黑名單');
+            }
             const isPinned = state.pinnedRestaurants.includes(name);
             let updatedPins = isPinned
                 ? state.pinnedRestaurants.filter(p => p !== name)
@@ -11999,6 +12087,14 @@
             const data = snapshot.val();
             state.hiddenRestaurants = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data)) : [];
             refreshRestaurantPickers();
+        });
+
+        /* 餐廳黑名單：仍在清單裡，但永遠排在最後並標示 ⛔ */
+        onValue(DB_REFS.blacklistRestaurants, (snapshot) => {
+            const data = snapshot.val();
+            state.blacklistRestaurants = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data)) : [];
+            refreshRestaurantPickers();
+            updatePinButtonState();
         });
 
         onValue(DB_REFS.trainerPresets, (snapshot) => {

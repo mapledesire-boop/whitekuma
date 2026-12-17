@@ -106,6 +106,10 @@
       ".read": "true",
       ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
     },
+    "blacklistRestaurants": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+    },
     "settings": {
       ".read": "true",
       "$key": {
