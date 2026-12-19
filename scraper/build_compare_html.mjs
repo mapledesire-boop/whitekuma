@@ -376,8 +376,22 @@ function showBallImage(brand, model, slug, customUrl){
   const nf = document.getElementById('imgNotFound');
   nf.style.display='none';
   img.style.display='block';
-  img.onload = ()=>{ nf.style.display='none'; img.style.display='block'; };
-  img.onerror = ()=>{ img.style.display='none'; nf.style.display='block'; };
+  img.style.visibility='hidden';           /* 載入完成前先隱藏，避免殘影 */
+  img.classList.remove('imgerr');
+  img.onload = ()=>{ nf.style.display='none'; img.style.display='block'; img.style.visibility='visible'; };
+  img.onerror = ()=>{
+    img.style.display='none'; img.style.visibility='visible';
+    /* 本地縮圖壞掉 → 退回來源 URL 再試一次 */
+    if(src && !img.dataset.fallbackDone && src.indexOf('/ballimg/')>=0){
+      const cat = (DATA.find(x=>x.b===brand && x.m===model)||{});
+      if(cat && cat.im && cat.im.indexOf('/ballimg/')<0){
+        img.dataset.fallbackDone='1';
+        showBallImage(brand, model, slug, cat.im);
+        return;
+      }
+    }
+    nf.style.display='block';
+  };
   if(!src){
     img.style.display='none';
     nf.style.display='block';

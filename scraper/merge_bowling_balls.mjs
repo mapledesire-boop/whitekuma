@@ -26,9 +26,11 @@ const read = (f) => {
 const a = read('bowling_balls.json');
 const b = read('bowlrevolution_balls.json');
 const imgMap = read('ball_images.json');   // 真實球照 {ballKey: {url,...}}
+const imgLocal = read('ball_images_local.json'); // 已下載縮圖 {ballKey: {file,...}}
 console.log(`來源 A (ReRack): ${a.length} 顆`);
 console.log(`來源 B (Bowl Revolution): ${b.length} 顆`);
 console.log(`來源 C (真實球照): ${Object.keys(imgMap).length} 顆`);
+console.log(`來源 D (本機縮圖): ${Object.keys(imgLocal).length} 顆`);
 
 /* 正規化比對鍵：品牌 + 型號，小寫、去掉空白與標點 */
 const norm = (s) => (s || '')
@@ -46,6 +48,8 @@ for (const ball of a) {
     .replace(/^_+|_+$/g, '') || 'ball';
   const img = imgMap[frontKey];
   if (img && img.url) imgIndex.set(frontKey, img.url);
+  const loc = imgLocal[frontKey];
+  if (loc && loc.file) imgIndex.set(frontKey, '/whitekuma/balls/ballimg/' + loc.file);
 }
 
 /* 來源 B 建立索引：多個鍵都試（品牌可能不同寫法） */

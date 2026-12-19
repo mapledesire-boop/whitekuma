@@ -11817,6 +11817,14 @@
             if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
             return '';
         }
+        /* 本地縮圖壞掉時的退回來源（供 <img onerror> 使用） */
+        function ballImageFallback(ball) {
+            const cat = (state.bowlingBallCatalog || []).find(b =>
+                b.brand === ball.brand && b.model === ball.model);
+            if (cat && cat.img && cat.img.indexOf('/ballimg/') < 0) return cat.img;
+            if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
+            return '';
+        }
         function canManageBalls() {
             return !!(authState.isAdmin || (authState.perms && authState.perms.bowladmin));
         }

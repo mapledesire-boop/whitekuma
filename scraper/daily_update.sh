@@ -1,38 +1,51 @@
 #!/usr/bin/env bash
-# 保齡球規格資料庫每日自動更新
+# 保齡球規格 + 圖片資料庫每日自動更新
 # 1. 抓 ReRack（用快取，只抓新增/變更）
 # 2. 抓 Bowl Revolution
-# 3. 合併 → bowling_db.json
-# 4. 產生比較圖 bowling_compare.html + balls/index.html
-# 5. 有變更就 commit + push（有變更才動，沒變更不動）
+# 3. 抓真實球照 URL（sitemap 枚舉各品牌所有產品頁，含退休款）
+# 4. 下載縮圖到 balls/ballimg/（420px webp，避免來源站失效）
+# 5. 合併 → bowling_db.json
+# 6. 產生比較圖 bowling_compare.html + balls/index.html
+# 7. 有變更就 commit + push（有變更才動，沒變更不動）
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 export NO_PROXY='*' no_proxy='*'
 
-echo "=== [1/4] 抓 ReRack ==="
+echo "=== [1/6] 抓 ReRack ==="
 node scraper/crawl_bowling_balls.mjs
 
-echo "=== [2/4] 抓 Bowl Revolution ==="
+echo "=== [2/6] 抓 Bowl Revolution ==="
 node scraper/crawl_bowlrevolution.mjs
 
-echo "=== [3/4] 合併資料庫 ==="
+echo "=== [3/6] 抓真實球照 URL ==="
+# 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
+node scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
+
+echo "=== [4/6] 下載縮圖 ==="
+node scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗，沿用既有縮圖"
+
+echo "=== [5/6] 合併資料庫 ==="
 node scraper/merge_bowling_balls.mjs
 
-echo "=== [4/4] 產生比較圖 ==="
+echo "=== [6/6] 產生比較圖 ==="
 node scraper/build_compare_html.mjs
 
 # 同步短網址版本
 cp scraper/bowling_compare.html balls/index.html
 
 # 有沒有變更
-if git diff --quiet -- scraper/bowling_db.json scraper/bowling_compare.html balls/index.html scraper/bowling_balls.json scraper/bowlrevolution_balls.json; then
+if git diff --quiet -- scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
+   scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
+   scraper/ball_images.json scraper/ball_images_local.json balls/ballimg; then
   echo "=== 沒有變更，跳過 commit/push ==="
   exit 0
 fi
 
 echo "=== 有變更，commit + push ==="
-git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html scraper/bowling_balls.json scraper/bowlrevolution_balls.json
-git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github.com" commit -m "chore(balls): 每日自動更新保齡球規格資料庫 $(date +%Y-%m-%d)"
+git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
+    scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
+    scraper/ball_images.json scraper/ball_images_local.json balls/ballimg
+git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github.com" commit -m "chore(balls): 每日自動更新保齡球資料庫與圖片 $(date +%Y-%m-%d)"
 git push "https://x-access-token:${GITHUB_TOKEN}@github.com/mapledesire-boop/whitekuma.git" HEAD:main
 echo "=== 完成 ==="
