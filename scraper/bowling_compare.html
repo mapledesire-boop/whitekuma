@@ -18,7 +18,8 @@ select:focus,input:focus{outline:2px solid var(--accent2)}
 .btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;cursor:pointer;min-height:42px}
 .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .count{font-size:.82rem;color:var(--soft);margin:10px 0 6px;font-weight:700}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+#tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius)}
+table{width:100%;min-width:680px;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:.84rem}
 th{background:#f6eef1;font-size:.7rem;letter-spacing:.06em;color:var(--soft);font-weight:800;position:sticky;top:0;z-index:2}
 tr.new td{background:#fff7ec}
@@ -62,6 +63,25 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .mystar{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;line-height:1;font-size:.95rem;cursor:pointer;font-weight:800;color:var(--soft)}
 .mystar.on{background:#f3e7ff;border-color:var(--accent2);color:var(--accent2)}
 .loginbtn{width:100%;min-height:42px}
+.btn-mine{min-height:32px;padding:4px 10px;font-size:.78rem}
+/* 手機版：表格改成卡片式，不用橫向捲動 */
+@media (max-width:720px){
+  #tblwrap{overflow-x:visible}
+  table,thead,tbody,tr,th,td{display:block;width:auto;min-width:0}
+  thead{display:none}
+  table{box-shadow:none;background:transparent}
+  tr{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;padding:8px 10px;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+  tr.new td{background:transparent}
+  tr.new{border-color:#ffcc80}
+  tr.sel td{background:transparent}
+  tr.sel{border-color:var(--accent2)}
+  td{border:none;padding:3px 0;display:flex;gap:8px;align-items:baseline;font-size:.84rem}
+  td::before{content:attr(data-l);flex:none;min-width:58px;color:var(--soft);font-size:.7rem;font-weight:800;letter-spacing:.04em}
+  td[data-l=""]::before,td.mine-td::before{display:none}
+  td.mine-td{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+  td.mine-td .btn-mine{width:100%;min-height:44px;font-size:.9rem}
+  td.num{font-size:.84rem}
+}
 </style>
 </head>
 <body>
@@ -345,16 +365,16 @@ function render(){
     const bkey = ballKeyOf(x.b, x.m);
     const owned = !!(me && myBalls[bkey]);
     h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
-      + '<td><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
-      + '<td>'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
-      + '<td>'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
-      + '<td class="num">'+esc(x.rel||'')+'</td>'
-      + '<td class="num">'+esc(x.rg||'')+'</td>'
-      + '<td class="num">'+esc(x.df||'')+'</td>'
-      + '<td>'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
-      + '<td>'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
-      + '<td>'+esc(x.fin||'')+'</td>'
-      + '<td><button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.75rem" '
+      + '<td data-l=""><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
+      + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
+      + '<td data-l="型號">'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
+      + '<td class="num" data-l="上市">'+esc(x.rel||'')+'</td>'
+      + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
+      + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
+      + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
+      + '<td data-l="外殼">'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
+      + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
+      + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
       + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
       + '</tr>';
   }
