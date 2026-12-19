@@ -25,8 +25,10 @@ const read = (f) => {
 
 const a = read('bowling_balls.json');
 const b = read('bowlrevolution_balls.json');
+const imgMap = read('ball_images.json');   // 真實球照 {ballKey: {url,...}}
 console.log(`來源 A (ReRack): ${a.length} 顆`);
 console.log(`來源 B (Bowl Revolution): ${b.length} 顆`);
+console.log(`來源 C (真實球照): ${Object.keys(imgMap).length} 顆`);
 
 /* 正規化比對鍵：品牌 + 型號，小寫、去掉空白與標點 */
 const norm = (s) => (s || '')
@@ -34,6 +36,17 @@ const norm = (s) => (s || '')
   .replace(/[^a-z0-9]+/g, '');
 
 const keyOf = (brand, model) => norm(brand) + '|' + norm(model);
+
+/* ball_images.json 的鍵是前端 ballKeyOf() 規則（不是 keyOf），所以另建一張對照表 */
+const imgIndex = new Map();
+for (const ball of a) {
+  const frontKey = String((ball.brand || '') + '|' + (ball.model || ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9一-鿿]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'ball';
+  const img = imgMap[frontKey];
+  if (img && img.url) imgIndex.set(frontKey, img.url);
+}
 
 /* 來源 B 建立索引：多個鍵都試（品牌可能不同寫法） */
 const bIndex = new Map();
@@ -65,6 +78,12 @@ for (const ball of a) {
 
   merged.push({
     slug: ball.slug,
+    img: imgIndex.get(
+      String((ball.brand || '') + '|' + (ball.model || ''))
+        .toLowerCase()
+        .replace(/[^a-z0-9一-鿿]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'ball'
+    ) || '',
     brand: ball.brand || '',
     model: ball.model || '',
     rg: ball.rg || '',
@@ -98,10 +117,11 @@ const withRg = merged.filter(m => m.rg).length;
 const withDiff = merged.filter(m => m.differential).length;
 const withCore = merged.filter(m => m.core).length;
 const withUsbc = merged.filter(m => m.usbcApproved).length;
+const withImg = merged.filter(m => m.img).length;
 const newBalls = merged.filter(m => m.isNew);
 
 console.log(`\n合併結果: ${merged.length} 顆（對上來源 B: ${matched}）`);
-console.log(`欄位覆蓋： RG ${withRg}  Diff ${withDiff}  Core ${withCore}  USBC日期 ${withUsbc}`);
+console.log(`欄位覆蓋： RG ${withRg}  Diff ${withDiff}  Core ${withCore}  USBC日期 ${withUsbc}  真實球照 ${withImg}`);
 console.log(`🔥 新品（近 ${NEW_DAYS} 天核准）: ${newBalls.length} 顆`);
 console.log('\n品牌分布:');
 Object.entries(brands).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${String(k).padEnd(18)} ${v}`));

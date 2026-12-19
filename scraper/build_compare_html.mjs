@@ -24,7 +24,7 @@ const coverTypes = [...new Set(db.map(b => b.coverType).filter(Boolean))].sort()
 const payload = JSON.stringify(db.map(b => ({
   b: b.brand, m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
   core: b.core, ct: b.coreType, cs: b.coverstock, cv: b.coverType,
-  fin: b.finish, us: b.usbcApproved,
+  fin: b.finish, us: b.usbcApproved, im: b.img || '',
   rel: b.released, nw: b.isNew ? 1 : 0,
 })));
 
@@ -216,6 +216,10 @@ function imgUrlFor(brand, model, slug){
   const k = ballKeyOf(brand, model);
   const c = customImgs && customImgs[k];
   if(c && c.url) return c.url;
+  /* 資料庫內建的真實球照（優先於 OG 規格卡） */
+  const map = CATALOG || (CATALOG = catalogByKey());
+  const x = map.get(k);
+  if(x && x.im) return x.im;
   return ogUrl(slug);
 }
 

@@ -11813,6 +11813,7 @@
         function ballImageUrl(ball) {
             const custom = state.bowlingBallImages && state.bowlingBallImages[ballKeyOf(ball.brand, ball.model)];
             if (custom && custom.url) return custom.url;
+            if (ball.img) return ball.img;
             if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
             return '';
         }
@@ -11830,7 +11831,8 @@
                 state.bowlingBallCatalog = data.map(b => ({
                     brand: b.brand, model: b.model, slug: b.slug,
                     rg: b.rg, df: b.differential, core: b.core,
-                    cover: b.coverstock, rel: b.released
+                    cover: b.coverstock, rel: b.released,
+                    img: b.img || ''
                 }));
             } catch (e) {
                 console.warn('球庫名錄載入失敗', e);
@@ -11905,7 +11907,13 @@
             const nf = document.getElementById('ballImgNotFound');
             if (!ov) return;
             document.getElementById('ballImgTitle').textContent = (brand || '') + ' ' + (model || '');
-            const src = customUrl || (slug ? BALL_OG_BASE + encodeURIComponent(slug) : '');
+            /* 優先序：上傳圖 → 資料庫真實球照 → OG 規格卡 */
+            let src = customUrl || '';
+            if (!src) {
+                const c = (state.bowlingBallCatalog || []).find(b => b.brand === brand && b.model === model);
+                if (c && c.img) src = c.img;
+            }
+            if (!src && slug) src = BALL_OG_BASE + encodeURIComponent(slug);
             nf.style.display = 'none';
             img.style.display = 'block';
             img.onload = function() { nf.style.display = 'none'; img.style.display = 'block'; };
@@ -11962,6 +11970,7 @@
                 brand: catalog.brand, model: catalog.model, slug: catalog.slug || '',
                 rg: catalog.rg || '', df: catalog.df || '', core: catalog.core || '',
                 cover: catalog.cover || '', rel: catalog.rel || '',
+                img: catalog.img || '',
                 addedAt: Date.now()
             };
             set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + key), payload)
