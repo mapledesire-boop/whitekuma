@@ -1077,6 +1077,7 @@
         .mb-spec{font-size:0.76rem;color:var(--text-sub);margin-top:2px;font-family:ui-monospace,monospace}
         .mb-del{flex:none;min-height:38px;min-width:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:1rem;cursor:pointer}
         .bs-item{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--border)}
+        .bs-item .bs-name{flex:1;min-width:0}
         .bs-item:last-child{border-bottom:none}
         .bs-name{flex:1;min-width:0;font-size:0.88rem;line-height:1.4}
         .bs-spec{font-size:0.74rem;color:var(--text-sub);font-family:ui-monospace,monospace}
@@ -12107,12 +12108,25 @@
             if (!hits.length) { box.innerHTML = '<div class="empty-text">找不到相關的球</div>'; return; }
             box.innerHTML = hits.map(b => {
                 const key = ballKeyOf(b.brand, b.model);
+                const img = ballImageUrl(b);
+                const thumb = img
+                    ? '<img src="' + escapeHtml(img) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.visibility=\'hidden\'">'
+                    : '<div style="width:44px;height:44px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem">🖼️</div>';
                 return '<div class="bs-item">'
+                    + thumb
                     + '<div class="bs-name"><b>' + escapeHtml(b.brand) + '</b> ' + escapeHtml(b.model)
                     + (b.rg ? ' <span class="bs-spec">RG ' + escapeHtml(b.rg) + '</span>' : '') + '</div>'
                     + '<button type="button" class="btn btn-sm" onclick="adminAddBall(\'' + escapeHtml(key) + '\')">＋ 加入</button>'
                     + '</div>';
             }).join('');
+            /* 有縮圖的球在按鈕旁標記「已有圖」，不用再手動補 */
+            box.querySelectorAll('.bs-item').forEach((el, i) => {
+                const b = hits[i];
+                if (!b || !ballImageUrl(b)) return;
+                const btn = el.querySelector('button');
+                if (!btn || btn.textContent.indexOf('已有圖') >= 0) return;
+                btn.insertAdjacentHTML('beforebegin', ' <span class="bs-spec" style="color:#2e7d32;font-weight:700">已有圖</span>');
+            });
         };
         window.adminAddBall = function(key) {
             if (!canManageBalls()) { showToast('沒有權限'); return; }
