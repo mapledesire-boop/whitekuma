@@ -11928,7 +11928,7 @@
         };
 
         /* 搜尋球庫名錄 */
-        function renderBallSearchResults() {
+        window.renderBallSearchResults = function() {
             const box = document.getElementById('ballSearchResults');
             const q = (document.getElementById('ballSearchInput').value || '').trim().toLowerCase();
             if (!box) return;
@@ -11948,7 +11948,7 @@
                     + (owned ? '✓ 已有' : '＋ 加入我的球庫') + '</button>'
                     + '</div>';
             }).join('');
-        }
+        };
 
         /* 新增到我的球庫 */
         window.addMyBall = function(key) {
