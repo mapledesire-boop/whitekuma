@@ -12073,7 +12073,7 @@
                 document.getElementById('ballAdminSearchInput').focus();
             }
         };
-        function renderBallAdminSearch() {
+        window.renderBallAdminSearch = function() {
             const box = document.getElementById('ballAdminSearchResults');
             const q = (document.getElementById('ballAdminSearchInput').value || '').trim().toLowerCase();
             if (!box) return;
