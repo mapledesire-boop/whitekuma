@@ -50,10 +50,15 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .imgnf{text-align:center;padding:44px 20px;color:var(--soft)}
 .imgnf .big{font-size:2.4rem;display:block;margin-bottom:8px}
 .imgnote{font-size:.75rem;color:var(--soft);margin-top:10px;text-align:center}
-/* 我的球庫 */
-.mybox{background:var(--card);border:2px solid var(--accent2);border-radius:var(--radius);padding:10px 12px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.myhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.myhead h2{font-size:.95rem;margin:0;flex:1;min-width:120px}
+/* 我的球庫（彈出視窗） */
+.my-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:2200;padding:14px}
+.my-modal.open{display:flex}
+.my-dialog{background:var(--bg);border-radius:18px;width:min(760px,100%);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden}
+.mybox{background:var(--card);border:2px solid var(--accent2);border-radius:var(--radius);padding:14px 16px;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.05);max-height:78vh;overflow:auto;overscroll-behavior:contain}
+.myhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.myhead h2{font-size:1rem;margin:0;flex:1;min-width:120px}
+.my-dialog-close{width:44px;height:44px;border-radius:50%;border:none;background:#eee;font-size:1.25rem;font-weight:800;cursor:pointer}
+.my-dialog-scroll{overflow:auto;padding:0 12px 14px}
 .mychips{display:flex;flex-wrap:wrap;gap:6px}
 .mychip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#f3e7ff;color:#5b1e8a;font-size:.8rem;font-weight:700;cursor:pointer;border:1.5px solid #d9b8f5;min-height:36px}
 .mychip:active{background:#e6d4ff}
@@ -65,7 +70,20 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .loginbtn{width:100%;min-height:42px}
 .btn-mine{min-height:32px;padding:4px 10px;font-size:.78rem}
 /* 手機版：表格改成卡片式，不用橫向捲動 */
+.ball-section{margin:10px 0}
+.ball-section-title{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:850;margin:10px 2px 7px;color:var(--ink)}
+.ball-section-title .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.ball-section.older{border:1.5px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.55);padding:0 10px 10px}
+.older-toggle{width:100%;min-height:48px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;font-weight:850;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:10px 2px}
+.older-toggle .arrow{font-size:1.1rem;transition:transform .2s}
+.older.open .older-toggle .arrow{transform:rotate(180deg)}
+.older-view{display:none}
+.older.open .older-view{display:block}
 @media (max-width:720px){
+  .my-modal{padding:0;align-items:flex-end}
+  .my-dialog{width:100%;max-height:92vh;border-radius:18px 18px 0 0}
+  .mybox{max-height:84vh}
+  .my-dialog-scroll{overscroll-behavior:contain}
   #tblwrap{overflow-x:visible}
   table,thead,tbody,tr,th,td{display:block;width:auto;min-width:0}
   thead{display:none}
@@ -87,14 +105,24 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 <body>
 <h1>🎳 保齡球規格比較</h1>
 
-<!-- 我的球庫 -->
-<div class="mybox" id="mybox">
-  <div class="myhead">
-    <h2>🎳 我的球庫 <span id="mycount" style="font-size:.78rem;color:var(--soft);font-weight:700"></span></h2>
-    <button type="button" class="btn" id="mylogin">🔑 登入以查看我的球</button>
-    <button type="button" class="btn" id="mylogout" style="display:none">登出</button>
+<div class="bar" style="justify-content:space-between;align-items:center">
+  <div class="sub" style="margin:0">依上市時間優先顯示近期、即將上市與半年內球款</div>
+  <button type="button" class="btn" id="openmine" style="min-height:44px">🎳 我的球庫 <span id="mycount" style="font-size:.78rem;color:var(--soft);font-weight:700"></span></button>
+</div>
+
+<!-- 我的球庫彈出視窗 -->
+<div class="my-modal" id="myModal" onclick="if(event.target===this)closeMyBallModal()">
+  <div class="my-dialog" role="dialog" aria-modal="true" aria-labelledby="myTitle">
+    <div class="mybox">
+      <div class="myhead">
+        <h2 id="myTitle">🎳 我的球庫 <span id="mycountModal" style="font-size:.78rem;color:var(--soft);font-weight:700"></span></h2>
+        <button type="button" class="btn" id="mylogin">🔑 登入以查看我的球</button>
+        <button type="button" class="btn" id="mylogout" style="display:none">登出</button>
+        <button type="button" class="my-dialog-close" id="closemine" aria-label="關閉我的球庫">✕</button>
+      </div>
+      <div class="mychips" id="mychips"><div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div></div>
+    </div>
   </div>
-  <div class="mychips" id="mychips"><div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div></div>
 </div>
 
 <div class="bar">
@@ -110,6 +138,7 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 </div>
 <div class="bar">
   <label>排序<select id="sort">
+    <option value="smart">優先順序（近一個月→即將→半年內）</option>
     <option value="rel">上市日期（新→舊）</option>
     <option value="relAsc">上市日期（舊→新）</option>
     <option value="rg">RG（小→大）</option>
@@ -155,6 +184,23 @@ function relTs(d){
   return isNaN(t) ? 0 : t.getTime();
 }
 function num(v){ return v ? parseFloat(v) : NaN; }
+const MONTH_MS = 30 * 86400000;
+const HALF_YEAR_MS = 183 * 86400000;
+function releaseRank(x){
+  const t = relTs(x.rel);
+  if(!t) return 3;
+  const now = Date.now();
+  if(t >= now) return 1;              /* 即將上市 */
+  if(now - t <= MONTH_MS) return 0;   /* 一個月內已發售 */
+  if(now - t <= HALF_YEAR_MS) return 2;/* 近半年 */
+  return 3;                            /* 其他舊球 */
+}
+function releaseGroupLabel(rank, count){
+  if(rank===0) return '🔥 近一個月內發售（'+count+'）';
+  if(rank===1) return '⏳ 未來要發售（'+count+'）';
+  if(rank===2) return '📅 這半年內的球（'+count+'）';
+  return '📦 其他較早球款（'+count+'）';
+}
 
 /* ==================== 我的球庫（Firebase） ====================
    資料位置：bowlingBalls/<uid>/<ballKey>（與主站 index.html 共用同一套）
@@ -236,13 +282,16 @@ function renderMyBalls(){
     lb.style.display='';
     if(lo) lo.style.display='none';
     $('mycount').textContent='';
+    $('mycountModal').textContent='';
     box.innerHTML='<div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div>';
     return;
   }
   lb.style.display='none';
   if(lo) lo.style.display='';
   const keys = Object.keys(myBalls);
-  $('mycount').textContent = keys.length ? '（' + keys.length + ' 顆）' : '';
+  const countText = keys.length ? '（' + keys.length + ' 顆）' : '';
+  $('mycount').textContent = countText;
+  $('mycountModal').textContent = countText;
   if(!keys.length){
     box.innerHTML='<div class="myempty">還沒有球。到下面搜尋球名，按「＋ 加入我的球」。</div>';
     return;
@@ -311,6 +360,7 @@ function filtered(){
   });
   const s = $('sort').value;
   const cmp = {
+    smart:(a,b)=>releaseRank(a)-releaseRank(b) || relTs(b.rel)-relTs(a.rel),
     rel:(a,b)=>relTs(b.rel)-relTs(a.rel),
     relAsc:(a,b)=>relTs(a.rel)-relTs(b.rel),
     rg:(a,b)=>num(a.rg)-num(b.rg),
@@ -376,45 +426,94 @@ function render(){
   const rows = filtered();
   $('count').textContent = rows.length + ' 顆符合';
   if(!rows.length){ $('tblwrap').innerHTML = '<div class="empty">沒有符合的球</div>'; return; }
-  const view = rows.slice(0, shown);
-  let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>我的球</th></tr></thead><tbody>';
-  for(const x of view){
-    const key = x.b+'|'+x.m;
-    const bkey = ballKeyOf(x.b, x.m);
-    const owned = !!(me && myBalls[bkey]);
-    h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
-      + '<td data-l=""><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
-      + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
-      + '<td data-l="型號">'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
-      + '<td class="num" data-l="上市">'+esc(x.rel||'')+'</td>'
-      + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
-      + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
-      + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
-      + '<td data-l="外殼">'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
-      + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
-      + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
-      + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
-      + '</tr>';
+  const isSmart = $('sort').value === 'smart';
+  const view = isSmart ? rows : rows.slice(0, shown);
+  const buildTable = (items, cls) => {
+    let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>我的球</th></tr></thead><tbody>';
+    for(const x of items){
+      const key = x.b+'|'+x.m;
+      const bkey = ballKeyOf(x.b, x.m);
+      const owned = !!(me && myBalls[bkey]);
+      h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
+        + '<td data-l=""><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
+        + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
+        + '<td data-l="型號">'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
+        + '<td class="num" data-l="上市">'+esc(x.rel||'')+'</td>'
+        + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
+        + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
+        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
+        + '<td data-l="外殼">'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
+        + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
+        + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
+        + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
+        + '</tr>';
+    }
+    return h+'</tbody></table>';
+  };
+
+  let h = '';
+  if(isSmart){
+    const groups = [[],[],[],[]];
+    view.forEach(x=>groups[releaseRank(x)].push(x));
+    for(let rank=0;rank<3;rank++){
+      if(!groups[rank].length) continue;
+      h += '<section class="ball-section"><div class="ball-section-title"><span class="dot"></span>'+esc(releaseGroupLabel(rank,groups[rank].length))+'</div>'+buildTable(groups[rank])+'</section>';
+    }
+    if(groups[3].length){
+      const olderItems = groups[3].slice(0, 300);
+      h += '<section class="ball-section older" id="olderSection"><button type="button" class="older-toggle" id="olderToggle" aria-expanded="false"><span>'+esc(releaseGroupLabel(3,groups[3].length))+'</span><span class="arrow">⌄</span></button><div class="older-view">'+buildTable(olderItems);
+      if(groups[3].length > olderItems.length){
+        h += '<div style="text-align:center;padding:12px"><button class="btn" id="oldermore">再顯示 '+Math.min(300,groups[3].length-olderItems.length)+' 顆（還有 '+(groups[3].length-olderItems.length)+'）</button></div>';
+      }
+      h += '</div></section>';
+    }
+  }else{
+    h = buildTable(view);
   }
-  h += '</tbody></table>';
-  if(rows.length > shown){
+  if(!isSmart && rows.length > shown){
     h += '<div style="text-align:center;padding:14px"><button class="btn" id="more">再顯示 ' +
          Math.min(300, rows.length - shown) + ' 顆（還有 ' + (rows.length - shown) + '）</button></div>';
   }
   $('tblwrap').innerHTML = h;
   const more = $('more');
   if(more) more.onclick = ()=>{ shown += 300; render(); };
-  $('tblwrap').querySelectorAll('.ballname[data-slug]').forEach(a=>{
+  const olderToggle = $('olderToggle');
+  if(olderToggle) olderToggle.onclick = ()=>{
+    const sec = $('olderSection');
+    const open = sec.classList.toggle('open');
+    olderToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  const olderMore = $('oldermore');
+  if(olderMore) olderMore.onclick = ()=>{
+    const viewBox = document.querySelector('#olderSection .older-view');
+    const existing = viewBox.querySelectorAll('table').length;
+    const fullGroups = filtered().reduce((acc,x)=>{ const r=releaseRank(x); if(r===3) acc.push(x); return acc; },[]);
+    const nextStart = existing ? existing * 300 : 300;
+    const next = fullGroups.slice(nextStart, nextStart+300);
+    if(next.length) viewBox.insertAdjacentHTML('beforeend', buildTable(next));
+    const oldBtn = $('oldermore');
+    if(oldBtn){
+      const remaining = Math.max(0, fullGroups.length-(nextStart+next.length));
+      if(remaining) oldBtn.textContent = '再顯示 '+Math.min(300,remaining)+' 顆（還有 '+remaining+'）';
+      else oldBtn.remove();
+    }
+    bindTableControls();
+  };
+  bindTableControls();
+}
+
+function bindTableControls(){
+  document.querySelectorAll('#tblwrap .ballname[data-slug]').forEach(a=>{
     a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug, imgUrlFor(a.dataset.brand, a.dataset.model, a.dataset.slug)); };
   });
-  $('tblwrap').querySelectorAll('[data-mine]').forEach(btn=>{
+  document.querySelectorAll('#tblwrap [data-mine]').forEach(btn=>{
     btn.onclick = ()=>{
       const k = btn.dataset.mine;
       if(btn.dataset.owned==='1') removeMyBall(k);
       else addMyBall(k);
     };
   });
-  $('tblwrap').querySelectorAll('.pick').forEach(cb=>cb.onchange=()=>{
+  document.querySelectorAll('#tblwrap .pick').forEach(cb=>cb.onchange=()=>{
     const k = cb.dataset.k;
     if(cb.checked){ if(picked.size>=3){ cb.checked=false; alert('最多比較 3 顆'); return; } picked.add(k); }
     else picked.delete(k);
@@ -457,6 +556,19 @@ $('reset').onclick = ()=>{
   render();
 };
 $('cmpclear').onclick = ()=>{ picked.clear(); render(); renderCmp(); };
+
+/* 我的球庫彈出視窗 */
+function openMyBallModal(){
+  $('myModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  $('closemine').focus();
+}
+function closeMyBallModal(){
+  $('myModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+$('openmine').onclick = openMyBallModal;
+$('closemine').onclick = closeMyBallModal;
 
 /* 登入／登出 */
 $('mylogin').onclick = async ()=>{
