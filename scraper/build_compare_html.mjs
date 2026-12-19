@@ -224,4 +224,9 @@ renderCmp();
 </html>`;
 
 fs.writeFileSync(path.join(DIR, 'bowling_compare.html'), html, 'utf8');
+/* 同時輸出一份短網址版本 /balls/index.html（GitHub Pages 友善） */
+const shortDir = path.join(DIR, '..', 'balls');
+fs.mkdirSync(shortDir, { recursive: true });
+fs.writeFileSync(path.join(shortDir, 'index.html'), html, 'utf8');
+console.log('✅ 短網址版本 → balls/index.html');
 console.log(`✅ 比較圖 → scraper/bowling_compare.html（${db.length} 顆）`);
