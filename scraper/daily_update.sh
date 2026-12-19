@@ -2,6 +2,7 @@
 # 保齡球規格 + 圖片資料庫每日自動更新
 # 1. 抓 ReRack（用快取，只抓新增/變更）
 # 2. 抓 Bowl Revolution
+# 2b. 抓日本品牌球款（ABS 日本站：NANODESU / PRO-am / ABS 等）
 # 3. 抓真實球照 URL（sitemap 枚舉各品牌所有產品頁，含退休款）
 # 3b. 從 bowwwl.com 結構化球款資料庫補圖（精確/包含型號比對）
 # 4. 下載縮圖到 balls/ballimg/（420px webp，避免來源站失效）
@@ -19,6 +20,10 @@ node scraper/crawl_bowling_balls.mjs
 echo "=== [2/6] 抓 Bowl Revolution ==="
 node scraper/crawl_bowlrevolution.mjs
 
+echo "=== [2b/6] 抓日本品牌球款（ABS 日本站） ==="
+node scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗，沿用既有資料"
+node scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗，沿用既有縮圖"
+
 echo "=== [3/6] 抓真實球照 URL ==="
 # 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
 node scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
@@ -35,6 +40,9 @@ node scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗，沿�
 
 echo "=== [5/6] 合併資料庫 ==="
 node scraper/merge_bowling_balls.mjs
+
+echo "=== [5b/6] 併入日本品牌球款（必須在 merge_bowling_balls 之後，會覆寫 bowling_db.json） ==="
+node scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗，沿用既有資料"
 
 echo "=== [6/6] 產生比較圖 ==="
 node scraper/build_compare_html.mjs

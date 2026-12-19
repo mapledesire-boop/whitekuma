@@ -8586,5 +8586,237 @@
  "storm_electrical_storm": {
   "file": "storm_electrical_storm.webp",
   "bytes": 2564
+ },
+ "abs_ultra_bend_lv1_0_lv2_0_lv3_0_lv4_0_lv5_0_lv6_0": {
+  "file": "abs_ultra_bend_lv1_0_lv2_0_lv3_0_lv4_0_lv5_0_lv6_0.webp",
+  "bytes": 28988
+ },
+ "abs_60th_anniversary": {
+  "file": "abs_60th_anniversary.webp",
+  "bytes": 20204
+ },
+ "abs_absolution_dash": {
+  "file": "abs_absolution_dash.webp",
+  "bytes": 14814
+ },
+ "abs_absolution_eight": {
+  "file": "abs_absolution_eight.webp",
+  "bytes": 14476
+ },
+ "abs_absolution_beam_plus": {
+  "file": "abs_absolution_beam_plus.webp",
+  "bytes": 11840
+ },
+ "abs_gyration_lrg_mrg_hrg": {
+  "file": "abs_gyration_lrg_mrg_hrg.webp",
+  "bytes": 26120
+ },
+ "abs_fortune": {
+  "file": "abs_fortune.webp",
+  "bytes": 29274
+ },
+ "nanodesu_accu_line_tour_premium_intel": {
+  "file": "nanodesu_accu_line_tour_premium_intel.webp",
+  "bytes": 20480
+ },
+ "nanodesu_mega_grasp": {
+  "file": "nanodesu_mega_grasp.webp",
+  "bytes": 14248
+ },
+ "nanodesu_accu_drive": {
+  "file": "nanodesu_accu_drive.webp",
+  "bytes": 16374
+ },
+ "nanodesu_accu_line_tour_premium": {
+  "file": "nanodesu_accu_line_tour_premium.webp",
+  "bytes": 19786
+ },
+ "nanodesu_acculine_tour_premium_u_78_pearl": {
+  "file": "nanodesu_acculine_tour_premium_u_78_pearl.webp",
+  "bytes": 13030
+ },
+ "nanodesu_acculine_tour_premium_u_78_solid": {
+  "file": "nanodesu_acculine_tour_premium_u_78_solid.webp",
+  "bytes": 14348
+ },
+ "nanodesu_max_grasp": {
+  "file": "nanodesu_max_grasp.webp",
+  "bytes": 14722
+ },
+ "nanodesu_acculine_tour_premium_u": {
+  "file": "nanodesu_acculine_tour_premium_u.webp",
+  "bytes": 14048
+ },
+ "nanodesu_super_grasp": {
+  "file": "nanodesu_super_grasp.webp",
+  "bytes": 14892
+ },
+ "nanodesu_9_blue": {
+  "file": "nanodesu_9_blue.webp",
+  "bytes": 17948
+ },
+ "nanodesu_accu_rise": {
+  "file": "nanodesu_accu_rise.webp",
+  "bytes": 14768
+ },
+ "nanodesu_purerise_nanodesu_74d_eight_pearl": {
+  "file": "nanodesu_purerise_nanodesu_74d_eight_pearl.webp",
+  "bytes": 17126
+ },
+ "nanodesu_purerise_nanodesu_74d_eight": {
+  "file": "nanodesu_purerise_nanodesu_74d_eight.webp",
+  "bytes": 16328
+ },
+ "nanodesu_grasp_tour_edition": {
+  "file": "nanodesu_grasp_tour_edition.webp",
+  "bytes": 17832
+ },
+ "nanodesu_accu_rise_ix": {
+  "file": "nanodesu_accu_rise_ix.webp",
+  "bytes": 18302
+ },
+ "nanodesu_9": {
+  "file": "nanodesu_9.webp",
+  "bytes": 18698
+ },
+ "nanodesu_grasp": {
+  "file": "nanodesu_grasp.webp",
+  "bytes": 14198
+ },
+ "nanodesu_8_black": {
+  "file": "nanodesu_8_black.webp",
+  "bytes": 15278
+ },
+ "nanodesu_purerise_nanodesu_74d": {
+  "file": "nanodesu_purerise_nanodesu_74d.webp",
+  "bytes": 15386
+ },
+ "nanodesu_accu_road": {
+  "file": "nanodesu_accu_road.webp",
+  "bytes": 21530
+ },
+ "nanodesu_8": {
+  "file": "nanodesu_8.webp",
+  "bytes": 15476
+ },
+ "nanodesu_purerise_nanodesu": {
+  "file": "nanodesu_purerise_nanodesu.webp",
+  "bytes": 17818
+ },
+ "pro_am_elite_performer_solid": {
+  "file": "pro_am_elite_performer_solid.webp",
+  "bytes": 19996
+ },
+ "pro_am_speed_striker_hybrid": {
+  "file": "pro_am_speed_striker_hybrid.webp",
+  "bytes": 16910
+ },
+ "pro_am_flex_zone_solid": {
+  "file": "pro_am_flex_zone_solid.webp",
+  "bytes": 17212
+ },
+ "pro_am_elite_performer_hybrid": {
+  "file": "pro_am_elite_performer_hybrid.webp",
+  "bytes": 17384
+ },
+ "pro_am_speed_striker_pearl": {
+  "file": "pro_am_speed_striker_pearl.webp",
+  "bytes": 17858
+ },
+ "pro_am_speed_striker": {
+  "file": "pro_am_speed_striker.webp",
+  "bytes": 12336
+ },
+ "pro_am_flex_zone": {
+  "file": "pro_am_flex_zone.webp",
+  "bytes": 18148
+ },
+ "pro_am_elite_performer": {
+  "file": "pro_am_elite_performer.webp",
+  "bytes": 22284
+ },
+ "pro_am_majority_ace": {
+  "file": "pro_am_majority_ace.webp",
+  "bytes": 33262
+ },
+ "pro_am_super_majority": {
+  "file": "pro_am_super_majority.webp",
+  "bytes": 24734
+ },
+ "pro_am_prime_time_solid": {
+  "file": "pro_am_prime_time_solid.webp",
+  "bytes": 18540
+ },
+ "pro_am_majority_power": {
+  "file": "pro_am_majority_power.webp",
+  "bytes": 24590
+ },
+ "pro_am_dark_heritage": {
+  "file": "pro_am_dark_heritage.webp",
+  "bytes": 17784
+ },
+ "pro_am_prime_time_nxt": {
+  "file": "pro_am_prime_time_nxt.webp",
+  "bytes": 24902
+ },
+ "pro_am_the_emperor_limited": {
+  "file": "pro_am_the_emperor_limited.webp",
+  "bytes": 10514
+ },
+ "pro_am_majority_purple": {
+  "file": "pro_am_majority_purple.webp",
+  "bytes": 14412
+ },
+ "pro_am_heritage": {
+  "file": "pro_am_heritage.webp",
+  "bytes": 25860
+ },
+ "pro_am_majority_blue": {
+  "file": "pro_am_majority_blue.webp",
+  "bytes": 22668
+ },
+ "pro_am_prime_time": {
+  "file": "pro_am_prime_time.webp",
+  "bytes": 32446
+ },
+ "pro_am_prime": {
+  "file": "pro_am_prime.webp",
+  "bytes": 28154
+ },
+ "pro_am_majority_black": {
+  "file": "pro_am_majority_black.webp",
+  "bytes": 11652
+ },
+ "pro_am_majority": {
+  "file": "pro_am_majority.webp",
+  "bytes": 20912
+ },
+ "pro_am_the_emperor_black": {
+  "file": "pro_am_the_emperor_black.webp",
+  "bytes": 27576
+ },
+ "pro_am_super_volante": {
+  "file": "pro_am_super_volante.webp",
+  "bytes": 19630
+ },
+ "pro_am_the_emperor_gold": {
+  "file": "pro_am_the_emperor_gold.webp",
+  "bytes": 23804
+ },
+ "pro_am_invader_phoenix": {
+  "file": "pro_am_invader_phoenix.webp",
+  "bytes": 20216
+ },
+ "pro_am_volante": {
+  "file": "pro_am_volante.webp",
+  "bytes": 23420
+ },
+ "pro_am_invader_encore": {
+  "file": "pro_am_invader_encore.webp",
+  "bytes": 24910
+ },
+ "pro_am_race_p1000": {
+  "file": "pro_am_race_p1000.webp",
+  "bytes": 19232
  }
 }
