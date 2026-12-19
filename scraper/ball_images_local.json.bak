@@ -1,0 +1,8514 @@
+{
+ "storm_pitch_black_78": {
+  "file": "storm_pitch_black_78.webp",
+  "bytes": 9068
+ },
+ "900_global_portal": {
+  "file": "900_global_portal.webp",
+  "bytes": 10676
+ },
+ "roto_grip_unit": {
+  "file": "roto_grip_unit.webp",
+  "bytes": 13446
+ },
+ "motiv_orion_nebula": {
+  "file": "motiv_orion_nebula.webp",
+  "bytes": 16130
+ },
+ "hammer_blacklist": {
+  "file": "hammer_blacklist.webp",
+  "bytes": 6844
+ },
+ "hammer_reckoning": {
+  "file": "hammer_reckoning.webp",
+  "bytes": 16224
+ },
+ "ebonite_go_time": {
+  "file": "ebonite_go_time.webp",
+  "bytes": 12514
+ },
+ "radical_vexed_variant": {
+  "file": "radical_vexed_variant.webp",
+  "bytes": 16202
+ },
+ "radical_intel_recon_hybrid": {
+  "file": "radical_intel_recon_hybrid.webp",
+  "bytes": 16062
+ },
+ "storm_ion_pro_pearl": {
+  "file": "storm_ion_pro_pearl.webp",
+  "bytes": 8846
+ },
+ "dv8_smooth_criminal": {
+  "file": "dv8_smooth_criminal.webp",
+  "bytes": 15686
+ },
+ "track_synthesis_prime": {
+  "file": "track_synthesis_prime.webp",
+  "bytes": 12474
+ },
+ "brunswick_purple_rhino_pro": {
+  "file": "brunswick_purple_rhino_pro.webp",
+  "bytes": 12116
+ },
+ "dv8_outsider": {
+  "file": "dv8_outsider.webp",
+  "bytes": 15816
+ },
+ "brunswick_strategy_logic": {
+  "file": "brunswick_strategy_logic.webp",
+  "bytes": 16794
+ },
+ "motiv_raptor_pursuit": {
+  "file": "motiv_raptor_pursuit.webp",
+  "bytes": 16746
+ },
+ "motiv_frenzy_red_black": {
+  "file": "motiv_frenzy_red_black.webp",
+  "bytes": 16930
+ },
+ "motiv_frenzy_blue_teal": {
+  "file": "motiv_frenzy_blue_teal.webp",
+  "bytes": 18840
+ },
+ "motiv_forge_fuel": {
+  "file": "motiv_forge_fuel.webp",
+  "bytes": 12832
+ },
+ "hammer_zero_mercy_tour": {
+  "file": "hammer_zero_mercy_tour.webp",
+  "bytes": 10392
+ },
+ "swag_fusion_pearl": {
+  "file": "swag_fusion_pearl.webp",
+  "bytes": 13240
+ },
+ "hammer_black_widow_spare": {
+  "file": "hammer_black_widow_spare.webp",
+  "bytes": 15176
+ },
+ "hammer_zero_mercy_hybrid": {
+  "file": "hammer_zero_mercy_hybrid.webp",
+  "bytes": 19710
+ },
+ "ebonite_the_great_one": {
+  "file": "ebonite_the_great_one.webp",
+  "bytes": 11034
+ },
+ "ebonite_turbo_x_pearl": {
+  "file": "ebonite_turbo_x_pearl.webp",
+  "bytes": 12686
+ },
+ "storm_equinox_hybrid": {
+  "file": "storm_equinox_hybrid.webp",
+  "bytes": 15452
+ },
+ "swag_buffalo": {
+  "file": "swag_buffalo.webp",
+  "bytes": 24316
+ },
+ "radical_no_doubt_solid": {
+  "file": "radical_no_doubt_solid.webp",
+  "bytes": 14118
+ },
+ "motiv_jackal_ghost_v2": {
+  "file": "motiv_jackal_ghost_v2.webp",
+  "bytes": 10816
+ },
+ "radical_intel_tour": {
+  "file": "radical_intel_tour.webp",
+  "bytes": 7020
+ },
+ "motiv_venom_hysteria": {
+  "file": "motiv_venom_hysteria.webp",
+  "bytes": 13928
+ },
+ "track_theorem_delta": {
+  "file": "track_theorem_delta.webp",
+  "bytes": 11472
+ },
+ "dv8_intense_collision": {
+  "file": "dv8_intense_collision.webp",
+  "bytes": 16356
+ },
+ "brunswick_warning_alert": {
+  "file": "brunswick_warning_alert.webp",
+  "bytes": 15102
+ },
+ "radical_evil_eye_pearl": {
+  "file": "radical_evil_eye_pearl.webp",
+  "bytes": 15400
+ },
+ "brunswick_combat_solid": {
+  "file": "brunswick_combat_solid.webp",
+  "bytes": 17648
+ },
+ "hammer_deep_ocean_vibe": {
+  "file": "hammer_deep_ocean_vibe.webp",
+  "bytes": 8840
+ },
+ "hammer_fallout": {
+  "file": "hammer_fallout.webp",
+  "bytes": 16934
+ },
+ "ebonite_spartan_pearl": {
+  "file": "ebonite_spartan_pearl.webp",
+  "bytes": 12556
+ },
+ "radical_no_doubt_hybrid": {
+  "file": "radical_no_doubt_hybrid.webp",
+  "bytes": 15770
+ },
+ "brunswick_fury": {
+  "file": "brunswick_fury.webp",
+  "bytes": 15186
+ },
+ "roto_grip_wicked_gremlin": {
+  "file": "roto_grip_wicked_gremlin.webp",
+  "bytes": 16542
+ },
+ "swag_craze_tour_solid": {
+  "file": "swag_craze_tour_solid.webp",
+  "bytes": 11384
+ },
+ "swag_unreal_solid": {
+  "file": "swag_unreal_solid.webp",
+  "bytes": 18610
+ },
+ "motiv_sigma_tour_pearl": {
+  "file": "motiv_sigma_tour_pearl.webp",
+  "bytes": 14666
+ },
+ "storm_tropical_surge_gold_bronze_medallion": {
+  "file": "storm_tropical_surge_gold_bronze_medallion.webp",
+  "bytes": 16986
+ },
+ "storm_tropical_surge": {
+  "file": "storm_tropical_surge.webp",
+  "bytes": 20674
+ },
+ "roto_grip_hyped_up": {
+  "file": "roto_grip_hyped_up.webp",
+  "bytes": 12420
+ },
+ "roto_grip_transform_pearl": {
+  "file": "roto_grip_transform_pearl.webp",
+  "bytes": 16568
+ },
+ "radical_intel_recon": {
+  "file": "radical_intel_recon.webp",
+  "bytes": 14464
+ },
+ "900_global_viking_conquest": {
+  "file": "900_global_viking_conquest.webp",
+  "bytes": 18008
+ },
+ "900_global_vengeance_returns": {
+  "file": "900_global_vengeance_returns.webp",
+  "bytes": 16952
+ },
+ "track_paragon_fire": {
+  "file": "track_paragon_fire.webp",
+  "bytes": 10380
+ },
+ "dv8_heckler_taunt": {
+  "file": "dv8_heckler_taunt.webp",
+  "bytes": 13382
+ },
+ "brunswick_infinity_quest_pearl": {
+  "file": "brunswick_infinity_quest_pearl.webp",
+  "bytes": 16456
+ },
+ "radical_guru_oracle_pearl": {
+  "file": "radical_guru_oracle_pearl.webp",
+  "bytes": 18598
+ },
+ "storm_alpha_crux": {
+  "file": "storm_alpha_crux.webp",
+  "bytes": 11814
+ },
+ "hammer_raw_hammer": {
+  "file": "hammer_raw_hammer.webp",
+  "bytes": 15548
+ },
+ "hammer_spawn": {
+  "file": "hammer_spawn.webp",
+  "bytes": 6340
+ },
+ "ebonite_turbo_x_nu": {
+  "file": "ebonite_turbo_x_nu.webp",
+  "bytes": 10872
+ },
+ "track_kinetic_sapphire_ice": {
+  "file": "track_kinetic_sapphire_ice.webp",
+  "bytes": 13066
+ },
+ "track_spare": {
+  "file": "track_spare.webp",
+  "bytes": 20518
+ },
+ "brunswick_rhino": {
+  "file": "brunswick_rhino.webp",
+  "bytes": 18106
+ },
+ "brunswick_strategy": {
+  "file": "brunswick_strategy.webp",
+  "bytes": 13932
+ },
+ "radical_revenge_pearl": {
+  "file": "radical_revenge_pearl.webp",
+  "bytes": 16062
+ },
+ "radical_revenge_solid": {
+  "file": "radical_revenge_solid.webp",
+  "bytes": 15582
+ },
+ "storm_rocket": {
+  "file": "storm_rocket.webp",
+  "bytes": 17264
+ },
+ "storm_monsoon": {
+  "file": "storm_monsoon.webp",
+  "bytes": 13922
+ },
+ "motiv_covert_vip_exj": {
+  "file": "motiv_covert_vip_exj.webp",
+  "bytes": 5574
+ },
+ "900_global_origin_ex": {
+  "file": "900_global_origin_ex.webp",
+  "bytes": 15872
+ },
+ "storm_next_factor": {
+  "file": "storm_next_factor.webp",
+  "bytes": 12354
+ },
+ "swag_craze_tour_pearl": {
+  "file": "swag_craze_tour_pearl.webp",
+  "bytes": 16672
+ },
+ "radical_vexed": {
+  "file": "radical_vexed.webp",
+  "bytes": 13546
+ },
+ "hammer_purple_pearl_urethane_78d": {
+  "file": "hammer_purple_pearl_urethane_78d.webp",
+  "bytes": 6226
+ },
+ "ebonite_gamebreaker": {
+  "file": "ebonite_gamebreaker.webp",
+  "bytes": 14630
+ },
+ "hammer_full_effect": {
+  "file": "hammer_full_effect.webp",
+  "bytes": 13706
+ },
+ "dv8_double_trouble": {
+  "file": "dv8_double_trouble.webp",
+  "bytes": 18646
+ },
+ "motiv_supra_sport": {
+  "file": "motiv_supra_sport.webp",
+  "bytes": 13608
+ },
+ "track_synthesis": {
+  "file": "track_synthesis.webp",
+  "bytes": 9916
+ },
+ "track_stealth_mode_hybrid": {
+  "file": "track_stealth_mode_hybrid.webp",
+  "bytes": 13302
+ },
+ "brunswick_crown_victory_pearl": {
+  "file": "brunswick_crown_victory_pearl.webp",
+  "bytes": 10464
+ },
+ "brunswick_combat_hybrid": {
+  "file": "brunswick_combat_hybrid.webp",
+  "bytes": 19210
+ },
+ "storm_ion_max_pearl": {
+  "file": "storm_ion_max_pearl.webp",
+  "bytes": 21062
+ },
+ "roto_grip_gremlin_tour_x": {
+  "file": "roto_grip_gremlin_tour_x.webp",
+  "bytes": 11410
+ },
+ "storm_concept": {
+  "file": "storm_concept.webp",
+  "bytes": 9104
+ },
+ "storm_bionic": {
+  "file": "storm_bionic.webp",
+  "bytes": 15544
+ },
+ "900_global_vengeance": {
+  "file": "900_global_vengeance.webp",
+  "bytes": 11000
+ },
+ "motiv_evoke_mayhem": {
+  "file": "motiv_evoke_mayhem.webp",
+  "bytes": 13492
+ },
+ "storm_mix": {
+  "file": "storm_mix.webp",
+  "bytes": 10604
+ },
+ "storm_clear_storm_teal": {
+  "file": "storm_clear_storm_teal.webp",
+  "bytes": 11494
+ },
+ "hammer_black_widow_3_0_dynasty": {
+  "file": "hammer_black_widow_3_0_dynasty.webp",
+  "bytes": 14948
+ },
+ "dv8_dark_side_curse": {
+  "file": "dv8_dark_side_curse.webp",
+  "bytes": 11446
+ },
+ "ebonite_spartan": {
+  "file": "ebonite_spartan.webp",
+  "bytes": 8990
+ },
+ "roto_grip_transformer": {
+  "file": "roto_grip_transformer.webp",
+  "bytes": 12136
+ },
+ "radical_outer_limits_black_hole": {
+  "file": "radical_outer_limits_black_hole.webp",
+  "bytes": 8504
+ },
+ "motiv_apex_jackal": {
+  "file": "motiv_apex_jackal.webp",
+  "bytes": 16364
+ },
+ "brunswick_crown_78u": {
+  "file": "brunswick_crown_78u.webp",
+  "bytes": 10008
+ },
+ "brunswick_danger_zone": {
+  "file": "brunswick_danger_zone.webp",
+  "bytes": 12376
+ },
+ "dv8_hater_pearl": {
+  "file": "dv8_hater_pearl.webp",
+  "bytes": 17084
+ },
+ "hammer_nu_2_0": {
+  "file": "hammer_nu_2_0.webp",
+  "bytes": 4364
+ },
+ "brunswick_ethos_solid": {
+  "file": "brunswick_ethos_solid.webp",
+  "bytes": 6908
+ },
+ "hammer_zero_mercy_solid": {
+  "file": "hammer_zero_mercy_solid.webp",
+  "bytes": 19750
+ },
+ "hammer_zero_mercy_pearl": {
+  "file": "hammer_zero_mercy_pearl.webp",
+  "bytes": 20192
+ },
+ "ebonite_entity_pearl": {
+  "file": "ebonite_entity_pearl.webp",
+  "bytes": 14212
+ },
+ "dv8_heckler_hybrid": {
+  "file": "dv8_heckler_hybrid.webp",
+  "bytes": 18458
+ },
+ "ebonite_champion": {
+  "file": "ebonite_champion.webp",
+  "bytes": 27574
+ },
+ "motiv_nebula": {
+  "file": "motiv_nebula.webp",
+  "bytes": 8266
+ },
+ "storm_norm_duke_clear": {
+  "file": "storm_norm_duke_clear.webp",
+  "bytes": 10512
+ },
+ "900_global_viking": {
+  "file": "900_global_viking.webp",
+  "bytes": 18456
+ },
+ "radical_evil_eye": {
+  "file": "radical_evil_eye.webp",
+  "bytes": 7900
+ },
+ "track_criterion_inverse": {
+  "file": "track_criterion_inverse.webp",
+  "bytes": 13366
+ },
+ "brunswick_alert": {
+  "file": "brunswick_alert.webp",
+  "bytes": 11844
+ },
+ "brunswick_energize": {
+  "file": "brunswick_energize.webp",
+  "bytes": 22114
+ },
+ "hammer_obsession": {
+  "file": "hammer_obsession.webp",
+  "bytes": 29466
+ },
+ "roto_grip_rockstar_amped": {
+  "file": "roto_grip_rockstar_amped.webp",
+  "bytes": 13162
+ },
+ "motiv_shadow_tank": {
+  "file": "motiv_shadow_tank.webp",
+  "bytes": 12498
+ },
+ "storm_equinox_solid": {
+  "file": "storm_equinox_solid.webp",
+  "bytes": 13106
+ },
+ "hammer_black_widow_tour_v1": {
+  "file": "hammer_black_widow_tour_v1.webp",
+  "bytes": 15244
+ },
+ "ebonite_the_one_ovation": {
+  "file": "ebonite_the_one_ovation.webp",
+  "bytes": 15052
+ },
+ "roto_grip_rst_hyperdrive_pearl": {
+  "file": "roto_grip_rst_hyperdrive_pearl.webp",
+  "bytes": 14548
+ },
+ "motiv_primal_ghost": {
+  "file": "motiv_primal_ghost.webp",
+  "bytes": 12222
+ },
+ "motiv_aspire": {
+  "file": "motiv_aspire.webp",
+  "bytes": 17092
+ },
+ "motiv_ascend": {
+  "file": "motiv_ascend.webp",
+  "bytes": 11386
+ },
+ "swag_fusion_hybrid": {
+  "file": "swag_fusion_hybrid.webp",
+  "bytes": 14566
+ },
+ "swag_black_dragon_pearl": {
+  "file": "swag_black_dragon_pearl.webp",
+  "bytes": 15494
+ },
+ "motiv_steel_forge": {
+  "file": "motiv_steel_forge.webp",
+  "bytes": 17466
+ },
+ "swag_judge_pearl": {
+  "file": "swag_judge_pearl.webp",
+  "bytes": 15144
+ },
+ "900_global_ember": {
+  "file": "900_global_ember.webp",
+  "bytes": 13866
+ },
+ "roto_grip_gremlin": {
+  "file": "roto_grip_gremlin.webp",
+  "bytes": 15624
+ },
+ "motiv_supra_clutch": {
+  "file": "motiv_supra_clutch.webp",
+  "bytes": 13748
+ },
+ "radical_snapshot_hybrid": {
+  "file": "radical_snapshot_hybrid.webp",
+  "bytes": 21240
+ },
+ "hammer_bubblegum_vibe": {
+  "file": "hammer_bubblegum_vibe.webp",
+  "bytes": 12024
+ },
+ "brunswick_combat": {
+  "file": "brunswick_combat.webp",
+  "bytes": 17128
+ },
+ "storm_ion_pro_solid": {
+  "file": "storm_ion_pro_solid.webp",
+  "bytes": 10660
+ },
+ "radical_power_hitter": {
+  "file": "radical_power_hitter.webp",
+  "bytes": 21644
+ },
+ "columbia_300_white_dot_mint_frost": {
+  "file": "columbia_300_white_dot_mint_frost.webp",
+  "bytes": 18852
+ },
+ "roto_grip_ultimate_wrecker": {
+  "file": "roto_grip_ultimate_wrecker.webp",
+  "bytes": 16736
+ },
+ "motiv_max_thrill_hybrid": {
+  "file": "motiv_max_thrill_hybrid.webp",
+  "bytes": 13100
+ },
+ "hammer_axe": {
+  "file": "hammer_axe.webp",
+  "bytes": 20170
+ },
+ "brunswick_twist": {
+  "file": "brunswick_twist.webp",
+  "bytes": 18194
+ },
+ "storm_marvel": {
+  "file": "storm_marvel.webp",
+  "bytes": 33940
+ },
+ "storm_typhoon": {
+  "file": "storm_typhoon.webp",
+  "bytes": 14038
+ },
+ "hammer_web": {
+  "file": "hammer_web.webp",
+  "bytes": 28180
+ },
+ "hammer_anger": {
+  "file": "hammer_anger.webp",
+  "bytes": 15070
+ },
+ "columbia_300_fear": {
+  "file": "columbia_300_fear.webp",
+  "bytes": 13378
+ },
+ "storm_fight": {
+  "file": "storm_fight.webp",
+  "bytes": 15228
+ },
+ "columbia_300_beast": {
+  "file": "columbia_300_beast.webp",
+  "bytes": 26886
+ },
+ "radical_torpedo": {
+  "file": "radical_torpedo.webp",
+  "bytes": 11466
+ },
+ "ebonite_game_breaker_5_pearl": {
+  "file": "ebonite_game_breaker_5_pearl.webp",
+  "bytes": 9156
+ },
+ "motiv_evoke_hysteria": {
+  "file": "motiv_evoke_hysteria.webp",
+  "bytes": 14140
+ },
+ "swag_black_dragon": {
+  "file": "swag_black_dragon.webp",
+  "bytes": 11492
+ },
+ "hammer_black_widow_mania": {
+  "file": "hammer_black_widow_mania.webp",
+  "bytes": 15998
+ },
+ "radical_outer_limits_solid": {
+  "file": "radical_outer_limits_solid.webp",
+  "bytes": 12774
+ },
+ "track_theorem_pearl": {
+  "file": "track_theorem_pearl.webp",
+  "bytes": 15016
+ },
+ "motiv_jackal_onyx": {
+  "file": "motiv_jackal_onyx.webp",
+  "bytes": 12756
+ },
+ "hammer_effect_tour": {
+  "file": "hammer_effect_tour.webp",
+  "bytes": 7160
+ },
+ "storm_ice_storm": {
+  "file": "storm_ice_storm.webp",
+  "bytes": 15738
+ },
+ "motiv_max_thrill_pearl": {
+  "file": "motiv_max_thrill_pearl.webp",
+  "bytes": 20186
+ },
+ "storm_ion_max": {
+  "file": "storm_ion_max.webp",
+  "bytes": 14354
+ },
+ "hammer_arctic_vibe": {
+  "file": "hammer_arctic_vibe.webp",
+  "bytes": 19604
+ },
+ "roto_grip_hustle": {
+  "file": "roto_grip_hustle.webp",
+  "bytes": 6830
+ },
+ "ebonite_game_breaker_5": {
+  "file": "ebonite_game_breaker_5.webp",
+  "bytes": 7844
+ },
+ "motiv_hyper_venom": {
+  "file": "motiv_hyper_venom.webp",
+  "bytes": 11906
+ },
+ "motiv_crimson_jackal": {
+  "file": "motiv_crimson_jackal.webp",
+  "bytes": 19664
+ },
+ "hammer_black_pearl_urethane": {
+  "file": "hammer_black_pearl_urethane.webp",
+  "bytes": 6534
+ },
+ "hammer_black_widow_3_0": {
+  "file": "hammer_black_widow_3_0.webp",
+  "bytes": 17544
+ },
+ "track_mutant": {
+  "file": "track_mutant.webp",
+  "bytes": 23448
+ },
+ "storm_iq_tour_78_u": {
+  "file": "storm_iq_tour_78_u.webp",
+  "bytes": 13866
+ },
+ "900_global_x": {
+  "file": "900_global_x.webp",
+  "bytes": 14510
+ },
+ "columbia_300_game": {
+  "file": "columbia_300_game.webp",
+  "bytes": 14034
+ },
+ "track_havoc": {
+  "file": "track_havoc.webp",
+  "bytes": 15578
+ },
+ "ebonite_warrior": {
+  "file": "ebonite_warrior.webp",
+  "bytes": 12812
+ },
+ "brunswick_viz_a_ball": {
+  "file": "brunswick_viz_a_ball.webp",
+  "bytes": 15412
+ },
+ "columbia_300_burst": {
+  "file": "columbia_300_burst.webp",
+  "bytes": 43630
+ },
+ "storm_hy_road": {
+  "file": "storm_hy_road.webp",
+  "bytes": 14318
+ },
+ "hammer_black_widow": {
+  "file": "hammer_black_widow.webp",
+  "bytes": 19624
+ },
+ "columbia_300_savage": {
+  "file": "columbia_300_savage.webp",
+  "bytes": 26556
+ },
+ "columbia_300_spirit": {
+  "file": "columbia_300_spirit.webp",
+  "bytes": 28476
+ },
+ "ebonite_matrix": {
+  "file": "ebonite_matrix.webp",
+  "bytes": 31986
+ },
+ "storm_journey": {
+  "file": "storm_journey.webp",
+  "bytes": 12074
+ },
+ "storm_diablo": {
+  "file": "storm_diablo.webp",
+  "bytes": 18524
+ },
+ "brunswick_infinity": {
+  "file": "brunswick_infinity.webp",
+  "bytes": 6140
+ },
+ "track_rule": {
+  "file": "track_rule.webp",
+  "bytes": 34602
+ },
+ "motiv_black_venom": {
+  "file": "motiv_black_venom.webp",
+  "bytes": 9328
+ },
+ "hammer_black_widow_viz_a_ball": {
+  "file": "hammer_black_widow_viz_a_ball.webp",
+  "bytes": 40698
+ },
+ "hammer_purple_pearl_urethane": {
+  "file": "hammer_purple_pearl_urethane.webp",
+  "bytes": 7578
+ },
+ "radical_the_spy": {
+  "file": "radical_the_spy.webp",
+  "bytes": 22068
+ },
+ "storm_phaze_ii": {
+  "file": "storm_phaze_ii.webp",
+  "bytes": 12102
+ },
+ "storm_pitch_black": {
+  "file": "storm_pitch_black.webp",
+  "bytes": 9718
+ },
+ "motiv_venom_shock": {
+  "file": "motiv_venom_shock.webp",
+  "bytes": 9032
+ },
+ "hammer_black_widow_mania_hybrid": {
+  "file": "hammer_black_widow_mania_hybrid.webp",
+  "bytes": 23626
+ },
+ "hammer_hammerhead_pearl": {
+  "file": "hammer_hammerhead_pearl.webp",
+  "bytes": 19426
+ },
+ "hammer_black_widow_2_0_hybrid": {
+  "file": "hammer_black_widow_2_0_hybrid.webp",
+  "bytes": 24870
+ },
+ "ebonite_game_breaker_5_hybrid": {
+  "file": "ebonite_game_breaker_5_hybrid.webp",
+  "bytes": 17480
+ },
+ "track_blazing_heat": {
+  "file": "track_blazing_heat.webp",
+  "bytes": 15904
+ },
+ "roto_grip_gremlin_stp": {
+  "file": "roto_grip_gremlin_stp.webp",
+  "bytes": 20936
+ },
+ "storm_iq_tour_sapphire": {
+  "file": "storm_iq_tour_sapphire.webp",
+  "bytes": 18012
+ },
+ "roto_grip_cosmos": {
+  "file": "roto_grip_cosmos.webp",
+  "bytes": 23540
+ },
+ "roto_grip_perfect_gem": {
+  "file": "roto_grip_perfect_gem.webp",
+  "bytes": 23798
+ },
+ "storm_tropical_surge_kiwi_apple_avocado": {
+  "file": "storm_tropical_surge_kiwi_apple_avocado.webp",
+  "bytes": 23226
+ },
+ "storm_clear_pink_pwba": {
+  "file": "storm_clear_pink_pwba.webp",
+  "bytes": 15246
+ },
+ "roto_grip_hustle_sos": {
+  "file": "roto_grip_hustle_sos.webp",
+  "bytes": 16462
+ },
+ "roto_grip_hustle_vp": {
+  "file": "roto_grip_hustle_vp.webp",
+  "bytes": 19644
+ },
+ "storm_eos": {
+  "file": "storm_eos.webp",
+  "bytes": 16588
+ },
+ "storm_phaze_ii_pearl": {
+  "file": "storm_phaze_ii_pearl.webp",
+  "bytes": 19788
+ },
+ "storm_identity": {
+  "file": "storm_identity.webp",
+  "bytes": 20722
+ },
+ "storm_equinox": {
+  "file": "storm_equinox.webp",
+  "bytes": 25084
+ },
+ "storm_road_warrior": {
+  "file": "storm_road_warrior.webp",
+  "bytes": 26550
+ },
+ "roto_grip_jester_clear_polyester": {
+  "file": "roto_grip_jester_clear_polyester.webp",
+  "bytes": 13156
+ },
+ "roto_grip_optimum_idol_pearl": {
+  "file": "roto_grip_optimum_idol_pearl.webp",
+  "bytes": 21476
+ },
+ "storm_summit_ascent": {
+  "file": "storm_summit_ascent.webp",
+  "bytes": 17310
+ },
+ "roto_grip_x_cell": {
+  "file": "roto_grip_x_cell.webp",
+  "bytes": 23544
+ },
+ "storm_ion_pro": {
+  "file": "storm_ion_pro.webp",
+  "bytes": 16974
+ },
+ "storm_lightning_blackout": {
+  "file": "storm_lightning_blackout.webp",
+  "bytes": 21270
+ },
+ "roto_grip_optimum_idol": {
+  "file": "roto_grip_optimum_idol.webp",
+  "bytes": 16126
+ },
+ "roto_grip_attention_star": {
+  "file": "roto_grip_attention_star.webp",
+  "bytes": 19702
+ },
+ "storm_the_road": {
+  "file": "storm_the_road.webp",
+  "bytes": 470174
+ },
+ "storm_absolute_power": {
+  "file": "storm_absolute_power.webp",
+  "bytes": 453442
+ },
+ "roto_grip_tnt_infused": {
+  "file": "roto_grip_tnt_infused.webp",
+  "bytes": 441760
+ },
+ "roto_grip_magic_gem": {
+  "file": "roto_grip_magic_gem.webp",
+  "bytes": 467790
+ },
+ "roto_grip_clone": {
+  "file": "roto_grip_clone.webp",
+  "bytes": 16636
+ },
+ "roto_grip_tnt": {
+  "file": "roto_grip_tnt.webp",
+  "bytes": 17266
+ },
+ "roto_grip_tour_dymanx": {
+  "file": "roto_grip_tour_dymanx.webp",
+  "bytes": 17558
+ },
+ "storm_absolute": {
+  "file": "storm_absolute.webp",
+  "bytes": 19148
+ },
+ "storm_revenant": {
+  "file": "storm_revenant.webp",
+  "bytes": 12944
+ },
+ "storm_sun_storm_limited_edition": {
+  "file": "storm_sun_storm_limited_edition.webp",
+  "bytes": 12586
+ },
+ "storm_fate": {
+  "file": "storm_fate.webp",
+  "bytes": 15052
+ },
+ "storm_phaze_v": {
+  "file": "storm_phaze_v.webp",
+  "bytes": 17742
+ },
+ "roto_grip_idol_cosmos": {
+  "file": "roto_grip_idol_cosmos.webp",
+  "bytes": 14532
+ },
+ "storm_infinite_physix": {
+  "file": "storm_infinite_physix.webp",
+  "bytes": 14932
+ },
+ "storm_virtual_energy_blackout": {
+  "file": "storm_virtual_energy_blackout.webp",
+  "bytes": 377690
+ },
+ "storm_phaze_4": {
+  "file": "storm_phaze_4.webp",
+  "bytes": 22478
+ },
+ "storm_nova": {
+  "file": "storm_nova.webp",
+  "bytes": 17138
+ },
+ "roto_grip_idol_helios": {
+  "file": "roto_grip_idol_helios.webp",
+  "bytes": 14700
+ },
+ "roto_grip_rubicon_uc3": {
+  "file": "roto_grip_rubicon_uc3.webp",
+  "bytes": 16286
+ },
+ "roto_grip_hyped_pearl": {
+  "file": "roto_grip_hyped_pearl.webp",
+  "bytes": 21080
+ },
+ "roto_grip_exotic_gem": {
+  "file": "roto_grip_exotic_gem.webp",
+  "bytes": 18716
+ },
+ "storm_iq_tour_edition": {
+  "file": "storm_iq_tour_edition.webp",
+  "bytes": 14542
+ },
+ "motiv_jackal": {
+  "file": "motiv_jackal.webp",
+  "bytes": 20518
+ },
+ "storm_concept_purple": {
+  "file": "storm_concept_purple.webp",
+  "bytes": 9104
+ },
+ "brunswick_danger_zone_purple_ice": {
+  "file": "brunswick_danger_zone_purple_ice.webp",
+  "bytes": 12376
+ },
+ "brunswick_danger_zone_steel_blue": {
+  "file": "brunswick_danger_zone_steel_blue.webp",
+  "bytes": 7604
+ },
+ "motiv_aspire_navy_red_blue": {
+  "file": "motiv_aspire_navy_red_blue.webp",
+  "bytes": 17092
+ },
+ "motiv_aspire_purple_silver_black": {
+  "file": "motiv_aspire_purple_silver_black.webp",
+  "bytes": 15550
+ },
+ "motiv_aspire_sky_silver_white": {
+  "file": "motiv_aspire_sky_silver_white.webp",
+  "bytes": 18050
+ },
+ "motiv_ascend_navy_teal_yellow": {
+  "file": "motiv_ascend_navy_teal_yellow.webp",
+  "bytes": 11386
+ },
+ "motiv_ascend_dark_purple_purple_blue": {
+  "file": "motiv_ascend_dark_purple_purple_blue.webp",
+  "bytes": 12338
+ },
+ "motiv_ascend_green_teal_black": {
+  "file": "motiv_ascend_green_teal_black.webp",
+  "bytes": 12754
+ },
+ "motiv_ascend_red_black_tangerine": {
+  "file": "motiv_ascend_red_black_tangerine.webp",
+  "bytes": 13738
+ },
+ "radical_torpedo_direct_hit": {
+  "file": "radical_torpedo_direct_hit.webp",
+  "bytes": 11466
+ },
+ "swag_black_dragon_hybrid": {
+  "file": "swag_black_dragon_hybrid.webp",
+  "bytes": 11492
+ },
+ "roto_grip_hustle_x_ray": {
+  "file": "roto_grip_hustle_x_ray.webp",
+  "bytes": 6830
+ },
+ "storm_mix_black_purple": {
+  "file": "storm_mix_black_purple.webp",
+  "bytes": 15054
+ },
+ "hammer_black_widow_3_0_silver_pearl": {
+  "file": "hammer_black_widow_3_0_silver_pearl.webp",
+  "bytes": 17544
+ },
+ "roto_grip_hustle_m_m": {
+  "file": "roto_grip_hustle_m_m.webp",
+  "bytes": 14936
+ },
+ "storm_furious": {
+  "file": "storm_furious.webp",
+  "bytes": 15380
+ },
+ "roto_grip_liberty": {
+  "file": "roto_grip_liberty.webp",
+  "bytes": 21752
+ },
+ "motiv_venom_shock_pearl": {
+  "file": "motiv_venom_shock_pearl.webp",
+  "bytes": 9032
+ },
+ "dv8_egomaniac": {
+  "file": "dv8_egomaniac.webp",
+  "bytes": 19812
+ },
+ "dv8_mantra_solid": {
+  "file": "dv8_mantra_solid.webp",
+  "bytes": 17266
+ },
+ "dv8_severe_collision": {
+  "file": "dv8_severe_collision.webp",
+  "bytes": 21624
+ },
+ "dv8_trouble_maker_solid": {
+  "file": "dv8_trouble_maker_solid.webp",
+  "bytes": 15022
+ },
+ "dv8_wicked_collision": {
+  "file": "dv8_wicked_collision.webp",
+  "bytes": 18698
+ },
+ "roto_grip_gem": {
+  "file": "roto_grip_gem.webp",
+  "bytes": 550962
+ },
+ "dv8_chill_pearl": {
+  "file": "dv8_chill_pearl.webp",
+  "bytes": 21388
+ },
+ "dv8_trouble_maker_pearl": {
+  "file": "dv8_trouble_maker_pearl.webp",
+  "bytes": 19944
+ },
+ "dv8_violent_collision": {
+  "file": "dv8_violent_collision.webp",
+  "bytes": 24496
+ },
+ "dv8_verge_hybrid": {
+  "file": "dv8_verge_hybrid.webp",
+  "bytes": 18892
+ },
+ "dv8_hellcat_xlr8": {
+  "file": "dv8_hellcat_xlr8.webp",
+  "bytes": 15868
+ },
+ "brunswick_hypnotize": {
+  "file": "brunswick_hypnotize.webp",
+  "bytes": 19970
+ },
+ "brunswick_ethos_hybrid": {
+  "file": "brunswick_ethos_hybrid.webp",
+  "bytes": 14356
+ },
+ "brunswick_ivory_rhino_pro": {
+  "file": "brunswick_ivory_rhino_pro.webp",
+  "bytes": 15154
+ },
+ "brunswick_vaporize_s_e": {
+  "file": "brunswick_vaporize_s_e.webp",
+  "bytes": 12284
+ },
+ "brunswick_mesmerize": {
+  "file": "brunswick_mesmerize.webp",
+  "bytes": 20726
+ },
+ "brunswick_intense_mindset": {
+  "file": "brunswick_intense_mindset.webp",
+  "bytes": 19500
+ },
+ "brunswick_beyond_infinity": {
+  "file": "brunswick_beyond_infinity.webp",
+  "bytes": 17584
+ },
+ "brunswick_endeavor": {
+  "file": "brunswick_endeavor.webp",
+  "bytes": 15558
+ },
+ "brunswick_ultimate_defender": {
+  "file": "brunswick_ultimate_defender.webp",
+  "bytes": 17250
+ },
+ "radical_deep_impact": {
+  "file": "radical_deep_impact.webp",
+  "bytes": 18728
+ },
+ "radical_zigzag_solid": {
+  "file": "radical_zigzag_solid.webp",
+  "bytes": 17730
+ },
+ "radical_the_hitter_pearl": {
+  "file": "radical_the_hitter_pearl.webp",
+  "bytes": 15122
+ },
+ "radical_rattler_big_bite": {
+  "file": "radical_rattler_big_bite.webp",
+  "bytes": 17868
+ },
+ "radical_rattler_nu": {
+  "file": "radical_rattler_nu.webp",
+  "bytes": 16966
+ },
+ "columbia_300_savage_life": {
+  "file": "columbia_300_savage_life.webp",
+  "bytes": 26858
+ },
+ "radical_max_bias": {
+  "file": "radical_max_bias.webp",
+  "bytes": 19848
+ },
+ "columbia_300_spoiler_alert": {
+  "file": "columbia_300_spoiler_alert.webp",
+  "bytes": 24804
+ },
+ "columbia_300_chaos_black": {
+  "file": "columbia_300_chaos_black.webp",
+  "bytes": 21488
+ },
+ "columbia_300_wrath": {
+  "file": "columbia_300_wrath.webp",
+  "bytes": 26284
+ },
+ "columbia_300_wrath_xp": {
+  "file": "columbia_300_wrath_xp.webp",
+  "bytes": 22788
+ },
+ "columbia_300_world_beater": {
+  "file": "columbia_300_world_beater.webp",
+  "bytes": 25806
+ },
+ "columbia_300_wicked_encounter": {
+  "file": "columbia_300_wicked_encounter.webp",
+  "bytes": 27170
+ },
+ "columbia_300_wine_u_dot": {
+  "file": "columbia_300_wine_u_dot.webp",
+  "bytes": 14772
+ },
+ "columbia_300_wicked": {
+  "file": "columbia_300_wicked.webp",
+  "bytes": 21616
+ },
+ "columbia_300_vow": {
+  "file": "columbia_300_vow.webp",
+  "bytes": 29774
+ },
+ "columbia_300_eruption": {
+  "file": "columbia_300_eruption.webp",
+  "bytes": 30822
+ },
+ "columbia_300_u_turn_particle_pearl": {
+  "file": "columbia_300_u_turn_particle_pearl.webp",
+  "bytes": 21222
+ },
+ "columbia_300_total_bedlam": {
+  "file": "columbia_300_total_bedlam.webp",
+  "bytes": 25416
+ },
+ "columbia_300_messenger": {
+  "file": "columbia_300_messenger.webp",
+  "bytes": 20280
+ },
+ "columbia_300_ti_beast": {
+  "file": "columbia_300_ti_beast.webp",
+  "bytes": 14096
+ },
+ "columbia_300_the_classic_u2": {
+  "file": "columbia_300_the_classic_u2.webp",
+  "bytes": 17312
+ },
+ "columbia_300_throw_down": {
+  "file": "columbia_300_throw_down.webp",
+  "bytes": 27134
+ },
+ "columbia_300_throttle_up": {
+  "file": "columbia_300_throttle_up.webp",
+  "bytes": 21348
+ },
+ "columbia_300_take_down": {
+  "file": "columbia_300_take_down.webp",
+  "bytes": 30590
+ },
+ "columbia_300_spirit_ii": {
+  "file": "columbia_300_spirit_ii.webp",
+  "bytes": 17586
+ },
+ "columbia_300_smack_down": {
+  "file": "columbia_300_smack_down.webp",
+  "bytes": 25268
+ },
+ "columbia_300_sharp_noize": {
+  "file": "columbia_300_sharp_noize.webp",
+  "bytes": 26602
+ },
+ "columbia_300_scout_r": {
+  "file": "columbia_300_scout_r.webp",
+  "bytes": 27802
+ },
+ "columbia_300_scout": {
+  "file": "columbia_300_scout.webp",
+  "bytes": 17476
+ },
+ "columbia_300_scout_r_particle_hi_flare": {
+  "file": "columbia_300_scout_r_particle_hi_flare.webp",
+  "bytes": 18318
+ },
+ "columbia_300_scout_r_hi_flare": {
+  "file": "columbia_300_scout_r_hi_flare.webp",
+  "bytes": 24906
+ },
+ "columbia_300_scout_reactive": {
+  "file": "columbia_300_scout_reactive.webp",
+  "bytes": 33968
+ },
+ "columbia_300_rock_star": {
+  "file": "columbia_300_rock_star.webp",
+  "bytes": 21928
+ },
+ "columbia_300_rock_pearl": {
+  "file": "columbia_300_rock_pearl.webp",
+  "bytes": 19488
+ },
+ "columbia_300_rock_on": {
+  "file": "columbia_300_rock_on.webp",
+  "bytes": 17932
+ },
+ "columbia_300_resurgence": {
+  "file": "columbia_300_resurgence.webp",
+  "bytes": 31502
+ },
+ "columbia_300_reaction_roll": {
+  "file": "columbia_300_reaction_roll.webp",
+  "bytes": 26742
+ },
+ "columbia_300_reaction_rip": {
+  "file": "columbia_300_reaction_rip.webp",
+  "bytes": 20214
+ },
+ "dv8_dark_side": {
+  "file": "dv8_dark_side.webp",
+  "bytes": 17742
+ },
+ "brunswick_vaporize": {
+  "file": "brunswick_vaporize.webp",
+  "bytes": 12284
+ },
+ "columbia_300_throttle_r": {
+  "file": "columbia_300_throttle_r.webp",
+  "bytes": 23318
+ },
+ "columbia_300_throttle": {
+  "file": "columbia_300_throttle.webp",
+  "bytes": 21348
+ },
+ "columbia_300_super_trooper": {
+  "file": "columbia_300_super_trooper.webp",
+  "bytes": 25764
+ },
+ "columbia_300_scout_urethane_hi_flare": {
+  "file": "columbia_300_scout_urethane_hi_flare.webp",
+  "bytes": 24734
+ },
+ "columbia_300_reaction_ricochet_rebound": {
+  "file": "columbia_300_reaction_ricochet_rebound.webp",
+  "bytes": 19826
+ },
+ "columbia_300_reaction_arc": {
+  "file": "columbia_300_reaction_arc.webp",
+  "bytes": 16440
+ },
+ "columbia_300_reaction_rev": {
+  "file": "columbia_300_reaction_rev.webp",
+  "bytes": 24314
+ },
+ "columbia_300_ransom": {
+  "file": "columbia_300_ransom.webp",
+  "bytes": 23826
+ },
+ "columbia_300_power_torq": {
+  "file": "columbia_300_power_torq.webp",
+  "bytes": 15304
+ },
+ "columbia_300_power_swing": {
+  "file": "columbia_300_power_swing.webp",
+  "bytes": 22408
+ },
+ "columbia_300_pure_swing": {
+  "file": "columbia_300_pure_swing.webp",
+  "bytes": 23308
+ },
+ "columbia_300_power_drive_sanded": {
+  "file": "columbia_300_power_drive_sanded.webp",
+  "bytes": 19384
+ },
+ "columbia_300_piranha_retro": {
+  "file": "columbia_300_piranha_retro.webp",
+  "bytes": 13966
+ },
+ "columbia_300_pit_boss": {
+  "file": "columbia_300_pit_boss.webp",
+  "bytes": 14226
+ },
+ "columbia_300_outburst": {
+  "file": "columbia_300_outburst.webp",
+  "bytes": 23646
+ },
+ "columbia_300_over_drive": {
+  "file": "columbia_300_over_drive.webp",
+  "bytes": 22054
+ },
+ "columbia_300_panic": {
+  "file": "columbia_300_panic.webp",
+  "bytes": 27242
+ },
+ "columbia_300_oath": {
+  "file": "columbia_300_oath.webp",
+  "bytes": 25862
+ },
+ "columbia_300_noize": {
+  "file": "columbia_300_noize.webp",
+  "bytes": 31320
+ },
+ "storm_identity_b_c_p": {
+  "file": "storm_identity_b_c_p.webp",
+  "bytes": 17606
+ },
+ "storm_rocket_a_i": {
+  "file": "storm_rocket_a_i.webp",
+  "bytes": 20974
+ },
+ "hammer_gauntlet_fury": {
+  "file": "hammer_gauntlet_fury.webp",
+  "bytes": 20572
+ },
+ "storm_hy_road_pink_pearl": {
+  "file": "storm_hy_road_pink_pearl.webp",
+  "bytes": 15790
+ },
+ "hammer_black_widow_urethane": {
+  "file": "hammer_black_widow_urethane.webp",
+  "bytes": 17800
+ },
+ "hammer_scandal_s": {
+  "file": "hammer_scandal_s.webp",
+  "bytes": 22984
+ },
+ "hammer_rip_d_pearl": {
+  "file": "hammer_rip_d_pearl.webp",
+  "bytes": 23478
+ },
+ "hammer_rhodman_pearl": {
+  "file": "hammer_rhodman_pearl.webp",
+  "bytes": 22004
+ },
+ "hammer_rip_d_solid": {
+  "file": "hammer_rip_d_solid.webp",
+  "bytes": 22838
+ },
+ "hammer_diesel_ball": {
+  "file": "hammer_diesel_ball.webp",
+  "bytes": 17548
+ },
+ "hammer_diesel_torque": {
+  "file": "hammer_diesel_torque.webp",
+  "bytes": 22020
+ },
+ "hammer_fierce_phobia": {
+  "file": "hammer_fierce_phobia.webp",
+  "bytes": 20844
+ },
+ "hammer_rebel_yell": {
+  "file": "hammer_rebel_yell.webp",
+  "bytes": 23700
+ },
+ "hammer_black_urethane": {
+  "file": "hammer_black_urethane.webp",
+  "bytes": 13740
+ },
+ "hammer_cherry_vibe": {
+  "file": "hammer_cherry_vibe.webp",
+  "bytes": 25818
+ },
+ "hammer_blue_vibe": {
+  "file": "hammer_blue_vibe.webp",
+  "bytes": 24398
+ },
+ "hammer_onyx_vibe": {
+  "file": "hammer_onyx_vibe.webp",
+  "bytes": 19804
+ },
+ "hammer_web_tour_edition_hybrid": {
+  "file": "hammer_web_tour_edition_hybrid.webp",
+  "bytes": 17214
+ },
+ "hammer_web_pearl": {
+  "file": "hammer_web_pearl.webp",
+  "bytes": 22374
+ },
+ "hammer_scandal_pearl": {
+  "file": "hammer_scandal_pearl.webp",
+  "bytes": 26728
+ },
+ "hammer_bad_intentions_hybrid": {
+  "file": "hammer_bad_intentions_hybrid.webp",
+  "bytes": 20784
+ },
+ "hammer_phobia": {
+  "file": "hammer_phobia.webp",
+  "bytes": 20176
+ },
+ "hammer_dark_legend_solid": {
+  "file": "hammer_dark_legend_solid.webp",
+  "bytes": 19896
+ },
+ "hammer_black_widow_limited": {
+  "file": "hammer_black_widow_limited.webp",
+  "bytes": 25372
+ },
+ "hammer_rebel_solid": {
+  "file": "hammer_rebel_solid.webp",
+  "bytes": 19366
+ },
+ "ebonite_polaris_hybrid": {
+  "file": "ebonite_polaris_hybrid.webp",
+  "bytes": 20126
+ },
+ "ebonite_game_breaker_4_pearl": {
+  "file": "ebonite_game_breaker_4_pearl.webp",
+  "bytes": 16774
+ },
+ "ebonite_omni_hybrid": {
+  "file": "ebonite_omni_hybrid.webp",
+  "bytes": 14042
+ },
+ "ebonite_game_breaker_4_hybrid": {
+  "file": "ebonite_game_breaker_4_hybrid.webp",
+  "bytes": 10856
+ },
+ "ebonite_game_breaker_asym": {
+  "file": "ebonite_game_breaker_asym.webp",
+  "bytes": 25456
+ },
+ "ebonite_allure_solid": {
+  "file": "ebonite_allure_solid.webp",
+  "bytes": 10338
+ },
+ "ebonite_maxim_captain_planet": {
+  "file": "ebonite_maxim_captain_planet.webp",
+  "bytes": 20150
+ },
+ "ebonite_envision_pearl": {
+  "file": "ebonite_envision_pearl.webp",
+  "bytes": 13492
+ },
+ "ebonite_warrior_supreme": {
+  "file": "ebonite_warrior_supreme.webp",
+  "bytes": 12140
+ },
+ "ebonite_warrior_elite": {
+  "file": "ebonite_warrior_elite.webp",
+  "bytes": 16014
+ },
+ "ebonite_vital_sign": {
+  "file": "ebonite_vital_sign.webp",
+  "bytes": 11450
+ },
+ "ebonite_vortex_v2": {
+  "file": "ebonite_vortex_v2.webp",
+  "bytes": 22782
+ },
+ "ebonite_vital_energy": {
+  "file": "ebonite_vital_energy.webp",
+  "bytes": 20102
+ },
+ "ebonite_verdict_pearl": {
+  "file": "ebonite_verdict_pearl.webp",
+  "bytes": 18362
+ },
+ "ebonite_turbo_r": {
+  "file": "ebonite_turbo_r.webp",
+  "bytes": 18728
+ },
+ "track_paragon_black_pearl": {
+  "file": "track_paragon_black_pearl.webp",
+  "bytes": 14034
+ },
+ "track_kinetic_platinum": {
+  "file": "track_kinetic_platinum.webp",
+  "bytes": 17222
+ },
+ "track_legion_pearl": {
+  "file": "track_legion_pearl.webp",
+  "bytes": 22010
+ },
+ "track_heat_maroon_pearl": {
+  "file": "track_heat_maroon_pearl.webp",
+  "bytes": 11142
+ },
+ "track_strata": {
+  "file": "track_strata.webp",
+  "bytes": 17252
+ },
+ "track_stealth_hybrid": {
+  "file": "track_stealth_hybrid.webp",
+  "bytes": 9938
+ },
+ "track_kinetic_black_ice": {
+  "file": "track_kinetic_black_ice.webp",
+  "bytes": 18738
+ },
+ "track_paragon_hybrid": {
+  "file": "track_paragon_hybrid.webp",
+  "bytes": 18082
+ },
+ "track_xception_5_0": {
+  "file": "track_xception_5_0.webp",
+  "bytes": 18696
+ },
+ "track_up_rising": {
+  "file": "track_up_rising.webp",
+  "bytes": 11428
+ },
+ "track_xception": {
+  "file": "track_xception.webp",
+  "bytes": 19940
+ },
+ "track_tundra_solid": {
+  "file": "track_tundra_solid.webp",
+  "bytes": 8500
+ },
+ "track_ultra_heat": {
+  "file": "track_ultra_heat.webp",
+  "bytes": 15214
+ },
+ "track_untamed_animal": {
+  "file": "track_untamed_animal.webp",
+  "bytes": 19812
+ },
+ "track_triple_threat": {
+  "file": "track_triple_threat.webp",
+  "bytes": 20234
+ },
+ "track_triton_elite": {
+  "file": "track_triton_elite.webp",
+  "bytes": 15174
+ },
+ "track_tour_x_solid": {
+  "file": "track_tour_x_solid.webp",
+  "bytes": 15514
+ },
+ "track_threat": {
+  "file": "track_threat.webp",
+  "bytes": 24288
+ },
+ "track_tour_sic": {
+  "file": "track_tour_sic.webp",
+  "bytes": 10832
+ },
+ "track_tempo": {
+  "file": "track_tempo.webp",
+  "bytes": 23354
+ },
+ "track_thrash": {
+  "file": "track_thrash.webp",
+  "bytes": 22878
+ },
+ "track_the_rising": {
+  "file": "track_the_rising.webp",
+  "bytes": 10750
+ },
+ "track_temper": {
+  "file": "track_temper.webp",
+  "bytes": 12296
+ },
+ "track_tactix_hybrid": {
+  "file": "track_tactix_hybrid.webp",
+  "bytes": 14736
+ },
+ "track_tantrum": {
+  "file": "track_tantrum.webp",
+  "bytes": 16196
+ },
+ "track_super_freak": {
+  "file": "track_super_freak.webp",
+  "bytes": 14778
+ },
+ "track_solution_power_plus_ex": {
+  "file": "track_solution_power_plus_ex.webp",
+  "bytes": 21606
+ },
+ "track_rule_delta": {
+  "file": "track_rule_delta.webp",
+  "bytes": 21016
+ },
+ "track_rule_gp2": {
+  "file": "track_rule_gp2.webp",
+  "bytes": 22638
+ },
+ "track_robo_rule": {
+  "file": "track_robo_rule.webp",
+  "bytes": 17194
+ },
+ "track_rising_special_edition": {
+  "file": "track_rising_special_edition.webp",
+  "bytes": 23738
+ },
+ "track_rev_master": {
+  "file": "track_rev_master.webp",
+  "bytes": 19458
+ },
+ "track_proof_pearl": {
+  "file": "track_proof_pearl.webp",
+  "bytes": 16174
+ },
+ "track_proof_hybrid": {
+  "file": "track_proof_hybrid.webp",
+  "bytes": 14246
+ },
+ "swag_ace": {
+  "file": "swag_ace.webp",
+  "bytes": 5976
+ },
+ "swag_craze_solid": {
+  "file": "swag_craze_solid.webp",
+  "bytes": 16798
+ },
+ "swag_apex_solid": {
+  "file": "swag_apex_solid.webp",
+  "bytes": 9890
+ },
+ "swag_craze_pearl": {
+  "file": "swag_craze_pearl.webp",
+  "bytes": 16820
+ },
+ "track_precision_solid": {
+  "file": "track_precision_solid.webp",
+  "bytes": 17308
+ },
+ "swag_apex_pearl": {
+  "file": "swag_apex_pearl.webp",
+  "bytes": 12120
+ },
+ "hammer_viral_hybrid": {
+  "file": "hammer_viral_hybrid.webp",
+  "bytes": 19760
+ },
+ "hammer_red_legend_solid": {
+  "file": "hammer_red_legend_solid.webp",
+  "bytes": 17314
+ },
+ "hammer_viral_solid": {
+  "file": "hammer_viral_solid.webp",
+  "bytes": 18162
+ },
+ "hammer_arson_high_flare_solid": {
+  "file": "hammer_arson_high_flare_solid.webp",
+  "bytes": 23468
+ },
+ "hammer_black_widow_red_legend_solid": {
+  "file": "hammer_black_widow_red_legend_solid.webp",
+  "bytes": 17834
+ },
+ "hammer_black_widow_legend": {
+  "file": "hammer_black_widow_legend.webp",
+  "bytes": 18020
+ },
+ "hammer_spike": {
+  "file": "hammer_spike.webp",
+  "bytes": 21462
+ },
+ "hammer_deadly_aim": {
+  "file": "hammer_deadly_aim.webp",
+  "bytes": 30376
+ },
+ "hammer_absolut_hook": {
+  "file": "hammer_absolut_hook.webp",
+  "bytes": 25006
+ },
+ "hammer_absolut_curve": {
+  "file": "hammer_absolut_curve.webp",
+  "bytes": 31038
+ },
+ "hammer_arson_hybrid": {
+  "file": "hammer_arson_hybrid.webp",
+  "bytes": 30522
+ },
+ "hammer_amp_up": {
+  "file": "hammer_amp_up.webp",
+  "bytes": 34636
+ },
+ "hammer_arson_pearl": {
+  "file": "hammer_arson_pearl.webp",
+  "bytes": 31580
+ },
+ "hammer_cold_blood": {
+  "file": "hammer_cold_blood.webp",
+  "bytes": 28172
+ },
+ "hammer_amp": {
+  "file": "hammer_amp.webp",
+  "bytes": 26706
+ },
+ "hammer_first_blood": {
+  "file": "hammer_first_blood.webp",
+  "bytes": 32082
+ },
+ "hammer_true_blood": {
+  "file": "hammer_true_blood.webp",
+  "bytes": 35304
+ },
+ "hammer_grape_vibe": {
+  "file": "hammer_grape_vibe.webp",
+  "bytes": 27382
+ },
+ "hammer_cobalt_vibe": {
+  "file": "hammer_cobalt_vibe.webp",
+  "bytes": 28606
+ },
+ "hammer_black_widow_pearl": {
+  "file": "hammer_black_widow_pearl.webp",
+  "bytes": 18014
+ },
+ "hammer_backlash": {
+  "file": "hammer_backlash.webp",
+  "bytes": 30302
+ },
+ "hammer_black_widow_nasty": {
+  "file": "hammer_black_widow_nasty.webp",
+  "bytes": 31986
+ },
+ "hammer_black_widow_venom": {
+  "file": "hammer_black_widow_venom.webp",
+  "bytes": 28968
+ },
+ "hammer_black_widow_sting": {
+  "file": "hammer_black_widow_sting.webp",
+  "bytes": 22356
+ },
+ "hammer_emerald_vibe": {
+  "file": "hammer_emerald_vibe.webp",
+  "bytes": 21774
+ },
+ "hammer_epidemic": {
+  "file": "hammer_epidemic.webp",
+  "bytes": 32066
+ },
+ "hammer_infection": {
+  "file": "hammer_infection.webp",
+  "bytes": 29708
+ },
+ "hammer_vibe": {
+  "file": "hammer_vibe.webp",
+  "bytes": 28146
+ },
+ "hammer_jigsaw_trap": {
+  "file": "hammer_jigsaw_trap.webp",
+  "bytes": 28350
+ },
+ "hammer_plague": {
+  "file": "hammer_plague.webp",
+  "bytes": 23790
+ },
+ "hammer_razyr": {
+  "file": "hammer_razyr.webp",
+  "bytes": 19262
+ },
+ "hammer_blade": {
+  "file": "hammer_blade.webp",
+  "bytes": 30448
+ },
+ "hammer_rhythm": {
+  "file": "hammer_rhythm.webp",
+  "bytes": 23824
+ },
+ "hammer_the_sauce": {
+  "file": "hammer_the_sauce.webp",
+  "bytes": 23534
+ },
+ "hammer_swagga": {
+  "file": "hammer_swagga.webp",
+  "bytes": 24600
+ },
+ "hammer_taboo": {
+  "file": "hammer_taboo.webp",
+  "bytes": 24646
+ },
+ "hammer_arson_low_flare_solid": {
+  "file": "hammer_arson_low_flare_solid.webp",
+  "bytes": 18550
+ },
+ "hammer_absolut_flip": {
+  "file": "hammer_absolut_flip.webp",
+  "bytes": 28590
+ },
+ "hammer_black_widow_assassin": {
+  "file": "hammer_black_widow_assassin.webp",
+  "bytes": 22518
+ },
+ "hammer_statement_pearl": {
+  "file": "hammer_statement_pearl.webp",
+  "bytes": 24838
+ },
+ "hammer_flawless": {
+  "file": "hammer_flawless.webp",
+  "bytes": 26952
+ },
+ "hammer_statement_solid": {
+  "file": "hammer_statement_solid.webp",
+  "bytes": 22992
+ },
+ "hammer_bad_ass": {
+  "file": "hammer_bad_ass.webp",
+  "bytes": 17782
+ },
+ "ebonite_total_nv": {
+  "file": "ebonite_total_nv.webp",
+  "bytes": 18068
+ },
+ "ebonite_tornado": {
+  "file": "ebonite_tornado.webp",
+  "bytes": 20940
+ },
+ "ebonite_game_breaker_3": {
+  "file": "ebonite_game_breaker_3.webp",
+  "bytes": 15612
+ },
+ "columbia_300_shock": {
+  "file": "columbia_300_shock.webp",
+  "bytes": 26712
+ },
+ "ebonite_clash": {
+  "file": "ebonite_clash.webp",
+  "bytes": 23582
+ },
+ "track_phenom": {
+  "file": "track_phenom.webp",
+  "bytes": 17552
+ },
+ "track_phenom_unleashed": {
+  "file": "track_phenom_unleashed.webp",
+  "bytes": 17338
+ },
+ "track_paradox_v": {
+  "file": "track_paradox_v.webp",
+  "bytes": 14154
+ },
+ "track_mx16": {
+  "file": "track_mx16.webp",
+  "bytes": 24054
+ },
+ "track_300c_solid": {
+  "file": "track_300c_solid.webp",
+  "bytes": 21378
+ },
+ "dv8_captiv8": {
+  "file": "dv8_captiv8.webp",
+  "bytes": 23202
+ },
+ "dv8_verge_solid": {
+  "file": "dv8_verge_solid.webp",
+  "bytes": 15324
+ },
+ "dv8_brutal_collision": {
+  "file": "dv8_brutal_collision.webp",
+  "bytes": 19852
+ },
+ "storm_fast": {
+  "file": "storm_fast.webp",
+  "bytes": 47728
+ },
+ "dv8_hellcat": {
+  "file": "dv8_hellcat.webp",
+  "bytes": 18326
+ },
+ "dv8_diamond_diva": {
+  "file": "dv8_diamond_diva.webp",
+  "bytes": 21542
+ },
+ "dv8_collision": {
+  "file": "dv8_collision.webp",
+  "bytes": 15546
+ },
+ "dv8_damn_good_verge_pearl": {
+  "file": "dv8_damn_good_verge_pearl.webp",
+  "bytes": 19042
+ },
+ "dv8_medusa": {
+  "file": "dv8_medusa.webp",
+  "bytes": 21094
+ },
+ "dv8_hell_raiser_blaze": {
+  "file": "dv8_hell_raiser_blaze.webp",
+  "bytes": 18132
+ },
+ "dv8_activ8": {
+  "file": "dv8_activ8.webp",
+  "bytes": 17320
+ },
+ "dv8_hell_raiser_return": {
+  "file": "dv8_hell_raiser_return.webp",
+  "bytes": 17968
+ },
+ "dv8_warrant_solid": {
+  "file": "dv8_warrant_solid.webp",
+  "bytes": 16884
+ },
+ "dv8_decree_pearl": {
+  "file": "dv8_decree_pearl.webp",
+  "bytes": 15120
+ },
+ "dv8_intimidator_pearl": {
+  "file": "dv8_intimidator_pearl.webp",
+  "bytes": 12512
+ },
+ "dv8_verge_pearl": {
+  "file": "dv8_verge_pearl.webp",
+  "bytes": 14472
+ },
+ "dv8_glam": {
+  "file": "dv8_glam.webp",
+  "bytes": 17648
+ },
+ "dv8_frequency": {
+  "file": "dv8_frequency.webp",
+  "bytes": 12758
+ },
+ "dv8_instigator": {
+  "file": "dv8_instigator.webp",
+  "bytes": 15722
+ },
+ "dv8_night_prowler": {
+  "file": "dv8_night_prowler.webp",
+  "bytes": 17526
+ },
+ "dv8_poison_pearl": {
+  "file": "dv8_poison_pearl.webp",
+  "bytes": 13356
+ },
+ "dv8_turmoil_2_solid": {
+  "file": "dv8_turmoil_2_solid.webp",
+  "bytes": 18208
+ },
+ "dv8_turmoil_2_pearl": {
+  "file": "dv8_turmoil_2_pearl.webp",
+  "bytes": 17364
+ },
+ "dv8_notorious": {
+  "file": "dv8_notorious.webp",
+  "bytes": 15288
+ },
+ "dv8_prowler": {
+  "file": "dv8_prowler.webp",
+  "bytes": 16668
+ },
+ "dv8_pitbull_bark": {
+  "file": "dv8_pitbull_bark.webp",
+  "bytes": 15204
+ },
+ "dv8_turmoil_hybrid": {
+  "file": "dv8_turmoil_hybrid.webp",
+  "bytes": 17402
+ },
+ "dv8_hitman_enforcer": {
+  "file": "dv8_hitman_enforcer.webp",
+  "bytes": 15770
+ },
+ "dv8_hitman": {
+  "file": "dv8_hitman.webp",
+  "bytes": 17322
+ },
+ "dv8_pitbull_bite": {
+  "file": "dv8_pitbull_bite.webp",
+  "bytes": 16726
+ },
+ "dv8_creed_rebellion": {
+  "file": "dv8_creed_rebellion.webp",
+  "bytes": 16766
+ },
+ "dv8_creed_revelation": {
+  "file": "dv8_creed_revelation.webp",
+  "bytes": 17148
+ },
+ "dv8_nasty_rumor": {
+  "file": "dv8_nasty_rumor.webp",
+  "bytes": 17696
+ },
+ "dv8_tactic_control": {
+  "file": "dv8_tactic_control.webp",
+  "bytes": 13214
+ },
+ "dv8_turmoil_solid": {
+  "file": "dv8_turmoil_solid.webp",
+  "bytes": 18056
+ },
+ "dv8_turmoil_pearl": {
+  "file": "dv8_turmoil_pearl.webp",
+  "bytes": 17436
+ },
+ "dv8_vandal_strike": {
+  "file": "dv8_vandal_strike.webp",
+  "bytes": 19548
+ },
+ "dv8_pitbull_growl": {
+  "file": "dv8_pitbull_growl.webp",
+  "bytes": 17202
+ },
+ "dv8_rumor": {
+  "file": "dv8_rumor.webp",
+  "bytes": 21666
+ },
+ "dv8_alley_cat": {
+  "file": "dv8_alley_cat.webp",
+  "bytes": 18552
+ },
+ "dv8_freakshow_flip": {
+  "file": "dv8_freakshow_flip.webp",
+  "bytes": 18300
+ },
+ "dv8_creed": {
+  "file": "dv8_creed.webp",
+  "bytes": 18570
+ },
+ "dv8_vandal_destroy": {
+  "file": "dv8_vandal_destroy.webp",
+  "bytes": 21726
+ },
+ "dv8_pitbull": {
+  "file": "dv8_pitbull.webp",
+  "bytes": 16396
+ },
+ "dv8_grudge_hybrid": {
+  "file": "dv8_grudge_hybrid.webp",
+  "bytes": 18126
+ },
+ "dv8_diva_style": {
+  "file": "dv8_diva_style.webp",
+  "bytes": 20318
+ },
+ "dv8_grudge_pearl": {
+  "file": "dv8_grudge_pearl.webp",
+  "bytes": 19030
+ },
+ "dv8_freakshow_solid": {
+  "file": "dv8_freakshow_solid.webp",
+  "bytes": 19040
+ },
+ "dv8_vandal_smash": {
+  "file": "dv8_vandal_smash.webp",
+  "bytes": 15898
+ },
+ "dv8_deviant_pearl": {
+  "file": "dv8_deviant_pearl.webp",
+  "bytes": 17388
+ },
+ "dv8_diva_xoxo": {
+  "file": "dv8_diva_xoxo.webp",
+  "bytes": 17150
+ },
+ "dv8_thug_life": {
+  "file": "dv8_thug_life.webp",
+  "bytes": 24426
+ },
+ "dv8_thug_corrupt": {
+  "file": "dv8_thug_corrupt.webp",
+  "bytes": 21226
+ },
+ "dv8_vandal": {
+  "file": "dv8_vandal.webp",
+  "bytes": 13682
+ },
+ "dv8_thug_unruly": {
+  "file": "dv8_thug_unruly.webp",
+  "bytes": 15462
+ },
+ "dv8_hooligan_taunt": {
+  "file": "dv8_hooligan_taunt.webp",
+  "bytes": 24448
+ },
+ "dv8_diva_divine": {
+  "file": "dv8_diva_divine.webp",
+  "bytes": 16456
+ },
+ "dv8_thug": {
+  "file": "dv8_thug.webp",
+  "bytes": 17908
+ },
+ "dv8_hooligan": {
+  "file": "dv8_hooligan.webp",
+  "bytes": 18480
+ },
+ "dv8_rude_dude": {
+  "file": "dv8_rude_dude.webp",
+  "bytes": 20278
+ },
+ "dv8_ruckus_schizo": {
+  "file": "dv8_ruckus_schizo.webp",
+  "bytes": 18848
+ },
+ "dv8_misfit": {
+  "file": "dv8_misfit.webp",
+  "bytes": 21492
+ },
+ "dv8_ruckus": {
+  "file": "dv8_ruckus.webp",
+  "bytes": 17944
+ },
+ "dv8_ruckus_feud": {
+  "file": "dv8_ruckus_feud.webp",
+  "bytes": 17862
+ },
+ "dv8_diva_pearl": {
+  "file": "dv8_diva_pearl.webp",
+  "bytes": 18378
+ },
+ "dv8_dude": {
+  "file": "dv8_dude.webp",
+  "bytes": 14374
+ },
+ "dv8_marauder_mutiny": {
+  "file": "dv8_marauder_mutiny.webp",
+  "bytes": 22068
+ },
+ "dv8_misfit_pearl": {
+  "file": "dv8_misfit_pearl.webp",
+  "bytes": 17208
+ },
+ "dv8_brutal_nightmare": {
+  "file": "dv8_brutal_nightmare.webp",
+  "bytes": 18476
+ },
+ "dv8_nightmare": {
+  "file": "dv8_nightmare.webp",
+  "bytes": 17464
+ },
+ "dv8_endless_nightmare": {
+  "file": "dv8_endless_nightmare.webp",
+  "bytes": 17784
+ },
+ "dv8_marauder_madness": {
+  "file": "dv8_marauder_madness.webp",
+  "bytes": 21202
+ },
+ "dv8_too_reckless": {
+  "file": "dv8_too_reckless.webp",
+  "bytes": 21874
+ },
+ "dv8_hell_raiser_terror": {
+  "file": "dv8_hell_raiser_terror.webp",
+  "bytes": 19458
+ },
+ "dv8_marauder": {
+  "file": "dv8_marauder.webp",
+  "bytes": 21352
+ },
+ "dv8_hell_raiser_revenge": {
+  "file": "dv8_hell_raiser_revenge.webp",
+  "bytes": 20952
+ },
+ "dv8_reckless": {
+  "file": "dv8_reckless.webp",
+  "bytes": 23860
+ },
+ "dv8_hell_raiser": {
+  "file": "dv8_hell_raiser.webp",
+  "bytes": 20786
+ },
+ "brunswick_perfect_mindset": {
+  "file": "brunswick_perfect_mindset.webp",
+  "bytes": 20678
+ },
+ "brunswick_teal_rhino_pro": {
+  "file": "brunswick_teal_rhino_pro.webp",
+  "bytes": 14604
+ },
+ "brunswick_mindset": {
+  "file": "brunswick_mindset.webp",
+  "bytes": 18326
+ },
+ "brunswick_quantum_evo_response": {
+  "file": "brunswick_quantum_evo_response.webp",
+  "bytes": 18332
+ },
+ "brunswick_knock_out_bruiser": {
+  "file": "brunswick_knock_out_bruiser.webp",
+  "bytes": 15724
+ },
+ "brunswick_defender_hybrid": {
+  "file": "brunswick_defender_hybrid.webp",
+  "bytes": 16564
+ },
+ "brunswick_melee_jab_carbon": {
+  "file": "brunswick_melee_jab_carbon.webp",
+  "bytes": 15504
+ },
+ "brunswick_quantum_evo_hybrid": {
+  "file": "brunswick_quantum_evo_hybrid.webp",
+  "bytes": 16254
+ },
+ "brunswick_attitude_control_black": {
+  "file": "brunswick_attitude_control_black.webp",
+  "bytes": 19142
+ },
+ "brunswick_attitude": {
+  "file": "brunswick_attitude.webp",
+  "bytes": 21496
+ },
+ "brunswick_knock_out_black_blue": {
+  "file": "brunswick_knock_out_black_blue.webp",
+  "bytes": 18628
+ },
+ "brunswick_quantum_evo_pearl": {
+  "file": "brunswick_quantum_evo_pearl.webp",
+  "bytes": 17344
+ },
+ "brunswick_stellar": {
+  "file": "brunswick_stellar.webp",
+  "bytes": 17696
+ },
+ "brunswick_crown_jewel": {
+  "file": "brunswick_crown_jewel.webp",
+  "bytes": 31546
+ },
+ "brunswick_quantum_evo_solid": {
+  "file": "brunswick_quantum_evo_solid.webp",
+  "bytes": 17476
+ },
+ "brunswick_melee_jab_midnight_blue": {
+  "file": "brunswick_melee_jab_midnight_blue.webp",
+  "bytes": 15414
+ },
+ "brunswick_zenith_hybrid": {
+  "file": "brunswick_zenith_hybrid.webp",
+  "bytes": 15022
+ },
+ "brunswick_zenith_pearl": {
+  "file": "brunswick_zenith_pearl.webp",
+  "bytes": 15120
+ },
+ "brunswick_prism_warp_hybrid": {
+  "file": "brunswick_prism_warp_hybrid.webp",
+  "bytes": 20400
+ },
+ "brunswick_hero_solid": {
+  "file": "brunswick_hero_solid.webp",
+  "bytes": 13262
+ },
+ "brunswick_igniter_solid": {
+  "file": "brunswick_igniter_solid.webp",
+  "bytes": 14838
+ },
+ "brunswick_melee_jab_blood_red": {
+  "file": "brunswick_melee_jab_blood_red.webp",
+  "bytes": 11464
+ },
+ "brunswick_igniter_pearl": {
+  "file": "brunswick_igniter_pearl.webp",
+  "bytes": 15376
+ },
+ "brunswick_u_motion": {
+  "file": "brunswick_u_motion.webp",
+  "bytes": 10458
+ },
+ "brunswick_vapor_zone_hybrid": {
+  "file": "brunswick_vapor_zone_hybrid.webp",
+  "bytes": 14608
+ },
+ "brunswick_vintage_phantom": {
+  "file": "brunswick_vintage_phantom.webp",
+  "bytes": 9660
+ },
+ "brunswick_uppercut": {
+  "file": "brunswick_uppercut.webp",
+  "bytes": 13352
+ },
+ "brunswick_prism_hybrid": {
+  "file": "brunswick_prism_hybrid.webp",
+  "bytes": 17560
+ },
+ "brunswick_prism_solid": {
+  "file": "brunswick_prism_solid.webp",
+  "bytes": 13652
+ },
+ "brunswick_vapor_zone_solid": {
+  "file": "brunswick_vapor_zone_solid.webp",
+  "bytes": 14958
+ },
+ "brunswick_jagged_edge_hybrid": {
+  "file": "brunswick_jagged_edge_hybrid.webp",
+  "bytes": 13078
+ },
+ "brunswick_jagged_edge_solid": {
+  "file": "brunswick_jagged_edge_solid.webp",
+  "bytes": 17330
+ },
+ "brunswick_melee_jab_special_edition": {
+  "file": "brunswick_melee_jab_special_edition.webp",
+  "bytes": 12220
+ },
+ "brunswick_quantum_bias_pearl": {
+  "file": "brunswick_quantum_bias_pearl.webp",
+  "bytes": 13020
+ },
+ "brunswick_kingpin_rule": {
+  "file": "brunswick_kingpin_rule.webp",
+  "bytes": 20316
+ },
+ "brunswick_method_solid": {
+  "file": "brunswick_method_solid.webp",
+  "bytes": 10096
+ },
+ "brunswick_cutting_edge_pearl": {
+  "file": "brunswick_cutting_edge_pearl.webp",
+  "bytes": 15102
+ },
+ "brunswick_tenacity_grit": {
+  "file": "brunswick_tenacity_grit.webp",
+  "bytes": 14702
+ },
+ "brunswick_vintage_vapor_zone": {
+  "file": "brunswick_vintage_vapor_zone.webp",
+  "bytes": 17782
+ },
+ "brunswick_fearless": {
+  "file": "brunswick_fearless.webp",
+  "bytes": 15620
+ },
+ "brunswick_kingpin_gold_special_edition": {
+  "file": "brunswick_kingpin_gold_special_edition.webp",
+  "bytes": 15062
+ },
+ "brunswick_cutting_edge_solid": {
+  "file": "brunswick_cutting_edge_solid.webp",
+  "bytes": 9606
+ },
+ "brunswick_kingpin_max": {
+  "file": "brunswick_kingpin_max.webp",
+  "bytes": 17472
+ },
+ "brunswick_cutting_edge_hybrid": {
+  "file": "brunswick_cutting_edge_hybrid.webp",
+  "bytes": 16078
+ },
+ "brunswick_tenacity": {
+  "file": "brunswick_tenacity.webp",
+  "bytes": 13774
+ },
+ "brunswick_magnitude_035_pearl": {
+  "file": "brunswick_magnitude_035_pearl.webp",
+  "bytes": 19114
+ },
+ "brunswick_magnitude_055": {
+  "file": "brunswick_magnitude_055.webp",
+  "bytes": 17648
+ },
+ "brunswick_true_motion": {
+  "file": "brunswick_true_motion.webp",
+  "bytes": 9142
+ },
+ "brunswick_vintage_inferno": {
+  "file": "brunswick_vintage_inferno.webp",
+  "bytes": 19992
+ },
+ "brunswick_quantum_classic_black": {
+  "file": "brunswick_quantum_classic_black.webp",
+  "bytes": 8964
+ },
+ "brunswick_fanatic_btu_pearl": {
+  "file": "brunswick_fanatic_btu_pearl.webp",
+  "bytes": 14500
+ },
+ "brunswick_edge_dark_purple_solid": {
+  "file": "brunswick_edge_dark_purple_solid.webp",
+  "bytes": 8856
+ },
+ "brunswick_edge_blue_pearl": {
+  "file": "brunswick_edge_blue_pearl.webp",
+  "bytes": 13152
+ },
+ "brunswick_fanatic_ss": {
+  "file": "brunswick_fanatic_ss.webp",
+  "bytes": 19452
+ },
+ "brunswick_true_nirvana": {
+  "file": "brunswick_true_nirvana.webp",
+  "bytes": 22534
+ },
+ "brunswick_quantum_fire_pearl": {
+  "file": "brunswick_quantum_fire_pearl.webp",
+  "bytes": 11994
+ },
+ "brunswick_absolute_nirvana": {
+  "file": "brunswick_absolute_nirvana.webp",
+  "bytes": 14318
+ },
+ "brunswick_fanatic": {
+  "file": "brunswick_fanatic.webp",
+  "bytes": 14910
+ },
+ "brunswick_quantum_forest_green_solid": {
+  "file": "brunswick_quantum_forest_green_solid.webp",
+  "bytes": 9386
+ },
+ "brunswick_mastermind_strategy": {
+  "file": "brunswick_mastermind_strategy.webp",
+  "bytes": 16436
+ },
+ "brunswick_ultimate_nirvana": {
+  "file": "brunswick_ultimate_nirvana.webp",
+  "bytes": 22460
+ },
+ "brunswick_vintage_danger_zone": {
+  "file": "brunswick_vintage_danger_zone.webp",
+  "bytes": 9764
+ },
+ "brunswick_melee_hook": {
+  "file": "brunswick_melee_hook.webp",
+  "bytes": 10938
+ },
+ "brunswick_nirvana": {
+  "file": "brunswick_nirvana.webp",
+  "bytes": 19498
+ },
+ "brunswick_mastermind_brainiac": {
+  "file": "brunswick_mastermind_brainiac.webp",
+  "bytes": 17746
+ },
+ "brunswick_mastermind_einstein": {
+  "file": "brunswick_mastermind_einstein.webp",
+  "bytes": 23290
+ },
+ "brunswick_brute_strength": {
+  "file": "brunswick_brute_strength.webp",
+  "bytes": 22730
+ },
+ "brunswick_soul_mate": {
+  "file": "brunswick_soul_mate.webp",
+  "bytes": 20680
+ },
+ "brunswick_vintage_gold_rhino_pro": {
+  "file": "brunswick_vintage_gold_rhino_pro.webp",
+  "bytes": 26230
+ },
+ "brunswick_soul": {
+  "file": "brunswick_soul.webp",
+  "bytes": 15896
+ },
+ "brunswick_mastermind_scholar": {
+  "file": "brunswick_mastermind_scholar.webp",
+  "bytes": 17800
+ },
+ "brunswick_melee_jab": {
+  "file": "brunswick_melee_jab.webp",
+  "bytes": 12388
+ },
+ "brunswick_brute": {
+  "file": "brunswick_brute.webp",
+  "bytes": 13978
+ },
+ "brunswick_fortera_intrigue": {
+  "file": "brunswick_fortera_intrigue.webp",
+  "bytes": 11320
+ },
+ "brunswick_mastermind_intellect": {
+  "file": "brunswick_mastermind_intellect.webp",
+  "bytes": 20512
+ },
+ "brunswick_ringer_royal_blue_solid": {
+  "file": "brunswick_ringer_royal_blue_solid.webp",
+  "bytes": 11834
+ },
+ "brunswick_melee_cross": {
+  "file": "brunswick_melee_cross.webp",
+  "bytes": 10962
+ },
+ "brunswick_fortera_exile": {
+  "file": "brunswick_fortera_exile.webp",
+  "bytes": 17456
+ },
+ "brunswick_mastermind": {
+  "file": "brunswick_mastermind.webp",
+  "bytes": 15702
+ },
+ "brunswick_ringer_platinum_pearl": {
+  "file": "brunswick_ringer_platinum_pearl.webp",
+  "bytes": 19714
+ },
+ "brunswick_mastermind_genius": {
+  "file": "brunswick_mastermind_genius.webp",
+  "bytes": 18386
+ },
+ "brunswick_vintage_lt_48": {
+  "file": "brunswick_vintage_lt_48.webp",
+  "bytes": 10650
+ },
+ "brunswick_meanstreak_beatdown": {
+  "file": "brunswick_meanstreak_beatdown.webp",
+  "bytes": 15638
+ },
+ "brunswick_strike_king_emerald_pearl": {
+  "file": "brunswick_strike_king_emerald_pearl.webp",
+  "bytes": 22726
+ },
+ "brunswick_aura_mystic": {
+  "file": "brunswick_aura_mystic.webp",
+  "bytes": 14636
+ },
+ "brunswick_melee": {
+  "file": "brunswick_melee.webp",
+  "bytes": 11582
+ },
+ "brunswick_strike_king": {
+  "file": "brunswick_strike_king.webp",
+  "bytes": 19808
+ },
+ "brunswick_aura_paranormal": {
+  "file": "brunswick_aura_paranormal.webp",
+  "bytes": 10122
+ },
+ "brunswick_meanstreak": {
+  "file": "brunswick_meanstreak.webp",
+  "bytes": 13656
+ },
+ "brunswick_meanstreak_brawler": {
+  "file": "brunswick_meanstreak_brawler.webp",
+  "bytes": 17976
+ },
+ "brunswick_ringer_burgundy_pearl": {
+  "file": "brunswick_ringer_burgundy_pearl.webp",
+  "bytes": 14742
+ },
+ "brunswick_aura": {
+  "file": "brunswick_aura.webp",
+  "bytes": 9594
+ },
+ "brunswick_nexxxus_f_p_s": {
+  "file": "brunswick_nexxxus_f_p_s.webp",
+  "bytes": 19726
+ },
+ "brunswick_c_system_maxxed_out": {
+  "file": "brunswick_c_system_maxxed_out.webp",
+  "bytes": 14280
+ },
+ "brunswick_karma_urethane": {
+  "file": "brunswick_karma_urethane.webp",
+  "bytes": 12104
+ },
+ "brunswick_slingshot": {
+  "file": "brunswick_slingshot.webp",
+  "bytes": 18118
+ },
+ "brunswick_c_system_versa_max": {
+  "file": "brunswick_c_system_versa_max.webp",
+  "bytes": 14944
+ },
+ "brunswick_nexxus_f_p_r": {
+  "file": "brunswick_nexxus_f_p_r.webp",
+  "bytes": 21430
+ },
+ "brunswick_karma": {
+  "file": "brunswick_karma.webp",
+  "bytes": 20218
+ },
+ "brunswick_lethal_revolver": {
+  "file": "brunswick_lethal_revolver.webp",
+  "bytes": 23440
+ },
+ "brunswick_c_system_ulti_max": {
+  "file": "brunswick_c_system_ulti_max.webp",
+  "bytes": 16504
+ },
+ "brunswick_nexus_f_p_f_solid": {
+  "file": "brunswick_nexus_f_p_f_solid.webp",
+  "bytes": 18116
+ },
+ "brunswick_massive_damage": {
+  "file": "brunswick_massive_damage.webp",
+  "bytes": 22368
+ },
+ "brunswick_nexus_f_p_pearl": {
+  "file": "brunswick_nexus_f_p_pearl.webp",
+  "bytes": 22962
+ },
+ "brunswick_loaded_revolver": {
+  "file": "brunswick_loaded_revolver.webp",
+  "bytes": 22086
+ },
+ "brunswick_c_system_alpha_max": {
+  "file": "brunswick_c_system_alpha_max.webp",
+  "bytes": 16886
+ },
+ "brunswick_wicked_siege": {
+  "file": "brunswick_wicked_siege.webp",
+  "bytes": 17162
+ },
+ "brunswick_damage": {
+  "file": "brunswick_damage.webp",
+  "bytes": 23588
+ },
+ "brunswick_c_system_4_5": {
+  "file": "brunswick_c_system_4_5.webp",
+  "bytes": 17254
+ },
+ "brunswick_evil_siege": {
+  "file": "brunswick_evil_siege.webp",
+  "bytes": 22210
+ },
+ "brunswick_anaconda": {
+  "file": "brunswick_anaconda.webp",
+  "bytes": 20622
+ },
+ "brunswick_revolver": {
+  "file": "brunswick_revolver.webp",
+  "bytes": 29972
+ },
+ "brunswick_avalanche_urethane": {
+  "file": "brunswick_avalanche_urethane.webp",
+  "bytes": 18850
+ },
+ "brunswick_c_system_3_5": {
+  "file": "brunswick_c_system_3_5.webp",
+  "bytes": 16922
+ },
+ "brunswick_c_system_2_5": {
+  "file": "brunswick_c_system_2_5.webp",
+  "bytes": 17024
+ },
+ "brunswick_power_groove_reactive": {
+  "file": "brunswick_power_groove_reactive.webp",
+  "bytes": 18968
+ },
+ "brunswick_wild_card": {
+  "file": "brunswick_wild_card.webp",
+  "bytes": 17864
+ },
+ "brunswick_groove_urethane": {
+  "file": "brunswick_groove_urethane.webp",
+  "bytes": 16712
+ },
+ "brunswick_diamondback": {
+  "file": "brunswick_diamondback.webp",
+  "bytes": 26710
+ },
+ "brunswick_siege": {
+  "file": "brunswick_siege.webp",
+  "bytes": 26354
+ },
+ "brunswick_wild_thing": {
+  "file": "brunswick_wild_thing.webp",
+  "bytes": 19116
+ },
+ "brunswick_python": {
+  "file": "brunswick_python.webp",
+  "bytes": 19722
+ },
+ "brunswick_wild_ride": {
+  "file": "brunswick_wild_ride.webp",
+  "bytes": 22370
+ },
+ "brunswick_maxxx_zone": {
+  "file": "brunswick_maxxx_zone.webp",
+  "bytes": 18972
+ },
+ "brunswick_rattler": {
+  "file": "brunswick_rattler.webp",
+  "bytes": 22798
+ },
+ "brunswick_avalanche_slide": {
+  "file": "brunswick_avalanche_slide.webp",
+  "bytes": 24822
+ },
+ "brunswick_avalanche_solid": {
+  "file": "brunswick_avalanche_solid.webp",
+  "bytes": 22914
+ },
+ "brunswick_copperhead": {
+  "file": "brunswick_copperhead.webp",
+  "bytes": 20526
+ },
+ "radical_outer_limits_pearl": {
+  "file": "radical_outer_limits_pearl.webp",
+  "bytes": 16408
+ },
+ "radical_breakaway": {
+  "file": "radical_breakaway.webp",
+  "bytes": 21026
+ },
+ "radical_conspiracy_hybrid": {
+  "file": "radical_conspiracy_hybrid.webp",
+  "bytes": 10340
+ },
+ "radical_deadly_rattler": {
+  "file": "radical_deadly_rattler.webp",
+  "bytes": 25038
+ },
+ "radical_katana_strike": {
+  "file": "radical_katana_strike.webp",
+  "bytes": 25518
+ },
+ "radical_sneak_attack_solid": {
+  "file": "radical_sneak_attack_solid.webp",
+  "bytes": 10204
+ },
+ "radical_crypto_boom": {
+  "file": "radical_crypto_boom.webp",
+  "bytes": 16502
+ },
+ "radical_innovator_solid": {
+  "file": "radical_innovator_solid.webp",
+  "bytes": 20024
+ },
+ "radical_katana_assault": {
+  "file": "radical_katana_assault.webp",
+  "bytes": 24088
+ },
+ "radical_rattler": {
+  "file": "radical_rattler.webp",
+  "bytes": 15148
+ },
+ "radical_conspiracy_scheme": {
+  "file": "radical_conspiracy_scheme.webp",
+  "bytes": 14998
+ },
+ "radical_trail_blazer_solid": {
+  "file": "radical_trail_blazer_solid.webp",
+  "bytes": 18046
+ },
+ "radical_bigfoot_hybrid": {
+  "file": "radical_bigfoot_hybrid.webp",
+  "bytes": 20040
+ },
+ "radical_crypto": {
+  "file": "radical_crypto.webp",
+  "bytes": 25036
+ },
+ "radical_double_cross": {
+  "file": "radical_double_cross.webp",
+  "bytes": 13048
+ },
+ "radical_payback": {
+  "file": "radical_payback.webp",
+  "bytes": 19786
+ },
+ "radical_intel_pearl_special_edition": {
+  "file": "radical_intel_pearl_special_edition.webp",
+  "bytes": 16360
+ },
+ "radical_informer": {
+  "file": "radical_informer.webp",
+  "bytes": 15408
+ },
+ "radical_incognito_pearl": {
+  "file": "radical_incognito_pearl.webp",
+  "bytes": 18496
+ },
+ "radical_maximum_results": {
+  "file": "radical_maximum_results.webp",
+  "bytes": 14566
+ },
+ "radical_pandemonium_solid": {
+  "file": "radical_pandemonium_solid.webp",
+  "bytes": 14254
+ },
+ "radical_results_plus": {
+  "file": "radical_results_plus.webp",
+  "bytes": 18456
+ },
+ "radical_bonus_pearl": {
+  "file": "radical_bonus_pearl.webp",
+  "bytes": 14926
+ },
+ "radical_zing_pearl": {
+  "file": "radical_zing_pearl.webp",
+  "bytes": 14734
+ },
+ "radical_results_solid": {
+  "file": "radical_results_solid.webp",
+  "bytes": 16670
+ },
+ "radical_the_closer_pearl": {
+  "file": "radical_the_closer_pearl.webp",
+  "bytes": 17156
+ },
+ "radical_zing_hybrid": {
+  "file": "radical_zing_hybrid.webp",
+  "bytes": 13818
+ },
+ "radical_conspiracy_theory": {
+  "file": "radical_conspiracy_theory.webp",
+  "bytes": 18512
+ },
+ "radical_squatch_hybrid": {
+  "file": "radical_squatch_hybrid.webp",
+  "bytes": 21938
+ },
+ "radical_squatch_solid": {
+  "file": "radical_squatch_solid.webp",
+  "bytes": 13820
+ },
+ "radical_counter_attack_pearl": {
+  "file": "radical_counter_attack_pearl.webp",
+  "bytes": 12508
+ },
+ "radical_ludicrous_solid": {
+  "file": "radical_ludicrous_solid.webp",
+  "bytes": 15294
+ },
+ "radical_counter_attack_solid": {
+  "file": "radical_counter_attack_solid.webp",
+  "bytes": 8816
+ },
+ "radical_katana_legend": {
+  "file": "radical_katana_legend.webp",
+  "bytes": 18438
+ },
+ "radical_conspiracy_pearl": {
+  "file": "radical_conspiracy_pearl.webp",
+  "bytes": 13720
+ },
+ "radical_sizzle": {
+  "file": "radical_sizzle.webp",
+  "bytes": 17886
+ },
+ "radical_intel_pearl": {
+  "file": "radical_intel_pearl.webp",
+  "bytes": 11604
+ },
+ "radical_katana_dragon": {
+  "file": "radical_katana_dragon.webp",
+  "bytes": 18756
+ },
+ "radical_beyond_ridiculous_pearl": {
+  "file": "radical_beyond_ridiculous_pearl.webp",
+  "bytes": 15622
+ },
+ "radical_katana_slash": {
+  "file": "radical_katana_slash.webp",
+  "bytes": 16004
+ },
+ "radical_tremendous_pearl": {
+  "file": "radical_tremendous_pearl.webp",
+  "bytes": 17396
+ },
+ "radical_more_cash": {
+  "file": "radical_more_cash.webp",
+  "bytes": 16644
+ },
+ "radical_katana": {
+  "file": "radical_katana.webp",
+  "bytes": 17152
+ },
+ "radical_quick_fix": {
+  "file": "radical_quick_fix.webp",
+  "bytes": 14120
+ },
+ "radical_cyclops_pearl": {
+  "file": "radical_cyclops_pearl.webp",
+  "bytes": 15680
+ },
+ "radical_xeno_pearl": {
+  "file": "radical_xeno_pearl.webp",
+  "bytes": 16564
+ },
+ "radical_guru_pearl_limited": {
+  "file": "radical_guru_pearl_limited.webp",
+  "bytes": 15772
+ },
+ "radical_cash": {
+  "file": "radical_cash.webp",
+  "bytes": 19434
+ },
+ "radical_the_fix": {
+  "file": "radical_the_fix.webp",
+  "bytes": 17582
+ },
+ "radical_jackpot_solid": {
+  "file": "radical_jackpot_solid.webp",
+  "bytes": 14954
+ },
+ "radical_ridiculous_pearl": {
+  "file": "radical_ridiculous_pearl.webp",
+  "bytes": 15120
+ },
+ "radical_ridiculous_asym": {
+  "file": "radical_ridiculous_asym.webp",
+  "bytes": 8790
+ },
+ "radical_primo_solid": {
+  "file": "radical_primo_solid.webp",
+  "bytes": 21040
+ },
+ "radical_guru_supreme": {
+  "file": "radical_guru_supreme.webp",
+  "bytes": 16442
+ },
+ "radical_rave": {
+  "file": "radical_rave.webp",
+  "bytes": 21408
+ },
+ "radical_guru_master": {
+  "file": "radical_guru_master.webp",
+  "bytes": 19696
+ },
+ "radical_rave_on": {
+  "file": "radical_rave_on.webp",
+  "bytes": 19334
+ },
+ "radical_rack_attack_solid": {
+  "file": "radical_rack_attack_solid.webp",
+  "bytes": 16818
+ },
+ "radical_rack_attack_pearl": {
+  "file": "radical_rack_attack_pearl.webp",
+  "bytes": 19428
+ },
+ "radical_yeti_uncaged": {
+  "file": "radical_yeti_uncaged.webp",
+  "bytes": 18472
+ },
+ "radical_score": {
+  "file": "radical_score.webp",
+  "bytes": 14010
+ },
+ "radical_guru": {
+  "file": "radical_guru.webp",
+  "bytes": 12652
+ },
+ "radical_guru_mighty": {
+  "file": "radical_guru_mighty.webp",
+  "bytes": 15994
+ },
+ "radical_reax_gusto": {
+  "file": "radical_reax_gusto.webp",
+  "bytes": 15466
+ },
+ "radical_grease_monkey_whack": {
+  "file": "radical_grease_monkey_whack.webp",
+  "bytes": 24512
+ },
+ "radical_grease_monkey_pow": {
+  "file": "radical_grease_monkey_pow.webp",
+  "bytes": 24482
+ },
+ "radical_reax_version_2_pearl": {
+  "file": "radical_reax_version_2_pearl.webp",
+  "bytes": 16180
+ },
+ "radical_yeti_unleashed": {
+  "file": "radical_yeti_unleashed.webp",
+  "bytes": 17376
+ },
+ "radical_grease_monkey": {
+  "file": "radical_grease_monkey.webp",
+  "bytes": 18032
+ },
+ "radical_reax_pearl": {
+  "file": "radical_reax_pearl.webp",
+  "bytes": 10210
+ },
+ "radical_yeti_untamed": {
+  "file": "radical_yeti_untamed.webp",
+  "bytes": 17932
+ },
+ "radical_yeti": {
+  "file": "radical_yeti.webp",
+  "bytes": 16060
+ },
+ "radical_torrid_elite": {
+  "file": "radical_torrid_elite.webp",
+  "bytes": 20832
+ },
+ "swag_judgement_hybrid": {
+  "file": "swag_judgement_hybrid.webp",
+  "bytes": 20546
+ },
+ "swag_serpent_hybrid": {
+  "file": "swag_serpent_hybrid.webp",
+  "bytes": 21772
+ },
+ "radical_torrid_affair": {
+  "file": "radical_torrid_affair.webp",
+  "bytes": 15604
+ },
+ "swag_insanity_pearl": {
+  "file": "swag_insanity_pearl.webp",
+  "bytes": 20902
+ },
+ "swag_insanity_hybrid": {
+  "file": "swag_insanity_hybrid.webp",
+  "bytes": 21604
+ },
+ "swag_unknown_solid": {
+  "file": "swag_unknown_solid.webp",
+  "bytes": 18378
+ },
+ "ebonite_mission_1_0": {
+  "file": "ebonite_mission_1_0.webp",
+  "bytes": 17956
+ },
+ "ebonite_pivot_vortex": {
+  "file": "ebonite_pivot_vortex.webp",
+  "bytes": 7000
+ },
+ "storm_phaze_crimson": {
+  "file": "storm_phaze_crimson.webp",
+  "bytes": 17340
+ },
+ "storm_physix_genesis": {
+  "file": "storm_physix_genesis.webp",
+  "bytes": 12982
+ },
+ "900_global_perfect_reality": {
+  "file": "900_global_perfect_reality.webp",
+  "bytes": 15776
+ },
+ "hammer_black_widow_toxin_pearl": {
+  "file": "hammer_black_widow_toxin_pearl.webp",
+  "bytes": 12656
+ },
+ "storm_level_up": {
+  "file": "storm_level_up.webp",
+  "bytes": 7008
+ },
+ "storm_code_crush": {
+  "file": "storm_code_crush.webp",
+  "bytes": 14462
+ },
+ "storm_raging_bite": {
+  "file": "storm_raging_bite.webp",
+  "bytes": 18936
+ },
+ "swag_archive_2_0": {
+  "file": "swag_archive_2_0.webp",
+  "bytes": 10046
+ },
+ "900_global_gear_mark": {
+  "file": "900_global_gear_mark.webp",
+  "bytes": 9590
+ },
+ "ebonite_wolf_blaze": {
+  "file": "ebonite_wolf_blaze.webp",
+  "bytes": 9606
+ },
+ "storm_ghost_lock_se": {
+  "file": "storm_ghost_lock_se.webp",
+  "bytes": 14642
+ },
+ "columbia_300_pulse_hybrid": {
+  "file": "columbia_300_pulse_hybrid.webp",
+  "bytes": 10688
+ },
+ "ebonite_the_one_giant": {
+  "file": "ebonite_the_one_giant.webp",
+  "bytes": 7402
+ },
+ "columbia_300_piranha_solid": {
+  "file": "columbia_300_piranha_solid.webp",
+  "bytes": 8976
+ },
+ "motiv_jackal_warpath": {
+  "file": "motiv_jackal_warpath.webp",
+  "bytes": 15448
+ },
+ "motiv_royal_venom": {
+  "file": "motiv_royal_venom.webp",
+  "bytes": 13312
+ },
+ "storm_absolute_reign": {
+  "file": "storm_absolute_reign.webp",
+  "bytes": 14036
+ },
+ "storm_virtual_gravity_destino": {
+  "file": "storm_virtual_gravity_destino.webp",
+  "bytes": 18912
+ },
+ "900_global_phantom_cruise": {
+  "file": "900_global_phantom_cruise.webp",
+  "bytes": 14408
+ },
+ "columbia_300_street_rally": {
+  "file": "columbia_300_street_rally.webp",
+  "bytes": 15178
+ },
+ "ebonite_pivot_rotation": {
+  "file": "ebonite_pivot_rotation.webp",
+  "bytes": 10266
+ },
+ "ebonite_titan_angular_one": {
+  "file": "ebonite_titan_angular_one.webp",
+  "bytes": 12162
+ },
+ "roto_grip_attention_sign": {
+  "file": "roto_grip_attention_sign.webp",
+  "bytes": 18452
+ },
+ "storm_motor_rev": {
+  "file": "storm_motor_rev.webp",
+  "bytes": 22338
+ },
+ "hammer_gauntlet_black_solid": {
+  "file": "hammer_gauntlet_black_solid.webp",
+  "bytes": 14204
+ },
+ "hammer_gauntlet_hybrid": {
+  "file": "hammer_gauntlet_hybrid.webp",
+  "bytes": 14204
+ },
+ "motiv_king_venom": {
+  "file": "motiv_king_venom.webp",
+  "bytes": 17286
+ },
+ "storm_code_honor": {
+  "file": "storm_code_honor.webp",
+  "bytes": 12466
+ },
+ "storm_marvel_scale": {
+  "file": "storm_marvel_scale.webp",
+  "bytes": 12564
+ },
+ "storm_physix_grandeur": {
+  "file": "storm_physix_grandeur.webp",
+  "bytes": 16854
+ },
+ "storm_prime_gate": {
+  "file": "storm_prime_gate.webp",
+  "bytes": 15806
+ },
+ "columbia_300_ricochet_return": {
+  "file": "columbia_300_ricochet_return.webp",
+  "bytes": 15454
+ },
+ "hammer_extreme_envy_hybrid": {
+  "file": "hammer_extreme_envy_hybrid.webp",
+  "bytes": 17758
+ },
+ "roto_grip_optimum_idol_solid": {
+  "file": "roto_grip_optimum_idol_solid.webp",
+  "bytes": 7258
+ },
+ "motiv_raptor_reign": {
+  "file": "motiv_raptor_reign.webp",
+  "bytes": 13724
+ },
+ "roto_grip_wild_wrecker": {
+  "file": "roto_grip_wild_wrecker.webp",
+  "bytes": 16056
+ },
+ "storm_star_road": {
+  "file": "storm_star_road.webp",
+  "bytes": 9650
+ },
+ "storm_summit_tune": {
+  "file": "storm_summit_tune.webp",
+  "bytes": 17992
+ },
+ "900_global_reality_incursion": {
+  "file": "900_global_reality_incursion.webp",
+  "bytes": 15262
+ },
+ "brunswick_melee_jab_void_black": {
+  "file": "brunswick_melee_jab_void_black.webp",
+  "bytes": 8978
+ },
+ "brunswick_vapor_zone_red": {
+  "file": "brunswick_vapor_zone_red.webp",
+  "bytes": 13396
+ },
+ "hammer_effect_purple_pearl_urethane": {
+  "file": "hammer_effect_purple_pearl_urethane.webp",
+  "bytes": 7716
+ },
+ "hammer_effect_black_solid_urethane": {
+  "file": "hammer_effect_black_solid_urethane.webp",
+  "bytes": 7716
+ },
+ "roto_grip_attention_edge": {
+  "file": "roto_grip_attention_edge.webp",
+  "bytes": 13624
+ },
+ "hammer_maximum_effect": {
+  "file": "hammer_maximum_effect.webp",
+  "bytes": 15456
+ },
+ "roto_grip_gem_blue_sapphire": {
+  "file": "roto_grip_gem_blue_sapphire.webp",
+  "bytes": 13198
+ },
+ "storm_absolute_paint_the_lanes_pink": {
+  "file": "storm_absolute_paint_the_lanes_pink.webp",
+  "bytes": 13374
+ },
+ "storm_marvel_maxx_silver": {
+  "file": "storm_marvel_maxx_silver.webp",
+  "bytes": 12738
+ },
+ "storm_physix_raze": {
+  "file": "storm_physix_raze.webp",
+  "bytes": 20036
+ },
+ "swag_dynamite_war": {
+  "file": "swag_dynamite_war.webp",
+  "bytes": 19964
+ },
+ "900_global_cove": {
+  "file": "900_global_cove.webp",
+  "bytes": 13778
+ },
+ "brunswick_onyx_soul_nirvana": {
+  "file": "brunswick_onyx_soul_nirvana.webp",
+  "bytes": 6884
+ },
+ "brunswick_infinity_quest": {
+  "file": "brunswick_infinity_quest.webp",
+  "bytes": 14376
+ },
+ "columbia_300_pulse": {
+  "file": "columbia_300_pulse.webp",
+  "bytes": 10688
+ },
+ "ebonite_mission_possible": {
+  "file": "ebonite_mission_possible.webp",
+  "bytes": 7404
+ },
+ "radical_guru_oracle": {
+  "file": "radical_guru_oracle.webp",
+  "bytes": 21206
+ },
+ "roto_grip_hyped_super_pearl_ii": {
+  "file": "roto_grip_hyped_super_pearl_ii.webp",
+  "bytes": 17762
+ },
+ "storm_lock_on": {
+  "file": "storm_lock_on.webp",
+  "bytes": 13718
+ },
+ "track_theorem_solid": {
+  "file": "track_theorem_solid.webp",
+  "bytes": 12780
+ },
+ "900_global_mach_cruise": {
+  "file": "900_global_mach_cruise.webp",
+  "bytes": 8206
+ },
+ "ebonite_entity": {
+  "file": "ebonite_entity.webp",
+  "bytes": 15428
+ },
+ "ebonite_pivot_black_ice": {
+  "file": "ebonite_pivot_black_ice.webp",
+  "bytes": 11772
+ },
+ "ebonite_thunderbolt_urethane": {
+  "file": "ebonite_thunderbolt_urethane.webp",
+  "bytes": 6194
+ },
+ "storm_motor_30": {
+  "file": "storm_motor_30.webp",
+  "bytes": 13516
+ },
+ "hammer_anger_solid": {
+  "file": "hammer_anger_solid.webp",
+  "bytes": 16860
+ },
+ "columbia_300_super_cuda_powercor_pearl": {
+  "file": "columbia_300_super_cuda_powercor_pearl.webp",
+  "bytes": 14472
+ },
+ "ebonite_flare_angular_one": {
+  "file": "ebonite_flare_angular_one.webp",
+  "bytes": 15198
+ },
+ "ebonite_the_one_vector": {
+  "file": "ebonite_the_one_vector.webp",
+  "bytes": 14680
+ },
+ "hammer_black_widow_night_breaker_hybrid": {
+  "file": "hammer_black_widow_night_breaker_hybrid.webp",
+  "bytes": 18204
+ },
+ "motiv_jackal_exj": {
+  "file": "motiv_jackal_exj.webp",
+  "bytes": 9810
+ },
+ "roto_grip_exit_red": {
+  "file": "roto_grip_exit_red.webp",
+  "bytes": 18278
+ },
+ "storm_iq_spear": {
+  "file": "storm_iq_spear.webp",
+  "bytes": 18732
+ },
+ "storm_hy_road_40": {
+  "file": "storm_hy_road_40.webp",
+  "bytes": 12798
+ },
+ "storm_physix_era": {
+  "file": "storm_physix_era.webp",
+  "bytes": 15092
+ },
+ "storm_summit_world": {
+  "file": "storm_summit_world.webp",
+  "bytes": 14180
+ },
+ "track_paragon_shadow": {
+  "file": "track_paragon_shadow.webp",
+  "bytes": 14452
+ },
+ "ebonite_turbo_x": {
+  "file": "ebonite_turbo_x.webp",
+  "bytes": 9216
+ },
+ "hammer_black_widow_mania_solid": {
+  "file": "hammer_black_widow_mania_solid.webp",
+  "bytes": 17162
+ },
+ "hammer_black_widow_urethane_mint_solid": {
+  "file": "hammer_black_widow_urethane_mint_solid.webp",
+  "bytes": 12186
+ },
+ "hammer_black_widow_urethane_orange_solid": {
+  "file": "hammer_black_widow_urethane_orange_solid.webp",
+  "bytes": 11298
+ },
+ "hammer_hazmat_pearl": {
+  "file": "hammer_hazmat_pearl.webp",
+  "bytes": 23638
+ },
+ "hammer_x_twelve_pink_solid": {
+  "file": "hammer_x_twelve_pink_solid.webp",
+  "bytes": 8476
+ },
+ "motiv_rising_venom": {
+  "file": "motiv_rising_venom.webp",
+  "bytes": 9610
+ },
+ "roto_grip_hustle_earth": {
+  "file": "roto_grip_hustle_earth.webp",
+  "bytes": 10546
+ },
+ "storm_blue_iq": {
+  "file": "storm_blue_iq.webp",
+  "bytes": 9976
+ },
+ "brunswick_crown_victory": {
+  "file": "brunswick_crown_victory.webp",
+  "bytes": 12240
+ },
+ "storm_code_impact": {
+  "file": "storm_code_impact.webp",
+  "bytes": 19762
+ },
+ "roto_grip_attention_power": {
+  "file": "roto_grip_attention_power.webp",
+  "bytes": 14920
+ },
+ "columbia_300_rally": {
+  "file": "columbia_300_rally.webp",
+  "bytes": 17278
+ },
+ "roto_grip_x_cell_master": {
+  "file": "roto_grip_x_cell_master.webp",
+  "bytes": 13084
+ },
+ "storm_blaze_dna": {
+  "file": "storm_blaze_dna.webp",
+  "bytes": 19710
+ },
+ "storm_grand_gate": {
+  "file": "storm_grand_gate.webp",
+  "bytes": 16502
+ },
+ "storm_marvel_flame": {
+  "file": "storm_marvel_flame.webp",
+  "bytes": 17562
+ },
+ "track_cypher_pearl": {
+  "file": "track_cypher_pearl.webp",
+  "bytes": 13496
+ },
+ "hammer_hammerhead": {
+  "file": "hammer_hammerhead.webp",
+  "bytes": 13468
+ },
+ "hammer_special_effect": {
+  "file": "hammer_special_effect.webp",
+  "bytes": 14064
+ },
+ "roto_grip_rst_hyperdrive": {
+  "file": "roto_grip_rst_hyperdrive.webp",
+  "bytes": 15968
+ },
+ "storm_iq_tour_a_i": {
+  "file": "storm_iq_tour_a_i.webp",
+  "bytes": 9976
+ },
+ "900_global_duty_majesty": {
+  "file": "900_global_duty_majesty.webp",
+  "bytes": 16060
+ },
+ "900_global_rev_matrix": {
+  "file": "900_global_rev_matrix.webp",
+  "bytes": 16790
+ },
+ "columbia_300_piranha_powercor_pearl": {
+  "file": "columbia_300_piranha_powercor_pearl.webp",
+  "bytes": 15206
+ },
+ "hammer_x_twelve": {
+  "file": "hammer_x_twelve.webp",
+  "bytes": 8476
+ },
+ "ebonite_the_one_optimus": {
+  "file": "ebonite_the_one_optimus.webp",
+  "bytes": 10458
+ },
+ "motiv_lethal_venom": {
+  "file": "motiv_lethal_venom.webp",
+  "bytes": 13104
+ },
+ "roto_grip_exit": {
+  "file": "roto_grip_exit.webp",
+  "bytes": 18278
+ },
+ "roto_grip_rockstar": {
+  "file": "roto_grip_rockstar.webp",
+  "bytes": 13756
+ },
+ "storm_the_road_x": {
+  "file": "storm_the_road_x.webp",
+  "bytes": 16302
+ },
+ "track_criterion_hybrid": {
+  "file": "track_criterion_hybrid.webp",
+  "bytes": 17870
+ },
+ "track_stealth_mode": {
+  "file": "track_stealth_mode.webp",
+  "bytes": 10320
+ },
+ "900_global_zen_25": {
+  "file": "900_global_zen_25.webp",
+  "bytes": 16342
+ },
+ "ebonite_crush_navy_urethane": {
+  "file": "ebonite_crush_navy_urethane.webp",
+  "bytes": 7476
+ },
+ "ebonite_crusher_hybrid": {
+  "file": "ebonite_crusher_hybrid.webp",
+  "bytes": 16338
+ },
+ "ebonite_extreme_angular_one": {
+  "file": "ebonite_extreme_angular_one.webp",
+  "bytes": 16548
+ },
+ "ebonite_the_one_deep_marine": {
+  "file": "ebonite_the_one_deep_marine.webp",
+  "bytes": 14528
+ },
+ "ebonite_the_one_urethane_78d": {
+  "file": "ebonite_the_one_urethane_78d.webp",
+  "bytes": 8710
+ },
+ "hammer_3_d_offset_assault": {
+  "file": "hammer_3_d_offset_assault.webp",
+  "bytes": 13158
+ },
+ "radical_snapshot": {
+  "file": "radical_snapshot.webp",
+  "bytes": 21966
+ },
+ "roto_grip_gem_black_diamond": {
+  "file": "roto_grip_gem_black_diamond.webp",
+  "bytes": 14666
+ },
+ "storm_hyper_motor": {
+  "file": "storm_hyper_motor.webp",
+  "bytes": 18798
+ },
+ "storm_level": {
+  "file": "storm_level.webp",
+  "bytes": 5492
+ },
+ "storm_phaze_target": {
+  "file": "storm_phaze_target.webp",
+  "bytes": 14320
+ },
+ "storm_summit_knight": {
+  "file": "storm_summit_knight.webp",
+  "bytes": 13598
+ },
+ "swag_fusion": {
+  "file": "swag_fusion.webp",
+  "bytes": 16042
+ },
+ "swag_judge": {
+  "file": "swag_judge.webp",
+  "bytes": 20822
+ },
+ "swag_unreal": {
+  "file": "swag_unreal.webp",
+  "bytes": 19428
+ },
+ "hammer_effect_black": {
+  "file": "hammer_effect_black.webp",
+  "bytes": 12752
+ },
+ "motiv_jackal_howl": {
+  "file": "motiv_jackal_howl.webp",
+  "bytes": 21190
+ },
+ "roto_grip_optimum_idol_glow": {
+  "file": "roto_grip_optimum_idol_glow.webp",
+  "bytes": 18794
+ },
+ "storm_ghost_lock_ii": {
+  "file": "storm_ghost_lock_ii.webp",
+  "bytes": 13362
+ },
+ "storm_physix_blackout": {
+  "file": "storm_physix_blackout.webp",
+  "bytes": 10160
+ },
+ "storm_the_code_ii": {
+  "file": "storm_the_code_ii.webp",
+  "bytes": 11014
+ },
+ "900_global_origin": {
+  "file": "900_global_origin.webp",
+  "bytes": 21452
+ },
+ "brunswick_melee_jab_lunatic_purple": {
+  "file": "brunswick_melee_jab_lunatic_purple.webp",
+  "bytes": 11064
+ },
+ "columbia_300_ricochet_pearl": {
+  "file": "columbia_300_ricochet_pearl.webp",
+  "bytes": 14172
+ },
+ "dv8_heckler": {
+  "file": "dv8_heckler.webp",
+  "bytes": 16988
+ },
+ "ebonite_real_time": {
+  "file": "ebonite_real_time.webp",
+  "bytes": 12620
+ },
+ "hammer_black_widow_nightmare": {
+  "file": "hammer_black_widow_nightmare.webp",
+  "bytes": 17632
+ },
+ "motiv_primal_rage_evolution": {
+  "file": "motiv_primal_rage_evolution.webp",
+  "bytes": 15382
+ },
+ "roto_grip_attention_star_s2": {
+  "file": "roto_grip_attention_star_s2.webp",
+  "bytes": 11698
+ },
+ "storm_marvel_pearl_a_i": {
+  "file": "storm_marvel_pearl_a_i.webp",
+  "bytes": 17192
+ },
+ "storm_physix_power_elite_iv": {
+  "file": "storm_physix_power_elite_iv.webp",
+  "bytes": 13324
+ },
+ "storm_smart_solution": {
+  "file": "storm_smart_solution.webp",
+  "bytes": 16736
+ },
+ "ebonite_pivot_dark": {
+  "file": "ebonite_pivot_dark.webp",
+  "bytes": 9534
+ },
+ "motiv_raptor_rush": {
+  "file": "motiv_raptor_rush.webp",
+  "bytes": 14040
+ },
+ "radical_no_doubt": {
+  "file": "radical_no_doubt.webp",
+  "bytes": 18562
+ },
+ "roto_grip_x_cell_tour": {
+  "file": "roto_grip_x_cell_tour.webp",
+  "bytes": 12450
+ },
+ "storm_clear_storm_black_gold_belmo": {
+  "file": "storm_clear_storm_black_gold_belmo.webp",
+  "bytes": 8458
+ },
+ "storm_phaze_a_i": {
+  "file": "storm_phaze_a_i.webp",
+  "bytes": 22886
+ },
+ "storm_physix_solid": {
+  "file": "storm_physix_solid.webp",
+  "bytes": 14466
+ },
+ "storm_star_gate": {
+  "file": "storm_star_gate.webp",
+  "bytes": 13526
+ },
+ "storm_wild_absolute": {
+  "file": "storm_wild_absolute.webp",
+  "bytes": 16050
+ },
+ "swag_goat": {
+  "file": "swag_goat.webp",
+  "bytes": 16932
+ },
+ "track_criterion": {
+  "file": "track_criterion.webp",
+  "bytes": 17870
+ },
+ "900_global_global_onyx_clear": {
+  "file": "900_global_global_onyx_clear.webp",
+  "bytes": 18886
+ },
+ "900_global_sublime_focus": {
+  "file": "900_global_sublime_focus.webp",
+  "bytes": 16162
+ },
+ "columbia_300_super_cuda_powercor": {
+  "file": "columbia_300_super_cuda_powercor.webp",
+  "bytes": 14472
+ },
+ "dv8_mantra": {
+  "file": "dv8_mantra.webp",
+  "bytes": 20512
+ },
+ "ebonite_crusher": {
+  "file": "ebonite_crusher.webp",
+  "bytes": 16338
+ },
+ "ebonite_iron_angular_one": {
+  "file": "ebonite_iron_angular_one.webp",
+  "bytes": 15128
+ },
+ "ebonite_the_one_pluto": {
+  "file": "ebonite_the_one_pluto.webp",
+  "bytes": 13854
+ },
+ "ebonite_the_one_reverb": {
+  "file": "ebonite_the_one_reverb.webp",
+  "bytes": 17200
+ },
+ "hammer_pure_envy": {
+  "file": "hammer_pure_envy.webp",
+  "bytes": 16222
+ },
+ "hammer_violent_effect": {
+  "file": "hammer_violent_effect.webp",
+  "bytes": 15480
+ },
+ "motiv_silver_sniper": {
+  "file": "motiv_silver_sniper.webp",
+  "bytes": 12586
+ },
+ "motiv_subzero_forge": {
+  "file": "motiv_subzero_forge.webp",
+  "bytes": 15342
+ },
+ "storm_motor": {
+  "file": "storm_motor.webp",
+  "bytes": 12890
+ },
+ "storm_the_road_s": {
+  "file": "storm_the_road_s.webp",
+  "bytes": 16302
+ },
+ "swag_big_bro_assemble": {
+  "file": "swag_big_bro_assemble.webp",
+  "bytes": 23058
+ },
+ "track_paragon_battle": {
+  "file": "track_paragon_battle.webp",
+  "bytes": 15820
+ },
+ "900_global_eternity_fusion": {
+  "file": "900_global_eternity_fusion.webp",
+  "bytes": 15942
+ },
+ "brunswick_black_titan_nirvana": {
+  "file": "brunswick_black_titan_nirvana.webp",
+  "bytes": 11332
+ },
+ "columbia_300_atlas_hybrid": {
+  "file": "columbia_300_atlas_hybrid.webp",
+  "bytes": 13528
+ },
+ "hammer_effect_limited": {
+  "file": "hammer_effect_limited.webp",
+  "bytes": 14082
+ },
+ "hammer_extreme_envy_gold_pearl": {
+  "file": "hammer_extreme_envy_gold_pearl.webp",
+  "bytes": 17758
+ },
+ "motiv_pride_liberty": {
+  "file": "motiv_pride_liberty.webp",
+  "bytes": 15712
+ },
+ "roto_grip_attention_line": {
+  "file": "roto_grip_attention_line.webp",
+  "bytes": 12732
+ },
+ "roto_grip_rst_crash": {
+  "file": "roto_grip_rst_crash.webp",
+  "bytes": 18828
+ },
+ "storm_clear_storm_crystal_kr": {
+  "file": "storm_clear_storm_crystal_kr.webp",
+  "bytes": 8262
+ },
+ "storm_dna_strand": {
+  "file": "storm_dna_strand.webp",
+  "bytes": 12302
+ },
+ "swag_blizzard_glacier": {
+  "file": "swag_blizzard_glacier.webp",
+  "bytes": 14532
+ },
+ "900_global_harsh_reality_pearl": {
+  "file": "900_global_harsh_reality_pearl.webp",
+  "bytes": 15740
+ },
+ "columbia_300_max_speed": {
+  "file": "columbia_300_max_speed.webp",
+  "bytes": 18598
+ },
+ "hammer_black_widow_night_breaker": {
+  "file": "hammer_black_widow_night_breaker.webp",
+  "bytes": 18204
+ },
+ "hammer_hazmat_solid": {
+  "file": "hammer_hazmat_solid.webp",
+  "bytes": 23638
+ },
+ "hammer_scorpion_strike": {
+  "file": "hammer_scorpion_strike.webp",
+  "bytes": 15880
+ },
+ "motiv_supra_gt": {
+  "file": "motiv_supra_gt.webp",
+  "bytes": 18562
+ },
+ "roto_grip_hyped_super_pearl": {
+  "file": "roto_grip_hyped_super_pearl.webp",
+  "bytes": 13660
+ },
+ "storm_bite_panic_x": {
+  "file": "storm_bite_panic_x.webp",
+  "bytes": 15818
+ },
+ "storm_iconic_code": {
+  "file": "storm_iconic_code.webp",
+  "bytes": 14510
+ },
+ "storm_virtual_gravity_pro_x3": {
+  "file": "storm_virtual_gravity_pro_x3.webp",
+  "bytes": 14488
+ },
+ "swag_sparkling_hybrid": {
+  "file": "swag_sparkling_hybrid.webp",
+  "bytes": 20458
+ },
+ "swag_sparkling_pearl": {
+  "file": "swag_sparkling_pearl.webp",
+  "bytes": 20458
+ },
+ "swag_sparkling_solid": {
+  "file": "swag_sparkling_solid.webp",
+  "bytes": 20458
+ },
+ "900_global_cruise_control": {
+  "file": "900_global_cruise_control.webp",
+  "bytes": 15568
+ },
+ "900_global_wolverine_wrath": {
+  "file": "900_global_wolverine_wrath.webp",
+  "bytes": 17136
+ },
+ "columbia_300_messenger_powercor_pearl": {
+  "file": "columbia_300_messenger_powercor_pearl.webp",
+  "bytes": 10258
+ },
+ "motiv_max_thrill_solid": {
+  "file": "motiv_max_thrill_solid.webp",
+  "bytes": 15534
+ },
+ "swag_buzzer_beater_red": {
+  "file": "swag_buzzer_beater_red.webp",
+  "bytes": 18842
+ },
+ "track_tundra_blue_fire": {
+  "file": "track_tundra_blue_fire.webp",
+  "bytes": 12192
+ },
+ "900_global_cruise_gpt": {
+  "file": "900_global_cruise_gpt.webp",
+  "bytes": 13016
+ },
+ "900_global_gear_300_formula": {
+  "file": "900_global_gear_300_formula.webp",
+  "bytes": 14468
+ },
+ "hammer_black_widow_toxin_hybrid": {
+  "file": "hammer_black_widow_toxin_hybrid.webp",
+  "bytes": 12656
+ },
+ "roto_grip_attention_spot": {
+  "file": "roto_grip_attention_spot.webp",
+  "bytes": 16654
+ },
+ "storm_hy_road_punch": {
+  "file": "storm_hy_road_punch.webp",
+  "bytes": 16320
+ },
+ "storm_shadow_lock_red": {
+  "file": "storm_shadow_lock_red.webp",
+  "bytes": 10420
+ },
+ "track_theorem_black_smoke": {
+  "file": "track_theorem_black_smoke.webp",
+  "bytes": 9554
+ },
+ "900_global_zen_re_loaded": {
+  "file": "900_global_zen_re_loaded.webp",
+  "bytes": 18898
+ },
+ "columbia_300_kaboom": {
+  "file": "columbia_300_kaboom.webp",
+  "bytes": 17036
+ },
+ "ebonite_blood_angular_one": {
+  "file": "ebonite_blood_angular_one.webp",
+  "bytes": 16172
+ },
+ "roto_grip_gem_garnet": {
+  "file": "roto_grip_gem_garnet.webp",
+  "bytes": 14908
+ },
+ "storm_dna_coil_ii": {
+  "file": "storm_dna_coil_ii.webp",
+  "bytes": 11950
+ },
+ "storm_gate_way": {
+  "file": "storm_gate_way.webp",
+  "bytes": 12418
+ },
+ "storm_genius_solution": {
+  "file": "storm_genius_solution.webp",
+  "bytes": 14416
+ },
+ "swag_incredible_phenom": {
+  "file": "swag_incredible_phenom.webp",
+  "bytes": 13382
+ },
+ "storm_marvel_smash": {
+  "file": "storm_marvel_smash.webp",
+  "bytes": 12738
+ },
+ "track_cypher": {
+  "file": "track_cypher.webp",
+  "bytes": 13496
+ },
+ "900_global_zen_mode": {
+  "file": "900_global_zen_mode.webp",
+  "bytes": 26132
+ },
+ "dv8_hater": {
+  "file": "dv8_hater.webp",
+  "bytes": 15292
+ },
+ "hammer_effect": {
+  "file": "hammer_effect.webp",
+  "bytes": 12752
+ },
+ "hammer_envy_revolution": {
+  "file": "hammer_envy_revolution.webp",
+  "bytes": 14484
+ },
+ "radical_conspiracy": {
+  "file": "radical_conspiracy.webp",
+  "bytes": 11708
+ },
+ "radical_radical_conspiracy": {
+  "file": "radical_radical_conspiracy.webp",
+  "bytes": 8222
+ },
+ "storm_iq_tour_winner": {
+  "file": "storm_iq_tour_winner.webp",
+  "bytes": 15394
+ },
+ "storm_dna_coil": {
+  "file": "storm_dna_coil.webp",
+  "bytes": 16656
+ },
+ "storm_physix_inspire": {
+  "file": "storm_physix_inspire.webp",
+  "bytes": 11584
+ },
+ "swag_archive_solid": {
+  "file": "swag_archive_solid.webp",
+  "bytes": 10046
+ },
+ "swag_mad_joker": {
+  "file": "swag_mad_joker.webp",
+  "bytes": 18268
+ },
+ "900_global_harsh_reality": {
+  "file": "900_global_harsh_reality.webp",
+  "bytes": 15740
+ },
+ "900_global_xponent_pearl": {
+  "file": "900_global_xponent_pearl.webp",
+  "bytes": 17120
+ },
+ "columbia_300_pure_madness": {
+  "file": "columbia_300_pure_madness.webp",
+  "bytes": 18504
+ },
+ "motiv_evoke": {
+  "file": "motiv_evoke.webp",
+  "bytes": 11078
+ },
+ "motiv_tank_rampage_pearl": {
+  "file": "motiv_tank_rampage_pearl.webp",
+  "bytes": 8754
+ },
+ "storm_lightning_storm_clear": {
+  "file": "storm_lightning_storm_clear.webp",
+  "bytes": 16522
+ },
+ "storm_lock_it": {
+  "file": "storm_lock_it.webp",
+  "bytes": 11912
+ },
+ "storm_marvel_maxx_black": {
+  "file": "storm_marvel_maxx_black.webp",
+  "bytes": 12212
+ },
+ "swag_graffiti_artist": {
+  "file": "swag_graffiti_artist.webp",
+  "bytes": 20028
+ },
+ "track_archetype_hybrid": {
+  "file": "track_archetype_hybrid.webp",
+  "bytes": 16224
+ },
+ "hammer_scorpion_low_flare": {
+  "file": "hammer_scorpion_low_flare.webp",
+  "bytes": 13684
+ },
+ "ebonite_emerge_hybrid": {
+  "file": "ebonite_emerge_hybrid.webp",
+  "bytes": 14772
+ },
+ "motiv_venom_exj": {
+  "file": "motiv_venom_exj.webp",
+  "bytes": 13934
+ },
+ "roto_grip_rst_x_4_s": {
+  "file": "roto_grip_rst_x_4_s.webp",
+  "bytes": 11632
+ },
+ "storm_phaze_shift": {
+  "file": "storm_phaze_shift.webp",
+  "bytes": 16188
+ },
+ "roto_grip_rst_x_4_squad": {
+  "file": "roto_grip_rst_x_4_squad.webp",
+  "bytes": 21578
+ },
+ "storm_summit_peak": {
+  "file": "storm_summit_peak.webp",
+  "bytes": 18430
+ },
+ "swag_dynamite_blaze": {
+  "file": "swag_dynamite_blaze.webp",
+  "bytes": 19658
+ },
+ "900_global_duty_solid": {
+  "file": "900_global_duty_solid.webp",
+  "bytes": 18882
+ },
+ "900_global_reality_gpt": {
+  "file": "900_global_reality_gpt.webp",
+  "bytes": 14632
+ },
+ "900_global_sublime": {
+  "file": "900_global_sublime.webp",
+  "bytes": 21908
+ },
+ "900_global_zen_gpt": {
+  "file": "900_global_zen_gpt.webp",
+  "bytes": 14954
+ },
+ "radical_zigzag": {
+  "file": "radical_zigzag.webp",
+  "bytes": 16362
+ },
+ "roto_grip_rst_x_4": {
+  "file": "roto_grip_rst_x_4.webp",
+  "bytes": 11632
+ },
+ "track_theorem": {
+  "file": "track_theorem.webp",
+  "bytes": 12780
+ },
+ "swag_big_bro_top_dog": {
+  "file": "swag_big_bro_top_dog.webp",
+  "bytes": 21216
+ },
+ "columbia_300_piranha_powercor": {
+  "file": "columbia_300_piranha_powercor.webp",
+  "bytes": 15206
+ },
+ "900_global_zen_sage": {
+  "file": "900_global_zen_sage.webp",
+  "bytes": 21248
+ },
+ "hammer_hazmat": {
+  "file": "hammer_hazmat.webp",
+  "bytes": 23638
+ },
+ "hammer_nu_blue_hammer": {
+  "file": "hammer_nu_blue_hammer.webp",
+  "bytes": 11678
+ },
+ "motiv_raptor_fury": {
+  "file": "motiv_raptor_fury.webp",
+  "bytes": 11470
+ },
+ "storm_solution_black": {
+  "file": "storm_solution_black.webp",
+  "bytes": 13128
+ },
+ "storm_summit_pearl": {
+  "file": "storm_summit_pearl.webp",
+  "bytes": 15996
+ },
+ "swag_archive": {
+  "file": "swag_archive.webp",
+  "bytes": 10046
+ },
+ "swag_royal_diamond": {
+  "file": "swag_royal_diamond.webp",
+  "bytes": 11510
+ },
+ "brunswick_ethos": {
+  "file": "brunswick_ethos.webp",
+  "bytes": 15118
+ },
+ "ebonite_mission_4_5": {
+  "file": "ebonite_mission_4_5.webp",
+  "bytes": 17956
+ },
+ "motiv_nuclear_forge": {
+  "file": "motiv_nuclear_forge.webp",
+  "bytes": 15472
+ },
+ "radical_the_hitter": {
+  "file": "radical_the_hitter.webp",
+  "bytes": 11722
+ },
+ "roto_grip_gem_crystal": {
+  "file": "roto_grip_gem_crystal.webp",
+  "bytes": 13962
+ },
+ "storm_code_supreme": {
+  "file": "storm_code_supreme.webp",
+  "bytes": 15600
+ },
+ "track_paragon_weapon": {
+  "file": "track_paragon_weapon.webp",
+  "bytes": 17018
+ },
+ "900_global_eternity_pi": {
+  "file": "900_global_eternity_pi.webp",
+  "bytes": 15714
+ },
+ "track_sensor_solid": {
+  "file": "track_sensor_solid.webp",
+  "bytes": 16638
+ },
+ "brunswick_defender_aegis": {
+  "file": "brunswick_defender_aegis.webp",
+  "bytes": 14122
+ },
+ "columbia_300_high_speed": {
+  "file": "columbia_300_high_speed.webp",
+  "bytes": 19782
+ },
+ "ebonite_fireball": {
+  "file": "ebonite_fireball.webp",
+  "bytes": 20220
+ },
+ "ebonite_the_one_encore": {
+  "file": "ebonite_the_one_encore.webp",
+  "bytes": 16382
+ },
+ "hammer_envy_tour_pearl": {
+  "file": "hammer_envy_tour_pearl.webp",
+  "bytes": 14198
+ },
+ "hammer_extreme_envy": {
+  "file": "hammer_extreme_envy.webp",
+  "bytes": 17758
+ },
+ "roto_grip_hustler_deep_purple": {
+  "file": "roto_grip_hustler_deep_purple.webp",
+  "bytes": 8192
+ },
+ "motiv_pride_dynasty": {
+  "file": "motiv_pride_dynasty.webp",
+  "bytes": 17416
+ },
+ "roto_grip_hustler_navy": {
+  "file": "roto_grip_hustler_navy.webp",
+  "bytes": 7216
+ },
+ "storm_absolute_pearl": {
+  "file": "storm_absolute_pearl.webp",
+  "bytes": 18596
+ },
+ "storm_hy_road_flash": {
+  "file": "storm_hy_road_flash.webp",
+  "bytes": 18214
+ },
+ "storm_marvel_blast": {
+  "file": "storm_marvel_blast.webp",
+  "bytes": 19796
+ },
+ "motiv_top_thrill_hybrid": {
+  "file": "motiv_top_thrill_hybrid.webp",
+  "bytes": 13794
+ },
+ "motiv_jackal_shadow": {
+  "file": "motiv_jackal_shadow.webp",
+  "bytes": 9186
+ },
+ "motiv_top_thrill_solid": {
+  "file": "motiv_top_thrill_solid.webp",
+  "bytes": 13794
+ },
+ "storm_incite_up": {
+  "file": "storm_incite_up.webp",
+  "bytes": 15364
+ },
+ "storm_physix_tour": {
+  "file": "storm_physix_tour.webp",
+  "bytes": 14466
+ },
+ "track_paragon_pearl": {
+  "file": "track_paragon_pearl.webp",
+  "bytes": 11816
+ },
+ "track_stealth_red": {
+  "file": "track_stealth_red.webp",
+  "bytes": 7930
+ },
+ "900_global_tough_reality": {
+  "file": "900_global_tough_reality.webp",
+  "bytes": 12824
+ },
+ "900_global_wolverine_vanta_black": {
+  "file": "900_global_wolverine_vanta_black.webp",
+  "bytes": 13628
+ },
+ "900_global_xponent": {
+  "file": "900_global_xponent.webp",
+  "bytes": 17120
+ },
+ "900_global_zen_gold_label": {
+  "file": "900_global_zen_gold_label.webp",
+  "bytes": 15894
+ },
+ "columbia_300_atlas": {
+  "file": "columbia_300_atlas.webp",
+  "bytes": 13528
+ },
+ "columbia_300_cuda_powercor_pearl": {
+  "file": "columbia_300_cuda_powercor_pearl.webp",
+  "bytes": 9824
+ },
+ "ebonite_emerge": {
+  "file": "ebonite_emerge.webp",
+  "bytes": 14772
+ },
+ "hammer_dark_web_hybrid": {
+  "file": "hammer_dark_web_hybrid.webp",
+  "bytes": 13000
+ },
+ "hammer_radioactive_vibe": {
+  "file": "hammer_radioactive_vibe.webp",
+  "bytes": 6058
+ },
+ "roto_grip_tour_dynam_x": {
+  "file": "roto_grip_tour_dynam_x.webp",
+  "bytes": 17052
+ },
+ "dv8_chill": {
+  "file": "dv8_chill.webp",
+  "bytes": 17144
+ },
+ "roto_grip_rubicon_uc3_trax": {
+  "file": "roto_grip_rubicon_uc3_trax.webp",
+  "bytes": 11172
+ },
+ "storm_code_battle": {
+  "file": "storm_code_battle.webp",
+  "bytes": 17998
+ },
+ "storm_solid_lock": {
+  "file": "storm_solid_lock.webp",
+  "bytes": 14262
+ },
+ "storm_summit": {
+  "file": "storm_summit.webp",
+  "bytes": 15996
+ },
+ "track_stealth_pearl": {
+  "file": "track_stealth_pearl.webp",
+  "bytes": 7930
+ },
+ "900_global_cruise_sapphire": {
+  "file": "900_global_cruise_sapphire.webp",
+  "bytes": 19682
+ },
+ "ebonite_the_one_connect": {
+  "file": "ebonite_the_one_connect.webp",
+  "bytes": 11712
+ },
+ "hammer_envy_pearl": {
+  "file": "hammer_envy_pearl.webp",
+  "bytes": 14198
+ },
+ "motiv_supra_rally": {
+  "file": "motiv_supra_rally.webp",
+  "bytes": 17350
+ },
+ "roto_grip_attention_m": {
+  "file": "roto_grip_attention_m.webp",
+  "bytes": 18358
+ },
+ "roto_grip_attention_scarlet": {
+  "file": "roto_grip_attention_scarlet.webp",
+  "bytes": 15268
+ },
+ "roto_grip_duo": {
+  "file": "roto_grip_duo.webp",
+  "bytes": 14166
+ },
+ "roto_grip_rubicon_attack": {
+  "file": "roto_grip_rubicon_attack.webp",
+  "bytes": 19366
+ },
+ "roto_grip_retro_rg_spare": {
+  "file": "roto_grip_retro_rg_spare.webp",
+  "bytes": 12608
+ },
+ "storm_domination_burgundy": {
+  "file": "storm_domination_burgundy.webp",
+  "bytes": 9692
+ },
+ "storm_electrify_b_s_y": {
+  "file": "storm_electrify_b_s_y.webp",
+  "bytes": 18450
+ },
+ "storm_marvel_maxx_space": {
+  "file": "storm_marvel_maxx_space.webp",
+  "bytes": 16588
+ },
+ "storm_phaze_ruby": {
+  "file": "storm_phaze_ruby.webp",
+  "bytes": 11092
+ },
+ "storm_real_absolute": {
+  "file": "storm_real_absolute.webp",
+  "bytes": 16424
+ },
+ "storm_revenant_war": {
+  "file": "storm_revenant_war.webp",
+  "bytes": 14248
+ },
+ "dv8_trouble_maker": {
+  "file": "dv8_trouble_maker.webp",
+  "bytes": 15016
+ },
+ "ebonite_the_one_black_urethane": {
+  "file": "ebonite_the_one_black_urethane.webp",
+  "bytes": 9216
+ },
+ "hammer_black_widow_dark_night": {
+  "file": "hammer_black_widow_dark_night.webp",
+  "bytes": 16090
+ },
+ "storm_dark_physix": {
+  "file": "storm_dark_physix.webp",
+  "bytes": 14224
+ },
+ "track_tundra_fire": {
+  "file": "track_tundra_fire.webp",
+  "bytes": 12192
+ },
+ "track_kinetic_cobalt": {
+  "file": "track_kinetic_cobalt.webp",
+  "bytes": 14152
+ },
+ "columbia_300_madness": {
+  "file": "columbia_300_madness.webp",
+  "bytes": 18662
+ },
+ "hammer_black_widow_toxin": {
+  "file": "hammer_black_widow_toxin.webp",
+  "bytes": 12656
+ },
+ "hammer_vibe_red_pearl": {
+  "file": "hammer_vibe_red_pearl.webp",
+  "bytes": 11106
+ },
+ "radical_outer_limits": {
+  "file": "radical_outer_limits.webp",
+  "bytes": 15852
+ },
+ "roto_grip_gem_pearl": {
+  "file": "roto_grip_gem_pearl.webp",
+  "bytes": 16408
+ },
+ "roto_grip_idol_mega_pink": {
+  "file": "roto_grip_idol_mega_pink.webp",
+  "bytes": 10352
+ },
+ "roto_grip_rst_x_3_pro": {
+  "file": "roto_grip_rst_x_3_pro.webp",
+  "bytes": 11632
+ },
+ "storm_iq_tour_ruby": {
+  "file": "storm_iq_tour_ruby.webp",
+  "bytes": 14874
+ },
+ "storm_dna": {
+  "file": "storm_dna.webp",
+  "bytes": 11024
+ },
+ "swag_buzzer_beater_solid": {
+  "file": "swag_buzzer_beater_solid.webp",
+  "bytes": 18842
+ },
+ "swag_graffiti_tracker": {
+  "file": "swag_graffiti_tracker.webp",
+  "bytes": 19416
+ },
+ "900_global_eternity": {
+  "file": "900_global_eternity.webp",
+  "bytes": 17912
+ },
+ "motiv_primal_shock": {
+  "file": "motiv_primal_shock.webp",
+  "bytes": 12124
+ },
+ "storm_bite_frost": {
+  "file": "storm_bite_frost.webp",
+  "bytes": 10380
+ },
+ "storm_marvel_maxx_pink": {
+  "file": "storm_marvel_maxx_pink.webp",
+  "bytes": 12212
+ },
+ "storm_perfect_lock": {
+  "file": "storm_perfect_lock.webp",
+  "bytes": 17258
+ },
+ "track_archetype": {
+  "file": "track_archetype.webp",
+  "bytes": 16224
+ },
+ "columbia_300_explosion": {
+  "file": "columbia_300_explosion.webp",
+  "bytes": 15676
+ },
+ "motiv_tank_yellowjacket": {
+  "file": "motiv_tank_yellowjacket.webp",
+  "bytes": 9538
+ },
+ "motiv_vip_exj_sigma": {
+  "file": "motiv_vip_exj_sigma.webp",
+  "bytes": 16066
+ },
+ "storm_iq_tour_galaxy": {
+  "file": "storm_iq_tour_galaxy.webp",
+  "bytes": 18176
+ },
+ "storm_the_code": {
+  "file": "storm_the_code.webp",
+  "bytes": 14772
+ },
+ "swag_swagger_bomb": {
+  "file": "swag_swagger_bomb.webp",
+  "bytes": 15546
+ },
+ "swag_yolo_jomo": {
+  "file": "swag_yolo_jomo.webp",
+  "bytes": 20796
+ },
+ "900_global_dream_shift_77": {
+  "file": "900_global_dream_shift_77.webp",
+  "bytes": 18466
+ },
+ "track_sensor": {
+  "file": "track_sensor.webp",
+  "bytes": 16638
+ },
+ "900_global_cruise_black_night": {
+  "file": "900_global_cruise_black_night.webp",
+  "bytes": 12376
+ },
+ "900_global_zen_u": {
+  "file": "900_global_zen_u.webp",
+  "bytes": 15224
+ },
+ "columbia_300_top_speed": {
+  "file": "columbia_300_top_speed.webp",
+  "bytes": 16182
+ },
+ "ebonite_game_breaker_2": {
+  "file": "ebonite_game_breaker_2.webp",
+  "bytes": 6422
+ },
+ "hammer_3_d_offset_attack": {
+  "file": "hammer_3_d_offset_attack.webp",
+  "bytes": 16252
+ },
+ "hammer_purple_solid_reactive": {
+  "file": "hammer_purple_solid_reactive.webp",
+  "bytes": 6928
+ },
+ "motiv_carbide_tank": {
+  "file": "motiv_carbide_tank.webp",
+  "bytes": 6000
+ },
+ "motiv_ripcord_launch": {
+  "file": "motiv_ripcord_launch.webp",
+  "bytes": 15276
+ },
+ "storm_fire_physix": {
+  "file": "storm_fire_physix.webp",
+  "bytes": 20674
+ },
+ "storm_night_road_se": {
+  "file": "storm_night_road_se.webp",
+  "bytes": 19746
+ },
+ "swag_incredible_giant": {
+  "file": "swag_incredible_giant.webp",
+  "bytes": 20096
+ },
+ "swag_pure_fantasy": {
+  "file": "swag_pure_fantasy.webp",
+  "bytes": 14760
+ },
+ "ebonite_wolf_pearl": {
+  "file": "ebonite_wolf_pearl.webp",
+  "bytes": 17626
+ },
+ "hammer_black_widow_darkness": {
+  "file": "hammer_black_widow_darkness.webp",
+  "bytes": 17286
+ },
+ "motiv_sky_raptor": {
+  "file": "motiv_sky_raptor.webp",
+  "bytes": 18190
+ },
+ "radical_innovator": {
+  "file": "radical_innovator.webp",
+  "bytes": 20736
+ },
+ "roto_grip_attention_red_pearl": {
+  "file": "roto_grip_attention_red_pearl.webp",
+  "bytes": 18358
+ },
+ "roto_grip_idol_gold_pearl": {
+  "file": "roto_grip_idol_gold_pearl.webp",
+  "bytes": 21530
+ },
+ "storm_electrify_g_o": {
+  "file": "storm_electrify_g_o.webp",
+  "bytes": 18450
+ },
+ "storm_physix_paint_the_lanes_pink": {
+  "file": "storm_physix_paint_the_lanes_pink.webp",
+  "bytes": 13116
+ },
+ "storm_power_solution": {
+  "file": "storm_power_solution.webp",
+  "bytes": 19678
+ },
+ "swag_big_bro_big_guns": {
+  "file": "swag_big_bro_big_guns.webp",
+  "bytes": 18762
+ },
+ "swag_joker_maniac": {
+  "file": "swag_joker_maniac.webp",
+  "bytes": 17808
+ },
+ "track_legion_solid": {
+  "file": "track_legion_solid.webp",
+  "bytes": 16178
+ },
+ "900_global_cruise_gold": {
+  "file": "900_global_cruise_gold.webp",
+  "bytes": 9674
+ },
+ "columbia_300_cuda_powercor": {
+  "file": "columbia_300_cuda_powercor.webp",
+  "bytes": 9824
+ },
+ "ebonite_the_one_remix": {
+  "file": "ebonite_the_one_remix.webp",
+  "bytes": 15176
+ },
+ "hammer_envy": {
+  "file": "hammer_envy.webp",
+  "bytes": 14198
+ },
+ "hammer_scorpion_sting": {
+  "file": "hammer_scorpion_sting.webp",
+  "bytes": 16854
+ },
+ "roto_grip_gem_hybrid": {
+  "file": "roto_grip_gem_hybrid.webp",
+  "bytes": 16408
+ },
+ "storm_incite_x": {
+  "file": "storm_incite_x.webp",
+  "bytes": 15744
+ },
+ "storm_night_road": {
+  "file": "storm_night_road.webp",
+  "bytes": 11522
+ },
+ "storm_zero_parallax": {
+  "file": "storm_zero_parallax.webp",
+  "bytes": 15696
+ },
+ "swag_dynamite_max": {
+  "file": "swag_dynamite_max.webp",
+  "bytes": 20496
+ },
+ "motiv_forge_ember": {
+  "file": "motiv_forge_ember.webp",
+  "bytes": 14608
+ },
+ "roto_grip_hyped_solid": {
+  "file": "roto_grip_hyped_solid.webp",
+  "bytes": 19474
+ },
+ "roto_grip_purple_gem": {
+  "file": "roto_grip_purple_gem.webp",
+  "bytes": 16408
+ },
+ "roto_grip_rst_x_3": {
+  "file": "roto_grip_rst_x_3.webp",
+  "bytes": 11632
+ },
+ "storm_marvel_zero": {
+  "file": "storm_marvel_zero.webp",
+  "bytes": 16560
+ },
+ "storm_super_nova": {
+  "file": "storm_super_nova.webp",
+  "bytes": 14898
+ },
+ "swag_buzzer_beater": {
+  "file": "swag_buzzer_beater.webp",
+  "bytes": 18842
+ },
+ "900_global_reality_check": {
+  "file": "900_global_reality_check.webp",
+  "bytes": 16722
+ },
+ "columbia_300_messenger_powercor_solid": {
+  "file": "columbia_300_messenger_powercor_solid.webp",
+  "bytes": 10258
+ },
+ "900_global_wolverine_dark_moss": {
+  "file": "900_global_wolverine_dark_moss.webp",
+  "bytes": 21016
+ },
+ "hammer_dark_web": {
+  "file": "hammer_dark_web.webp",
+  "bytes": 13000
+ },
+ "hammer_ocean_vibe": {
+  "file": "hammer_ocean_vibe.webp",
+  "bytes": 12910
+ },
+ "motiv_laser_sniper": {
+  "file": "motiv_laser_sniper.webp",
+  "bytes": 12006
+ },
+ "motiv_pride_empire": {
+  "file": "motiv_pride_empire.webp",
+  "bytes": 16742
+ },
+ "900_global_burner_hybrid": {
+  "file": "900_global_burner_hybrid.webp",
+  "bytes": 18802
+ },
+ "900_global_reality_solid": {
+  "file": "900_global_reality_solid.webp",
+  "bytes": 12032
+ },
+ "900_global_vintage_obsidian": {
+  "file": "900_global_vintage_obsidian.webp",
+  "bytes": 13928
+ },
+ "brunswick_attitude_control": {
+  "file": "brunswick_attitude_control.webp",
+  "bytes": 17484
+ },
+ "hammer_ultima_hybrid": {
+  "file": "hammer_ultima_hybrid.webp",
+  "bytes": 11592
+ },
+ "storm_phaze_ex": {
+  "file": "storm_phaze_ex.webp",
+  "bytes": 21136
+ },
+ "storm_spectre_sapphire": {
+  "file": "storm_spectre_sapphire.webp",
+  "bytes": 18124
+ },
+ "swag_swagger_showoff": {
+  "file": "swag_swagger_showoff.webp",
+  "bytes": 27138
+ },
+ "track_stealth": {
+  "file": "track_stealth.webp",
+  "bytes": 7930
+ },
+ "900_global_wolverine_strike": {
+  "file": "900_global_wolverine_strike.webp",
+  "bytes": 13918
+ },
+ "900_global_zen_soul": {
+  "file": "900_global_zen_soul.webp",
+  "bytes": 15308
+ },
+ "columbia_300_power_torq_pearl": {
+  "file": "columbia_300_power_torq_pearl.webp",
+  "bytes": 11222
+ },
+ "hammer_black_widow_real_monster_solid": {
+  "file": "hammer_black_widow_real_monster_solid.webp",
+  "bytes": 14988
+ },
+ "radical_sneak_attack": {
+  "file": "radical_sneak_attack.webp",
+  "bytes": 14946
+ },
+ "roto_grip_hyper_attention": {
+  "file": "roto_grip_hyper_attention.webp",
+  "bytes": 17610
+ },
+ "storm_code_master": {
+  "file": "storm_code_master.webp",
+  "bytes": 18054
+ },
+ "storm_epic_crux": {
+  "file": "storm_epic_crux.webp",
+  "bytes": 14266
+ },
+ "ebonite_envision": {
+  "file": "ebonite_envision.webp",
+  "bytes": 11014
+ },
+ "storm_iq_tour_blue": {
+  "file": "storm_iq_tour_blue.webp",
+  "bytes": 9976
+ },
+ "storm_ghost_lock": {
+  "file": "storm_ghost_lock.webp",
+  "bytes": 9734
+ },
+ "900_global_dream_shift": {
+  "file": "900_global_dream_shift.webp",
+  "bytes": 23726
+ },
+ "brunswick_defender": {
+  "file": "brunswick_defender.webp",
+  "bytes": 12422
+ },
+ "columbia_300_momentum": {
+  "file": "columbia_300_momentum.webp",
+  "bytes": 14610
+ },
+ "columbia_300_speed": {
+  "file": "columbia_300_speed.webp",
+  "bytes": 12716
+ },
+ "radical_bigfoot": {
+  "file": "radical_bigfoot.webp",
+  "bytes": 17848
+ },
+ "storm_marvel_maxx_tour": {
+  "file": "storm_marvel_maxx_tour.webp",
+  "bytes": 12212
+ },
+ "storm_pure_physix": {
+  "file": "storm_pure_physix.webp",
+  "bytes": 16622
+ },
+ "storm_shadow_lock": {
+  "file": "storm_shadow_lock.webp",
+  "bytes": 10420
+ },
+ "900_global_reality_x12": {
+  "file": "900_global_reality_x12.webp",
+  "bytes": 16732
+ },
+ "900_global_zen_karma": {
+  "file": "900_global_zen_karma.webp",
+  "bytes": 10448
+ },
+ "900_global_zen_spirit": {
+  "file": "900_global_zen_spirit.webp",
+  "bytes": 21546
+ },
+ "hammer_3_d_offset": {
+  "file": "hammer_3_d_offset.webp",
+  "bytes": 10462
+ },
+ "hammer_envy_tour": {
+  "file": "hammer_envy_tour.webp",
+  "bytes": 14198
+ },
+ "roto_grip_idol_ultra_black": {
+  "file": "roto_grip_idol_ultra_black.webp",
+  "bytes": 7028
+ },
+ "900_global_vintage": {
+  "file": "900_global_vintage.webp",
+  "bytes": 10536
+ },
+ "storm_ultimate_phaze": {
+  "file": "storm_ultimate_phaze.webp",
+  "bytes": 13398
+ },
+ "columbia_300_eruption_pearl": {
+  "file": "columbia_300_eruption_pearl.webp",
+  "bytes": 19034
+ },
+ "motiv_blue_coral_venom": {
+  "file": "motiv_blue_coral_venom.webp",
+  "bytes": 20814
+ },
+ "motiv_blue_tank": {
+  "file": "motiv_blue_tank.webp",
+  "bytes": 6732
+ },
+ "motiv_jackal_ambush": {
+  "file": "motiv_jackal_ambush.webp",
+  "bytes": 11112
+ },
+ "motiv_mythic_jackal": {
+  "file": "motiv_mythic_jackal.webp",
+  "bytes": 16992
+ },
+ "motiv_trident_odyssey": {
+  "file": "motiv_trident_odyssey.webp",
+  "bytes": 16110
+ },
+ "roto_grip_attention_s": {
+  "file": "roto_grip_attention_s.webp",
+  "bytes": 18358
+ },
+ "roto_grip_rubicon_extreme": {
+  "file": "roto_grip_rubicon_extreme.webp",
+  "bytes": 14832
+ },
+ "storm_ultra_bite": {
+  "file": "storm_ultra_bite.webp",
+  "bytes": 14158
+ },
+ "swag_big_bro_k_o": {
+  "file": "swag_big_bro_k_o.webp",
+  "bytes": 14136
+ },
+ "swag_graffiti_pop": {
+  "file": "swag_graffiti_pop.webp",
+  "bytes": 23786
+ },
+ "track_paragon": {
+  "file": "track_paragon.webp",
+  "bytes": 11816
+ },
+ "900_global_altered_reality": {
+  "file": "900_global_altered_reality.webp",
+  "bytes": 17498
+ },
+ "900_global_wolverine": {
+  "file": "900_global_wolverine.webp",
+  "bytes": 17936
+ },
+ "900_global_wolverine_mutant": {
+  "file": "900_global_wolverine_mutant.webp",
+  "bytes": 20242
+ },
+ "hammer_black_widow_savage": {
+  "file": "hammer_black_widow_savage.webp",
+  "bytes": 14552
+ },
+ "roto_grip_rubicon_gt": {
+  "file": "roto_grip_rubicon_gt.webp",
+  "bytes": 13802
+ },
+ "swag_fantasy_daze": {
+  "file": "swag_fantasy_daze.webp",
+  "bytes": 15054
+ },
+ "swag_silver_bell": {
+  "file": "swag_silver_bell.webp",
+  "bytes": 19360
+ },
+ "hammer_black_widow_ghost_pearl": {
+  "file": "hammer_black_widow_ghost_pearl.webp",
+  "bytes": 10918
+ },
+ "motiv_iron_forge": {
+  "file": "motiv_iron_forge.webp",
+  "bytes": 20024
+ },
+ "storm_iq_tour_u": {
+  "file": "storm_iq_tour_u.webp",
+  "bytes": 9976
+ },
+ "storm_total_solution": {
+  "file": "storm_total_solution.webp",
+  "bytes": 18328
+ },
+ "track_heat": {
+  "file": "track_heat.webp",
+  "bytes": 8598
+ },
+ "track_kinetic_ex": {
+  "file": "track_kinetic_ex.webp",
+  "bytes": 18174
+ },
+ "motiv_pride": {
+  "file": "motiv_pride.webp",
+  "bytes": 15102
+ },
+ "roto_grip_attention_grip": {
+  "file": "roto_grip_attention_grip.webp",
+  "bytes": 15918
+ },
+ "radical_trail_blazer": {
+  "file": "radical_trail_blazer.webp",
+  "bytes": 17930
+ },
+ "storm_iq_tour_nano_purple": {
+  "file": "storm_iq_tour_nano_purple.webp",
+  "bytes": 9544
+ },
+ "storm_x_gate": {
+  "file": "storm_x_gate.webp",
+  "bytes": 17520
+ },
+ "ebonite_polaris": {
+  "file": "ebonite_polaris.webp",
+  "bytes": 17118
+ },
+ "hammer_infamous": {
+  "file": "hammer_infamous.webp",
+  "bytes": 17614
+ },
+ "hammer_obsession_tour_pearl": {
+  "file": "hammer_obsession_tour_pearl.webp",
+  "bytes": 13130
+ },
+ "storm_trend_2": {
+  "file": "storm_trend_2.webp",
+  "bytes": 19394
+ },
+ "swag_yolo_rocks": {
+  "file": "swag_yolo_rocks.webp",
+  "bytes": 20432
+ },
+ "900_global_zen_master": {
+  "file": "900_global_zen_master.webp",
+  "bytes": 14398
+ },
+ "motiv_top_thrill_purple_red": {
+  "file": "motiv_top_thrill_purple_red.webp",
+  "bytes": 13794
+ },
+ "roto_grip_hyped_hybrid": {
+  "file": "roto_grip_hyped_hybrid.webp",
+  "bytes": 19474
+ },
+ "roto_grip_idol_splash": {
+  "file": "roto_grip_idol_splash.webp",
+  "bytes": 21048
+ },
+ "storm_crucial_phaze": {
+  "file": "storm_crucial_phaze.webp",
+  "bytes": 17938
+ },
+ "storm_hy_road_wave": {
+  "file": "storm_hy_road_wave.webp",
+  "bytes": 20478
+ },
+ "swag_incredible_x": {
+  "file": "swag_incredible_x.webp",
+  "bytes": 15072
+ },
+ "900_global_burner_pearl": {
+  "file": "900_global_burner_pearl.webp",
+  "bytes": 18802
+ },
+ "900_global_burner_solid": {
+  "file": "900_global_burner_solid.webp",
+  "bytes": 18802
+ },
+ "hammer_scorpion": {
+  "file": "hammer_scorpion.webp",
+  "bytes": 18002
+ },
+ "motiv_ripcord_velocity": {
+  "file": "motiv_ripcord_velocity.webp",
+  "bytes": 12600
+ },
+ "roto_grip_hustle_camo": {
+  "file": "roto_grip_hustle_camo.webp",
+  "bytes": 11682
+ },
+ "roto_grip_hustle_wine": {
+  "file": "roto_grip_hustle_wine.webp",
+  "bytes": 9780
+ },
+ "roto_grip_ufo_alert": {
+  "file": "roto_grip_ufo_alert.webp",
+  "bytes": 17980
+ },
+ "storm_dark_code": {
+  "file": "storm_dark_code.webp",
+  "bytes": 14662
+ },
+ "storm_electrify_solid": {
+  "file": "storm_electrify_solid.webp",
+  "bytes": 18450
+ },
+ "storm_marvel_maxx_world": {
+  "file": "storm_marvel_maxx_world.webp",
+  "bytes": 19676
+ },
+ "storm_physix_maestro": {
+  "file": "storm_physix_maestro.webp",
+  "bytes": 20264
+ },
+ "storm_physix_power_elite_blue": {
+  "file": "storm_physix_power_elite_blue.webp",
+  "bytes": 13846
+ },
+ "900_global_total_reality": {
+  "file": "900_global_total_reality.webp",
+  "bytes": 13456
+ },
+ "hammer_black_widow_domination": {
+  "file": "hammer_black_widow_domination.webp",
+  "bytes": 13906
+ },
+ "motiv_vip_affliction": {
+  "file": "motiv_vip_affliction.webp",
+  "bytes": 17530
+ },
+ "roto_grip_attention_t": {
+  "file": "roto_grip_attention_t.webp",
+  "bytes": 18358
+ },
+ "swag_joker_wild": {
+  "file": "swag_joker_wild.webp",
+  "bytes": 19768
+ },
+ "brunswick_zodiac_aries": {
+  "file": "brunswick_zodiac_aries.webp",
+  "bytes": 11778
+ },
+ "storm_axiom_pro": {
+  "file": "storm_axiom_pro.webp",
+  "bytes": 15292
+ },
+ "columbia_300_blue_dot": {
+  "file": "columbia_300_blue_dot.webp",
+  "bytes": 12626
+ },
+ "hammer_super_obsession": {
+  "file": "hammer_super_obsession.webp",
+  "bytes": 17764
+ },
+ "motiv_trident_horizon": {
+  "file": "motiv_trident_horizon.webp",
+  "bytes": 14254
+ },
+ "roto_grip_rst_x_1_squad": {
+  "file": "roto_grip_rst_x_1_squad.webp",
+  "bytes": 21578
+ },
+ "roto_grip_ufo_ii": {
+  "file": "roto_grip_ufo_ii.webp",
+  "bytes": 21106
+ },
+ "storm_mega_lock": {
+  "file": "storm_mega_lock.webp",
+  "bytes": 16772
+ },
+ "ebonite_game_breaker_4": {
+  "file": "ebonite_game_breaker_4.webp",
+  "bytes": 6422
+ },
+ "hammer_black_widow_real_monster": {
+  "file": "hammer_black_widow_real_monster.webp",
+  "bytes": 14988
+ },
+ "motiv_purple_tank": {
+  "file": "motiv_purple_tank.webp",
+  "bytes": 6732
+ },
+ "storm_parallax_effect": {
+  "file": "storm_parallax_effect.webp",
+  "bytes": 18518
+ },
+ "swag_dynamite": {
+  "file": "swag_dynamite.webp",
+  "bytes": 17532
+ },
+ "swag_show_me_the_money_black": {
+  "file": "swag_show_me_the_money_black.webp",
+  "bytes": 21480
+ },
+ "dv8_damn_good_verge": {
+  "file": "dv8_damn_good_verge.webp",
+  "bytes": 12890
+ },
+ "hammer_obsession_tour": {
+  "file": "hammer_obsession_tour.webp",
+  "bytes": 13130
+ },
+ "roto_grip_wild_streak_tour_u": {
+  "file": "roto_grip_wild_streak_tour_u.webp",
+  "bytes": 22186
+ },
+ "storm_hy_road_max": {
+  "file": "storm_hy_road_max.webp",
+  "bytes": 11778
+ },
+ "storm_incite": {
+  "file": "storm_incite.webp",
+  "bytes": 15744
+ },
+ "900_global_reality": {
+  "file": "900_global_reality.webp",
+  "bytes": 12032
+ },
+ "brunswick_knock_out": {
+  "file": "brunswick_knock_out.webp",
+  "bytes": 8876
+ },
+ "columbia_300_command_solid": {
+  "file": "columbia_300_command_solid.webp",
+  "bytes": 14960
+ },
+ "columbia_300_dynamic_swing_pearl": {
+  "file": "columbia_300_dynamic_swing_pearl.webp",
+  "bytes": 12256
+ },
+ "motiv_jackal_legacy": {
+  "file": "motiv_jackal_legacy.webp",
+  "bytes": 10776
+ },
+ "motiv_raptor_supreme": {
+  "file": "motiv_raptor_supreme.webp",
+  "bytes": 15658
+ },
+ "motiv_supra_enzo": {
+  "file": "motiv_supra_enzo.webp",
+  "bytes": 12100
+ },
+ "roto_grip_rubicon_uc2": {
+  "file": "roto_grip_rubicon_uc2.webp",
+  "bytes": 16060
+ },
+ "motiv_fatal_venom": {
+  "file": "motiv_fatal_venom.webp",
+  "bytes": 15546
+ },
+ "motiv_forge_flare": {
+  "file": "motiv_forge_flare.webp",
+  "bytes": 15264
+ },
+ "roto_grip_hustle_hunter": {
+  "file": "roto_grip_hustle_hunter.webp",
+  "bytes": 9532
+ },
+ "roto_grip_hustle_pink": {
+  "file": "roto_grip_hustle_pink.webp",
+  "bytes": 10990
+ },
+ "storm_bite_se": {
+  "file": "storm_bite_se.webp",
+  "bytes": 16862
+ },
+ "storm_hy_road_gold_pearl": {
+  "file": "storm_hy_road_gold_pearl.webp",
+  "bytes": 14948
+ },
+ "storm_marvel_maxx_impact": {
+  "file": "storm_marvel_maxx_impact.webp",
+  "bytes": 13766
+ },
+ "storm_phaze_flow": {
+  "file": "storm_phaze_flow.webp",
+  "bytes": 16106
+ },
+ "storm_proton_physix": {
+  "file": "storm_proton_physix.webp",
+  "bytes": 16052
+ },
+ "storm_proton_physix_25th_anniversary": {
+  "file": "storm_proton_physix_25th_anniversary.webp",
+  "bytes": 16718
+ },
+ "swag_big_bro_jacked": {
+  "file": "swag_big_bro_jacked.webp",
+  "bytes": 20334
+ },
+ "900_global_ordnance_c4": {
+  "file": "900_global_ordnance_c4.webp",
+  "bytes": 15658
+ },
+ "900_global_zen": {
+  "file": "900_global_zen.webp",
+  "bytes": 15224
+ },
+ "brunswick_zenith": {
+  "file": "brunswick_zenith.webp",
+  "bytes": 12380
+ },
+ "hammer_black_widow_2_0": {
+  "file": "hammer_black_widow_2_0.webp",
+  "bytes": 12266
+ },
+ "hammer_web_m_b": {
+  "file": "hammer_web_m_b.webp",
+  "bytes": 10326
+ },
+ "radical_incognito": {
+  "file": "radical_incognito.webp",
+  "bytes": 13538
+ },
+ "roto_grip_idol_synergy": {
+  "file": "roto_grip_idol_synergy.webp",
+  "bytes": 14202
+ },
+ "roto_grip_rst_x_1": {
+  "file": "roto_grip_rst_x_1.webp",
+  "bytes": 11632
+ },
+ "roto_grip_rst_x_2": {
+  "file": "roto_grip_rst_x_2.webp",
+  "bytes": 11632
+ },
+ "storm_solar_parallax": {
+  "file": "storm_solar_parallax.webp",
+  "bytes": 15622
+ },
+ "track_latitude_pearl": {
+  "file": "track_latitude_pearl.webp",
+  "bytes": 11222
+ },
+ "900_global_aspect": {
+  "file": "900_global_aspect.webp",
+  "bytes": 11986
+ },
+ "columbia_300_dynamic_swing": {
+  "file": "columbia_300_dynamic_swing.webp",
+  "bytes": 12256
+ },
+ "900_global_volatility_torque": {
+  "file": "900_global_volatility_torque.webp",
+  "bytes": 16546
+ },
+ "roto_grip_attention_black_pearl": {
+  "file": "roto_grip_attention_black_pearl.webp",
+  "bytes": 18358
+ },
+ "storm_axiom_pearl": {
+  "file": "storm_axiom_pearl.webp",
+  "bytes": 15292
+ },
+ "columbia_300_authority_solid": {
+  "file": "columbia_300_authority_solid.webp",
+  "bytes": 11908
+ },
+ "storm_fast_pitch": {
+  "file": "storm_fast_pitch.webp",
+  "bytes": 11216
+ },
+ "ebonite_aero": {
+  "file": "ebonite_aero.webp",
+  "bytes": 11558
+ },
+ "motiv_jackal_flash": {
+  "file": "motiv_jackal_flash.webp",
+  "bytes": 18774
+ },
+ "roto_grip_rubicon": {
+  "file": "roto_grip_rubicon.webp",
+  "bytes": 14862
+ },
+ "storm_axiom_tour": {
+  "file": "storm_axiom_tour.webp",
+  "bytes": 15292
+ },
+ "storm_physix_power_elite_pro_model": {
+  "file": "storm_physix_power_elite_pro_model.webp",
+  "bytes": 15588
+ },
+ "swag_graffiti_i_con": {
+  "file": "swag_graffiti_i_con.webp",
+  "bytes": 13484
+ },
+ "hammer_fugitive_solid": {
+  "file": "hammer_fugitive_solid.webp",
+  "bytes": 14926
+ },
+ "hammer_redemption_hybrid": {
+  "file": "hammer_redemption_hybrid.webp",
+  "bytes": 11882
+ },
+ "storm_iq_tour_nano_pearl": {
+  "file": "storm_iq_tour_nano_pearl.webp",
+  "bytes": 9544
+ },
+ "roto_grip_mvp_attitude": {
+  "file": "roto_grip_mvp_attitude.webp",
+  "bytes": 18726
+ },
+ "storm_trend": {
+  "file": "storm_trend.webp",
+  "bytes": 19394
+ },
+ "storm_parallax": {
+  "file": "storm_parallax.webp",
+  "bytes": 17028
+ },
+ "900_global_boo_yah_pro": {
+  "file": "900_global_boo_yah_pro.webp",
+  "bytes": 7438
+ },
+ "swag_big_bro_burn_up": {
+  "file": "swag_big_bro_burn_up.webp",
+  "bytes": 15402
+ },
+ "motiv_allegiant_sniper": {
+  "file": "motiv_allegiant_sniper.webp",
+  "bytes": 15396
+ },
+ "motiv_desert_tank": {
+  "file": "motiv_desert_tank.webp",
+  "bytes": 13732
+ },
+ "storm_iq_tour_pink": {
+  "file": "storm_iq_tour_pink.webp",
+  "bytes": 9976
+ },
+ "roto_grip_attention": {
+  "file": "roto_grip_attention.webp",
+  "bytes": 18358
+ },
+ "storm_electrify_hybrid": {
+  "file": "storm_electrify_hybrid.webp",
+  "bytes": 18450
+ },
+ "storm_complete_physix": {
+  "file": "storm_complete_physix.webp",
+  "bytes": 14018
+ },
+ "storm_electrify_pearl": {
+  "file": "storm_electrify_pearl.webp",
+  "bytes": 18450
+ },
+ "storm_pitch_sky": {
+  "file": "storm_pitch_sky.webp",
+  "bytes": 10202
+ },
+ "swag_big_bro_galaxy": {
+  "file": "swag_big_bro_galaxy.webp",
+  "bytes": 20742
+ },
+ "storm_power_gate": {
+  "file": "storm_power_gate.webp",
+  "bytes": 15978
+ },
+ "storm_critical_code": {
+  "file": "storm_critical_code.webp",
+  "bytes": 20002
+ },
+ "swag_incredible_hero": {
+  "file": "swag_incredible_hero.webp",
+  "bytes": 16630
+ },
+ "900_global_volt": {
+  "file": "900_global_volt.webp",
+  "bytes": 8988
+ },
+ "brunswick_prism_warp": {
+  "file": "brunswick_prism_warp.webp",
+  "bytes": 18818
+ },
+ "columbia_300_authority": {
+  "file": "columbia_300_authority.webp",
+  "bytes": 11908
+ },
+ "columbia_300_outlook": {
+  "file": "columbia_300_outlook.webp",
+  "bytes": 18158
+ },
+ "roto_grip_nuclear_cell": {
+  "file": "roto_grip_nuclear_cell.webp",
+  "bytes": 20536
+ },
+ "motiv_ripcord_flight": {
+  "file": "motiv_ripcord_flight.webp",
+  "bytes": 9356
+ },
+ "storm_axiom": {
+  "file": "storm_axiom.webp",
+  "bytes": 15292
+ },
+ "storm_crystal_physix": {
+  "file": "storm_crystal_physix.webp",
+  "bytes": 20616
+ },
+ "storm_pro_motion_tour": {
+  "file": "storm_pro_motion_tour.webp",
+  "bytes": 8340
+ },
+ "storm_hy_road_rush": {
+  "file": "storm_hy_road_rush.webp",
+  "bytes": 21322
+ },
+ "storm_strong_bite_tour": {
+  "file": "storm_strong_bite_tour.webp",
+  "bytes": 8802
+ },
+ "storm_top_gate": {
+  "file": "storm_top_gate.webp",
+  "bytes": 21876
+ },
+ "swag_show_me_the_money": {
+  "file": "swag_show_me_the_money.webp",
+  "bytes": 21480
+ },
+ "track_latitude": {
+  "file": "track_latitude.webp",
+  "bytes": 11222
+ },
+ "track_proof": {
+  "file": "track_proof.webp",
+  "bytes": 13548
+ },
+ "900_global_badger_pink_fury": {
+  "file": "900_global_badger_pink_fury.webp",
+  "bytes": 9734
+ },
+ "ebonite_allure": {
+  "file": "ebonite_allure.webp",
+  "bytes": 8772
+ },
+ "ebonite_omni": {
+  "file": "ebonite_omni.webp",
+  "bytes": 11936
+ },
+ "hammer_fugitive": {
+  "file": "hammer_fugitive.webp",
+  "bytes": 14926
+ },
+ "hammer_redemption_pearl": {
+  "file": "hammer_redemption_pearl.webp",
+  "bytes": 11882
+ },
+ "hammer_redemption_solid": {
+  "file": "hammer_redemption_solid.webp",
+  "bytes": 11882
+ },
+ "motiv_trident_nemesis": {
+  "file": "motiv_trident_nemesis.webp",
+  "bytes": 15468
+ },
+ "storm_dual_lock": {
+  "file": "storm_dual_lock.webp",
+  "bytes": 20884
+ },
+ "storm_omega_crux": {
+  "file": "storm_omega_crux.webp",
+  "bytes": 20716
+ },
+ "storm_phaze_zero": {
+  "file": "storm_phaze_zero.webp",
+  "bytes": 17302
+ },
+ "storm_pitch_purple": {
+  "file": "storm_pitch_purple.webp",
+  "bytes": 9310
+ },
+ "swag_no_graffiti": {
+  "file": "swag_no_graffiti.webp",
+  "bytes": 23180
+ },
+ "900_global_volatility": {
+  "file": "900_global_volatility.webp",
+  "bytes": 11704
+ },
+ "columbia_300_command": {
+  "file": "columbia_300_command.webp",
+  "bytes": 14960
+ },
+ "columbia_300_outlook_solid": {
+  "file": "columbia_300_outlook_solid.webp",
+  "bytes": 18158
+ },
+ "dv8_decree": {
+  "file": "dv8_decree.webp",
+  "bytes": 13812
+ },
+ "motiv_alpha_jackal": {
+  "file": "motiv_alpha_jackal.webp",
+  "bytes": 10964
+ },
+ "motiv_raptor_altitude": {
+  "file": "motiv_raptor_altitude.webp",
+  "bytes": 16362
+ },
+ "motiv_trident_tempest": {
+  "file": "motiv_trident_tempest.webp",
+  "bytes": 14556
+ },
+ "motiv_ultimate_jackal": {
+  "file": "motiv_ultimate_jackal.webp",
+  "bytes": 12010
+ },
+ "radical_pandemonium": {
+  "file": "radical_pandemonium.webp",
+  "bytes": 18964
+ },
+ "radical_results": {
+  "file": "radical_results.webp",
+  "bytes": 15824
+ },
+ "roto_grip_ufo": {
+  "file": "roto_grip_ufo.webp",
+  "bytes": 18294
+ },
+ "storm_marvel_maxx_future": {
+  "file": "storm_marvel_maxx_future.webp",
+  "bytes": 17154
+ },
+ "columbia_300_maximum_chaos": {
+  "file": "columbia_300_maximum_chaos.webp",
+  "bytes": 10218
+ },
+ "hammer_diesel_heavy_duty": {
+  "file": "hammer_diesel_heavy_duty.webp",
+  "bytes": 17504
+ },
+ "motiv_jackal_assault": {
+  "file": "motiv_jackal_assault.webp",
+  "bytes": 14108
+ },
+ "storm_phaze_iii": {
+  "file": "storm_phaze_iii.webp",
+  "bytes": 17440
+ },
+ "storm_sure_domination": {
+  "file": "storm_sure_domination.webp",
+  "bytes": 15910
+ },
+ "swag_incredible": {
+  "file": "swag_incredible.webp",
+  "bytes": 15072
+ },
+ "motiv_supra": {
+  "file": "motiv_supra.webp",
+  "bytes": 10786
+ },
+ "motiv_tank_blitz": {
+  "file": "motiv_tank_blitz.webp",
+  "bytes": 8712
+ },
+ "roto_grip_mvp_pearl": {
+  "file": "roto_grip_mvp_pearl.webp",
+  "bytes": 19470
+ },
+ "roto_grip_wild_streak": {
+  "file": "roto_grip_wild_streak.webp",
+  "bytes": 22186
+ },
+ "storm_bowlero_hy_road": {
+  "file": "storm_bowlero_hy_road.webp",
+  "bytes": 14848
+ },
+ "storm_code_one": {
+  "file": "storm_code_one.webp",
+  "bytes": 21480
+ },
+ "motiv_forge_fire": {
+  "file": "motiv_forge_fire.webp",
+  "bytes": 18064
+ },
+ "roto_grip_hustle_up": {
+  "file": "roto_grip_hustle_up.webp",
+  "bytes": 9484
+ },
+ "storm_all_road": {
+  "file": "storm_all_road.webp",
+  "bytes": 12648
+ },
+ "storm_gravity_evolve": {
+  "file": "storm_gravity_evolve.webp",
+  "bytes": 16638
+ },
+ "swag_big_bro_flexin": {
+  "file": "swag_big_bro_flexin.webp",
+  "bytes": 23904
+ },
+ "900_global_money_badger": {
+  "file": "900_global_money_badger.webp",
+  "bytes": 15636
+ },
+ "900_global_money_badger_tour": {
+  "file": "900_global_money_badger_tour.webp",
+  "bytes": 15636
+ },
+ "motiv_rogue_assassin": {
+  "file": "motiv_rogue_assassin.webp",
+  "bytes": 12744
+ },
+ "swag_joker": {
+  "file": "swag_joker.webp",
+  "bytes": 18432
+ },
+ "roto_grip_halo_vision": {
+  "file": "roto_grip_halo_vision.webp",
+  "bytes": 18796
+ },
+ "roto_grip_mvp": {
+  "file": "roto_grip_mvp.webp",
+  "bytes": 19470
+ },
+ "roto_grip_squad_rg_clear_poly": {
+  "file": "roto_grip_squad_rg_clear_poly.webp",
+  "bytes": 14582
+ },
+ "900_global_flux": {
+  "file": "900_global_flux.webp",
+  "bytes": 7584
+ },
+ "900_global_ordnance_pearl": {
+  "file": "900_global_ordnance_pearl.webp",
+  "bytes": 23266
+ },
+ "900_global_ordnance": {
+  "file": "900_global_ordnance.webp",
+  "bytes": 23266
+ },
+ "motiv_jackal_attack": {
+  "file": "motiv_jackal_attack.webp",
+  "bytes": 11356
+ },
+ "motiv_ripcord": {
+  "file": "motiv_ripcord.webp",
+  "bytes": 11304
+ },
+ "storm_pro_motion": {
+  "file": "storm_pro_motion.webp",
+  "bytes": 8340
+ },
+ "motiv_covert_tank": {
+  "file": "motiv_covert_tank.webp",
+  "bytes": 4930
+ },
+ "motiv_jackal_magic": {
+  "file": "motiv_jackal_magic.webp",
+  "bytes": 8660
+ },
+ "storm_iq_tour_emerald": {
+  "file": "storm_iq_tour_emerald.webp",
+  "bytes": 18338
+ },
+ "storm_code_extreme": {
+  "file": "storm_code_extreme.webp",
+  "bytes": 20886
+ },
+ "ebonite_the_one_violent": {
+  "file": "ebonite_the_one_violent.webp",
+  "bytes": 16898
+ },
+ "swag_big_bro": {
+  "file": "swag_big_bro.webp",
+  "bytes": 14136
+ },
+ "900_global_after_dark_pearl": {
+  "file": "900_global_after_dark_pearl.webp",
+  "bytes": 12988
+ },
+ "hammer_black_widow_platinum_silver": {
+  "file": "hammer_black_widow_platinum_silver.webp",
+  "bytes": 15374
+ },
+ "radical_katana_shiranui": {
+  "file": "radical_katana_shiranui.webp",
+  "bytes": 15074
+ },
+ "storm_phaze_star": {
+  "file": "storm_phaze_star.webp",
+  "bytes": 21310
+ },
+ "track_precision_red": {
+  "file": "track_precision_red.webp",
+  "bytes": 14202
+ },
+ "motiv_venom_recoil": {
+  "file": "motiv_venom_recoil.webp",
+  "bytes": 11846
+ },
+ "roto_grip_halo_pearl": {
+  "file": "roto_grip_halo_pearl.webp",
+  "bytes": 22676
+ },
+ "swag_graffiti_pearl": {
+  "file": "swag_graffiti_pearl.webp",
+  "bytes": 22086
+ },
+ "swag_holic": {
+  "file": "swag_holic.webp",
+  "bytes": 20548
+ },
+ "hammer_web_aggressive_edition": {
+  "file": "hammer_web_aggressive_edition.webp",
+  "bytes": 15504
+ },
+ "motiv_golden_jackal": {
+  "file": "motiv_golden_jackal.webp",
+  "bytes": 17846
+ },
+ "storm_fever_pitch": {
+  "file": "storm_fever_pitch.webp",
+  "bytes": 15600
+ },
+ "900_global_eon_infinite": {
+  "file": "900_global_eon_infinite.webp",
+  "bytes": 16394
+ },
+ "brunswick_hero": {
+  "file": "brunswick_hero.webp",
+  "bytes": 11670
+ },
+ "columbia_300_baller": {
+  "file": "columbia_300_baller.webp",
+  "bytes": 12116
+ },
+ "ebonite_futura": {
+  "file": "ebonite_futura.webp",
+  "bytes": 13872
+ },
+ "ebonite_choice_solid": {
+  "file": "ebonite_choice_solid.webp",
+  "bytes": 15358
+ },
+ "hammer_ruthless": {
+  "file": "hammer_ruthless.webp",
+  "bytes": 14646
+ },
+ "hammer_statement_hybrid": {
+  "file": "hammer_statement_hybrid.webp",
+  "bytes": 17186
+ },
+ "motiv_jackal_slash": {
+  "file": "motiv_jackal_slash.webp",
+  "bytes": 9222
+ },
+ "motiv_forge": {
+  "file": "motiv_forge.webp",
+  "bytes": 11830
+ },
+ "radical_zing": {
+  "file": "radical_zing.webp",
+  "bytes": 12910
+ },
+ "radical_the_closer": {
+  "file": "radical_the_closer.webp",
+  "bytes": 15938
+ },
+ "storm_crux_prime": {
+  "file": "storm_crux_prime.webp",
+  "bytes": 15872
+ },
+ "swag_fantasy_star": {
+  "file": "swag_fantasy_star.webp",
+  "bytes": 20184
+ },
+ "track_heat_lava": {
+  "file": "track_heat_lava.webp",
+  "bytes": 12422
+ },
+ "track_in2ition": {
+  "file": "track_in2ition.webp",
+  "bytes": 15102
+ },
+ "track_kinetic_obsidian": {
+  "file": "track_kinetic_obsidian.webp",
+  "bytes": 9474
+ },
+ "track_paradox_red": {
+  "file": "track_paradox_red.webp",
+  "bytes": 10698
+ },
+ "900_global_space_time_continuum": {
+  "file": "900_global_space_time_continuum.webp",
+  "bytes": 20068
+ },
+ "900_global_respect": {
+  "file": "900_global_respect.webp",
+  "bytes": 15576
+ },
+ "motiv_jackal_wild": {
+  "file": "motiv_jackal_wild.webp",
+  "bytes": 15996
+ },
+ "motiv_royal_revolt": {
+  "file": "motiv_royal_revolt.webp",
+  "bytes": 12586
+ },
+ "motiv_t10_limited_edition": {
+  "file": "motiv_t10_limited_edition.webp",
+  "bytes": 6672
+ },
+ "motiv_villain_scorn": {
+  "file": "motiv_villain_scorn.webp",
+  "bytes": 12652
+ },
+ "roto_grip_idol_pearl": {
+  "file": "roto_grip_idol_pearl.webp",
+  "bytes": 21530
+ },
+ "roto_grip_winner_solid": {
+  "file": "roto_grip_winner_solid.webp",
+  "bytes": 23022
+ },
+ "storm_secret_code": {
+  "file": "storm_secret_code.webp",
+  "bytes": 21170
+ },
+ "motiv_trident_abyss": {
+  "file": "motiv_trident_abyss.webp",
+  "bytes": 13384
+ },
+ "storm_hy_road_x": {
+  "file": "storm_hy_road_x.webp",
+  "bytes": 14948
+ },
+ "storm_phaze_pink": {
+  "file": "storm_phaze_pink.webp",
+  "bytes": 22886
+ },
+ "storm_physix": {
+  "file": "storm_physix.webp",
+  "bytes": 14466
+ },
+ "ebonite_game_breaker_3_pearl": {
+  "file": "ebonite_game_breaker_3_pearl.webp",
+  "bytes": 6422
+ },
+ "brunswick_quantum_bias": {
+  "file": "brunswick_quantum_bias.webp",
+  "bytes": 11970
+ },
+ "motiv_jackal_hunt": {
+  "file": "motiv_jackal_hunt.webp",
+  "bytes": 11950
+ },
+ "motiv_rogue_blade": {
+  "file": "motiv_rogue_blade.webp",
+  "bytes": 14608
+ },
+ "roto_grip_halo": {
+  "file": "roto_grip_halo.webp",
+  "bytes": 22676
+ },
+ "roto_grip_winner": {
+  "file": "roto_grip_winner.webp",
+  "bytes": 23022
+ },
+ "900_global_after_dark_solid": {
+  "file": "900_global_after_dark_solid.webp",
+  "bytes": 12988
+ },
+ "900_global_eon": {
+  "file": "900_global_eon.webp",
+  "bytes": 17156
+ },
+ "900_global_tactical_ops": {
+  "file": "900_global_tactical_ops.webp",
+  "bytes": 25214
+ },
+ "motiv_black_jackal": {
+  "file": "motiv_black_jackal.webp",
+  "bytes": 12412
+ },
+ "hammer_gauntlet_knight": {
+  "file": "hammer_gauntlet_knight.webp",
+  "bytes": 9968
+ },
+ "motiv_hydra": {
+  "file": "motiv_hydra.webp",
+  "bytes": 13260
+ },
+ "storm_intense_fire": {
+  "file": "storm_intense_fire.webp",
+  "bytes": 21034
+ },
+ "storm_match_up_black_pearl": {
+  "file": "storm_match_up_black_pearl.webp",
+  "bytes": 14680
+ },
+ "swag_yolo_pearl": {
+  "file": "swag_yolo_pearl.webp",
+  "bytes": 21088
+ },
+ "motiv_freestyle_rush": {
+  "file": "motiv_freestyle_rush.webp",
+  "bytes": 20776
+ },
+ "track_alias_xpress": {
+  "file": "track_alias_xpress.webp",
+  "bytes": 14182
+ },
+ "motiv_jackal_shred": {
+  "file": "motiv_jackal_shred.webp",
+  "bytes": 12422
+ },
+ "motiv_midnight_sniper": {
+  "file": "motiv_midnight_sniper.webp",
+  "bytes": 18536
+ },
+ "roto_grip_major_authority": {
+  "file": "roto_grip_major_authority.webp",
+  "bytes": 21110
+ },
+ "900_global_badger": {
+  "file": "900_global_badger.webp",
+  "bytes": 20384
+ },
+ "900_global_truth_tour": {
+  "file": "900_global_truth_tour.webp",
+  "bytes": 12790
+ },
+ "motiv_jackal_chase": {
+  "file": "motiv_jackal_chase.webp",
+  "bytes": 14254
+ },
+ "motiv_villain": {
+  "file": "motiv_villain.webp",
+  "bytes": 10654
+ },
+ "storm_code_x": {
+  "file": "storm_code_x.webp",
+  "bytes": 14772
+ },
+ "swag_yolo": {
+  "file": "swag_yolo.webp",
+  "bytes": 21088
+ },
+ "900_global_dream_on": {
+  "file": "900_global_dream_on.webp",
+  "bytes": 16096
+ },
+ "900_global_inception_dct_pearl": {
+  "file": "900_global_inception_dct_pearl.webp",
+  "bytes": 14802
+ },
+ "storm_drive": {
+  "file": "storm_drive.webp",
+  "bytes": 20702
+ },
+ "columbia_300_lit_pearl": {
+  "file": "columbia_300_lit_pearl.webp",
+  "bytes": 14214
+ },
+ "900_global_shadow_ops": {
+  "file": "900_global_shadow_ops.webp",
+  "bytes": 28980
+ },
+ "columbia_300_saber_pearl": {
+  "file": "columbia_300_saber_pearl.webp",
+  "bytes": 16966
+ },
+ "dv8_poison": {
+  "file": "dv8_poison.webp",
+  "bytes": 12016
+ },
+ "ebonite_choice": {
+  "file": "ebonite_choice.webp",
+  "bytes": 15358
+ },
+ "ebonite_choice_pearl": {
+  "file": "ebonite_choice_pearl.webp",
+  "bytes": 15358
+ },
+ "ebonite_destiny_hybrid": {
+  "file": "ebonite_destiny_hybrid.webp",
+  "bytes": 8194
+ },
+ "ebonite_destiny_pearl": {
+  "file": "ebonite_destiny_pearl.webp",
+  "bytes": 8194
+ },
+ "ebonite_destiny_solid": {
+  "file": "ebonite_destiny_solid.webp",
+  "bytes": 8194
+ },
+ "ebonite_impact": {
+  "file": "ebonite_impact.webp",
+  "bytes": 17522
+ },
+ "ebonite_matrix_solid": {
+  "file": "ebonite_matrix_solid.webp",
+  "bytes": 11344
+ },
+ "hammer_web_tour_edition": {
+  "file": "hammer_web_tour_edition.webp",
+  "bytes": 10326
+ },
+ "motiv_combat_tank": {
+  "file": "motiv_combat_tank.webp",
+  "bytes": 13754
+ },
+ "motiv_jackal_rising": {
+  "file": "motiv_jackal_rising.webp",
+  "bytes": 10890
+ },
+ "radical_ludicrous": {
+  "file": "radical_ludicrous.webp",
+  "bytes": 13508
+ },
+ "radical_squatch": {
+  "file": "radical_squatch.webp",
+  "bytes": 20096
+ },
+ "track_alias": {
+  "file": "track_alias.webp",
+  "bytes": 10310
+ },
+ "roto_grip_hyper_cell_fused": {
+  "file": "roto_grip_hyper_cell_fused.webp",
+  "bytes": 22194
+ },
+ "track_kinetic_amethyst": {
+  "file": "track_kinetic_amethyst.webp",
+  "bytes": 13886
+ },
+ "track_precision": {
+  "file": "track_precision.webp",
+  "bytes": 14202
+ },
+ "track_tactix": {
+  "file": "track_tactix.webp",
+  "bytes": 10988
+ },
+ "motiv_jackal_boss": {
+  "file": "motiv_jackal_boss.webp",
+  "bytes": 14258
+ },
+ "storm_hy_road_nano": {
+  "file": "storm_hy_road_nano.webp",
+  "bytes": 10810
+ },
+ "storm_lock_up": {
+  "file": "storm_lock_up.webp",
+  "bytes": 11832
+ },
+ "motiv_lethal_paranoia": {
+  "file": "motiv_lethal_paranoia.webp",
+  "bytes": 11302
+ },
+ "roto_grip_all_out_show_off": {
+  "file": "roto_grip_all_out_show_off.webp",
+  "bytes": 17912
+ },
+ "roto_grip_dare_devil_danger": {
+  "file": "roto_grip_dare_devil_danger.webp",
+  "bytes": 20424
+ },
+ "brunswick_kingpin": {
+  "file": "brunswick_kingpin.webp",
+  "bytes": 11284
+ },
+ "motiv_jackal_scar": {
+  "file": "motiv_jackal_scar.webp",
+  "bytes": 17492
+ },
+ "motiv_trident_quest": {
+  "file": "motiv_trident_quest.webp",
+  "bytes": 16342
+ },
+ "storm_pink_hy_road": {
+  "file": "storm_pink_hy_road.webp",
+  "bytes": 14948
+ },
+ "storm_intense": {
+  "file": "storm_intense.webp",
+  "bytes": 18298
+ },
+ "columbia_300_saber": {
+  "file": "columbia_300_saber.webp",
+  "bytes": 16966
+ },
+ "brunswick_magnitude_035": {
+  "file": "brunswick_magnitude_035.webp",
+  "bytes": 17880
+ },
+ "roto_grip_hustle_ink": {
+  "file": "roto_grip_hustle_ink.webp",
+  "bytes": 10580
+ },
+ "motiv_forza_ss": {
+  "file": "motiv_forza_ss.webp",
+  "bytes": 15828
+ },
+ "roto_grip_show_off": {
+  "file": "roto_grip_show_off.webp",
+  "bytes": 17856
+ },
+ "roto_grip_no_rules_exist": {
+  "file": "roto_grip_no_rules_exist.webp",
+  "bytes": 17650
+ },
+ "900_global_covert_ops": {
+  "file": "900_global_covert_ops.webp",
+  "bytes": 11190
+ },
+ "900_global_inception_dct": {
+  "file": "900_global_inception_dct.webp",
+  "bytes": 14802
+ },
+ "motiv_tag_cannon": {
+  "file": "motiv_tag_cannon.webp",
+  "bytes": 21830
+ },
+ "motiv_gold_revolt": {
+  "file": "motiv_gold_revolt.webp",
+  "bytes": 12734
+ },
+ "motiv_hyper_sniper": {
+  "file": "motiv_hyper_sniper.webp",
+  "bytes": 16502
+ },
+ "storm_code_red": {
+  "file": "storm_code_red.webp",
+  "bytes": 14772
+ },
+ "motiv_tank_rampage": {
+  "file": "motiv_tank_rampage.webp",
+  "bytes": 8754
+ },
+ "storm_spin": {
+  "file": "storm_spin.webp",
+  "bytes": 15496
+ },
+ "motiv_octane_carbon": {
+  "file": "motiv_octane_carbon.webp",
+  "bytes": 14314
+ },
+ "motiv_united_revolt": {
+  "file": "motiv_united_revolt.webp",
+  "bytes": 25848
+ },
+ "roto_grip_dare_devil_trick": {
+  "file": "roto_grip_dare_devil_trick.webp",
+  "bytes": 19092
+ },
+ "storm_hy_road_live": {
+  "file": "storm_hy_road_live.webp",
+  "bytes": 12726
+ },
+ "storm_sure_lock": {
+  "file": "storm_sure_lock.webp",
+  "bytes": 17008
+ },
+ "900_global_compass": {
+  "file": "900_global_compass.webp",
+  "bytes": 12332
+ },
+ "storm_torrent": {
+  "file": "storm_torrent.webp",
+  "bytes": 11618
+ },
+ "storm_timeless": {
+  "file": "storm_timeless.webp",
+  "bytes": 18666
+ },
+ "900_global_desert_ops": {
+  "file": "900_global_desert_ops.webp",
+  "bytes": 18968
+ },
+ "columbia_300_impulse_solid": {
+  "file": "columbia_300_impulse_solid.webp",
+  "bytes": 12328
+ },
+ "columbia_300_lit": {
+  "file": "columbia_300_lit.webp",
+  "bytes": 14214
+ },
+ "columbia_300_juke": {
+  "file": "columbia_300_juke.webp",
+  "bytes": 17314
+ },
+ "ebonite_affinity": {
+  "file": "ebonite_affinity.webp",
+  "bytes": 14386
+ },
+ "ebonite_game_breaker_2_phenom_pearl": {
+  "file": "ebonite_game_breaker_2_phenom_pearl.webp",
+  "bytes": 13460
+ },
+ "ebonite_verdict": {
+  "file": "ebonite_verdict.webp",
+  "bytes": 17386
+ },
+ "hammer_rhodman": {
+  "file": "hammer_rhodman.webp",
+  "bytes": 14512
+ },
+ "motiv_jackal_fury": {
+  "file": "motiv_jackal_fury.webp",
+  "bytes": 15984
+ },
+ "motiv_jackal_ghost": {
+  "file": "motiv_jackal_ghost.webp",
+  "bytes": 13796
+ },
+ "radical_beyond_ridiculous": {
+  "file": "radical_beyond_ridiculous.webp",
+  "bytes": 13724
+ },
+ "radical_cyclops": {
+  "file": "radical_cyclops.webp",
+  "bytes": 15460
+ },
+ "radical_tremendous": {
+  "file": "radical_tremendous.webp",
+  "bytes": 17000
+ },
+ "radical_intel": {
+  "file": "radical_intel.webp",
+  "bytes": 10234
+ },
+ "roto_grip_wreck_em": {
+  "file": "roto_grip_wreck_em.webp",
+  "bytes": 18860
+ },
+ "roto_grip_no_rules_pearl": {
+  "file": "roto_grip_no_rules_pearl.webp",
+  "bytes": 18344
+ },
+ "track_kinetic_ruby": {
+  "file": "track_kinetic_ruby.webp",
+  "bytes": 11580
+ },
+ "track_logix": {
+  "file": "track_logix.webp",
+  "bytes": 10360
+ },
+ "track_paradox_black": {
+  "file": "track_paradox_black.webp",
+  "bytes": 10698
+ },
+ "track_mako_attack": {
+  "file": "track_mako_attack.webp",
+  "bytes": 14824
+ },
+ "motiv_chronic_paranoia": {
+  "file": "motiv_chronic_paranoia.webp",
+  "bytes": 20924
+ },
+ "motiv_trident_shield": {
+  "file": "motiv_trident_shield.webp",
+  "bytes": 15948
+ },
+ "900_global_inception_pearl": {
+  "file": "900_global_inception_pearl.webp",
+  "bytes": 16282
+ },
+ "motiv_jackal_le": {
+  "file": "motiv_jackal_le.webp",
+  "bytes": 15366
+ },
+ "roto_grip_dare_devil": {
+  "file": "roto_grip_dare_devil.webp",
+  "bytes": 15796
+ },
+ "storm_code_black": {
+  "file": "storm_code_black.webp",
+  "bytes": 14772
+ },
+ "motiv_primal_fear": {
+  "file": "motiv_primal_fear.webp",
+  "bytes": 17670
+ },
+ "storm_street_fight": {
+  "file": "storm_street_fight.webp",
+  "bytes": 19104
+ },
+ "brunswick_fanatic_btu": {
+  "file": "brunswick_fanatic_btu.webp",
+  "bytes": 13054
+ },
+ "ebonite_game_breaker_2_phenom": {
+  "file": "ebonite_game_breaker_2_phenom.webp",
+  "bytes": 13460
+ },
+ "roto_grip_no_rules": {
+  "file": "roto_grip_no_rules.webp",
+  "bytes": 18344
+ },
+ "motiv_trident": {
+  "file": "motiv_trident.webp",
+  "bytes": 16492
+ },
+ "roto_grip_wreck_it": {
+  "file": "roto_grip_wreck_it.webp",
+  "bytes": 15702
+ },
+ "900_global_drift": {
+  "file": "900_global_drift.webp",
+  "bytes": 11428
+ },
+ "900_global_inception": {
+  "file": "900_global_inception.webp",
+  "bytes": 16282
+ },
+ "900_global_special_ops": {
+  "file": "900_global_special_ops.webp",
+  "bytes": 15380
+ },
+ "900_global_truth": {
+  "file": "900_global_truth.webp",
+  "bytes": 12790
+ },
+ "motiv_forza_gt": {
+  "file": "motiv_forza_gt.webp",
+  "bytes": 19618
+ },
+ "storm_rocket_ship": {
+  "file": "storm_rocket_ship.webp",
+  "bytes": 15530
+ },
+ "storm_snap_lock": {
+  "file": "storm_snap_lock.webp",
+  "bytes": 17888
+ },
+ "storm_virtual_gravity_n_s": {
+  "file": "storm_virtual_gravity_n_s.webp",
+  "bytes": 18494
+ },
+ "track_paradox_tx2": {
+  "file": "track_paradox_tx2.webp",
+  "bytes": 12152
+ },
+ "motiv_venom_cobra": {
+  "file": "motiv_venom_cobra.webp",
+  "bytes": 16684
+ },
+ "storm_match": {
+  "file": "storm_match.webp",
+  "bytes": 13366
+ },
+ "storm_match_pearl": {
+  "file": "storm_match_pearl.webp",
+  "bytes": 13366
+ },
+ "motiv_paranoia": {
+  "file": "motiv_paranoia.webp",
+  "bytes": 12956
+ },
+ "roto_grip_hy_wire": {
+  "file": "roto_grip_hy_wire.webp",
+  "bytes": 20010
+ },
+ "storm_pitch_blue": {
+  "file": "storm_pitch_blue.webp",
+  "bytes": 9310
+ },
+ "storm_phaze": {
+  "file": "storm_phaze.webp",
+  "bytes": 22886
+ },
+ "columbia_300_delirium_shock": {
+  "file": "columbia_300_delirium_shock.webp",
+  "bytes": 11894
+ },
+ "columbia_300_impulse": {
+  "file": "columbia_300_impulse.webp",
+  "bytes": 12328
+ },
+ "columbia_300_sideswipe_solid": {
+  "file": "columbia_300_sideswipe_solid.webp",
+  "bytes": 18184
+ },
+ "columbia_300_sideswipe": {
+  "file": "columbia_300_sideswipe.webp",
+  "bytes": 18184
+ },
+ "columbia_300_swerve_gt": {
+  "file": "columbia_300_swerve_gt.webp",
+  "bytes": 16494
+ },
+ "columbia_300_swerve_fx": {
+  "file": "columbia_300_swerve_fx.webp",
+  "bytes": 14784
+ },
+ "columbia_300_tyrant": {
+  "file": "columbia_300_tyrant.webp",
+  "bytes": 17372
+ },
+ "columbia_300_tyrant_pearl": {
+  "file": "columbia_300_tyrant_pearl.webp",
+  "bytes": 17372
+ },
+ "dv8_freakshow": {
+  "file": "dv8_freakshow.webp",
+  "bytes": 16544
+ },
+ "ebonite_game_breaker_2_mvp": {
+  "file": "ebonite_game_breaker_2_mvp.webp",
+  "bytes": 12586
+ },
+ "ebonite_maverick": {
+  "file": "ebonite_maverick.webp",
+  "bytes": 15930
+ },
+ "ebonite_maverick_pearl": {
+  "file": "ebonite_maverick_pearl.webp",
+  "bytes": 15930
+ },
+ "ebonite_mission_unknown": {
+  "file": "ebonite_mission_unknown.webp",
+  "bytes": 7402
+ },
+ "hammer_gauntlet": {
+  "file": "hammer_gauntlet.webp",
+  "bytes": 14204
+ },
+ "hammer_rebel": {
+  "file": "hammer_rebel.webp",
+  "bytes": 14712
+ },
+ "hammer_scandal": {
+  "file": "hammer_scandal.webp",
+  "bytes": 14570
+ },
+ "radical_jackpot": {
+  "file": "radical_jackpot.webp",
+  "bytes": 12942
+ },
+ "radical_xeno": {
+  "file": "radical_xeno.webp",
+  "bytes": 14228
+ },
+ "track_cyborg_pearl": {
+  "file": "track_cyborg_pearl.webp",
+  "bytes": 15168
+ },
+ "track_cyborg": {
+  "file": "track_cyborg.webp",
+  "bytes": 15168
+ },
+ "track_kinetic_emerald": {
+  "file": "track_kinetic_emerald.webp",
+  "bytes": 15096
+ },
+ "track_heat_x_treme": {
+  "file": "track_heat_x_treme.webp",
+  "bytes": 13786
+ },
+ "track_mako": {
+  "file": "track_mako.webp",
+  "bytes": 11770
+ },
+ "track_paradox_trilogy": {
+  "file": "track_paradox_trilogy.webp",
+  "bytes": 16180
+ },
+ "track_tundra": {
+  "file": "track_tundra.webp",
+  "bytes": 6910
+ },
+ "motiv_octane_burn": {
+  "file": "motiv_octane_burn.webp",
+  "bytes": 13286
+ },
+ "roto_grip_critical": {
+  "file": "roto_grip_critical.webp",
+  "bytes": 16890
+ },
+ "roto_grip_eternal_cell": {
+  "file": "roto_grip_eternal_cell.webp",
+  "bytes": 16978
+ },
+ "roto_grip_hectic": {
+  "file": "roto_grip_hectic.webp",
+  "bytes": 19598
+ },
+ "storm_iq_tour_30": {
+  "file": "storm_iq_tour_30.webp",
+  "bytes": 22476
+ },
+ "motiv_revolt_havoc": {
+  "file": "motiv_revolt_havoc.webp",
+  "bytes": 7570
+ },
+ "storm_joy_ride": {
+  "file": "storm_joy_ride.webp",
+  "bytes": 18348
+ },
+ "storm_lock": {
+  "file": "storm_lock.webp",
+  "bytes": 14262
+ },
+ "motiv_forza_redline": {
+  "file": "motiv_forza_redline.webp",
+  "bytes": 8580
+ },
+ "roto_grip_devour": {
+  "file": "roto_grip_devour.webp",
+  "bytes": 11516
+ },
+ "roto_grip_haywire": {
+  "file": "roto_grip_haywire.webp",
+  "bytes": 14558
+ },
+ "roto_grip_menace": {
+  "file": "roto_grip_menace.webp",
+  "bytes": 12764
+ },
+ "900_global_black_ops": {
+  "file": "900_global_black_ops.webp",
+  "bytes": 9640
+ },
+ "900_global_boo_yah": {
+  "file": "900_global_boo_yah.webp",
+  "bytes": 7438
+ },
+ "900_global_chemical_x": {
+  "file": "900_global_chemical_x.webp",
+  "bytes": 14978
+ },
+ "900_global_dream_big": {
+  "file": "900_global_dream_big.webp",
+  "bytes": 15682
+ },
+ "900_global_respect_pearl": {
+  "file": "900_global_respect_pearl.webp",
+  "bytes": 15576
+ },
+ "motiv_primal_rage_remix": {
+  "file": "motiv_primal_rage_remix.webp",
+  "bytes": 17454
+ },
+ "motiv_ascent_apex": {
+  "file": "motiv_ascent_apex.webp",
+  "bytes": 14234
+ },
+ "motiv_rebel_tank": {
+  "file": "motiv_rebel_tank.webp",
+  "bytes": 9958
+ },
+ "storm_optimus_solid": {
+  "file": "storm_optimus_solid.webp",
+  "bytes": 18738
+ },
+ "storm_sky_rocket": {
+  "file": "storm_sky_rocket.webp",
+  "bytes": 19180
+ },
+ "motiv_graffiti_tag": {
+  "file": "motiv_graffiti_tag.webp",
+  "bytes": 9038
+ },
+ "storm_ride": {
+  "file": "storm_ride.webp",
+  "bytes": 21064
+ },
+ "900_global_break_down": {
+  "file": "900_global_break_down.webp",
+  "bytes": 15048
+ },
+ "hammer_black_widow_red_legend": {
+  "file": "hammer_black_widow_red_legend.webp",
+  "bytes": 9328
+ },
+ "motiv_venom_panic": {
+  "file": "motiv_venom_panic.webp",
+  "bytes": 12724
+ },
+ "storm_crux_pearl": {
+  "file": "storm_crux_pearl.webp",
+  "bytes": 13782
+ },
+ "columbia_300_delirium": {
+  "file": "columbia_300_delirium.webp",
+  "bytes": 12154
+ },
+ "columbia_300_raw_urge": {
+  "file": "columbia_300_raw_urge.webp",
+  "bytes": 19140
+ },
+ "columbia_300_severe_delirium": {
+  "file": "columbia_300_severe_delirium.webp",
+  "bytes": 17214
+ },
+ "columbia_300_swerve": {
+  "file": "columbia_300_swerve.webp",
+  "bytes": 13010
+ },
+ "columbia_300_urge": {
+  "file": "columbia_300_urge.webp",
+  "bytes": 15296
+ },
+ "dv8_deviant": {
+  "file": "dv8_deviant.webp",
+  "bytes": 14928
+ },
+ "dv8_grudge": {
+  "file": "dv8_grudge.webp",
+  "bytes": 15248
+ },
+ "ebonite_adrenaline_overload": {
+  "file": "ebonite_adrenaline_overload.webp",
+  "bytes": 10460
+ },
+ "ebonite_adrenaline_shot": {
+  "file": "ebonite_adrenaline_shot.webp",
+  "bytes": 14302
+ },
+ "hammer_arson_high_flare": {
+  "file": "hammer_arson_high_flare.webp",
+  "bytes": 15596
+ },
+ "hammer_bad_intentions": {
+  "file": "hammer_bad_intentions.webp",
+  "bytes": 9906
+ },
+ "motiv_revolt_vengeance": {
+  "file": "motiv_revolt_vengeance.webp",
+  "bytes": 13900
+ },
+ "radical_primo": {
+  "file": "radical_primo.webp",
+  "bytes": 20618
+ },
+ "radical_ridiculous": {
+  "file": "radical_ridiculous.webp",
+  "bytes": 14334
+ },
+ "roto_grip_hyper_cell_skid": {
+  "file": "roto_grip_hyper_cell_skid.webp",
+  "bytes": 15962
+ },
+ "roto_grip_unhinged": {
+  "file": "roto_grip_unhinged.webp",
+  "bytes": 13642
+ },
+ "track_hx16": {
+  "file": "track_hx16.webp",
+  "bytes": 16398
+ },
+ "track_lx10": {
+  "file": "track_lx10.webp",
+  "bytes": 15716
+ },
+ "track_mx05": {
+  "file": "track_mx05.webp",
+  "bytes": 16602
+ },
+ "track_paradox": {
+  "file": "track_paradox.webp",
+  "bytes": 10698
+ },
+ "track_paradox_pearl": {
+  "file": "track_paradox_pearl.webp",
+  "bytes": 10698
+ },
+ "motiv_forza": {
+  "file": "motiv_forza.webp",
+  "bytes": 15204
+ },
+ "storm_iq_tour_nano": {
+  "file": "storm_iq_tour_nano.webp",
+  "bytes": 9544
+ },
+ "roto_grip_fortune_maker": {
+  "file": "roto_grip_fortune_maker.webp",
+  "bytes": 17110
+ },
+ "storm_extreme_fire_road": {
+  "file": "storm_extreme_fire_road.webp",
+  "bytes": 15420
+ },
+ "storm_crux": {
+  "file": "storm_crux.webp",
+  "bytes": 13782
+ },
+ "900_global_dream": {
+  "file": "900_global_dream.webp",
+  "bytes": 14842
+ },
+ "motiv_tribal_fire": {
+  "file": "motiv_tribal_fire.webp",
+  "bytes": 12812
+ },
+ "roto_grip_hysteria": {
+  "file": "roto_grip_hysteria.webp",
+  "bytes": 20138
+ },
+ "roto_grip_sinister": {
+  "file": "roto_grip_sinister.webp",
+  "bytes": 18866
+ },
+ "roto_grip_outcry": {
+  "file": "roto_grip_outcry.webp",
+  "bytes": 18376
+ },
+ "ebonite_energy_source": {
+  "file": "ebonite_energy_source.webp",
+  "bytes": 14774
+ },
+ "motiv_octane": {
+  "file": "motiv_octane.webp",
+  "bytes": 8738
+ },
+ "storm_hy_road_solid": {
+  "file": "storm_hy_road_solid.webp",
+  "bytes": 14948
+ },
+ "storm_optimus": {
+  "file": "storm_optimus.webp",
+  "bytes": 18738
+ },
+ "motiv_ascent_apex_blue": {
+  "file": "motiv_ascent_apex_blue.webp",
+  "bytes": 14234
+ },
+ "storm_universal_gravity": {
+  "file": "storm_universal_gravity.webp",
+  "bytes": 21166
+ },
+ "storm_punch_out": {
+  "file": "storm_punch_out.webp",
+  "bytes": 15828
+ },
+ "storm_wipe_out": {
+  "file": "storm_wipe_out.webp",
+  "bytes": 15714
+ },
+ "motiv_arctic_sniper": {
+  "file": "motiv_arctic_sniper.webp",
+  "bytes": 10938
+ },
+ "columbia_300_resurgence_fire": {
+  "file": "columbia_300_resurgence_fire.webp",
+  "bytes": 20394
+ },
+ "motiv_covert_revolt": {
+  "file": "motiv_covert_revolt.webp",
+  "bytes": 6420
+ },
+ "storm_zero_gravity": {
+  "file": "storm_zero_gravity.webp",
+  "bytes": 19776
+ },
+ "columbia_300_blur_pearl": {
+  "file": "columbia_300_blur_pearl.webp",
+  "bytes": 15192
+ },
+ "columbia_300_blur_hybrid": {
+  "file": "columbia_300_blur_hybrid.webp",
+  "bytes": 15192
+ },
+ "columbia_300_blur_solid": {
+  "file": "columbia_300_blur_solid.webp",
+  "bytes": 15192
+ },
+ "columbia_300_deep_freeze": {
+  "file": "columbia_300_deep_freeze.webp",
+  "bytes": 15714
+ },
+ "columbia_300_eruption_pro_hybrid": {
+  "file": "columbia_300_eruption_pro_hybrid.webp",
+  "bytes": 19034
+ },
+ "columbia_300_mad_antics": {
+  "file": "columbia_300_mad_antics.webp",
+  "bytes": 18686
+ },
+ "columbia_300_melt_down": {
+  "file": "columbia_300_melt_down.webp",
+  "bytes": 19578
+ },
+ "dv8_outcast": {
+  "file": "dv8_outcast.webp",
+  "bytes": 18714
+ },
+ "ebonite_code_of_honor": {
+  "file": "ebonite_code_of_honor.webp",
+  "bytes": 13092
+ },
+ "ebonite_pivot_point": {
+  "file": "ebonite_pivot_point.webp",
+  "bytes": 21180
+ },
+ "hammer_viral": {
+  "file": "hammer_viral.webp",
+  "bytes": 11462
+ },
+ "roto_grip_asylum": {
+  "file": "roto_grip_asylum.webp",
+  "bytes": 12710
+ },
+ "roto_grip_hyper_cell": {
+  "file": "roto_grip_hyper_cell.webp",
+  "bytes": 16104
+ },
+ "roto_grip_uproar": {
+  "file": "roto_grip_uproar.webp",
+  "bytes": 13456
+ },
+ "track_hx10": {
+  "file": "track_hx10.webp",
+  "bytes": 17508
+ },
+ "track_lx05": {
+  "file": "track_lx05.webp",
+  "bytes": 15922
+ },
+ "track_mx10": {
+  "file": "track_mx10.webp",
+  "bytes": 21732
+ },
+ "motiv_sigma_sting": {
+  "file": "motiv_sigma_sting.webp",
+  "bytes": 20186
+ },
+ "ebonite_legacy": {
+  "file": "ebonite_legacy.webp",
+  "bytes": 19820
+ },
+ "motiv_cruel_intent": {
+  "file": "motiv_cruel_intent.webp",
+  "bytes": 19314
+ },
+ "motiv_tribal": {
+  "file": "motiv_tribal.webp",
+  "bytes": 15660
+ },
+ "storm_byte": {
+  "file": "storm_byte.webp",
+  "bytes": 18182
+ },
+ "storm_reign_on": {
+  "file": "storm_reign_on.webp",
+  "bytes": 16338
+ },
+ "ebonite_pivot": {
+  "file": "ebonite_pivot.webp",
+  "bytes": 21916
+ },
+ "roto_grip_deranged": {
+  "file": "roto_grip_deranged.webp",
+  "bytes": 13182
+ },
+ "roto_grip_rumble": {
+  "file": "roto_grip_rumble.webp",
+  "bytes": 20234
+ },
+ "roto_grip_totally_defiant": {
+  "file": "roto_grip_totally_defiant.webp",
+  "bytes": 17880
+ },
+ "900_global_hard_drive": {
+  "file": "900_global_hard_drive.webp",
+  "bytes": 19960
+ },
+ "motiv_primal_rage": {
+  "file": "motiv_primal_rage.webp",
+  "bytes": 11426
+ },
+ "storm_hy_road_pearl": {
+  "file": "storm_hy_road_pearl.webp",
+  "bytes": 14948
+ },
+ "storm_marvel_s": {
+  "file": "storm_marvel_s.webp",
+  "bytes": 17192
+ },
+ "ebonite_source": {
+  "file": "ebonite_source.webp",
+  "bytes": 19596
+ },
+ "motiv_ascent_pearl": {
+  "file": "motiv_ascent_pearl.webp",
+  "bytes": 14898
+ },
+ "storm_lights_out": {
+  "file": "storm_lights_out.webp",
+  "bytes": 19310
+ },
+ "storm_super_natural": {
+  "file": "storm_super_natural.webp",
+  "bytes": 17888
+ },
+ "motiv_tank": {
+  "file": "motiv_tank.webp",
+  "bytes": 6732
+ },
+ "motiv_venom_toxin": {
+  "file": "motiv_venom_toxin.webp",
+  "bytes": 14902
+ },
+ "motiv_thrash_frenzy": {
+  "file": "motiv_thrash_frenzy.webp",
+  "bytes": 17606
+ },
+ "storm_reign_of_power": {
+  "file": "storm_reign_of_power.webp",
+  "bytes": 22492
+ },
+ "900_global_bullet_train": {
+  "file": "900_global_bullet_train.webp",
+  "bytes": 17784
+ },
+ "columbia_300_antics": {
+  "file": "columbia_300_antics.webp",
+  "bytes": 15842
+ },
+ "columbia_300_crazy_antics": {
+  "file": "columbia_300_crazy_antics.webp",
+  "bytes": 23708
+ },
+ "columbia_300_disorder": {
+  "file": "columbia_300_disorder.webp",
+  "bytes": 14144
+ },
+ "columbia_300_eruption_pro": {
+  "file": "columbia_300_eruption_pro.webp",
+  "bytes": 19034
+ },
+ "columbia_300_disruption": {
+  "file": "columbia_300_disruption.webp",
+  "bytes": 17782
+ },
+ "hammer_arson_low_flare": {
+  "file": "hammer_arson_low_flare.webp",
+  "bytes": 22064
+ },
+ "radical_reax": {
+  "file": "radical_reax.webp",
+  "bytes": 18384
+ },
+ "radical_reax_version_2": {
+  "file": "radical_reax_version_2.webp",
+  "bytes": 14344
+ },
+ "roto_grip_defiant_soul": {
+  "file": "roto_grip_defiant_soul.webp",
+  "bytes": 18990
+ },
+ "roto_grip_disturbed": {
+  "file": "roto_grip_disturbed.webp",
+  "bytes": 15386
+ },
+ "roto_grip_wrecker": {
+  "file": "roto_grip_wrecker.webp",
+  "bytes": 20064
+ },
+ "storm_vg_nano_300_adv": {
+  "file": "storm_vg_nano_300_adv.webp",
+  "bytes": 17330
+ },
+ "track_400a_special_edition": {
+  "file": "track_400a_special_edition.webp",
+  "bytes": 8384
+ },
+ "track_503a": {
+  "file": "track_503a.webp",
+  "bytes": 16226
+ },
+ "track_706t": {
+  "file": "track_706t.webp",
+  "bytes": 13844
+ },
+ "storm_iq_tour_pearl": {
+  "file": "storm_iq_tour_pearl.webp",
+  "bytes": 9976
+ },
+ "track_910a": {
+  "file": "track_910a.webp",
+  "bytes": 23928
+ },
+ "ebonite_persevere": {
+  "file": "ebonite_persevere.webp",
+  "bytes": 23758
+ },
+ "motiv_venom_strike": {
+  "file": "motiv_venom_strike.webp",
+  "bytes": 19002
+ },
+ "storm_lucid": {
+  "file": "storm_lucid.webp",
+  "bytes": 20694
+ },
+ "motiv_primal_scream": {
+  "file": "motiv_primal_scream.webp",
+  "bytes": 17242
+ },
+ "motiv_raptor_talon": {
+  "file": "motiv_raptor_talon.webp",
+  "bytes": 16624
+ },
+ "roto_grip_berserk": {
+  "file": "roto_grip_berserk.webp",
+  "bytes": 18550
+ },
+ "900_global_the_look": {
+  "file": "900_global_the_look.webp",
+  "bytes": 16966
+ },
+ "roto_grip_shatter": {
+  "file": "roto_grip_shatter.webp",
+  "bytes": 18332
+ },
+ "motiv_sniper": {
+  "file": "motiv_sniper.webp",
+  "bytes": 19504
+ },
+ "roto_grip_defiant_edge": {
+  "file": "roto_grip_defiant_edge.webp",
+  "bytes": 20702
+ },
+ "storm_fire_road": {
+  "file": "storm_fire_road.webp",
+  "bytes": 25088
+ },
+ "ebonite_innovate": {
+  "file": "ebonite_innovate.webp",
+  "bytes": 14700
+ },
+ "motiv_2cruel": {
+  "file": "motiv_2cruel.webp",
+  "bytes": 16890
+ },
+ "motiv_sigma_hybrid": {
+  "file": "motiv_sigma_hybrid.webp",
+  "bytes": 8458
+ },
+ "storm_crossroad_extreme": {
+  "file": "storm_crossroad_extreme.webp",
+  "bytes": 23030
+ },
+ "motiv_raptor_attack": {
+  "file": "motiv_raptor_attack.webp",
+  "bytes": 14650
+ },
+ "storm_crossroad": {
+  "file": "storm_crossroad.webp",
+  "bytes": 21432
+ },
+ "storm_don_carter_wise_man": {
+  "file": "storm_don_carter_wise_man.webp",
+  "bytes": 21822
+ },
+ "columbia_300_freeze_hybrid": {
+  "file": "columbia_300_freeze_hybrid.webp",
+  "bytes": 22842
+ },
+ "columbia_300_enigma": {
+  "file": "columbia_300_enigma.webp",
+  "bytes": 18730
+ },
+ "columbia_300_mass_eruption": {
+  "file": "columbia_300_mass_eruption.webp",
+  "bytes": 19194
+ },
+ "columbia_300_freeze_solid": {
+  "file": "columbia_300_freeze_solid.webp",
+  "bytes": 22842
+ },
+ "dv8_diva": {
+  "file": "dv8_diva.webp",
+  "bytes": 16652
+ },
+ "ebonite_challenge": {
+  "file": "ebonite_challenge.webp",
+  "bytes": 20432
+ },
+ "hammer_ratchet": {
+  "file": "hammer_ratchet.webp",
+  "bytes": 23404
+ },
+ "hammer_wrench": {
+  "file": "hammer_wrench.webp",
+  "bytes": 26584
+ },
+ "motiv_thrash": {
+  "file": "motiv_thrash.webp",
+  "bytes": 15512
+ },
+ "roto_grip_defiant": {
+  "file": "roto_grip_defiant.webp",
+  "bytes": 19388
+ },
+ "storm_brain_storm": {
+  "file": "storm_brain_storm.webp",
+  "bytes": 12270
+ },
+ "storm_fringe": {
+  "file": "storm_fringe.webp",
+  "bytes": 16002
+ },
+ "storm_sync": {
+  "file": "storm_sync.webp",
+  "bytes": 20360
+ },
+ "storm_vivid": {
+  "file": "storm_vivid.webp",
+  "bytes": 17136
+ },
+ "track_300a": {
+  "file": "track_300a.webp",
+  "bytes": 22740
+ },
+ "track_503t": {
+  "file": "track_503t.webp",
+  "bytes": 14704
+ },
+ "track_706a": {
+  "file": "track_706a.webp",
+  "bytes": 29798
+ },
+ "track_714c": {
+  "file": "track_714c.webp",
+  "bytes": 26628
+ },
+ "track_716t": {
+  "file": "track_716t.webp",
+  "bytes": 22852
+ },
+ "track_912t": {
+  "file": "track_912t.webp",
+  "bytes": 18400
+ },
+ "ebonite_elevate": {
+  "file": "ebonite_elevate.webp",
+  "bytes": 21104
+ },
+ "ebonite_warning_sign": {
+  "file": "ebonite_warning_sign.webp",
+  "bytes": 25124
+ },
+ "motiv_primal_impulse": {
+  "file": "motiv_primal_impulse.webp",
+  "bytes": 17332
+ },
+ "ebonite_mission_x": {
+  "file": "ebonite_mission_x.webp",
+  "bytes": 17956
+ },
+ "storm_frantic": {
+  "file": "storm_frantic.webp",
+  "bytes": 19240
+ },
+ "roto_grip_shooting_star": {
+  "file": "roto_grip_shooting_star.webp",
+  "bytes": 15034
+ },
+ "motiv_sigma_tour": {
+  "file": "motiv_sigma_tour.webp",
+  "bytes": 8458
+ },
+ "storm_marvel_pearl": {
+  "file": "storm_marvel_pearl.webp",
+  "bytes": 17192
+ },
+ "roto_grip_bandit": {
+  "file": "roto_grip_bandit.webp",
+  "bytes": 22738
+ },
+ "roto_grip_critical_theory": {
+  "file": "roto_grip_critical_theory.webp",
+  "bytes": 18544
+ },
+ "roto_grip_liberty_united": {
+  "file": "roto_grip_liberty_united.webp",
+  "bytes": 22184
+ },
+ "900_global_wisdom": {
+  "file": "900_global_wisdom.webp",
+  "bytes": 17652
+ },
+ "ebonite_game_changer": {
+  "file": "ebonite_game_changer.webp",
+  "bytes": 24606
+ },
+ "motiv_raptor_p7": {
+  "file": "motiv_raptor_p7.webp",
+  "bytes": 9524
+ },
+ "storm_victory_road_solid": {
+  "file": "storm_victory_road_solid.webp",
+  "bytes": 17682
+ },
+ "motiv_qz2_backdraft": {
+  "file": "motiv_qz2_backdraft.webp",
+  "bytes": 15022
+ },
+ "motiv_cruel_c51_le": {
+  "file": "motiv_cruel_c51_le.webp",
+  "bytes": 10196
+ },
+ "storm_victory_road_tour": {
+  "file": "storm_victory_road_tour.webp",
+  "bytes": 17682
+ },
+ "storm_ultra_fast": {
+  "file": "storm_ultra_fast.webp",
+  "bytes": 18726
+ },
+ "storm_ultra_furious": {
+  "file": "storm_ultra_furious.webp",
+  "bytes": 15452
+ },
+ "storm_virtual_gravity_nano": {
+  "file": "storm_virtual_gravity_nano.webp",
+  "bytes": 23938
+ },
+ "motiv_primal_tv4": {
+  "file": "motiv_primal_tv4.webp",
+  "bytes": 10720
+ },
+ "roto_grip_rising_star": {
+  "file": "roto_grip_rising_star.webp",
+  "bytes": 16772
+ },
+ "columbia_300_benchmark": {
+  "file": "columbia_300_benchmark.webp",
+  "bytes": 15654
+ },
+ "columbia_300_dark_encounter": {
+  "file": "columbia_300_dark_encounter.webp",
+  "bytes": 18034
+ },
+ "columbia_300_encounter": {
+  "file": "columbia_300_encounter.webp",
+  "bytes": 17856
+ },
+ "columbia_300_omen": {
+  "file": "columbia_300_omen.webp",
+  "bytes": 29546
+ },
+ "columbia_300_ransom_demand": {
+  "file": "columbia_300_ransom_demand.webp",
+  "bytes": 10082
+ },
+ "hammer_blue_hammer": {
+  "file": "hammer_blue_hammer.webp",
+  "bytes": 6240
+ },
+ "hammer_arson": {
+  "file": "hammer_arson.webp",
+  "bytes": 19334
+ },
+ "hammer_brick": {
+  "file": "hammer_brick.webp",
+  "bytes": 17992
+ },
+ "hammer_taboo_spare": {
+  "file": "hammer_taboo_spare.webp",
+  "bytes": 18190
+ },
+ "storm_victory_road": {
+  "file": "storm_victory_road.webp",
+  "bytes": 17682
+ },
+ "storm_modern_marvel": {
+  "file": "storm_modern_marvel.webp",
+  "bytes": 19754
+ },
+ "storm_virtual_gravity_nano_pearl": {
+  "file": "storm_virtual_gravity_nano_pearl.webp",
+  "bytes": 23938
+ },
+ "track_300t": {
+  "file": "track_300t.webp",
+  "bytes": 21274
+ },
+ "track_503c": {
+  "file": "track_503c.webp",
+  "bytes": 24628
+ },
+ "track_508a": {
+  "file": "track_508a.webp",
+  "bytes": 25338
+ },
+ "track_716c": {
+  "file": "track_716c.webp",
+  "bytes": 19290
+ },
+ "track_811a_special_edition": {
+  "file": "track_811a_special_edition.webp",
+  "bytes": 14726
+ },
+ "track_919c": {
+  "file": "track_919c.webp",
+  "bytes": 19072
+ },
+ "motiv_recon_rx1_silver": {
+  "file": "motiv_recon_rx1_silver.webp",
+  "bytes": 10980
+ },
+ "ebonite_mission_2_0": {
+  "file": "ebonite_mission_2_0.webp",
+  "bytes": 17956
+ },
+ "motiv_cruel_c51": {
+  "file": "motiv_cruel_c51.webp",
+  "bytes": 9000
+ },
+ "storm_reign_supreme": {
+  "file": "storm_reign_supreme.webp",
+  "bytes": 17928
+ },
+ "motiv_tz3": {
+  "file": "motiv_tz3.webp",
+  "bytes": 10320
+ },
+ "900_global_soccer_ball": {
+  "file": "900_global_soccer_ball.webp",
+  "bytes": 11074
+ },
+ "ebonite_undefeated_fire": {
+  "file": "ebonite_undefeated_fire.webp",
+  "bytes": 14836
+ },
+ "columbia_300_pure_physics": {
+  "file": "columbia_300_pure_physics.webp",
+  "bytes": 16594
+ },
+ "storm_anarchy": {
+  "file": "storm_anarchy.webp",
+  "bytes": 22384
+ },
+ "storm_natural_pearl": {
+  "file": "storm_natural_pearl.webp",
+  "bytes": 9728
+ },
+ "storm_prodigy": {
+  "file": "storm_prodigy.webp",
+  "bytes": 23462
+ },
+ "track_300c": {
+  "file": "track_300c.webp",
+  "bytes": 14010
+ },
+ "track_505t": {
+  "file": "track_505t.webp",
+  "bytes": 19822
+ },
+ "track_607a_special_edition": {
+  "file": "track_607a_special_edition.webp",
+  "bytes": 17818
+ },
+ "track_715c": {
+  "file": "track_715c.webp",
+  "bytes": 27292
+ },
+ "track_715t": {
+  "file": "track_715t.webp",
+  "bytes": 20018
+ },
+ "track_718a": {
+  "file": "track_718a.webp",
+  "bytes": 15784
+ },
+ "track_916_all_terrain": {
+  "file": "track_916_all_terrain.webp",
+  "bytes": 16958
+ },
+ "track_920t": {
+  "file": "track_920t.webp",
+  "bytes": 12504
+ },
+ "900_global_break_out": {
+  "file": "900_global_break_out.webp",
+  "bytes": 20046
+ },
+ "ebonite_mission": {
+  "file": "ebonite_mission.webp",
+  "bytes": 17956
+ },
+ "motiv_qz1_purple": {
+  "file": "motiv_qz1_purple.webp",
+  "bytes": 9464
+ },
+ "motiv_qz1_red": {
+  "file": "motiv_qz1_red.webp",
+  "bytes": 9464
+ },
+ "motiv_sr2": {
+  "file": "motiv_sr2.webp",
+  "bytes": 6962
+ },
+ "storm_reign": {
+  "file": "storm_reign.webp",
+  "bytes": 20224
+ },
+ "motiv_tr2": {
+  "file": "motiv_tr2.webp",
+  "bytes": 8028
+ },
+ "900_global_break_point_pearl": {
+  "file": "900_global_break_point_pearl.webp",
+  "bytes": 13086
+ },
+ "brunswick_avalanche": {
+  "file": "brunswick_avalanche.webp",
+  "bytes": 21626
+ },
+ "storm_virtual_energy": {
+  "file": "storm_virtual_energy.webp",
+  "bytes": 23246
+ },
+ "motiv_gt1": {
+  "file": "motiv_gt1.webp",
+  "bytes": 13456
+ },
+ "900_global_break_point": {
+  "file": "900_global_break_point.webp",
+  "bytes": 13086
+ },
+ "motiv_sx1": {
+  "file": "motiv_sx1.webp",
+  "bytes": 7240
+ },
+ "motiv_tx1": {
+  "file": "motiv_tx1.webp",
+  "bytes": 8448
+ },
+ "columbia_300_bedlam": {
+  "file": "columbia_300_bedlam.webp",
+  "bytes": 13706
+ },
+ "columbia_300_cool_noize": {
+  "file": "columbia_300_cool_noize.webp",
+  "bytes": 13854
+ },
+ "columbia_300_freeze": {
+  "file": "columbia_300_freeze.webp",
+  "bytes": 22842
+ },
+ "columbia_300_full_swing": {
+  "file": "columbia_300_full_swing.webp",
+  "bytes": 8140
+ },
+ "ebonite_magic": {
+  "file": "ebonite_magic.webp",
+  "bytes": 18612
+ },
+ "hammer_jigsaw": {
+  "file": "hammer_jigsaw.webp",
+  "bytes": 29092
+ },
+ "hammer_raw_hammer_burn": {
+  "file": "hammer_raw_hammer_burn.webp",
+  "bytes": 16578
+ },
+ "hammer_raw_hammer_jacked": {
+  "file": "hammer_raw_hammer_jacked.webp",
+  "bytes": 14090
+ },
+ "storm_invasion": {
+  "file": "storm_invasion.webp",
+  "bytes": 18038
+ },
+ "storm_natural": {
+  "file": "storm_natural.webp",
+  "bytes": 9728
+ },
+ "storm_reign_of_fire": {
+  "file": "storm_reign_of_fire.webp",
+  "bytes": 25810
+ },
+ "track_505a": {
+  "file": "track_505a.webp",
+  "bytes": 15260
+ },
+ "track_505c": {
+  "file": "track_505c.webp",
+  "bytes": 12156
+ },
+ "track_715a": {
+  "file": "track_715a.webp",
+  "bytes": 12476
+ },
+ "track_920a": {
+  "file": "track_920a.webp",
+  "bytes": 17704
+ },
+ "track_930t": {
+  "file": "track_930t.webp",
+  "bytes": 13882
+ },
+ "900_global_bounty": {
+  "file": "900_global_bounty.webp",
+  "bytes": 14236
+ },
+ "storm_virtual_gravity": {
+  "file": "storm_virtual_gravity.webp",
+  "bytes": 18494
+ },
+ "ebonite_pin_slasher": {
+  "file": "ebonite_pin_slasher.webp",
+  "bytes": 14886
+ },
+ "900_global_the_break_s75": {
+  "file": "900_global_the_break_s75.webp",
+  "bytes": 15838
+ },
+ "ebonite_nvd": {
+  "file": "ebonite_nvd.webp",
+  "bytes": 18208
+ },
+ "ebonite_playmaker": {
+  "file": "ebonite_playmaker.webp",
+  "bytes": 18974
+ },
+ "storm_power_agent": {
+  "file": "storm_power_agent.webp",
+  "bytes": 9980
+ },
+ "900_global_creature_pearl": {
+  "file": "900_global_creature_pearl.webp",
+  "bytes": 11178
+ },
+ "brunswick_twisted_fury": {
+  "file": "brunswick_twisted_fury.webp",
+  "bytes": 16134
+ },
+ "brunswick_ultra_zone": {
+  "file": "brunswick_ultra_zone.webp",
+  "bytes": 17336
+ },
+ "columbia_300_arch_rival": {
+  "file": "columbia_300_arch_rival.webp",
+  "bytes": 14574
+ },
+ "columbia_300_loud_noize": {
+  "file": "columbia_300_loud_noize.webp",
+  "bytes": 17934
+ },
+ "columbia_300_momentum_swing": {
+  "file": "columbia_300_momentum_swing.webp",
+  "bytes": 18346
+ },
+ "columbia_300_perfect_rival": {
+  "file": "columbia_300_perfect_rival.webp",
+  "bytes": 18328
+ },
+ "ebonite_complete_nv": {
+  "file": "ebonite_complete_nv.webp",
+  "bytes": 12398
+ },
+ "hammer_black_widow_bite": {
+  "file": "hammer_black_widow_bite.webp",
+  "bytes": 13708
+ },
+ "hammer_raw_hammer_acid": {
+  "file": "hammer_raw_hammer_acid.webp",
+  "bytes": 11690
+ },
+ "hammer_raw_hammer_psycho": {
+  "file": "hammer_raw_hammer_psycho.webp",
+  "bytes": 18838
+ },
+ "roto_grip_cell": {
+  "file": "roto_grip_cell.webp",
+  "bytes": 12450
+ },
+ "roto_grip_cell_pearl": {
+  "file": "roto_grip_cell_pearl.webp",
+  "bytes": 12450
+ },
+ "storm_dimension": {
+  "file": "storm_dimension.webp",
+  "bytes": 22516
+ },
+ "storm_gravity_shift": {
+  "file": "storm_gravity_shift.webp",
+  "bytes": 19418
+ },
+ "storm_rapid_fire_pearl": {
+  "file": "storm_rapid_fire_pearl.webp",
+  "bytes": 15608
+ },
+ "storm_second_dimension": {
+  "file": "storm_second_dimension.webp",
+  "bytes": 25968
+ },
+ "storm_street_rod_pearl": {
+  "file": "storm_street_rod_pearl.webp",
+  "bytes": 18652
+ },
+ "storm_street_rod": {
+  "file": "storm_street_rod.webp",
+  "bytes": 18652
+ },
+ "900_global_creature": {
+  "file": "900_global_creature.webp",
+  "bytes": 11178
+ },
+ "storm_euromania": {
+  "file": "storm_euromania.webp",
+  "bytes": 22464
+ },
+ "900_global_the_break": {
+  "file": "900_global_the_break.webp",
+  "bytes": 9590
+ },
+ "brunswick_bvp_rampage": {
+  "file": "brunswick_bvp_rampage.webp",
+  "bytes": 20586
+ },
+ "ebonite_nvs": {
+  "file": "ebonite_nvs.webp",
+  "bytes": 16884
+ },
+ "ebonite_raid": {
+  "file": "ebonite_raid.webp",
+  "bytes": 10586
+ },
+ "storm_attitude_shift": {
+  "file": "storm_attitude_shift.webp",
+  "bytes": 17548
+ },
+ "storm_rapid_fire": {
+  "file": "storm_rapid_fire.webp",
+  "bytes": 15608
+ },
+ "storm_secret_agent": {
+  "file": "storm_secret_agent.webp",
+  "bytes": 17296
+ },
+ "storm_shift": {
+  "file": "storm_shift.webp",
+  "bytes": 17690
+ },
+ "storm_sure_fire": {
+  "file": "storm_sure_fire.webp",
+  "bytes": 22210
+ },
+ "storm_t_road_solid": {
+  "file": "storm_t_road_solid.webp",
+  "bytes": 16302
+ },
+ "brunswick_total_inferno": {
+  "file": "brunswick_total_inferno.webp",
+  "bytes": 21026
+ },
+ "brunswick_bvp_mammoth": {
+  "file": "brunswick_bvp_mammoth.webp",
+  "bytes": 14894
+ },
+ "roto_grip_horizon_solid": {
+  "file": "roto_grip_horizon_solid.webp",
+  "bytes": 9016
+ },
+ "ebonite_rxs300": {
+  "file": "ebonite_rxs300.webp",
+  "bytes": 11564
+ },
+ "brunswick_radical_inferno": {
+  "file": "brunswick_radical_inferno.webp",
+  "bytes": 22388
+ },
+ "brunswick_bvp_wizard": {
+  "file": "brunswick_bvp_wizard.webp",
+  "bytes": 16760
+ },
+ "roto_grip_horizon": {
+  "file": "roto_grip_horizon.webp",
+  "bytes": 9016
+ },
+ "track_inertia": {
+  "file": "track_inertia.webp",
+  "bytes": 17434
+ },
+ "columbia_300_action_attack": {
+  "file": "columbia_300_action_attack.webp",
+  "bytes": 17794
+ },
+ "track_arsenal_artillery": {
+  "file": "track_arsenal_artillery.webp",
+  "bytes": 18110
+ },
+ "columbia_300_action_packed": {
+  "file": "columbia_300_action_packed.webp",
+  "bytes": 22810
+ },
+ "columbia_300_action_max": {
+  "file": "columbia_300_action_max.webp",
+  "bytes": 17316
+ },
+ "columbia_300_apogee": {
+  "file": "columbia_300_apogee.webp",
+  "bytes": 12394
+ },
+ "ebonite_angular_one": {
+  "file": "ebonite_angular_one.webp",
+  "bytes": 20180
+ },
+ "ebonite_real_one": {
+  "file": "ebonite_real_one.webp",
+  "bytes": 11414
+ },
+ "ebonite_infinite_one": {
+  "file": "ebonite_infinite_one.webp",
+  "bytes": 21838
+ },
+ "storm_agent": {
+  "file": "storm_agent.webp",
+  "bytes": 18976
+ },
+ "storm_double_agent": {
+  "file": "storm_double_agent.webp",
+  "bytes": 16592
+ },
+ "storm_jolt": {
+  "file": "storm_jolt.webp",
+  "bytes": 17560
+ },
+ "storm_jolt_pearl": {
+  "file": "storm_jolt_pearl.webp",
+  "bytes": 17560
+ },
+ "storm_pyro": {
+  "file": "storm_pyro.webp",
+  "bytes": 22072
+ },
+ "storm_special_agent": {
+  "file": "storm_special_agent.webp",
+  "bytes": 17076
+ },
+ "storm_spit_fire": {
+  "file": "storm_spit_fire.webp",
+  "bytes": 17816
+ },
+ "storm_t_road_pearl": {
+  "file": "storm_t_road_pearl.webp",
+  "bytes": 16302
+ },
+ "brunswick_bvp_ambush": {
+  "file": "brunswick_bvp_ambush.webp",
+  "bytes": 11266
+ },
+ "track_legion": {
+  "file": "track_legion.webp",
+  "bytes": 16178
+ },
+ "storm_x_factor_trifecta": {
+  "file": "storm_x_factor_trifecta.webp",
+  "bytes": 21934
+ },
+ "columbia_300_messenger_ti_low_rg": {
+  "file": "columbia_300_messenger_ti_low_rg.webp",
+  "bytes": 19058
+ },
+ "storm_x_factor_vertigo": {
+  "file": "storm_x_factor_vertigo.webp",
+  "bytes": 17914
+ },
+ "brunswick_absolute_inferno": {
+  "file": "brunswick_absolute_inferno.webp",
+  "bytes": 16038
+ },
+ "columbia_300_action": {
+  "file": "columbia_300_action.webp",
+  "bytes": 11228
+ },
+ "columbia_300_dr_jekyll": {
+  "file": "columbia_300_dr_jekyll.webp",
+  "bytes": 24126
+ },
+ "columbia_300_epx_t1": {
+  "file": "columbia_300_epx_t1.webp",
+  "bytes": 8790
+ },
+ "columbia_300_power_drive": {
+  "file": "columbia_300_power_drive.webp",
+  "bytes": 23808
+ },
+ "ebonite_the_one": {
+  "file": "ebonite_the_one.webp",
+  "bytes": 21180
+ },
+ "storm_fired_up": {
+  "file": "storm_fired_up.webp",
+  "bytes": 19738
+ },
+ "storm_hot_rod_super_sport": {
+  "file": "storm_hot_rod_super_sport.webp",
+  "bytes": 16638
+ },
+ "storm_paradigm": {
+  "file": "storm_paradigm.webp",
+  "bytes": 20684
+ },
+ "track_blue_heat": {
+  "file": "track_blue_heat.webp",
+  "bytes": 8598
+ },
+ "brunswick_impulse_zone": {
+  "file": "brunswick_impulse_zone.webp",
+  "bytes": 11020
+ },
+ "ebonite_xcel_particle": {
+  "file": "ebonite_xcel_particle.webp",
+  "bytes": 10844
+ },
+ "ebonite_xcel_pearl": {
+  "file": "ebonite_xcel_pearl.webp",
+  "bytes": 10524
+ },
+ "brunswick_bvp_goliath": {
+  "file": "brunswick_bvp_goliath.webp",
+  "bytes": 6980
+ },
+ "brunswick_intense_inferno": {
+  "file": "brunswick_intense_inferno.webp",
+  "bytes": 15374
+ },
+ "brunswick_ultimate_inferno": {
+  "file": "brunswick_ultimate_inferno.webp",
+  "bytes": 13810
+ },
+ "storm_triple_x_factor": {
+  "file": "storm_triple_x_factor.webp",
+  "bytes": 25132
+ },
+ "columbia_300_alter_ego": {
+  "file": "columbia_300_alter_ego.webp",
+  "bytes": 23590
+ },
+ "columbia_300_big_bully": {
+  "file": "columbia_300_big_bully.webp",
+  "bytes": 16780
+ },
+ "columbia_300_bully": {
+  "file": "columbia_300_bully.webp",
+  "bytes": 19706
+ },
+ "columbia_300_detour": {
+  "file": "columbia_300_detour.webp",
+  "bytes": 13756
+ },
+ "hammer_pure_hammer": {
+  "file": "hammer_pure_hammer.webp",
+  "bytes": 7114
+ },
+ "storm_atomic_charge": {
+  "file": "storm_atomic_charge.webp",
+  "bytes": 19230
+ },
+ "storm_big_hit_particle": {
+  "file": "storm_big_hit_particle.webp",
+  "bytes": 26308
+ },
+ "storm_depth_charge": {
+  "file": "storm_depth_charge.webp",
+  "bytes": 25336
+ },
+ "storm_flash_flood": {
+  "file": "storm_flash_flood.webp",
+  "bytes": 16662
+ },
+ "storm_flash_force": {
+  "file": "storm_flash_force.webp",
+  "bytes": 16478
+ },
+ "storm_recharge": {
+  "file": "storm_recharge.webp",
+  "bytes": 16918
+ },
+ "storm_razor_wire": {
+  "file": "storm_razor_wire.webp",
+  "bytes": 18998
+ },
+ "ebonite_killer_instinct": {
+  "file": "ebonite_killer_instinct.webp",
+  "bytes": 13550
+ },
+ "columbia_300_full_throttle": {
+  "file": "columbia_300_full_throttle.webp",
+  "bytes": 17320
+ },
+ "ebonite_killer_instinct_pearl": {
+  "file": "ebonite_killer_instinct_pearl.webp",
+  "bytes": 13550
+ },
+ "storm_barbed_wire": {
+  "file": "storm_barbed_wire.webp",
+  "bytes": 26796
+ },
+ "brunswick_monster_bruiser": {
+  "file": "brunswick_monster_bruiser.webp",
+  "bytes": 18878
+ },
+ "track_hex_darkside": {
+  "file": "track_hex_darkside.webp",
+  "bytes": 11276
+ },
+ "storm_x_factor_re_loaded": {
+  "file": "storm_x_factor_re_loaded.webp",
+  "bytes": 15540
+ },
+ "storm_x_factor_deuce": {
+  "file": "storm_x_factor_deuce.webp",
+  "bytes": 35278
+ },
+ "brunswick_inferno": {
+  "file": "brunswick_inferno.webp",
+  "bytes": 15812
+ },
+ "hammer_sling_blade": {
+  "file": "hammer_sling_blade.webp",
+  "bytes": 19022
+ },
+ "storm_fear_factor": {
+  "file": "storm_fear_factor.webp",
+  "bytes": 21270
+ },
+ "storm_flash_point": {
+  "file": "storm_flash_point.webp",
+  "bytes": 23560
+ },
+ "storm_hot_rod": {
+  "file": "storm_hot_rod.webp",
+  "bytes": 26678
+ },
+ "storm_hot_wire": {
+  "file": "storm_hot_wire.webp",
+  "bytes": 20968
+ },
+ "storm_super_charge": {
+  "file": "storm_super_charge.webp",
+  "bytes": 17168
+ },
+ "brunswick_swamp_monster": {
+  "file": "brunswick_swamp_monster.webp",
+  "bytes": 7168
+ },
+ "storm_eraser_blaze": {
+  "file": "storm_eraser_blaze.webp",
+  "bytes": 24386
+ },
+ "storm_eraser_boost": {
+  "file": "storm_eraser_boost.webp",
+  "bytes": 33898
+ },
+ "storm_shock_trauma": {
+  "file": "storm_shock_trauma.webp",
+  "bytes": 23392
+ },
+ "storm_trauma_response": {
+  "file": "storm_trauma_response.webp",
+  "bytes": 37372
+ },
+ "storm_x_factor": {
+  "file": "storm_x_factor.webp",
+  "bytes": 24238
+ },
+ "columbia_300_reaction_ricochet": {
+  "file": "columbia_300_reaction_ricochet.webp",
+  "bytes": 36086
+ },
+ "storm_too_hot": {
+  "file": "storm_too_hot.webp",
+  "bytes": 16016
+ },
+ "storm_trauma": {
+  "file": "storm_trauma.webp",
+  "bytes": 9100
+ },
+ "storm_trauma_er": {
+  "file": "storm_trauma_er.webp",
+  "bytes": 29762
+ },
+ "storm_trauma_recovery": {
+  "file": "storm_trauma_recovery.webp",
+  "bytes": 32012
+ },
+ "storm_el_nino_2000": {
+  "file": "storm_el_nino_2000.webp",
+  "bytes": 19664
+ },
+ "storm_eraser": {
+  "file": "storm_eraser.webp",
+  "bytes": 32728
+ },
+ "storm_super_power": {
+  "file": "storm_super_power.webp",
+  "bytes": 28036
+ },
+ "columbia_300_messenger_titanium": {
+  "file": "columbia_300_messenger_titanium.webp",
+  "bytes": 29966
+ },
+ "ebonite_optyx_skull": {
+  "file": "ebonite_optyx_skull.webp",
+  "bytes": 11240
+ },
+ "storm_la_nina": {
+  "file": "storm_la_nina.webp",
+  "bytes": 20312
+ },
+ "columbia_300_complete_chaos": {
+  "file": "columbia_300_complete_chaos.webp",
+  "bytes": 30284
+ },
+ "storm_blue_sanded_flame": {
+  "file": "storm_blue_sanded_flame.webp",
+  "bytes": 9878
+ },
+ "brunswick_speed_demon": {
+  "file": "brunswick_speed_demon.webp",
+  "bytes": 9776
+ },
+ "storm_el_nino": {
+  "file": "storm_el_nino.webp",
+  "bytes": 11800
+ },
+ "ebonite_puma": {
+  "file": "ebonite_puma.webp",
+  "bytes": 16998
+ },
+ "storm_thunder_road_pearl": {
+  "file": "storm_thunder_road_pearl.webp",
+  "bytes": 12850
+ },
+ "ebonite_shock_wave": {
+  "file": "ebonite_shock_wave.webp",
+  "bytes": 25748
+ },
+ "ebonite_red_wolf": {
+  "file": "ebonite_red_wolf.webp",
+  "bytes": 17626
+ },
+ "storm_thunder_road": {
+  "file": "storm_thunder_road.webp",
+  "bytes": 12850
+ },
+ "columbia_300_blue_pulse": {
+  "file": "columbia_300_blue_pulse.webp",
+  "bytes": 10688
+ },
+ "storm_fire_storm": {
+  "file": "storm_fire_storm.webp",
+  "bytes": 10560
+ },
+ "brunswick_rhino_pro_gold": {
+  "file": "brunswick_rhino_pro_gold.webp",
+  "bytes": 9936
+ },
+ "brunswick_rhino_pro_teal": {
+  "file": "brunswick_rhino_pro_teal.webp",
+  "bytes": 11788
+ },
+ "brunswick_rhino_pro_purple": {
+  "file": "brunswick_rhino_pro_purple.webp",
+  "bytes": 9936
+ },
+ "hammer_burgundy_hammer": {
+  "file": "hammer_burgundy_hammer.webp",
+  "bytes": 6284
+ },
+ "faball_black_hammer": {
+  "file": "faball_black_hammer.webp",
+  "bytes": 5794
+ },
+ "brunswick_method": {
+  "file": "brunswick_method.webp",
+  "bytes": 8722
+ },
+ "columbia_300_eruption_pro_blue": {
+  "file": "columbia_300_eruption_pro_blue.webp",
+  "bytes": 19034
+ },
+ "columbia_300_big_shot": {
+  "file": "columbia_300_big_shot.webp",
+  "bytes": 21556
+ },
+ "dv8_intimidator": {
+  "file": "dv8_intimidator.webp",
+  "bytes": 10826
+ },
+ "dv8_verge": {
+  "file": "dv8_verge.webp",
+  "bytes": 13270
+ },
+ "dv8_warrant": {
+  "file": "dv8_warrant.webp",
+  "bytes": 15392
+ },
+ "ebonite_big_one": {
+  "file": "ebonite_big_one.webp",
+  "bytes": 13794
+ },
+ "hammer_dark_legend": {
+  "file": "hammer_dark_legend.webp",
+  "bytes": 12616
+ },
+ "hammer_hardcore_hammer_brawl": {
+  "file": "hammer_hardcore_hammer_brawl.webp",
+  "bytes": 12620
+ },
+ "hammer_hardcore_hammer_grind": {
+  "file": "hammer_hardcore_hammer_grind.webp",
+  "bytes": 20642
+ },
+ "hammer_orange_vibe": {
+  "file": "hammer_orange_vibe.webp",
+  "bytes": 11106
+ },
+ "motiv_ascent_apex_pink_green": {
+  "file": "motiv_ascent_apex_pink_green.webp",
+  "bytes": 14234
+ },
+ "motiv_ascent_pearl_pink_purple": {
+  "file": "motiv_ascent_pearl_pink_purple.webp",
+  "bytes": 14898
+ },
+ "motiv_ascent_pearl_red_black": {
+  "file": "motiv_ascent_pearl_red_black.webp",
+  "bytes": 14898
+ },
+ "motiv_ascent_solid": {
+  "file": "motiv_ascent_solid.webp",
+  "bytes": 14898
+ },
+ "motiv_jackal_carnage": {
+  "file": "motiv_jackal_carnage.webp",
+  "bytes": 10450
+ },
+ "motiv_top_thrill_blue_green": {
+  "file": "motiv_top_thrill_blue_green.webp",
+  "bytes": 13794
+ },
+ "motiv_vip_exj_limited_edition": {
+  "file": "motiv_vip_exj_limited_edition.webp",
+  "bytes": 15910
+ },
+ "radical_bonus": {
+  "file": "radical_bonus.webp",
+  "bytes": 10278
+ },
+ "storm_el_nino_gold": {
+  "file": "storm_el_nino_gold.webp",
+  "bytes": 11800
+ },
+ "roto_grip_rubicon_ex": {
+  "file": "roto_grip_rubicon_ex.webp",
+  "bytes": 20382
+ },
+ "track_heat_red": {
+  "file": "track_heat_red.webp",
+  "bytes": 8598
+ },
+ "track_505c2": {
+  "file": "track_505c2.webp",
+  "bytes": 21968
+ },
+ "roto grip hustle bp": {
+  "file": "roto grip hustle bp.webp",
+  "bytes": 16594
+ },
+ "ebonite mission reload": {
+  "file": "ebonite mission reload.webp",
+  "bytes": 15728
+ },
+ "hammer black widow 3 0 platinum": {
+  "file": "hammer black widow 3 0 platinum.webp",
+  "bytes": 15374
+ },
+ "swag geek meme": {
+  "file": "swag geek meme.webp",
+  "bytes": 18948
+ },
+ "roto grip hustle bnb": {
+  "file": "roto grip hustle bnb.webp",
+  "bytes": 11220
+ },
+ "roto grip hustle bgb": {
+  "file": "roto grip hustle bgb.webp",
+  "bytes": 17024
+ },
+ "roto grip hustle rip": {
+  "file": "roto grip hustle rip.webp",
+  "bytes": 10414
+ },
+ "track t shark": {
+  "file": "track t shark.webp",
+  "bytes": 16880
+ },
+ "roto grip hustle usa": {
+  "file": "roto grip hustle usa.webp",
+  "bytes": 15036
+ },
+ "ebonite mission complete": {
+  "file": "ebonite mission complete.webp",
+  "bytes": 12560
+ },
+ "hammer black widow 2 0 alpha": {
+  "file": "hammer black widow 2 0 alpha.webp",
+  "bytes": 16548
+ },
+ "motiv vip exj": {
+  "file": "motiv vip exj.webp",
+  "bytes": 15910
+ },
+ "900 global afterburner": {
+  "file": "900 global afterburner.webp",
+  "bytes": 15758
+ },
+ "motiv thrill": {
+  "file": "motiv thrill.webp",
+  "bytes": 13882
+ },
+ "900 global boost": {
+  "file": "900 global boost.webp",
+  "bytes": 21412
+ },
+ "motiv freestyle": {
+  "file": "motiv freestyle.webp",
+  "bytes": 16814
+ },
+ "columbia 300 nitrous": {
+  "file": "columbia 300 nitrous.webp",
+  "bytes": 14282
+ },
+ "hammer widow spare": {
+  "file": "hammer widow spare.webp",
+  "bytes": 19958
+ },
+ "roto grip scream": {
+  "file": "roto grip scream.webp",
+  "bytes": 23888
+ },
+ "roto grip shout": {
+  "file": "roto grip shout.webp",
+  "bytes": 22872
+ },
+ "ebonite honor": {
+  "file": "ebonite honor.webp",
+  "bytes": 13092
+ },
+ "storm mix red silver": {
+  "file": "storm mix red silver.webp",
+  "bytes": 12738
+ },
+ "ebonite mission 250k": {
+  "file": "ebonite mission 250k.webp",
+  "bytes": 10014
+ },
+ "ebonite cyclone": {
+  "file": "ebonite cyclone.webp",
+  "bytes": 17012
+ },
+ "motiv qz2 black blue pearl": {
+  "file": "motiv qz2 black blue pearl.webp",
+  "bytes": 10110
+ },
+ "columbia 300 jazz": {
+  "file": "columbia 300 jazz.webp",
+  "bytes": 19086
+ },
+ "track kinetic pearl": {
+  "file": "track kinetic pearl.webp",
+  "bytes": 9474
+ },
+ "columbia 300 rival": {
+  "file": "columbia 300 rival.webp",
+  "bytes": 14574
+ },
+ "storm tropical storm": {
+  "file": "storm tropical storm.webp",
+  "bytes": 20046
+ },
+ "columbia 300 drive": {
+  "file": "columbia 300 drive.webp",
+  "bytes": 23808
+ },
+ "storm team storm": {
+  "file": "storm team storm.webp",
+  "bytes": 8402
+ },
+ "columbia 300 jekyll": {
+  "file": "columbia 300 jekyll.webp",
+  "bytes": 24126
+ },
+ "hammer nail": {
+  "file": "hammer nail.webp",
+  "bytes": 22526
+ },
+ "storm tour power": {
+  "file": "storm tour power.webp",
+  "bytes": 17880
+ },
+ "ebonite matrix tps 3": {
+  "file": "ebonite matrix tps 3.webp",
+  "bytes": 9850
+ },
+ "ebonite crush r": {
+  "file": "ebonite crush r.webp",
+  "bytes": 10612
+ },
+ "columbia 300 ego": {
+  "file": "columbia 300 ego.webp",
+  "bytes": 23590
+ },
+ "motiv freestyle pink black": {
+  "file": "motiv freestyle pink black.webp",
+  "bytes": 16814
+ },
+ "motiv rx1 orange": {
+  "file": "motiv rx1 orange.webp",
+  "bytes": 10612
+ },
+ "motiv thrill blue purple pearl": {
+  "file": "motiv thrill blue purple pearl.webp",
+  "bytes": 13882
+ },
+ "motiv thrill pink yellow pearl": {
+  "file": "motiv thrill pink yellow pearl.webp",
+  "bytes": 13882
+ },
+ "storm team storm white": {
+  "file": "storm team storm white.webp",
+  "bytes": 8402
+ },
+ "storm team storm black": {
+  "file": "storm team storm black.webp",
+  "bytes": 8402
+ },
+ "roto_grip_hustle_bp": {
+  "file": "roto_grip_hustle_bp.webp",
+  "bytes": 16594
+ },
+ "ebonite_mission_reload": {
+  "file": "ebonite_mission_reload.webp",
+  "bytes": 15728
+ },
+ "hammer_black_widow_3_0_platinum": {
+  "file": "hammer_black_widow_3_0_platinum.webp",
+  "bytes": 15374
+ },
+ "swag_geek_meme": {
+  "file": "swag_geek_meme.webp",
+  "bytes": 18948
+ },
+ "roto_grip_hustle_bgb": {
+  "file": "roto_grip_hustle_bgb.webp",
+  "bytes": 17024
+ },
+ "roto_grip_hustle_bnb": {
+  "file": "roto_grip_hustle_bnb.webp",
+  "bytes": 11220
+ },
+ "roto_grip_hustle_rip": {
+  "file": "roto_grip_hustle_rip.webp",
+  "bytes": 10414
+ },
+ "track_t_shark": {
+  "file": "track_t_shark.webp",
+  "bytes": 16880
+ },
+ "roto_grip_hustle_usa": {
+  "file": "roto_grip_hustle_usa.webp",
+  "bytes": 15036
+ },
+ "ebonite_mission_complete": {
+  "file": "ebonite_mission_complete.webp",
+  "bytes": 12560
+ },
+ "hammer_black_widow_2_0_alpha": {
+  "file": "hammer_black_widow_2_0_alpha.webp",
+  "bytes": 16548
+ },
+ "motiv_vip_exj": {
+  "file": "motiv_vip_exj.webp",
+  "bytes": 15910
+ },
+ "900_global_afterburner": {
+  "file": "900_global_afterburner.webp",
+  "bytes": 15758
+ },
+ "motiv_thrill": {
+  "file": "motiv_thrill.webp",
+  "bytes": 13882
+ },
+ "900_global_boost": {
+  "file": "900_global_boost.webp",
+  "bytes": 21412
+ },
+ "motiv_freestyle": {
+  "file": "motiv_freestyle.webp",
+  "bytes": 16814
+ },
+ "columbia_300_nitrous": {
+  "file": "columbia_300_nitrous.webp",
+  "bytes": 14282
+ },
+ "hammer_widow_spare": {
+  "file": "hammer_widow_spare.webp",
+  "bytes": 19958
+ },
+ "roto_grip_scream": {
+  "file": "roto_grip_scream.webp",
+  "bytes": 23888
+ },
+ "roto_grip_shout": {
+  "file": "roto_grip_shout.webp",
+  "bytes": 22872
+ },
+ "ebonite_honor": {
+  "file": "ebonite_honor.webp",
+  "bytes": 13092
+ },
+ "storm_mix_red_silver": {
+  "file": "storm_mix_red_silver.webp",
+  "bytes": 12738
+ },
+ "ebonite_mission_250k": {
+  "file": "ebonite_mission_250k.webp",
+  "bytes": 10014
+ },
+ "ebonite_cyclone": {
+  "file": "ebonite_cyclone.webp",
+  "bytes": 17012
+ },
+ "motiv_qz2_black_blue_pearl": {
+  "file": "motiv_qz2_black_blue_pearl.webp",
+  "bytes": 10110
+ },
+ "columbia_300_jazz": {
+  "file": "columbia_300_jazz.webp",
+  "bytes": 19086
+ },
+ "track_kinetic_pearl": {
+  "file": "track_kinetic_pearl.webp",
+  "bytes": 9474
+ },
+ "columbia_300_rival": {
+  "file": "columbia_300_rival.webp",
+  "bytes": 14574
+ },
+ "storm_tropical_storm": {
+  "file": "storm_tropical_storm.webp",
+  "bytes": 20046
+ },
+ "columbia_300_drive": {
+  "file": "columbia_300_drive.webp",
+  "bytes": 23808
+ },
+ "storm_team_storm": {
+  "file": "storm_team_storm.webp",
+  "bytes": 8402
+ },
+ "columbia_300_jekyll": {
+  "file": "columbia_300_jekyll.webp",
+  "bytes": 24126
+ },
+ "hammer_nail": {
+  "file": "hammer_nail.webp",
+  "bytes": 22526
+ },
+ "storm_tour_power": {
+  "file": "storm_tour_power.webp",
+  "bytes": 17880
+ },
+ "ebonite_matrix_tps_3": {
+  "file": "ebonite_matrix_tps_3.webp",
+  "bytes": 9850
+ },
+ "ebonite_crush_r": {
+  "file": "ebonite_crush_r.webp",
+  "bytes": 10612
+ },
+ "columbia_300_ego": {
+  "file": "columbia_300_ego.webp",
+  "bytes": 23590
+ },
+ "motiv_freestyle_pink_black": {
+  "file": "motiv_freestyle_pink_black.webp",
+  "bytes": 16814
+ },
+ "motiv_rx1_orange": {
+  "file": "motiv_rx1_orange.webp",
+  "bytes": 10612
+ },
+ "motiv_thrill_blue_purple_pearl": {
+  "file": "motiv_thrill_blue_purple_pearl.webp",
+  "bytes": 13882
+ },
+ "motiv_thrill_pink_yellow_pearl": {
+  "file": "motiv_thrill_pink_yellow_pearl.webp",
+  "bytes": 13882
+ },
+ "storm_team_storm_white": {
+  "file": "storm_team_storm_white.webp",
+  "bytes": 8402
+ },
+ "storm_team_storm_black": {
+  "file": "storm_team_storm_black.webp",
+  "bytes": 8402
+ },
+ "storm_marvel_u_nxt": {
+  "file": "storm_marvel_u_nxt.webp",
+  "bytes": 8476
+ },
+ "storm_ultra_son_q": {
+  "file": "storm_ultra_son_q.webp",
+  "bytes": 21554
+ },
+ "storm_son_q": {
+  "file": "storm_son_q.webp",
+  "bytes": 19004
+ },
+ "hammer_rip_d": {
+  "file": "hammer_rip_d.webp",
+  "bytes": 16662
+ },
+ "columbia_300_n_s_ne_antics": {
+  "file": "columbia_300_n_s_ne_antics.webp",
+  "bytes": 20010
+ },
+ "storm_freak_n_frantic": {
+  "file": "storm_freak_n_frantic.webp",
+  "bytes": 21366
+ },
+ "track_706c_a": {
+  "file": "track_706c_a.webp",
+  "bytes": 14106
+ },
+ "track_811c_t": {
+  "file": "track_811c_t.webp",
+  "bytes": 15654
+ },
+ "storm_thunder_struck": {
+  "file": "storm_thunder_struck.webp",
+  "bytes": 14748
+ }
+}

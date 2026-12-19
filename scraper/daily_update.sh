@@ -3,6 +3,7 @@
 # 1. 抓 ReRack（用快取，只抓新增/變更）
 # 2. 抓 Bowl Revolution
 # 3. 抓真實球照 URL（sitemap 枚舉各品牌所有產品頁，含退休款）
+# 3b. 從 bowwwl.com 結構化球款資料庫補圖（精確/包含型號比對）
 # 4. 下載縮圖到 balls/ballimg/（420px webp，避免來源站失效）
 # 5. 合併 → bowling_db.json
 # 6. 產生比較圖 bowling_compare.html + balls/index.html
@@ -21,6 +22,13 @@ node scraper/crawl_bowlrevolution.mjs
 echo "=== [3/6] 抓真實球照 URL ==="
 # 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
 node scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
+
+echo "=== [3b/6] 從 bowwwl.com 補圖 ==="
+node scraper/crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗，沿用既有資料"
+node scraper/crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗，沿用既有資料"
+node scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ bowwwl 進階抓取失敗，沿用既有資料"
+# 把 bowwwl 的結果併入主 ball_images.json（已存在的不覆蓋）
+node scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗，沿用既有資料"
 
 echo "=== [4/6] 下載縮圖 ==="
 node scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗，沿用既有縮圖"

@@ -1,0 +1,83 @@
+{
+ "storm_marvel_u_nxt": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-u-nxt.png?itok=_s3Il27S",
+  "brand": "Storm",
+  "model": "Marvel U Nxt",
+  "title": "marvelu-nxt",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/marvelu-nxt",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_ultra_son_q": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-ultra-soniq.png?itok=4Heo_GnO",
+  "brand": "Storm",
+  "model": "Ultra Son Q",
+  "title": "ultra-sonq",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/ultra-sonq",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_son_q": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-soniq.png?itok=CiU0Zk2y",
+  "brand": "Storm",
+  "model": "Son Q",
+  "title": "sonq",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/sonq",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_rip_d": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-ripd.png?itok=OEjIgbny",
+  "brand": "Hammer",
+  "model": "Rip D",
+  "title": "ripd",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/ripd",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_n_s_ne_antics": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-nsane-antics.png?itok=qLP2UYW0",
+  "brand": "Columbia 300",
+  "model": "N S Ne Antics",
+  "title": "nsne-antics",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/nsne-antics",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_freak_n_frantic": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-freakn-frantic.png?itok=JLJAmOyi",
+  "brand": "Storm",
+  "model": "Freak N Frantic",
+  "title": "freakn-frantic",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/freakn-frantic",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_706c_a": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-706ca.png?itok=AduksCgD",
+  "brand": "Track",
+  "model": "706c A",
+  "title": "706ca",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/706ca",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_811c_t": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-811ct.png?itok=w9Mh3D8i",
+  "brand": "Track",
+  "model": "811c T",
+  "title": "811ct",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/811ct",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_thunder_struck": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-thunderstruck.png?itok=b_7sKTf6",
+  "brand": "Storm",
+  "model": "Thunder Struck",
+  "title": "thunderstruck",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/thunderstruck",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ }
+}
