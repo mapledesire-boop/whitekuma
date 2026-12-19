@@ -51,7 +51,7 @@ async function searchImages(q) {
     const t = await r.text();
     /* Bing 每個結果是一個 m="{...json...}" 屬性，含 murl / purl / t(title) / desc */
     const out = [];
-    for (const m of t.matchAll(/m="(\{&quot;.*?\})"/g)) {
+    for (const m of t.matchAll(/m="(\{&quot;[\s\S]*?\})"(?=[ >])/g)) {
       const raw = m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
       let o; try { o = JSON.parse(raw); } catch { continue; }
       if (!o.murl) continue;

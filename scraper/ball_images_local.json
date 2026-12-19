@@ -8522,5 +8522,69 @@
  "brunswick_demolition_zone": {
   "file": "brunswick_demolition_zone.webp",
   "bytes": 5992
+ },
+ "track_lx16": {
+  "file": "track_lx16.webp",
+  "bytes": 15768
+ },
+ "storm_manic": {
+  "file": "storm_manic.webp",
+  "bytes": 18490
+ },
+ "ebonite_boom": {
+  "file": "ebonite_boom.webp",
+  "bytes": 10330
+ },
+ "ebonite_evolve": {
+  "file": "ebonite_evolve.webp",
+  "bytes": 13536
+ },
+ "ebonite_magic_touch": {
+  "file": "ebonite_magic_touch.webp",
+  "bytes": 8266
+ },
+ "columbia_300_hyjinx": {
+  "file": "columbia_300_hyjinx.webp",
+  "bytes": 18164
+ },
+ "columbia_300_jinx": {
+  "file": "columbia_300_jinx.webp",
+  "bytes": 25680
+ },
+ "storm_el_nino_x_it": {
+  "file": "storm_el_nino_x_it.webp",
+  "bytes": 3832
+ },
+ "storm_tropical_surge_midnight": {
+  "file": "storm_tropical_surge_midnight.webp",
+  "bytes": 15534
+ },
+ "storm_el_nino_wrath": {
+  "file": "storm_el_nino_wrath.webp",
+  "bytes": 4882
+ },
+ "storm_fire_power": {
+  "file": "storm_fire_power.webp",
+  "bytes": 4172
+ },
+ "storm_hot_shot": {
+  "file": "storm_hot_shot.webp",
+  "bytes": 3640
+ },
+ "storm_lightning_flash": {
+  "file": "storm_lightning_flash.webp",
+  "bytes": 3356
+ },
+ "storm_thunder_flash": {
+  "file": "storm_thunder_flash.webp",
+  "bytes": 3320
+ },
+ "storm_meteor_flash": {
+  "file": "storm_meteor_flash.webp",
+  "bytes": 3186
+ },
+ "storm_electrical_storm": {
+  "file": "storm_electrical_storm.webp",
+  "bytes": 2564
  }
 }
