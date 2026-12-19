@@ -128,8 +128,8 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 <div class="bar">
   <label>搜尋<input type="search" id="q" placeholder="型號 / 核心 / 外殼"></label>
   <label>品牌<select id="brand"><option value="">全部</option><option>900 Global</option><option>ABS</option><option>Brunswick</option><option>Columbia 300</option><option>DV8</option><option>Ebonite</option><option>Faball</option><option>Hammer</option><option>Motiv</option><option>NANODESU</option><option>PRO-am</option><option>Radical</option><option>Roto Grip</option><option>Storm</option><option>Swag</option><option>Track</option></select></label>
-  <label>外殼<select id="cover"><option value="">全部</option><option>Hybrid</option><option>Pearl</option><option>Polyester</option><option>Solid</option><option>Urethane</option><option>Urethane Solid</option></select></label>
-  <label>核心<select id="core"><option value="">全部</option><option>Symmetric</option><option>Asymmetric</option></select></label>
+  <label>外殼<select id="cover"><option value="">全部</option><option value="Hybrid">混合</option><option value="Pearl">珍珠</option><option value="Polyester">聚酯纖維</option><option value="Solid">霧面</option><option value="Urethane">優利膠</option><option value="Urethane Solid">優利膠 霧面</option></select></label>
+  <label>核心<select id="core"><option value="">全部</option><option value="Symmetric">對稱核心</option><option value="Asymmetric">非對稱核心</option></select></label>
   <label>RG 上限<input type="search" id="rgmax" placeholder="例 2.50" inputmode="decimal"></label>
   <label>Diff 上限<input type="search" id="dfmax" placeholder="例 0.045" inputmode="decimal"></label>
   <label class="chk"><input type="checkbox" id="newonly"> 只看新品</label>
@@ -177,6 +177,26 @@ const $ = id => document.getElementById(id);
 const picked = new Set();
 /* 轉義（Node 端的 esc 不會進到瀏覽器，這裡要自己定義一份） */
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const COVER_ZH = {"Solid":"霧面","Pearl":"珍珠","Hybrid":"混合","Urethane":"優利膠","Polyester":"聚酯纖維"};
+const CORE_ZH = {"Symmetric":"對稱核心","Asymmetric":"非對稱核心"};
+function translateWords(text, map){
+  return String(text || '').split(/([A-Za-z][A-Za-z0-9]*)/).map(function(w){
+    var zh = map[w];
+    return zh ? zh : w;
+  }).join('');
+}
+const zhCoverType = t => translateWords(t, COVER_ZH) || t;
+const zhCoreType = t => CORE_ZH[t] || t;
+const zhCoverstock = s => translateWords(s, COVER_ZH);
+/* 外殼欄位：若 coverstock 文字已含該類型詞，就不再重複掛 badge */
+function coverCell(cs, cv){
+  const text = zhCoverstock(cs || '');
+  const badge = (cv && !new RegExp(cv.replace(/[^A-Za-z]/g,''), 'i').test(cs || ''))
+    ? ' <span class="badge">' + esc(zhCoverType(cv)) + '</span>' : '';
+  return esc(text) + badge;
+}
+
 
 function relTs(d){
   if(!d) return 0;
@@ -348,7 +368,7 @@ function filtered(){
   const newonly = $('newonly').checked;
   const mineonly = $('mineonly').checked;
   let out = DATA.filter(x=>{
-    if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')).toLowerCase().includes(q))) return false;
+    if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')+' '+zhCoverstock(x.cs||'')+' '+zhCoverType(x.cv||'')+' '+zhCoreType(x.ct||'')).toLowerCase().includes(q.toLowerCase()))) return false;
     if(brand && x.b!==brand) return false;
     if(cover && x.cv!==cover) return false;
     if(core && x.ct!==core) return false;
@@ -441,8 +461,8 @@ function render(){
         + '<td class="num" data-l="上市">'+esc(x.rel||'')+'</td>'
         + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
         + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
-        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
-        + '<td data-l="外殼">'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
+        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(zhCoreType(x.ct))+'</span>':'')+'</td>'
+        + '<td data-l="外殼">'+coverCell(x.cs, x.cv)+'</td>'
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
         + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
@@ -532,9 +552,8 @@ function renderCmp(){
     + '<div><span class="k">RG</span> <span class="v">'+esc(x.rg||'—')+'</span></div>'
     + '<div><span class="k">Diff</span> <span class="v">'+esc(x.df||'—')+'</span></div>'
     + '<div><span class="k">Int Diff</span> <span class="v">'+esc(x.id||'—')+'</span></div>'
-    + '<div><span class="k">核心</span> '+esc(x.core||'—')+'</div>'
-    + '<div><span class="k">外殼</span> '+esc(x.cs||'—')+'</div>'
-    + '<div><span class="k">類型</span> '+esc(x.cv||'—')+'</div>'
+    + '<div><span class="k">核心</span> '+esc(x.core||'—')+(x.ct?'（'+esc(zhCoreType(x.ct))+'）':'')+'</div>'
+    + '<div><span class="k">外殼</span> '+coverCell(x.cs, x.cv)+'</div>'
     + '<div><span class="k">Finish</span> '+esc(x.fin||'—')+'</div>'
     + '<div><span class="k">上市</span> '+esc(x.rel||'—')+'</div>'
     + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')

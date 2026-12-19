@@ -20,6 +20,28 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const brands = [...new Set(db.map(b => b.brand))].sort();
 const coverTypes = [...new Set(db.map(b => b.coverType).filter(Boolean))].sort();
 
+/* 外殼／核心類型中文化
+ * 對應：Solid→霧面、Pearl→珍珠、Hybrid→混合、Urethane→優利膠
+ * 只替換「完整單字」（避免誤傷型號或品牌名） */
+const COVER_ZH = {
+  Solid: '霧面',
+  Pearl: '珍珠',
+  Hybrid: '混合',
+  Urethane: '優利膠',
+  Polyester: '聚酯纖維',
+};
+const CORE_ZH = {
+  Symmetric: '對稱核心',
+  Asymmetric: '非對稱核心',
+};
+/* 把整串翻譯（逐詞替換，保留原文結構） */
+const translateWords = (text, map) => String(text || '').split(/([A-Za-z][A-Za-z0-9]*)/)
+  .map(w => (map[w] ? map[w] : w)).join('');
+const zhCoverType = t => translateWords(t, COVER_ZH) || t;
+const zhCoreType = t => CORE_ZH[t] || t;
+/* 外殼材質全文（如 "HK22 Hybrid" → "HK22 混合"） */
+const zhCoverstock = s => translateWords(s, COVER_ZH);
+
 /* 欄位縮寫以縮小 JSON（2165 顆塞進單一 HTML 檔） */
 const payload = JSON.stringify(db.map(b => ({
   b: b.brand, m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
@@ -27,6 +49,29 @@ const payload = JSON.stringify(db.map(b => ({
   fin: b.finish, us: b.usbcApproved, im: b.img || '',
   rel: b.released, nw: b.isNew ? 1 : 0,
 })));
+
+/* 把翻譯函式注入瀏覽器腳本。
+ * 注意：必須定義在 html 模板字串「之外」，否則模板字串會吃掉跳脫字元。 */
+const CLIENT_ZH = `
+const COVER_ZH = ${JSON.stringify(COVER_ZH)};
+const CORE_ZH = ${JSON.stringify(CORE_ZH)};
+function translateWords(text, map){
+  return String(text || '').split(/([A-Za-z][A-Za-z0-9]*)/).map(function(w){
+    var zh = map[w];
+    return zh ? zh : w;
+  }).join('');
+}
+const zhCoverType = t => translateWords(t, COVER_ZH) || t;
+const zhCoreType = t => CORE_ZH[t] || t;
+const zhCoverstock = s => translateWords(s, COVER_ZH);
+/* 外殼欄位：若 coverstock 文字已含該類型詞，就不再重複掛 badge */
+function coverCell(cs, cv){
+  const text = zhCoverstock(cs || '');
+  const badge = (cv && !new RegExp(cv.replace(/[^A-Za-z]/g,''), 'i').test(cs || ''))
+    ? ' <span class="badge">' + esc(zhCoverType(cv)) + '</span>' : '';
+  return esc(text) + badge;
+}
+`;
 
 const html = `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -158,8 +203,8 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 <div class="bar">
   <label>搜尋<input type="search" id="q" placeholder="型號 / 核心 / 外殼"></label>
   <label>品牌<select id="brand"><option value="">全部</option>${brands.map(b => `<option>${esc(b)}</option>`).join('')}</select></label>
-  <label>外殼<select id="cover"><option value="">全部</option>${coverTypes.map(b => `<option>${esc(b)}</option>`).join('')}</select></label>
-  <label>核心<select id="core"><option value="">全部</option><option>Symmetric</option><option>Asymmetric</option></select></label>
+  <label>外殼<select id="cover"><option value="">全部</option>${coverTypes.map(b => `<option value="${esc(b)}">${esc(zhCoverType(b))}</option>`).join('')}</select></label>
+  <label>核心<select id="core"><option value="">全部</option><option value="Symmetric">${esc(zhCoreType('Symmetric'))}</option><option value="Asymmetric">${esc(zhCoreType('Asymmetric'))}</option></select></label>
   <label>RG 上限<input type="search" id="rgmax" placeholder="例 2.50" inputmode="decimal"></label>
   <label>Diff 上限<input type="search" id="dfmax" placeholder="例 0.045" inputmode="decimal"></label>
   <label class="chk"><input type="checkbox" id="newonly"> 只看新品</label>
@@ -207,6 +252,7 @@ const $ = id => document.getElementById(id);
 const picked = new Set();
 /* 轉義（Node 端的 esc 不會進到瀏覽器，這裡要自己定義一份） */
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+${CLIENT_ZH}
 
 function relTs(d){
   if(!d) return 0;
@@ -378,7 +424,7 @@ function filtered(){
   const newonly = $('newonly').checked;
   const mineonly = $('mineonly').checked;
   let out = DATA.filter(x=>{
-    if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')).toLowerCase().includes(q))) return false;
+    if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')+' '+zhCoverstock(x.cs||'')+' '+zhCoverType(x.cv||'')+' '+zhCoreType(x.ct||'')).toLowerCase().includes(q.toLowerCase()))) return false;
     if(brand && x.b!==brand) return false;
     if(cover && x.cv!==cover) return false;
     if(core && x.ct!==core) return false;
@@ -471,8 +517,8 @@ function render(){
         + '<td class="num" data-l="上市">'+esc(x.rel||'')+'</td>'
         + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
         + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
-        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
-        + '<td data-l="外殼">'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
+        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(zhCoreType(x.ct))+'</span>':'')+'</td>'
+        + '<td data-l="外殼">'+coverCell(x.cs, x.cv)+'</td>'
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
         + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
@@ -562,9 +608,8 @@ function renderCmp(){
     + '<div><span class="k">RG</span> <span class="v">'+esc(x.rg||'—')+'</span></div>'
     + '<div><span class="k">Diff</span> <span class="v">'+esc(x.df||'—')+'</span></div>'
     + '<div><span class="k">Int Diff</span> <span class="v">'+esc(x.id||'—')+'</span></div>'
-    + '<div><span class="k">核心</span> '+esc(x.core||'—')+'</div>'
-    + '<div><span class="k">外殼</span> '+esc(x.cs||'—')+'</div>'
-    + '<div><span class="k">類型</span> '+esc(x.cv||'—')+'</div>'
+    + '<div><span class="k">核心</span> '+esc(x.core||'—')+(x.ct?'（'+esc(zhCoreType(x.ct))+'）':'')+'</div>'
+    + '<div><span class="k">外殼</span> '+coverCell(x.cs, x.cv)+'</div>'
     + '<div><span class="k">Finish</span> '+esc(x.fin||'—')+'</div>'
     + '<div><span class="k">上市</span> '+esc(x.rel||'—')+'</div>'
     + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')
