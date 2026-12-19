@@ -11845,6 +11845,9 @@
             state.allBowlingBalls = val;
             state.myBowlingBalls = val[authState.user.uid] || {};
             renderMyBallList();
+            /* 後台球庫管理若開著，也要跟著更新 */
+            const am = document.getElementById('ballAdminModal');
+            if (am && am.style.display !== 'none') renderBallAdminList();
         }
         function onBowlingBallImagesSnap(snap) {
             state.bowlingBallImages = snap.val() || {};
