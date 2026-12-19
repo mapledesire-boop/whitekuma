@@ -772,6 +772,17 @@
         .restaurant-link { color: var(--poke-blue); font-weight: 800; text-decoration: none; word-break: break-all; }
         .restaurant-link:hover { text-decoration: underline; }
 
+        /* ==================== 油圖 ==================== */
+        #oilPatternModal { z-index: 2550; }
+        .oil-current-card { background: var(--surface-2); border: 1.5px solid var(--border-line); border-radius: var(--radius-sm); padding: 12px; }
+        .oil-image-wrap { background: var(--surface-3); border-radius: 10px; overflow: auto; max-height: 62vh; display: flex; align-items: center; justify-content: center; }
+        .oil-image-wrap img { display: block; width: 100%; max-width: 1100px; height: auto; min-height: 180px; object-fit: contain; }
+        .oil-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .oil-history-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap: 8px; }
+        .oil-history-item { border: 1.5px solid var(--border-line); border-radius: 10px; overflow: hidden; background: var(--surface-2); text-decoration: none; color: var(--text-main); }
+        .oil-history-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .oil-history-item span { display: block; padding: 6px; font-size: 0.72rem; font-weight: 800; text-align: center; }
+
         /* ==================== 彈窗層級與共用樣式 ==================== */
         .modal-backdrop {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -2023,6 +2034,7 @@
         <div class="section-header" style="align-items: flex-start;">
             <h3>⚡ 預訂對戰圖鑑</h3>
             <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                <button type="button" class="btn-usage-badge" onclick="openOilPatternModal()" style="background:var(--warn-bg); border-color:var(--warn-text); color:var(--warn-text); min-height:36px;">🛢️ 油圖</button>
                 <span id="upcomingVehicleBadge" class="btn-usage-badge" style="background:var(--poke-blue-light); border-color:var(--poke-blue-border); color:var(--poke-blue); cursor:default;">車輛: 0</span>
                 <button id="btnUpcomingMatchUsage" class="btn-usage-badge" onclick="handleUpcomingUsageClick()">
                     本次場次
@@ -2441,6 +2453,19 @@
             <div class="btn-action" style="margin-top: 20px;">
                 <button type="button" class="action-btn btn-secondary" onclick="closeRookieProtectionModal()">取消</button>
                 <button type="button" class="action-btn btn-primary" style="background:var(--ok); border-color:#059669;" onclick="saveRookieConfigFromModal()">💾 儲存修改</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tiger 球の運動館油圖彈窗 -->
+    <div id="oilPatternModal" class="modal-backdrop" style="display: none;" onclick="if(event.target===this)closeOilPatternModal()">
+        <div class="modal-content" style="max-width: 920px;">
+            <div class="modal-header">
+                <h3>🛢️ Tiger 球の運動館油圖</h3>
+                <button type="button" class="modal-close" onclick="closeOilPatternModal()">✖</button>
+            </div>
+            <div id="oilPatternContent">
+                <div class="empty-text">載入油圖中…</div>
             </div>
         </div>
     </div>
@@ -10551,6 +10576,64 @@
             document.getElementById('upcomingBattlesModal').style.display = 'flex';
         };
         window.closeUpcomingBattlesModal = function() { document.getElementById('upcomingBattlesModal').style.display = 'none'; };
+
+        /* ==================== Tiger 球の運動館油圖 ==================== */
+        const OIL_META_URL = 'oil/current.json';
+        const OIL_IMAGE_URL = 'oil/current.webp';
+        const OIL_HISTORY_URL = 'oil/history.json';
+
+        function formatOilTime(value) {
+            if (!value) return '尚未更新';
+            const d = new Date(value);
+            if (isNaN(d)) return '尚未更新';
+            return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+        async function loadOilPatternData() {
+            const [metaRes, historyRes] = await Promise.all([
+                fetch(OIL_META_URL + '?v=' + Date.now(), { cache: 'no-store' }),
+                fetch(OIL_HISTORY_URL + '?v=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+            ]);
+            if (!metaRes.ok) throw new Error('油圖資料載入失敗');
+            const meta = await metaRes.json();
+            let history = [];
+            if (historyRes && historyRes.ok) {
+                try { history = await historyRes.json(); } catch (_) { history = []; }
+            }
+            return { meta, history: Array.isArray(history) ? history : [] };
+        }
+        function renderOilPatternContent(meta, history) {
+            const box = document.getElementById('oilPatternContent');
+            if (!meta || !meta.photoId) {
+                box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週六 20:00 會自動重新搜尋，若粉專貼文發布較晚，可能會在下一週更新。</div>';
+                return;
+            }
+            const sourceUrl = meta.sourceUrl || meta.sourcePage || 'https://www.facebook.com/tigerbowlingsports/photos';
+            const caption = meta.caption ? `<p style="font-size:.86rem;color:var(--text-mid);line-height:1.6;margin:8px 0;">${escapeHtml(meta.caption.slice(0, 500))}</p>` : '';
+            const historyHtml = history.length ? '<h3 style="font-size:.95rem;margin:18px 0 8px;">🗂️ 油圖歷史</h3><div class="oil-history-grid">' +
+                history.map(item => `<a class="oil-history-item" href="${escapeHtml(item.file)}" target="_blank" rel="noopener"><img src="${escapeHtml(item.file)}" alt="油圖歷史版本" loading="lazy"><span>${escapeHtml(formatOilTime(item.fetchedAt))}</span></a>`).join('') +
+                '</div>' : '';
+            box.innerHTML = `
+                <div class="oil-current-card">
+                    <div class="oil-image-wrap"><img src="${OIL_IMAGE_URL}?v=${encodeURIComponent(meta.fetchedAt || Date.now())}" alt="Tiger 球の運動館目前油圖" onerror="this.style.display='none';document.getElementById('oilImageError').style.display='block';"></div>
+                    <div id="oilImageError" class="empty-text" style="display:none;">目前油圖檔案尚未下載完成</div>
+                    ${caption}
+                    <div class="oil-meta">
+                        <span class="btn-usage-badge">更新：${escapeHtml(formatOilTime(meta.fetchedAt))}</span>
+                        ${meta.createdTime ? `<span class="btn-usage-badge">貼文：${escapeHtml(formatOilTime(meta.createdTime))}</span>` : ''}
+                        <a class="btn-usage-badge" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">查看 Facebook 原文 ↗</a>
+                    </div>
+                </div>
+                ${historyHtml}`;
+        }
+        window.openOilPatternModal = function() {
+            const modal = document.getElementById('oilPatternModal');
+            modal.style.display = 'flex';
+            const box = document.getElementById('oilPatternContent');
+            box.innerHTML = '<div class="empty-text">載入油圖中…</div>';
+            loadOilPatternData().then(({ meta, history }) => renderOilPatternContent(meta, history))
+                .catch(err => { box.innerHTML = '<div class="empty-text">油圖載入失敗：' + escapeHtml(err.message || err) + '</div>'; });
+        };
+        window.closeOilPatternModal = function() { document.getElementById('oilPatternModal').style.display = 'none'; };
 
         function renderBattleCardList(list) {
             return list.map(round => {
