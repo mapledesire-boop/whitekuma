@@ -22,7 +22,7 @@ const coverTypes = [...new Set(db.map(b => b.coverType).filter(Boolean))].sort()
 
 /* 欄位縮寫以縮小 JSON（2165 顆塞進單一 HTML 檔） */
 const payload = JSON.stringify(db.map(b => ({
-  b: b.brand, m: b.model, rg: b.rg, df: b.differential, id: b.intDiff,
+  b: b.brand, m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
   core: b.core, ct: b.coreType, cs: b.coverstock, cv: b.coverType,
   fin: b.finish, us: b.usbcApproved,
   rel: b.released, nw: b.isNew ? 1 : 0,
@@ -65,6 +65,20 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .cmpcard .k{color:var(--soft);font-size:.68rem}
 .cmpcard .v{font-family:ui-monospace,monospace;font-weight:800}
 .empty{text-align:center;padding:40px;color:var(--soft)}
+/* 球名連結 */
+.ballname{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
+.ballname:hover{opacity:.75}
+/* 圖片彈窗 */
+.imgov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.imgbox{background:#fff;border-radius:16px;padding:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;position:relative;display:flex;flex-direction:column}
+.imgbox h3{flex:none;margin:0 0 10px;font-size:1rem;padding-right:36px}
+.imgbox #imgBig{flex:1 1 auto;min-height:0;object-fit:contain;max-height:70vh}
+.imgclose{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:#eee;font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
+.imgclose:hover{background:#ddd}
+#imgBig{width:100%;height:auto;border-radius:10px;display:block;background:#f6f6f6}
+.imgnf{text-align:center;padding:44px 20px;color:var(--soft)}
+.imgnf .big{font-size:2.4rem;display:block;margin-bottom:8px}
+.imgnote{font-size:.75rem;color:var(--soft);margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
@@ -95,6 +109,20 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 </div>
 
 <div id="tblwrap"></div>
+
+<!-- 球圖片彈窗 -->
+<div class="imgov" id="imgOverlay" onclick="if(event.target===this)closeBallImage()">
+  <div class="imgbox">
+    <button class="imgclose" onclick="closeBallImage()" aria-label="關閉">✕</button>
+    <h3 id="imgTitle">球</h3>
+    <img id="imgBig" alt="保齡球圖片">
+    <div class="imgnf" id="imgNotFound" style="display:none">
+      <span class="big">🖼️</span>
+      找不到圖片
+      <div class="imgnote">這顆球目前沒有可用的圖片，可以到「我的球庫」上傳一張</div>
+    </div>
+  </div>
+</div>
 
 <div class="cmp" id="cmp" style="display:none">
   <h3>⚖️ 並排比較 <button class="btn" id="cmpclear" style="float:right">清除</button></h3>
@@ -149,6 +177,39 @@ function filtered(){
 
 let shown = 150;   /* 一次只渲染 150 列，避免手機記憶體爆掉 */
 
+/* 球名 → 點擊看圖片
+   圖片來源優先序：
+     1. 使用者上傳到 RTDB bowlingBallImages 的圖（後台或本人上傳）
+     2. ReRack 的規格資訊圖 https://rerackbowling.com/og/ball/<slug>
+     3. 都沒有 → 顯示「找不到圖片」 */
+function ogUrl(slug){ return slug ? 'https://rerackbowling.com/og/ball/'+encodeURIComponent(slug) : ''; }
+function ballLink(x){
+  const label = esc(x.m);
+  if(!x.sl) return '<span class="ballname">'+label+'</span>';
+  return '<a href="#" class="ballname" data-slug="'+esc(x.sl)+'" data-brand="'+esc(x.b)+'" data-model="'+esc(x.m)+'">'+label+'</a>';
+}
+
+/* 圖片彈窗 */
+function showBallImage(brand, model, slug, customUrl){
+  const src = customUrl || ogUrl(slug);
+  const ov = document.getElementById('imgOverlay');
+  document.getElementById('imgTitle').textContent = brand + ' ' + model;
+  const img = document.getElementById('imgBig');
+  const nf = document.getElementById('imgNotFound');
+  nf.style.display='none';
+  img.style.display='block';
+  img.onload = ()=>{ nf.style.display='none'; img.style.display='block'; };
+  img.onerror = ()=>{ img.style.display='none'; nf.style.display='block'; };
+  if(!src){
+    img.style.display='none';
+    nf.style.display='block';
+  } else {
+    img.src = src;
+  }
+  ov.style.display='flex';
+}
+function closeBallImage(){ document.getElementById('imgOverlay').style.display='none'; }
+
 function render(){
   const rows = filtered();
   $('count').textContent = rows.length + ' 顆符合';
@@ -160,7 +221,7 @@ function render(){
     h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
       + '<td><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
       + '<td>'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
-      + '<td>'+esc(x.m)+'</td>'
+      + '<td>'+ballLink(x)+'</td>'
       + '<td class="num">'+esc(x.rel||'')+'</td>'
       + '<td class="num">'+esc(x.rg||'')+'</td>'
       + '<td class="num">'+esc(x.df||'')+'</td>'
@@ -177,6 +238,9 @@ function render(){
   $('tblwrap').innerHTML = h;
   const more = $('more');
   if(more) more.onclick = ()=>{ shown += 300; render(); };
+  $('tblwrap').querySelectorAll('.ballname[data-slug]').forEach(a=>{
+    a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug); };
+  });
   $('tblwrap').querySelectorAll('.pick').forEach(cb=>cb.onchange=()=>{
     const k = cb.dataset.k;
     if(cb.checked){ if(picked.size>=3){ cb.checked=false; alert('最多比較 3 顆'); return; } picked.add(k); }
@@ -204,6 +268,8 @@ function renderCmp(){
     + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')
     + '</div>').join('');
 }
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeBallImage(); });
 
 ['q','brand','cover','core','rgmax','dfmax','newonly','sort'].forEach(id=>{
   const el = $(id);

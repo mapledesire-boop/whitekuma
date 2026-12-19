@@ -4,7 +4,7 @@
     ".write": "false",
     "admins": {
       ".read": "auth != null",
-      ".write": "false"
+      ".write": "root.child('admins').child(auth.uid).val() === true"
     },
     "permissions": {
       ".read": "auth != null",
@@ -18,6 +18,9 @@
         ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true",
         "nickname": {
           ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('nickname').val() === true"
+        },
+        "childCount": {
+          ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('child').val() === true"
         }
       }
     },
@@ -37,7 +40,10 @@
       "$key": {
         ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true",
         "$uid": {
-          ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true || root.child('familyLinks').child(auth.uid).child($uid).val() === true)"
+          ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('activity').val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true || root.child('permissions').child(auth.uid).child('mealregular').val() === true || root.child('permissions').child(auth.uid).child('mealauto').val() === true || root.child('familyLinks').child(auth.uid).child($uid).val() === true)",
+          "children": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('mealregular').val() === true || root.child('permissions').child(auth.uid).child('mealauto').val() === true)"
+          }
         }
       }
     },
@@ -96,7 +102,8 @@
       ".read": "true",
       "$key": {
         ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
-      }
+      },
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
     },
     "pinnedRestaurants": {
       ".read": "true",
@@ -106,29 +113,25 @@
       ".read": "true",
       ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
     },
-    "blacklistRestaurants": {
-      ".read": "true",
-      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
-    },
     "settings": {
       ".read": "true",
       "$key": {
-        ".write": "root.child('admins').child(auth.uid).val() === true || (auth != null && $key === 'theme' && root.child('permissions').child(auth.uid).child('theme').val() === true)"
+        ".write": "root.child('admins').child(auth.uid).val() === true || (auth != null && $key === 'theme' && root.child('permissions').child(auth.uid).child('theme').val() === true) || (auth != null && $key === 'mealAutoRegular' && root.child('permissions').child(auth.uid).child('mealauto').val() === true)"
       }
     },
     "mealStatus": {
       ".read": "auth != null",
       "$eventKey": {
-        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true",
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true || root.child('permissions').child(auth.uid).child('mealauto').val() === true",
         "$personKey": {
-          ".write": "auth != null && (auth.uid === $personKey || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true || root.child('familyLinks').child(auth.uid).child($personKey).val() === true)"
+          ".write": "auth != null && (auth.uid === $personKey || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true || root.child('permissions').child(auth.uid).child('mealauto').val() === true || root.child('familyLinks').child(auth.uid).child($personKey).val() === true)"
         }
       }
     },
     "dietSettings": {
       ".read": "auth != null",
       "$personKey": {
-        ".write": "auth != null && (auth.uid === $personKey || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('familyLinks').child(auth.uid).child($personKey).val() === true)"
+        ".write": "auth != null && (auth.uid === $personKey || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealregular').val() === true || root.child('familyLinks').child(auth.uid).child($personKey).val() === true)"
       }
     },
     "familyLinks": {
@@ -143,14 +146,40 @@
     "familyMembers": {
       ".read": "auth != null",
       "$fid": {
-        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('family').val() === true"
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('family').val() === true || root.child('permissions').child(auth.uid).child('mealregular').val() === true || root.child('permissions').child(auth.uid).child('child').val() === true"
       }
     },
     "mealRosters": {
       ".read": "auth != null",
       "$eventKey": {
-        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true"
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('mealroster').val() === true || root.child('permissions').child(auth.uid).child('meal').val() === true || root.child('permissions').child(auth.uid).child('mealauto').val() === true"
       }
+    },
+    "restaurantLastUsed": {
+      ".read": "true",
+      "$name": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('draw').val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+      }
+    },
+    "blacklistRestaurants": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('review').val() === true"
+    },
+    "bowlingBalls": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth.uid === $uid || root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('bowladmin').val() === true"
+      }
+    },
+    "bowlingBallImages": {
+      ".read": "true",
+      "$ballKey": {
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('bowladmin').val() === true || (auth != null && newData.child('owner').val() === auth.uid)"
+      }
+    },
+    "bowlingBallSettings": {
+      ".read": "true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('permissions').child(auth.uid).child('bowladmin').val() === true"
     }
   }
 }
