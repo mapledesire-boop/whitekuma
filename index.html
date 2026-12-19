@@ -11990,7 +11990,7 @@
         };
 
         function memberDisplayName(uid) {
-            const m = (state.members && state.members[uid]) || null;
+            const m = (memberState.members && memberState.members[uid]) || null;
             if (m && m.nickname) return m.nickname;
             const links = state.myLinks || {};
             return uid.slice(0, 8) + '…';
@@ -12001,7 +12001,7 @@
             const all = state.allBowlingBalls || {};
             const uids = new Set(Object.keys(all));
             /* 有球庫資料的使用者 + 現有成員 */
-            Object.keys(state.members || {}).forEach(u => uids.add(u));
+            Object.keys(memberState.members || {}).forEach(u => uids.add(u));
             const prev = sel.value;
             sel.innerHTML = '<option value="">— 選擇成員 —</option>'
                 + Array.from(uids).sort().map(u =>
