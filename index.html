@@ -10671,7 +10671,7 @@
                     ${mh}`;
                 return;
             }
-            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週六 20:00 會自動重新搜尋，若粉專貼文發布較晚，可能會在下一週更新。</div>' + renderOilAdminBar();
+            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若粉專貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
         }
         /* 管理員專用：手動上傳油圖（不需 Facebook Token） */
         function canManageOil() {
@@ -10704,6 +10704,11 @@
                         /* 先寫圖片，再寫 meta，避免 meta 先出現但圖片還沒好 */
                         await set(ref(db, 'bowlingBallSettings/oilPatternImages/' + key), reader.result);
                         await set(DB_REFS.oilPatternMeta, { updatedAt: now, count: items.length, items: items, owner: authState.user.uid });
+                        /* 本機快取同步，彈窗可立刻看到新圖 */
+                        state.oilPatternImages = Object.assign({}, state.oilPatternImages || {});
+                        state.oilPatternImages[key] = reader.result;
+                        state.oilPatternMeta = { updatedAt: now, count: items.length, items: items };
+                        refreshOilModalIfOpen();
                         showToast('✅ 油圖已更新');
                     } catch (e) {
                         showToast('上傳失敗：' + (e && e.message || e));
