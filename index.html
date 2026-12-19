@@ -11907,6 +11907,9 @@
             const nf = document.getElementById('ballImgNotFound');
             if (!ov) return;
             document.getElementById('ballImgTitle').textContent = (brand || '') + ' ' + (model || '');
+            if (!state.bowlingBallCatalog.length) {
+                loadBallCatalog().then(() => window.openBallImageModal(brand, model, slug, customUrl));
+            }
             /* 優先序：上傳圖 → 資料庫真實球照 → OG 規格卡 */
             let src = customUrl || '';
             if (!src) {
