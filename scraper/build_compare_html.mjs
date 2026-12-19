@@ -79,11 +79,33 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .imgnf{text-align:center;padding:44px 20px;color:var(--soft)}
 .imgnf .big{font-size:2.4rem;display:block;margin-bottom:8px}
 .imgnote{font-size:.75rem;color:var(--soft);margin-top:10px;text-align:center}
+/* 我的球庫 */
+.mybox{background:var(--card);border:2px solid var(--accent2);border-radius:var(--radius);padding:10px 12px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.myhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.myhead h2{font-size:.95rem;margin:0;flex:1;min-width:120px}
+.mychips{display:flex;flex-wrap:wrap;gap:6px}
+.mychip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#f3e7ff;color:#5b1e8a;font-size:.8rem;font-weight:700;cursor:pointer;border:1.5px solid #d9b8f5;min-height:36px}
+.mychip:active{background:#e6d4ff}
+.mychip .x{font-size:.9rem;opacity:.55;font-weight:800}
+.myempty{font-size:.82rem;color:var(--soft);padding:4px 0}
+.mine-badge{display:inline-block;font-size:.62rem;padding:1px 6px;border-radius:8px;background:#f3e7ff;color:#5b1e8a;font-weight:800;margin-left:4px}
+.mystar{border:1.5px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;line-height:1;font-size:.95rem;cursor:pointer;font-weight:800;color:var(--soft)}
+.mystar.on{background:#f3e7ff;border-color:var(--accent2);color:var(--accent2)}
+.loginbtn{width:100%;min-height:42px}
 </style>
 </head>
 <body>
 <h1>🎳 保齡球規格比較</h1>
-<p class="sub">${db.length} 顆球 · 資料來源 ReRack + Bowl Revolution · 🔥 = 近 120 天 USBC 核准的新品</p>
+
+<!-- 我的球庫 -->
+<div class="mybox" id="mybox">
+  <div class="myhead">
+    <h2>🎳 我的球庫 <span id="mycount" style="font-size:.78rem;color:var(--soft);font-weight:700"></span></h2>
+    <button type="button" class="btn" id="mylogin">🔑 登入以查看我的球</button>
+    <button type="button" class="btn" id="mylogout" style="display:none">登出</button>
+  </div>
+  <div class="mychips" id="mychips"><div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div></div>
+</div>
 
 <div class="bar">
   <label>搜尋<input type="search" id="q" placeholder="型號 / 核心 / 外殼"></label>
@@ -93,6 +115,7 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
   <label>RG 上限<input type="search" id="rgmax" placeholder="例 2.50" inputmode="decimal"></label>
   <label>Diff 上限<input type="search" id="dfmax" placeholder="例 0.045" inputmode="decimal"></label>
   <label class="chk"><input type="checkbox" id="newonly"> 只看新品</label>
+  <label class="chk"><input type="checkbox" id="mineonly"> 只看我的球</label>
   <label class="chk"><button class="btn" id="reset">重置</button></label>
 </div>
 <div class="bar">
@@ -143,6 +166,135 @@ function relTs(d){
 }
 function num(v){ return v ? parseFloat(v) : NaN; }
 
+/* ==================== 我的球庫（Firebase） ====================
+   資料位置：bowlingBalls/<uid>/<ballKey>（與主站 index.html 共用同一套）
+   權限規則：登入者可寫自己的；bowladmin / 總管理員可寫所有人的。 */
+const FB = {
+  apiKey: "AIzaSyCKmizSfVR7fJU4DnCkK51hxkxnCNsHg54",
+  authDomain: "bowling-team.firebaseapp.com",
+  databaseURL: "https://bowling-team-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "bowling-team"
+};
+let fbApp=null, fbAuth=null, fbDb=null;
+let me=null;        // 目前登入者 uid
+let myBalls={};     // 我擁有的球 {ballKey: {...}}
+let customImgs={};  // 上傳的球圖（公開可讀）
+
+/* 與主站 ballKeyOf() 相同規則 */
+function ballKeyOf(brand, model){
+  return String(brand+'|'+model).toLowerCase()
+    .replace(/[^a-z0-9一-鿿]+/g,'_')
+    .replace(/^_+|_+$/g,'') || 'ball';
+}
+let CATALOG=null;
+function catalogByKey(){
+  const map = new Map();
+  for(const x of DATA) map.set(ballKeyOf(x.b, x.m), x);
+  return map;
+}
+function imgUrlFor(brand, model, slug){
+  const k = ballKeyOf(brand, model);
+  const c = customImgs && customImgs[k];
+  if(c && c.url) return c.url;
+  return ogUrl(slug);
+}
+
+async function initFirebase(){
+  try{
+    const [{initializeApp, getApps}, authMod, dbMod] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js')
+    ]);
+    fbApp = getApps().length ? getApps()[0] : initializeApp(FB);
+    fbAuth = authMod.getAuth(fbApp);
+    fbDb = dbMod.getDatabase(fbApp);
+    /* 球圖片公開可讀，未登入也能看 */
+    dbMod.onValue(dbMod.ref(fbDb,'bowlingBallImages'), s=>{
+      customImgs = s.val()||{};
+      renderMyBalls();
+      render();
+    });
+    authMod.onAuthStateChanged(fbAuth, u=>{
+      me = u ? u.uid : null;
+      myBalls = {};
+      if(me){
+        dbMod.onValue(dbMod.ref(fbDb,'bowlingBalls/'+me), s=>{
+          myBalls = s.val()||{};
+          renderMyBalls();
+          render();
+        });
+      } else {
+        renderMyBalls();
+      }
+      render();
+    });
+  }catch(e){
+    console.error('Firebase 初始化失敗', e);
+  }
+}
+
+function renderMyBalls(){
+  const box = $('mychips');
+  const lb = $('mylogin'), lo = $('mylogout');
+  if(!box || !lb) return;
+  if(!me){
+    lb.style.display='';
+    if(lo) lo.style.display='none';
+    $('mycount').textContent='';
+    box.innerHTML='<div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div>';
+    return;
+  }
+  lb.style.display='none';
+  if(lo) lo.style.display='';
+  const keys = Object.keys(myBalls);
+  $('mycount').textContent = keys.length ? '（' + keys.length + ' 顆）' : '';
+  if(!keys.length){
+    box.innerHTML='<div class="myempty">還沒有球。到下面搜尋球名，按「＋ 加入我的球」。</div>';
+    return;
+  }
+  const map = CATALOG || (CATALOG = catalogByKey());
+  box.innerHTML = keys.map(k=>{
+    const v = myBalls[k] || {};
+    const c = map.get(k);
+    const b = v.brand || (c?c.b:'?');
+    const m = v.model || (c?c.m:'?');
+    const sl = v.slug || (c?c.sl:'');
+    return '<span class="mychip" data-k="'+esc(k)+'" data-slug="'+esc(sl)+'" data-brand="'+esc(b)+'" data-model="'+esc(m)+'">'
+      + '<span>'+esc(b)+' '+esc(m)+'</span>'
+      + '<span class="x" data-remove="'+esc(k)+'" title="移除">✕</span></span>';
+  }).join('');
+  box.querySelectorAll('.mychip').forEach(ch=>{
+    ch.addEventListener('click', ev=>{
+      const rk = ev.target.getAttribute('data-remove');
+      if(rk){ ev.stopPropagation(); removeMyBall(rk); return; }
+      showBallImage(ch.dataset.brand, ch.dataset.model, ch.dataset.slug, imgUrlFor(ch.dataset.brand, ch.dataset.model, ch.dataset.slug));
+    });
+  });
+}
+
+async function addMyBall(key){
+  if(!me){ $('mylogin').click(); return; }
+  if(!fbDb) return;
+  const map = CATALOG || (CATALOG = catalogByKey());
+  const x = map.get(key);
+  if(!x) return;
+  const { ref, set } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
+  try{
+    await set(ref(fbDb,'bowlingBalls/'+me+'/'+key), {
+      brand:x.b, model:x.m, slug:x.sl||'', rg:x.rg||'', df:x.df||'',
+      core:x.core||'', cover:x.cs||'', rel:x.rel||'', addedAt:Date.now()
+    });
+  }catch(e){ alert('加入失敗：' + (e && e.message || e)); }
+}
+async function removeMyBall(key){
+  if(!me || !fbDb) return;
+  const { ref, remove } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
+  try{
+    await remove(ref(fbDb,'bowlingBalls/'+me+'/'+key));
+  }catch(e){ alert('移除失敗：' + (e && e.message || e)); }
+}
+
 function filtered(){
   const q = $('q').value.trim().toLowerCase();
   const brand = $('brand').value;
@@ -151,6 +303,7 @@ function filtered(){
   const rgmax = num($('rgmax').value);
   const dfmax = num($('dfmax').value);
   const newonly = $('newonly').checked;
+  const mineonly = $('mineonly').checked;
   let out = DATA.filter(x=>{
     if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')).toLowerCase().includes(q))) return false;
     if(brand && x.b!==brand) return false;
@@ -159,6 +312,7 @@ function filtered(){
     if(!isNaN(rgmax) && !(num(x.rg)<=rgmax)) return false;
     if(!isNaN(dfmax) && !(num(x.df)<=dfmax)) return false;
     if(newonly && !x.nw) return false;
+    if(mineonly && me && !myBalls[ballKeyOf(x.b,x.m)]) return false;
     return true;
   });
   const s = $('sort').value;
@@ -215,19 +369,23 @@ function render(){
   $('count').textContent = rows.length + ' 顆符合';
   if(!rows.length){ $('tblwrap').innerHTML = '<div class="empty">沒有符合的球</div>'; return; }
   const view = rows.slice(0, shown);
-  let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>我的球</th></tr></thead><tbody>';
   for(const x of view){
     const key = x.b+'|'+x.m;
+    const bkey = ballKeyOf(x.b, x.m);
+    const owned = !!(me && myBalls[bkey]);
     h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
       + '<td><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
       + '<td>'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
-      + '<td>'+ballLink(x)+'</td>'
+      + '<td>'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
       + '<td class="num">'+esc(x.rel||'')+'</td>'
       + '<td class="num">'+esc(x.rg||'')+'</td>'
       + '<td class="num">'+esc(x.df||'')+'</td>'
       + '<td>'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
       + '<td>'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
       + '<td>'+esc(x.fin||'')+'</td>'
+      + '<td><button type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:.75rem" '
+      + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
       + '</tr>';
   }
   h += '</tbody></table>';
@@ -239,7 +397,14 @@ function render(){
   const more = $('more');
   if(more) more.onclick = ()=>{ shown += 300; render(); };
   $('tblwrap').querySelectorAll('.ballname[data-slug]').forEach(a=>{
-    a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug); };
+    a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug, imgUrlFor(a.dataset.brand, a.dataset.model, a.dataset.slug)); };
+  });
+  $('tblwrap').querySelectorAll('[data-mine]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const k = btn.dataset.mine;
+      if(btn.dataset.owned==='1') removeMyBall(k);
+      else addMyBall(k);
+    };
   });
   $('tblwrap').querySelectorAll('.pick').forEach(cb=>cb.onchange=()=>{
     const k = cb.dataset.k;
@@ -271,7 +436,7 @@ function renderCmp(){
 
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeBallImage(); });
 
-['q','brand','cover','core','rgmax','dfmax','newonly','sort'].forEach(id=>{
+['q','brand','cover','core','rgmax','dfmax','newonly','mineonly','sort'].forEach(id=>{
   const el = $(id);
   el.addEventListener('input',()=>{ shown = 150; render(); });
   el.addEventListener('change',()=>{ shown = 150; render(); });
@@ -280,11 +445,33 @@ $('reset').onclick = ()=>{
   ['q','rgmax','dfmax'].forEach(i=>$(i).value='');
   ['brand','cover','core'].forEach(i=>$(i).value='');
   $('newonly').checked=false;
+  $('mineonly').checked=false;
   render();
 };
 $('cmpclear').onclick = ()=>{ picked.clear(); render(); renderCmp(); };
+
+/* 登入／登出 */
+$('mylogin').onclick = async ()=>{
+  if(!fbAuth){
+    alert('登入元件載入中，請稍候再試');
+    return;
+  }
+  const { GoogleAuthProvider, signInWithPopup } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  try{
+    await signInWithPopup(fbAuth, new GoogleAuthProvider());
+  }catch(e){
+    console.warn('登入未完成', e);
+  }
+};
+$('mylogout').onclick = async ()=>{
+  if(!fbAuth) return;
+  const { signOut } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+  try{ await signOut(fbAuth); }catch(e){ console.warn(e); }
+};
+
 render();
 renderCmp();
+initFirebase();
 </script>
 </body>
 </html>`;
