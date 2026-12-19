@@ -1,0 +1,227 @@
+/* 產生保齡球比較圖（單一 HTML 檔案，可獨立開啟）
+ *
+ * 資料：scraper/bowling_db.json
+ * 輸出：scraper/bowling_compare.html
+ *
+ * 特色：
+ *   - 🔥 新品標記（USBC 核准近 120 天）
+ *   - 篩選：品牌 / 外殼類型 / 核心類型 / RG 區間 / Diff 區間 / 只看新品
+ *   - 排序：上市日期 / RG / Diff / 品牌
+ *   - 可選最多 3 顆並排比較（RG / Diff 雷達式對照）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIR = path.join(process.cwd(), 'scraper');
+const db = JSON.parse(fs.readFileSync(path.join(DIR, 'bowling_db.json'), 'utf8'));
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const brands = [...new Set(db.map(b => b.brand))].sort();
+const coverTypes = [...new Set(db.map(b => b.coverType).filter(Boolean))].sort();
+
+/* 欄位縮寫以縮小 JSON（2165 顆塞進單一 HTML 檔） */
+const payload = JSON.stringify(db.map(b => ({
+  b: b.brand, m: b.model, rg: b.rg, df: b.differential, id: b.intDiff,
+  core: b.core, ct: b.coreType, cs: b.coverstock, cv: b.coverType,
+  fin: b.finish, us: b.usbcApproved,
+  rel: b.released, nw: b.isNew ? 1 : 0,
+})));
+
+const html = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎳 保齡球規格比較</title>
+<style>
+:root{--bg:#fdf7f8;--card:#fff;--ink:#2b2430;--soft:#7a6f80;--line:#e8dfe4;--accent:#c2185b;--accent2:#7b1fa2;--warn:#e07a00;--ok:#2e7d32;--radius:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);padding:14px;padding-bottom:60px}
+h1{font-size:1.25rem;margin:0 0 4px}
+.sub{color:var(--soft);font-size:.82rem;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar label{display:flex;flex-direction:column;gap:3px;font-size:.68rem;font-weight:800;color:var(--soft);letter-spacing:.06em}
+select,input[type=search]{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:.9rem;min-height:42px;color:var(--ink);font-family:inherit}
+select:focus,input:focus{outline:2px solid var(--accent2)}
+.chk{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink);align-self:flex-end;min-height:42px}
+.btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;cursor:pointer;min-height:42px}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-size:.82rem;color:var(--soft);margin:10px 0 6px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:.84rem}
+th{background:#f6eef1;font-size:.7rem;letter-spacing:.06em;color:var(--soft);font-weight:800;position:sticky;top:0;z-index:2}
+tr.new td{background:#fff7ec}
+tr.sel td{background:#f0e6ff}
+td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.pick{width:20px;height:20px;accent-color:var(--accent2)}
+.badge{display:inline-block;font-size:.66rem;padding:2px 7px;border-radius:9px;background:#eee;color:#555;font-weight:800}
+.badge.nw{background:#ffe0b2;color:#b35c00}
+.cmp{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--accent2);padding:10px;border-radius:14px 14px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12);margin:0 -14px -60px}
+.cmp h3{margin:0 0 8px;font-size:.9rem}
+.cmpgrid{display:flex;gap:10px;overflow-x:auto}
+.cmpcard{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:.78rem}
+.cmpcard b{display:block;font-size:.85rem;margin-bottom:4px}
+.cmpcard .k{color:var(--soft);font-size:.68rem}
+.cmpcard .v{font-family:ui-monospace,monospace;font-weight:800}
+.empty{text-align:center;padding:40px;color:var(--soft)}
+</style>
+</head>
+<body>
+<h1>🎳 保齡球規格比較</h1>
+<p class="sub">${db.length} 顆球 · 資料來源 ReRack + Bowl Revolution · 🔥 = 近 120 天 USBC 核准的新品</p>
+
+<div class="bar">
+  <label>搜尋<input type="search" id="q" placeholder="型號 / 核心 / 外殼"></label>
+  <label>品牌<select id="brand"><option value="">全部</option>${brands.map(b => `<option>${esc(b)}</option>`).join('')}</select></label>
+  <label>外殼<select id="cover"><option value="">全部</option>${coverTypes.map(b => `<option>${esc(b)}</option>`).join('')}</select></label>
+  <label>核心<select id="core"><option value="">全部</option><option>Symmetric</option><option>Asymmetric</option></select></label>
+  <label>RG 上限<input type="search" id="rgmax" placeholder="例 2.50" inputmode="decimal"></label>
+  <label>Diff 上限<input type="search" id="dfmax" placeholder="例 0.045" inputmode="decimal"></label>
+  <label class="chk"><input type="checkbox" id="newonly"> 只看新品</label>
+  <label class="chk"><button class="btn" id="reset">重置</button></label>
+</div>
+<div class="bar">
+  <label>排序<select id="sort">
+    <option value="rel">上市日期（新→舊）</option>
+    <option value="relAsc">上市日期（舊→新）</option>
+    <option value="rg">RG（小→大）</option>
+    <option value="rgDesc">RG（大→小）</option>
+    <option value="df">Diff（小→大）</option>
+    <option value="dfDesc">Diff（大→小）</option>
+    <option value="brand">品牌 + 型號</option>
+  </select></label>
+  <span class="count" id="count"></span>
+</div>
+
+<div id="tblwrap"></div>
+
+<div class="cmp" id="cmp" style="display:none">
+  <h3>⚖️ 並排比較 <button class="btn" id="cmpclear" style="float:right">清除</button></h3>
+  <div class="cmpgrid" id="cmpgrid"></div>
+</div>
+
+<script>
+const DATA = ${payload};
+const $ = id => document.getElementById(id);
+const picked = new Set();
+/* 轉義（Node 端的 esc 不會進到瀏覽器，這裡要自己定義一份） */
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function relTs(d){
+  if(!d) return 0;
+  const t = new Date(d);
+  return isNaN(t) ? 0 : t.getTime();
+}
+function num(v){ return v ? parseFloat(v) : NaN; }
+
+function filtered(){
+  const q = $('q').value.trim().toLowerCase();
+  const brand = $('brand').value;
+  const cover = $('cover').value;
+  const core = $('core').value;
+  const rgmax = num($('rgmax').value);
+  const dfmax = num($('dfmax').value);
+  const newonly = $('newonly').checked;
+  let out = DATA.filter(x=>{
+    if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')).toLowerCase().includes(q))) return false;
+    if(brand && x.b!==brand) return false;
+    if(cover && x.cv!==cover) return false;
+    if(core && x.ct!==core) return false;
+    if(!isNaN(rgmax) && !(num(x.rg)<=rgmax)) return false;
+    if(!isNaN(dfmax) && !(num(x.df)<=dfmax)) return false;
+    if(newonly && !x.nw) return false;
+    return true;
+  });
+  const s = $('sort').value;
+  const cmp = {
+    rel:(a,b)=>relTs(b.rel)-relTs(a.rel),
+    relAsc:(a,b)=>relTs(a.rel)-relTs(b.rel),
+    rg:(a,b)=>num(a.rg)-num(b.rg),
+    rgDesc:(a,b)=>num(b.rg)-num(a.rg),
+    df:(a,b)=>num(a.df)-num(b.df),
+    dfDesc:(a,b)=>num(b.df)-num(a.df),
+    brand:(a,b)=>(a.b+a.m).localeCompare(b.b+b.m),
+  }[s];
+  out.sort(cmp);
+  return out;
+}
+
+let shown = 150;   /* 一次只渲染 150 列，避免手機記憶體爆掉 */
+
+function render(){
+  const rows = filtered();
+  $('count').textContent = rows.length + ' 顆符合';
+  if(!rows.length){ $('tblwrap').innerHTML = '<div class="empty">沒有符合的球</div>'; return; }
+  const view = rows.slice(0, shown);
+  let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th></tr></thead><tbody>';
+  for(const x of view){
+    const key = x.b+'|'+x.m;
+    h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
+      + '<td><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
+      + '<td>'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
+      + '<td>'+esc(x.m)+'</td>'
+      + '<td class="num">'+esc(x.rel||'')+'</td>'
+      + '<td class="num">'+esc(x.rg||'')+'</td>'
+      + '<td class="num">'+esc(x.df||'')+'</td>'
+      + '<td>'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(x.ct)+'</span>':'')+'</td>'
+      + '<td>'+esc(x.cs||'')+(x.cv?' <span class="badge">'+esc(x.cv)+'</span>':'')+'</td>'
+      + '<td>'+esc(x.fin||'')+'</td>'
+      + '</tr>';
+  }
+  h += '</tbody></table>';
+  if(rows.length > shown){
+    h += '<div style="text-align:center;padding:14px"><button class="btn" id="more">再顯示 ' +
+         Math.min(300, rows.length - shown) + ' 顆（還有 ' + (rows.length - shown) + '）</button></div>';
+  }
+  $('tblwrap').innerHTML = h;
+  const more = $('more');
+  if(more) more.onclick = ()=>{ shown += 300; render(); };
+  $('tblwrap').querySelectorAll('.pick').forEach(cb=>cb.onchange=()=>{
+    const k = cb.dataset.k;
+    if(cb.checked){ if(picked.size>=3){ cb.checked=false; alert('最多比較 3 顆'); return; } picked.add(k); }
+    else picked.delete(k);
+    render();
+    renderCmp();
+  });
+}
+
+function renderCmp(){
+  const box = $('cmp');
+  if(!picked.size){ box.style.display='none'; return; }
+  box.style.display='block';
+  const arr = DATA.filter(x=>picked.has(x.b+'|'+x.m));
+  $('cmpgrid').innerHTML = arr.map(x=>
+    '<div class="cmpcard"><b>'+esc(x.b)+'<br>'+esc(x.m)+'</b>'
+    + '<div><span class="k">RG</span> <span class="v">'+esc(x.rg||'—')+'</span></div>'
+    + '<div><span class="k">Diff</span> <span class="v">'+esc(x.df||'—')+'</span></div>'
+    + '<div><span class="k">Int Diff</span> <span class="v">'+esc(x.id||'—')+'</span></div>'
+    + '<div><span class="k">核心</span> '+esc(x.core||'—')+'</div>'
+    + '<div><span class="k">外殼</span> '+esc(x.cs||'—')+'</div>'
+    + '<div><span class="k">類型</span> '+esc(x.cv||'—')+'</div>'
+    + '<div><span class="k">Finish</span> '+esc(x.fin||'—')+'</div>'
+    + '<div><span class="k">上市</span> '+esc(x.rel||'—')+'</div>'
+    + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')
+    + '</div>').join('');
+}
+
+['q','brand','cover','core','rgmax','dfmax','newonly','sort'].forEach(id=>{
+  const el = $(id);
+  el.addEventListener('input',()=>{ shown = 150; render(); });
+  el.addEventListener('change',()=>{ shown = 150; render(); });
+});
+$('reset').onclick = ()=>{
+  ['q','rgmax','dfmax'].forEach(i=>$(i).value='');
+  ['brand','cover','core'].forEach(i=>$(i).value='');
+  $('newonly').checked=false;
+  render();
+};
+$('cmpclear').onclick = ()=>{ picked.clear(); render(); renderCmp(); };
+render();
+renderCmp();
+</script>
+</body>
+</html>`;
+
+fs.writeFileSync(path.join(DIR, 'bowling_compare.html'), html, 'utf8');
+console.log(`✅ 比較圖 → scraper/bowling_compare.html（${db.length} 顆）`);

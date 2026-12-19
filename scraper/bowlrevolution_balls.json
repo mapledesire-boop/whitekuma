@@ -1,0 +1,1492 @@
+[
+  {
+    "ball": "Cove",
+    "brand": "900 Global",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.043",
+    "massBias": "",
+    "usbcApproved": "2025-07-08"
+  },
+  {
+    "ball": "Onyx Polyester",
+    "brand": "900 Global",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.680",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Portal",
+    "brand": "900 Global",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.590",
+    "diff": "0.050",
+    "massBias": "0.019",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "Vengeance",
+    "brand": "900 Global",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.460",
+    "diff": "0.056",
+    "massBias": "",
+    "usbcApproved": "2025-12-02"
+  },
+  {
+    "ball": "Vengeance Returns",
+    "brand": "900 Global",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.460",
+    "diff": "0.056",
+    "massBias": "",
+    "usbcApproved": "2026-06-02"
+  },
+  {
+    "ball": "Viking Conquest",
+    "brand": "900 Global",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.050",
+    "massBias": "0.014",
+    "usbcApproved": "2026-01-20"
+  },
+  {
+    "ball": "Alert",
+    "brand": "Brunswick",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.478",
+    "diff": "0.037",
+    "massBias": "",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Combat Hybrid",
+    "brand": "Brunswick",
+    "cover": "Hybrid reactive",
+    "core": "Asymmetric",
+    "rg": "2.502",
+    "diff": "0.051",
+    "massBias": "0.019",
+    "usbcApproved": "2026-02-10"
+  },
+  {
+    "ball": "Combat Solid",
+    "brand": "Brunswick",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.502",
+    "diff": "0.051",
+    "massBias": "0.019",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Crown 78U",
+    "brand": "Brunswick",
+    "cover": "Urethane",
+    "core": "",
+    "rg": "2.549",
+    "diff": "0.046",
+    "massBias": "",
+    "usbcApproved": "2025-12-02"
+  },
+  {
+    "ball": "Crown Victory Pearl",
+    "brand": "Brunswick",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.540",
+    "diff": "0.045",
+    "massBias": "",
+    "usbcApproved": "2026-02-10"
+  },
+  {
+    "ball": "Danger Zone",
+    "brand": "Brunswick",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.501",
+    "diff": "0.048",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Fury (PK-26 Hybrid Reactive)",
+    "brand": "Brunswick",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Fury (PK-26 Pearl Reactive)",
+    "brand": "Brunswick",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Fury - Emerald / Black",
+    "brand": "Brunswick",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Infinity Quest Pearl",
+    "brand": "Brunswick",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.521",
+    "diff": "0.051",
+    "massBias": "0.010",
+    "usbcApproved": "2026-06-02"
+  },
+  {
+    "ball": "Purple Rhino Pro",
+    "brand": "Brunswick",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.568",
+    "diff": "0.032",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Rhino",
+    "brand": "Brunswick",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.030",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Strategy",
+    "brand": "Brunswick",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.509",
+    "diff": "0.047",
+    "massBias": "0.016",
+    "usbcApproved": "2026-04-07"
+  },
+  {
+    "ball": "Strategy Logic",
+    "brand": "Brunswick",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.509",
+    "diff": "0.047",
+    "massBias": "0.016",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Warning Alert",
+    "brand": "Brunswick",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.478",
+    "diff": "0.037",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Dark Side Curse",
+    "brand": "DV8",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.036",
+    "massBias": "",
+    "usbcApproved": "2026-01-06"
+  },
+  {
+    "ball": "Double Trouble",
+    "brand": "DV8",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.496",
+    "diff": "0.045",
+    "massBias": "",
+    "usbcApproved": "2026-03-10"
+  },
+  {
+    "ball": "Heckler Taunt",
+    "brand": "DV8",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.504",
+    "diff": "0.051",
+    "massBias": "0.010",
+    "usbcApproved": "2026-06-02"
+  },
+  {
+    "ball": "Intense Collision",
+    "brand": "DV8",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.462",
+    "diff": "0.052",
+    "massBias": "0.019",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Outsider",
+    "brand": "DV8",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.499",
+    "diff": "0.040",
+    "massBias": "0.020",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Smooth Criminal",
+    "brand": "DV8",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.471",
+    "diff": "0.028",
+    "massBias": "",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Game Breaker 5",
+    "brand": "Ebonite",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.048",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Game Breaker 5 Hybrid",
+    "brand": "Ebonite",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.048",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Game Breaker 5 Pearl",
+    "brand": "Ebonite",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.048",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Go Time",
+    "brand": "Ebonite",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.508",
+    "diff": "0.054",
+    "massBias": "",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Spartan",
+    "brand": "Ebonite",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.473",
+    "diff": "0.053",
+    "massBias": "0.019",
+    "usbcApproved": "2026-01-06"
+  },
+  {
+    "ball": "Spartan Pearl",
+    "brand": "Ebonite",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.473",
+    "diff": "0.053",
+    "massBias": "0.019",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "The Great One",
+    "brand": "Ebonite",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.466",
+    "diff": "0.056",
+    "massBias": "0.027",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "Turbo X NU",
+    "brand": "Ebonite",
+    "cover": "Other",
+    "core": "",
+    "rg": "2.517",
+    "diff": "0.040",
+    "massBias": "",
+    "usbcApproved": "2026-05-05"
+  },
+  {
+    "ball": "Turbo X Pearl",
+    "brand": "Ebonite",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.517",
+    "diff": "0.040",
+    "massBias": "",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "Arctic Vibe",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.510",
+    "diff": "0.042",
+    "massBias": "",
+    "usbcApproved": "2024-04-30"
+  },
+  {
+    "ball": "Black Pearl Urethane",
+    "brand": "Hammer",
+    "cover": "Urethane",
+    "core": "",
+    "rg": "2.650",
+    "diff": "0.015",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow",
+    "brand": "Hammer",
+    "cover": "Polyester",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.058",
+    "massBias": "0.013",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow 2.0 Hybrid",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.500",
+    "diff": "0.058",
+    "massBias": "0.016",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow 3.0",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.500",
+    "diff": "0.058",
+    "massBias": "0.016",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow 3.0 Dynasty",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.500",
+    "diff": "0.058",
+    "massBias": "0.016",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow Mania",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.500",
+    "diff": "0.058",
+    "massBias": "0.016",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Widow Tour V1",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.500",
+    "diff": "0.034",
+    "massBias": "0.016",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Blacklist",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.545",
+    "diff": "0.047",
+    "massBias": "",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Bubblegum Vibe",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.510",
+    "diff": "0.042",
+    "massBias": "",
+    "usbcApproved": "2025-06-24"
+  },
+  {
+    "ball": "Deep Ocean Vibe",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.510",
+    "diff": "0.042",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Fallout",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.520",
+    "diff": "0.052",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Full Effect",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.470",
+    "diff": "0.050",
+    "massBias": "0.017",
+    "usbcApproved": "2026-03-10"
+  },
+  {
+    "ball": "Hammerhead Pearl",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.481",
+    "diff": "0.048",
+    "massBias": "",
+    "usbcApproved": "2026-01-06"
+  },
+  {
+    "ball": "Nu 2.0",
+    "brand": "Hammer",
+    "cover": "Other",
+    "core": "",
+    "rg": "2.586",
+    "diff": "0.027",
+    "massBias": "",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Purple Pearl Urethane",
+    "brand": "Hammer",
+    "cover": "Urethane",
+    "core": "Symmetric",
+    "rg": "2.650",
+    "diff": "0.015",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Purple Pearl Urethane 78D",
+    "brand": "Hammer",
+    "cover": "Urethane",
+    "core": "",
+    "rg": "2.632",
+    "diff": "0.034",
+    "massBias": "",
+    "usbcApproved": "2026-03-10"
+  },
+  {
+    "ball": "Raw Hammer (Juiced Hybrid)",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.537",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Raw Hammer (Juiced Pearl)",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.537",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Raw Hammer - Black / Grey",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.537",
+    "diff": "0.038",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Reckoning",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.474",
+    "diff": "0.053",
+    "massBias": "0.016",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Spawn",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.501",
+    "diff": "0.050",
+    "massBias": "0.012",
+    "usbcApproved": "2026-05-05"
+  },
+  {
+    "ball": "Zero Mercy Hybrid",
+    "brand": "Hammer",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.053",
+    "massBias": "0.020",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "Zero Mercy Pearl",
+    "brand": "Hammer",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.524",
+    "diff": "0.053",
+    "massBias": "0.020",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Zero Mercy Solid",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.524",
+    "diff": "0.053",
+    "massBias": "0.020",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Zero Mercy Tour",
+    "brand": "Hammer",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.469",
+    "diff": "0.034",
+    "massBias": "0.013",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "Apex Jackal",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.520",
+    "diff": "0.055",
+    "massBias": "0.020",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Ascend",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.590",
+    "diff": "0.023",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Aspire",
+    "brand": "Motiv",
+    "cover": "Polyester",
+    "core": "",
+    "rg": "2.750",
+    "diff": "0.028",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Black Venom",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.036",
+    "massBias": "0.013",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Evoke Hysteria",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.480",
+    "diff": "0.050",
+    "massBias": "0.015",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Evoke Mayhem",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.480",
+    "diff": "0.050",
+    "massBias": "0.015",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Forge Fuel",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.470",
+    "diff": "0.055",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Frenzy",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.550",
+    "diff": "0.030",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Hyper Venom",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.034",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Jackal Ghost V2",
+    "brand": "Motiv",
+    "cover": "",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.054",
+    "massBias": "0.015",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Jackal Onyx",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.054",
+    "massBias": "0.015",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Lethal Venom",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.036",
+    "massBias": "0.013",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Max Thrill Hybrid",
+    "brand": "Motiv",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.550",
+    "diff": "0.037",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Max Thrill Pearl",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.550",
+    "diff": "0.037",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Nebula",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.500",
+    "diff": "0.045",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Primal Ghost",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.550",
+    "diff": "0.050",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Raptor Pursuit",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.055",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Raptor Reign",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.055",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Shadow Tank",
+    "brand": "Motiv",
+    "cover": "Other",
+    "core": "Symmetric",
+    "rg": "2.570",
+    "diff": "0.015",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Sigma Tour Pearl",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.470",
+    "diff": "0.047",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Steel Forge",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.470",
+    "diff": "0.055",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Supra Sport",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.550",
+    "diff": "0.043",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Venom Hysteria",
+    "brand": "Motiv",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.034",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Venom Shock",
+    "brand": "Motiv",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.034",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Deep Impact",
+    "brand": "Radical",
+    "cover": "Hybrid reactive",
+    "core": "Asymmetric",
+    "rg": "2.480",
+    "diff": "0.052",
+    "massBias": "0.019",
+    "usbcApproved": "2026-02-03"
+  },
+  {
+    "ball": "Evil Eye",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.495",
+    "diff": "0.046",
+    "massBias": "",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Evil Eye Pearl",
+    "brand": "Radical",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.495",
+    "diff": "0.046",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Guru Oracle Pearl",
+    "brand": "Radical",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.503",
+    "diff": "0.044",
+    "massBias": "0.018",
+    "usbcApproved": "2026-06-02"
+  },
+  {
+    "ball": "Intel Recon Hybrid",
+    "brand": "Radical",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.483",
+    "diff": "0.032",
+    "massBias": "",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Intel Tour",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.483",
+    "diff": "0.032",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "No Doubt Hybrid",
+    "brand": "Radical",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.485",
+    "diff": "0.051",
+    "massBias": "",
+    "usbcApproved": "2026-06-30"
+  },
+  {
+    "ball": "Outer Limits Black Hole",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.499",
+    "diff": "0.051",
+    "massBias": "0.014",
+    "usbcApproved": "2025-12-30"
+  },
+  {
+    "ball": "Revenge Pearl",
+    "brand": "Radical",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.544",
+    "diff": "0.036",
+    "massBias": "",
+    "usbcApproved": "2026-04-13"
+  },
+  {
+    "ball": "Revenge Solid",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.544",
+    "diff": "0.036",
+    "massBias": "",
+    "usbcApproved": "2026-04-13"
+  },
+  {
+    "ball": "The Spy",
+    "brand": "Radical",
+    "cover": "Polyester",
+    "core": "Asymmetric",
+    "rg": "2.513",
+    "diff": "0.053",
+    "massBias": "0.017",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Vexed",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.498",
+    "diff": "0.036",
+    "massBias": "0.012",
+    "usbcApproved": "2026-03-10"
+  },
+  {
+    "ball": "Vexed Variant",
+    "brand": "Radical",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.490",
+    "diff": "0.045",
+    "massBias": "0.015",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Cosmos",
+    "brand": "Roto Grip",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.680",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Gremlin",
+    "brand": "Roto Grip",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.056",
+    "massBias": "0.008",
+    "usbcApproved": "2025-06-03"
+  },
+  {
+    "ball": "Gremlin Tour-X",
+    "brand": "Roto Grip",
+    "cover": "Hybrid reactive",
+    "core": "Asymmetric",
+    "rg": "2.480",
+    "diff": "0.032",
+    "massBias": "0.010",
+    "usbcApproved": "2026-01-20"
+  },
+  {
+    "ball": "Hustle (VTC Pearl)",
+    "brand": "Roto Grip",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.530",
+    "diff": "0.030",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Hustle (VTC Solid)",
+    "brand": "Roto Grip",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.530",
+    "diff": "0.030",
+    "massBias": "",
+    "usbcApproved": "2024-01-16"
+  },
+  {
+    "ball": "Hustle SOS",
+    "brand": "Roto Grip",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.530",
+    "diff": "0.030",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Perfect Gem",
+    "brand": "Roto Grip",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.490",
+    "diff": "0.055",
+    "massBias": "0.017",
+    "usbcApproved": "2026-09-08"
+  },
+  {
+    "ball": "RG Jester Clear Polyester",
+    "brand": "Roto Grip",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.690",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Rst Hyperdrive Pearl",
+    "brand": "Roto Grip",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.510",
+    "diff": "0.051",
+    "massBias": "0.016",
+    "usbcApproved": "2025-08-05"
+  },
+  {
+    "ball": "Transform Pearl",
+    "brand": "Roto Grip",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.050",
+    "massBias": "0.015",
+    "usbcApproved": "2026-05-29"
+  },
+  {
+    "ball": "Transformer",
+    "brand": "Roto Grip",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.050",
+    "massBias": "0.015",
+    "usbcApproved": "2025-12-02"
+  },
+  {
+    "ball": "Wicked Gremlin",
+    "brand": "Roto Grip",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.056",
+    "massBias": "0.011",
+    "usbcApproved": "2026-07-07"
+  },
+  {
+    "ball": "hyped UP!",
+    "brand": "Roto Grip",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.490",
+    "diff": "0.043",
+    "massBias": "",
+    "usbcApproved": "2026-03-31"
+  },
+  {
+    "ball": "!Q Tour 78/U",
+    "brand": "Storm",
+    "cover": "Urethane",
+    "core": "Symmetric",
+    "rg": "2.650",
+    "diff": "0.035",
+    "massBias": "",
+    "usbcApproved": "2023-10-17"
+  },
+  {
+    "ball": "!Q Tour Edition",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.490",
+    "diff": "0.035",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "!Q Tour Sapphire",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.490",
+    "diff": "0.035",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Alpha Crux",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.480",
+    "diff": "0.052",
+    "massBias": "0.017",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Bionic",
+    "brand": "Storm",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.470",
+    "diff": "0.050",
+    "massBias": "",
+    "usbcApproved": "2026-01-20"
+  },
+  {
+    "ball": "Clear Storm Teal",
+    "brand": "Storm",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.800",
+    "diff": "0.020",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Concept",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.590",
+    "diff": "0.019",
+    "massBias": "",
+    "usbcApproved": "2026-01-20"
+  },
+  {
+    "ball": "Equinox",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.054",
+    "massBias": "0.016",
+    "usbcApproved": "2025-01-07"
+  },
+  {
+    "ball": "Equinox Hybrid",
+    "brand": "Storm",
+    "cover": "Hybrid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.054",
+    "massBias": "0.016",
+    "usbcApproved": "2026-08-11"
+  },
+  {
+    "ball": "Equinox Solid",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.054",
+    "massBias": "0.016",
+    "usbcApproved": "2025-08-05"
+  },
+  {
+    "ball": "Hy-Road",
+    "brand": "Storm",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.520",
+    "diff": "0.058",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Ice Storm Black-White-Gold",
+    "brand": "Storm",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.720",
+    "diff": "0.005",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Ice Storm Ocean Blue-White",
+    "brand": "Storm",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.680",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Ice Storm Teal-Silver-Graphite",
+    "brand": "Storm",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.680",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Identity",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.500",
+    "diff": "0.055",
+    "massBias": "0.009",
+    "usbcApproved": "2025-04-01"
+  },
+  {
+    "ball": "Ion Max",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.055",
+    "massBias": "0.014",
+    "usbcApproved": "2024-07-30"
+  },
+  {
+    "ball": "Ion Max Pearl",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.053",
+    "massBias": "0.013",
+    "usbcApproved": "2025-08-05"
+  },
+  {
+    "ball": "Ion Pro Pearl",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.035",
+    "massBias": "0.013",
+    "usbcApproved": "2026-10-13"
+  },
+  {
+    "ball": "Ion Pro Solid",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.470",
+    "diff": "0.035",
+    "massBias": "0.013",
+    "usbcApproved": "2025-05-06"
+  },
+  {
+    "ball": "Mix",
+    "brand": "Storm",
+    "cover": "Urethane",
+    "core": "Symmetric",
+    "rg": "2.680",
+    "diff": "0.006",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Mix Platinum",
+    "brand": "Storm",
+    "cover": "Urethane",
+    "core": "Symmetric",
+    "rg": "2.720",
+    "diff": "0.005",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Monsoon",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.530",
+    "diff": "0.042",
+    "massBias": "0.200",
+    "usbcApproved": "2026-01-06"
+  },
+  {
+    "ball": "Next Factor",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Asymmetric",
+    "rg": "2.540",
+    "diff": "0.050",
+    "massBias": "0.015",
+    "usbcApproved": "2025-11-04"
+  },
+  {
+    "ball": "Phaze II",
+    "brand": "Storm",
+    "cover": "Solid reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.051",
+    "massBias": "",
+    "usbcApproved": "2016-08-30"
+  },
+  {
+    "ball": "Phaze II Pearl",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.480",
+    "diff": "0.051",
+    "massBias": "",
+    "usbcApproved": "2025-10-14"
+  },
+  {
+    "ball": "Pitch Black",
+    "brand": "Storm",
+    "cover": "Urethane",
+    "core": "Symmetric",
+    "rg": "2.560",
+    "diff": "0.023",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Rocket A.i.",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.520",
+    "diff": "0.046",
+    "massBias": "",
+    "usbcApproved": "2026-03-31"
+  },
+  {
+    "ball": "Storm Norm Duke Clear",
+    "brand": "Storm",
+    "cover": "Polyester",
+    "core": "Symmetric",
+    "rg": "2.800",
+    "diff": "0.018",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Tropical Surge",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.580",
+    "diff": "0.024",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Tropical Surge Black-Cherry",
+    "brand": "Storm",
+    "cover": "Hybrid reactive",
+    "core": "Symmetric",
+    "rg": "2.580",
+    "diff": "0.024",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Typhoon",
+    "brand": "Storm",
+    "cover": "Pearl reactive",
+    "core": "Symmetric",
+    "rg": "2.530",
+    "diff": "0.042",
+    "massBias": "",
+    "usbcApproved": "2025-02-04"
+  },
+  {
+    "ball": "Kinetic Sapphire Ice",
+    "brand": "Track",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.040",
+    "massBias": "0.006",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Paragon Fire",
+    "brand": "Track",
+    "cover": "Solid reactive",
+    "core": "Asymmetric",
+    "rg": "2.486",
+    "diff": "0.056",
+    "massBias": "0.015",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Stealth Mode Hybrid",
+    "brand": "Track",
+    "cover": "Hybrid reactive",
+    "core": "",
+    "rg": "2.482",
+    "diff": "0.056",
+    "massBias": "",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Synthesis",
+    "brand": "Track",
+    "cover": "Solid reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.053",
+    "massBias": "0.020",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Synthesis Prime",
+    "brand": "Track",
+    "cover": "Pearl reactive",
+    "core": "",
+    "rg": "2.480",
+    "diff": "0.053",
+    "massBias": "0.020",
+    "usbcApproved": ""
+  },
+  {
+    "ball": "Theorem Delta",
+    "brand": "Track",
+    "cover": "Hybrid reactive",
+    "core": "Asymmetric",
+    "rg": "2.473",
+    "diff": "0.046",
+    "massBias": "0.017",
+    "usbcApproved": ""
+  }
+]
