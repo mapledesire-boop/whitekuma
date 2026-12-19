@@ -5,3 +5,5 @@
 .bowwwl_sitemap_cache.json
 .search_image_cache.json
 .japan_cache/
+.bowwwl_weights_cache.json
+.bowwwl_core_imgs.json

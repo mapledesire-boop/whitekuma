@@ -22,6 +22,7 @@ node scraper/crawl_bowlrevolution.mjs
 
 echo "=== [2b/6] 抓日本品牌球款（ABS 日本站） ==="
 node scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗，沿用既有資料"
+node scraper/extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
 node scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗，沿用既有縮圖"
 
 echo "=== [3/6] 抓真實球照 URL ==="
@@ -43,6 +44,11 @@ node scraper/merge_bowling_balls.mjs
 
 echo "=== [5b/6] 併入日本品牌球款（必須在 merge_bowling_balls 之後，會覆寫 bowling_db.json） ==="
 node scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗，沿用既有資料"
+
+echo "=== [5c/6] 抓分磅數規格 + 核心圖（bowwwl） ==="
+node scraper/crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓取失敗，沿用既有資料"
+node scraper/merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗，沿用既有資料"
+node scraper/download_core_thumbs.mjs || echo "⚠️ 核心圖下載失敗，沿用既有縮圖"
 
 echo "=== [6/6] 產生比較圖 ==="
 node scraper/build_compare_html.mjs
