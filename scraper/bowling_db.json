@@ -341,7 +341,7 @@
   },
   {
     "slug": "brunswick-danger-zone-steel-blue",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Brunswick-Danger-Zone-Bowling-Ball.png?v=1764950950",
     "brand": "Brunswick",
     "model": "Danger Zone Steel Blue",
     "rg": "2.50",
@@ -361,7 +361,7 @@
   },
   {
     "slug": "dv8-egomaniac",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSS/_600x600_crop_center-center_none/Egomaniac_1600x1600.png",
     "brand": "DV8",
     "model": "Egomaniac",
     "rg": "2.53",
@@ -741,7 +741,7 @@
   },
   {
     "slug": "swag-black-dragon-hybrid",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Swag-Black-Dragon-Ball.png?v=1738338776",
     "brand": "Swag",
     "model": "Black Dragon Hybrid",
     "rg": "2.48",
@@ -1241,7 +1241,7 @@
   },
   {
     "slug": "storm-concept-purple",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Storm-Concept-Bowling-Ball.png?v=1770737793",
     "brand": "Storm",
     "model": "Concept Purple",
     "rg": "2.61",
@@ -1501,7 +1501,7 @@
   },
   {
     "slug": "storm-rocket-a-i",
-    "img": "",
+    "img": "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMVRC/thumbnail/middle_BBMVRC.png",
     "brand": "Storm",
     "model": "Rocket A I",
     "rg": "2.52",
@@ -2021,7 +2021,7 @@
   },
   {
     "slug": "radical-deep-impact",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Top-Shelf/_600x600_crop_center-center_none/Deep_Impact_1600x1600.png",
     "brand": "Radical",
     "model": "Deep Impact",
     "rg": "2.48",
@@ -2641,7 +2641,7 @@
   },
   {
     "slug": "brunswick-danger-zone-purple-ice",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Brunswick-Danger-Zone-Purple-Ice-Bowling-Ball_2.png?v=1764958019",
     "brand": "Brunswick",
     "model": "Danger Zone Purple Ice",
     "rg": "2.50",
@@ -3461,7 +3461,7 @@
   },
   {
     "slug": "dv8-mantra-solid",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSS/_600x600_crop_center-center_none/Mantra_Solid_1600x1600.png",
     "brand": "DV8",
     "model": "Mantra Solid",
     "rg": "2.50",
@@ -4121,7 +4121,7 @@
   },
   {
     "slug": "dv8-severe-collision",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSSS/_600x600_crop_center-center_none/Severe_Collision_1600x1600.png",
     "brand": "DV8",
     "model": "Severe Collision",
     "rg": "2.46",
@@ -4301,7 +4301,7 @@
   },
   {
     "slug": "storm-identity-b-c-p",
-    "img": "",
+    "img": "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMVID/thumbnail/middle_BBMVID.png",
     "brand": "Storm",
     "model": "Identity B C P",
     "rg": "2.50",
@@ -4681,7 +4681,7 @@
   },
   {
     "slug": "brunswick-vaporize-s-e",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Vaporize_1600x1600.png",
     "brand": "Brunswick",
     "model": "Vaporize S E",
     "rg": "2.48",
@@ -5221,7 +5221,7 @@
   },
   {
     "slug": "dv8-dark-side",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSS/_600x600_crop_center-center_none/Dark_Side_1600x1600.png",
     "brand": "DV8",
     "model": "Dark Side",
     "rg": "2.48",
@@ -5341,7 +5341,7 @@
   },
   {
     "slug": "radical-torpedo-direct-hit",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Radical-Torpedo-Direct-Hit-Bowling-Ball.png?v=1741395562",
     "brand": "Radical",
     "model": "Torpedo Direct Hit",
     "rg": "2.48",
@@ -5441,7 +5441,7 @@
   },
   {
     "slug": "brunswick-hypnotize",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Hypnotize_1600x1600.png",
     "brand": "Brunswick",
     "model": "Hypnotize",
     "rg": "2.51",
@@ -5701,7 +5701,7 @@
   },
   {
     "slug": "dv8-trouble-maker-solid",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSS/_600x600_crop_center-center_none/Trouble_Maker_Solid_1600x1600.png",
     "brand": "DV8",
     "model": "Trouble Maker Solid",
     "rg": "2.50",
@@ -6601,7 +6601,7 @@
   },
   {
     "slug": "brunswick-ethos-hybrid",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/High/_600x600_crop_center-center_none/Ethos_Hybrid_1600x1600.png",
     "brand": "Brunswick",
     "model": "Ethos Hybrid",
     "rg": "2.48",
@@ -6621,7 +6621,7 @@
   },
   {
     "slug": "brunswick-ivory-rhino-pro",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Advanced/_600x600_crop_center-center_none/Ivory_Rhino_Pro_1600x1600.png",
     "brand": "Brunswick",
     "model": "Ivory Rhino Pro",
     "rg": "2.57",
@@ -6701,7 +6701,7 @@
   },
   {
     "slug": "radical-zigzag-solid",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Top-Shelf/_600x600_crop_center-center_none/Zig_Zag_Solid_1600x1600.png",
     "brand": "Radical",
     "model": "Zigzag Solid",
     "rg": "2.50",
@@ -7281,7 +7281,7 @@
   },
   {
     "slug": "brunswick-mesmerize",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Mesmerize_1600x1600.png",
     "brand": "Brunswick",
     "model": "Mesmerize",
     "rg": "2.51",
@@ -7301,7 +7301,7 @@
   },
   {
     "slug": "brunswick-vaporize",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Vaporize_1600x1600.png",
     "brand": "Brunswick",
     "model": "Vaporize",
     "rg": "2.48",
@@ -7401,7 +7401,7 @@
   },
   {
     "slug": "radical-rattler-big-bite",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Reliable/_600x600_crop_center-center_none/Rattler_Big_Bite_1600x1600.png",
     "brand": "Radical",
     "model": "Rattler Big Bite",
     "rg": "2.48",
@@ -7421,7 +7421,7 @@
   },
   {
     "slug": "radical-the-hitter-pearl",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Reliable/_600x600_crop_center-center_none/The_Hitter_Pearl_1600x1600.png",
     "brand": "Radical",
     "model": "The Hitter Pearl",
     "rg": "2.49",
@@ -7641,7 +7641,7 @@
   },
   {
     "slug": "dv8-wicked-collision",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSSS/_600x600_crop_center-center_none/Wicked_Collision_1600x1600.png",
     "brand": "DV8",
     "model": "Wicked Collision",
     "rg": "2.46",
@@ -7941,7 +7941,7 @@
   },
   {
     "slug": "brunswick-intense-mindset",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Intense_Mindset_1600x1600.png",
     "brand": "Brunswick",
     "model": "Intense Mindset",
     "rg": "2.49",
@@ -8021,7 +8021,7 @@
   },
   {
     "slug": "radical-max-bias",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Top-Shelf/_600x600_crop_center-center_none/Max_Bias_1600x1600.png",
     "brand": "Radical",
     "model": "Max Bias",
     "rg": "2.49",
@@ -8041,7 +8041,7 @@
   },
   {
     "slug": "radical-rattler-nu",
-    "img": "",
+    "img": "https://radicalbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Balls/Reliable/_600x600_crop_center-center_none/Rattler_NU_1600x1600.png",
     "brand": "Radical",
     "model": "Rattler Nu",
     "rg": "2.48",
@@ -8181,7 +8181,7 @@
   },
   {
     "slug": "dv8-chill-pearl",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSS/_600x600_crop_center-center_none/Chill_Pearl_1600x1600.png",
     "brand": "DV8",
     "model": "Chill Pearl",
     "rg": "2.50",
@@ -8401,7 +8401,7 @@
   },
   {
     "slug": "brunswick-beyond-infinity",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/High/_600x600_crop_center-center_none/Beyond_Infinity_1600x1600.png",
     "brand": "Brunswick",
     "model": "Beyond Infinity",
     "rg": "2.52",
@@ -8481,7 +8481,7 @@
   },
   {
     "slug": "roto-grip-hustle-x-ray",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Roto_Grip_Hustle_X-Ray_Bowling_Ball_-_BowlersParadise.com-2016490.png?v=1722504447",
     "brand": "Roto Grip",
     "model": "Hustle X Ray",
     "rg": "2.53",
@@ -8721,7 +8721,7 @@
   },
   {
     "slug": "hammer-black-widow-3-0-silver-pearl",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Hammer_Black_Widow_3.0_Bowling_Ball_-_BowlersParadise.com-2002433.png?v=1722477790",
     "brand": "Hammer",
     "model": "Black Widow 3 0 Silver Pearl",
     "rg": "2.50",
@@ -9041,7 +9041,7 @@
   },
   {
     "slug": "brunswick-endeavor",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Advanced/_600x600_crop_center-center_none/Endeavor_1600x1600.png",
     "brand": "Brunswick",
     "model": "Endeavor",
     "rg": "2.54",
@@ -9061,7 +9061,7 @@
   },
   {
     "slug": "brunswick-ultimate-defender",
-    "img": "",
+    "img": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Pro/_600x600_crop_center-center_none/Ultimate_Defender_1600x1600.png",
     "brand": "Brunswick",
     "model": "Ultimate Defender",
     "rg": "2.47",
@@ -9261,7 +9261,7 @@
   },
   {
     "slug": "dv8-trouble-maker-pearl",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSS/_600x600_crop_center-center_none/Trouble_Maker_Pearl_1600x1600.png",
     "brand": "DV8",
     "model": "Trouble Maker Pearl",
     "rg": "2.50",
@@ -9341,7 +9341,7 @@
   },
   {
     "slug": "motiv-ascend-red-black-tangerine",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Ascend-Red-Black-Tangerine-Pearl.png?v=1753199032",
     "brand": "Motiv",
     "model": "Ascend Red Black Tangerine",
     "rg": "2.59",
@@ -9641,7 +9641,7 @@
   },
   {
     "slug": "dv8-violent-collision",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSSS/_600x600_crop_center-center_none/Violent_Collision_1600x1600.png",
     "brand": "DV8",
     "model": "Violent Collision",
     "rg": "2.46",
@@ -9721,7 +9721,7 @@
   },
   {
     "slug": "storm-hy-road-pink-pearl",
-    "img": "",
+    "img": "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMTTY/thumbnail/middle_BBMTTY.png",
     "brand": "Storm",
     "model": "Hy Road Pink Pearl",
     "rg": "2.57",
@@ -10101,7 +10101,7 @@
   },
   {
     "slug": "dv8-verge-hybrid",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSS/_600x600_crop_center-center_none/Verge_Hybrid_1600x1600.png",
     "brand": "DV8",
     "model": "Verge Hybrid",
     "rg": "2.48",
@@ -10681,7 +10681,7 @@
   },
   {
     "slug": "dv8-hellcat-xlr8",
-    "img": "",
+    "img": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/DV8/SSSSSS/_600x600_crop_center-center_none/Hellcat_XLR8_1600x1600.png",
     "brand": "DV8",
     "model": "Hellcat Xlr8",
     "rg": "2.54",
@@ -11201,7 +11201,7 @@
   },
   {
     "slug": "roto-grip-hustle-m-m",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Roto_Grip_Hustle_M_M_Bowling_Ball_-_BowlersParadise.com-2016444.png?v=1722504375",
     "brand": "Roto Grip",
     "model": "Hustle M M",
     "rg": "2.53",
@@ -15621,7 +15621,7 @@
   },
   {
     "slug": "columbia-300-power-torq",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Power_Torq_Original_1600x1707_website.png?v=1700592458",
     "brand": "Columbia 300",
     "model": "Power Torq",
     "rg": "2.49",
@@ -20981,7 +20981,7 @@
   },
   {
     "slug": "columbia-300-chaos-black",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Chaos_1600x1707_website.png?v=1700242177",
     "brand": "Columbia 300",
     "model": "Chaos Black",
     "rg": "2.48",
@@ -21001,7 +21001,7 @@
   },
   {
     "slug": "columbia-300-savage-life",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Savage_Life_1600x1707_website.png?v=1755710805",
     "brand": "Columbia 300",
     "model": "Savage Life",
     "rg": "2.49",
@@ -22681,7 +22681,7 @@
   },
   {
     "slug": "motiv-venom-shock-pearl",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv_Venom_Shock_Bowling_Ball_-_BowlersParadise.com-2012066.jpg?v=1722496084",
     "brand": "Motiv",
     "model": "Venom Shock Pearl",
     "rg": "2.47",
@@ -22901,7 +22901,7 @@
   },
   {
     "slug": "columbia-300-spoiler-alert",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Spoiler_Alert_1600x1707_website.png?v=1700602818",
     "brand": "Columbia 300",
     "model": "Spoiler Alert",
     "rg": "2.52",
@@ -29101,7 +29101,7 @@
   },
   {
     "slug": "storm-mix-black-purple",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Pink_Bowling_Ball_-_BowlersParadise.com-2017989.png?v=1722506833",
     "brand": "Storm",
     "model": "Mix Black Purple",
     "rg": "2.69",
@@ -29601,7 +29601,7 @@
   },
   {
     "slug": "columbia-300-throw-down",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Throw_Down_1600x1707_website.png?v=1755716849",
     "brand": "Columbia 300",
     "model": "Throw Down",
     "rg": "2.51",
@@ -31041,7 +31041,7 @@
   },
   {
     "slug": "columbia-300-smack-down",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Smack_Down_1600x1707_website.png?v=1700602455",
     "brand": "Columbia 300",
     "model": "Smack Down",
     "rg": "2.51",
@@ -31061,7 +31061,7 @@
   },
   {
     "slug": "columbia-300-take-down",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Take_Down_1600x1707_website.png?v=1755711646",
     "brand": "Columbia 300",
     "model": "Take Down",
     "rg": "2.51",
@@ -31081,7 +31081,7 @@
   },
   {
     "slug": "columbia-300-vow",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Vow_1600x1707_website.png?v=1755870842",
     "brand": "Columbia 300",
     "model": "Vow",
     "rg": "2.47",
@@ -32421,7 +32421,7 @@
   },
   {
     "slug": "columbia-300-oath",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Oath_1600x1707_website.png?v=1700516289",
     "brand": "Columbia 300",
     "model": "Oath",
     "rg": "2.47",
@@ -32441,7 +32441,7 @@
   },
   {
     "slug": "columbia-300-the-classic-u2",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/The_Classic_U2_1600x1707_website.png?v=1755712328",
     "brand": "Columbia 300",
     "model": "The Classic U2",
     "rg": "2.46",
@@ -32461,7 +32461,7 @@
   },
   {
     "slug": "columbia-300-wicked-encounter",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wicked_Encounter_1600x1707_website.png?v=1756131730",
     "brand": "Columbia 300",
     "model": "Wicked Encounter",
     "rg": "2.50",
@@ -33381,7 +33381,7 @@
   },
   {
     "slug": "roto-grip-liberty",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Ontheballbowling_Motiv_Liberty_Spare_Bowling_Ball_-_BowlersParadise.com-2014150.jpg?v=1722499650",
     "brand": "Roto Grip",
     "model": "Liberty",
     "rg": "2.50",
@@ -33741,7 +33741,7 @@
   },
   {
     "slug": "columbia-300-eruption",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Violent_Eruption_1600x1707_website.png?v=1755870533",
     "brand": "Columbia 300",
     "model": "Eruption",
     "rg": "2.46",
@@ -34641,7 +34641,7 @@
   },
   {
     "slug": "columbia-300-outburst",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Outburst_1600x1707_website.png?v=1700516374",
     "brand": "Columbia 300",
     "model": "Outburst",
     "rg": "2.46",
@@ -34681,7 +34681,7 @@
   },
   {
     "slug": "columbia-300-ransom",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Ransom_1600x1707_website.png?v=1700593181",
     "brand": "Columbia 300",
     "model": "Ransom",
     "rg": "2.53",
@@ -34701,7 +34701,7 @@
   },
   {
     "slug": "columbia-300-world-beater",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wired_1600x1707_website.png?v=1756133726",
     "brand": "Columbia 300",
     "model": "World Beater",
     "rg": "2.54",
@@ -35701,7 +35701,7 @@
   },
   {
     "slug": "columbia-300-pure-swing",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Pure_Swing_1600x1707_website.png?v=1700592881",
     "brand": "Columbia 300",
     "model": "Pure Swing",
     "rg": "2.52",
@@ -35721,7 +35721,7 @@
   },
   {
     "slug": "columbia-300-sharp-noize",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Sharp_Noize_1600x1707_website.png?v=1700602183",
     "brand": "Columbia 300",
     "model": "Sharp Noize",
     "rg": "2.56",
@@ -35741,7 +35741,7 @@
   },
   {
     "slug": "columbia-300-total-bedlam",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Total_Bedlam_1600x1707_website.png?v=1755720314",
     "brand": "Columbia 300",
     "model": "Total Bedlam",
     "rg": "2.53",
@@ -35961,7 +35961,7 @@
   },
   {
     "slug": "storm-furious",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Ontheballbowling_Furious_Frank_Bowling_Ball_by_Dave_Savage_-_BowlersParadise.com-2013403.jpg?v=1722498432",
     "brand": "Storm",
     "model": "Furious",
     "rg": "2.53",
@@ -36601,7 +36601,7 @@
   },
   {
     "slug": "columbia-300-noize",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Noize_1600x1707_website.png?v=1700516249",
     "brand": "Columbia 300",
     "model": "Noize",
     "rg": "2.56",
@@ -36641,7 +36641,7 @@
   },
   {
     "slug": "columbia-300-power-swing",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Power_Swing_1600x1707_website.png?v=1700592409",
     "brand": "Columbia 300",
     "model": "Power Swing",
     "rg": "2.51",
@@ -37081,7 +37081,7 @@
   },
   {
     "slug": "columbia-300-resurgence",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Resurgence_Original_1600x1707_website.png?v=1700599095",
     "brand": "Columbia 300",
     "model": "Resurgence",
     "rg": "2.46",
@@ -37161,7 +37161,7 @@
   },
   {
     "slug": "columbia-300-scout-reactive",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout_Reactive_Red_Gold_1600x1707_website.png?v=1700600501",
     "brand": "Columbia 300",
     "model": "Scout Reactive",
     "rg": "2.65",
@@ -37561,7 +37561,7 @@
   },
   {
     "slug": "columbia-300-wrath",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wrath_High_Flush_1600x1707_website.png?v=1756137448",
     "brand": "Columbia 300",
     "model": "Wrath",
     "rg": "2.54",
@@ -37581,7 +37581,7 @@
   },
   {
     "slug": "columbia-300-wrath-xp",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wrath_XP_1600x1707_website.png?v=1756136843",
     "brand": "Columbia 300",
     "model": "Wrath Xp",
     "rg": "2.54",
@@ -37621,7 +37621,7 @@
   },
   {
     "slug": "columbia-300-u-turn-particle-pearl",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/U_Turn_Particle_Pearl_1600x1707_website.png?v=1755805117",
     "brand": "Columbia 300",
     "model": "U Turn Particle Pearl",
     "rg": "2.50",
@@ -37781,7 +37781,7 @@
   },
   {
     "slug": "columbia-300-power-drive-sanded",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Power_Drive_Sanded_1600x1707_website.png?v=1700592310",
     "brand": "Columbia 300",
     "model": "Power Drive Sanded",
     "rg": "2.48",
@@ -38321,7 +38321,7 @@
   },
   {
     "slug": "columbia-300-over-drive",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Over_Drive_1600x1707_website.png?v=1700516465",
     "brand": "Columbia 300",
     "model": "Over Drive",
     "rg": "2.54",
@@ -38361,7 +38361,7 @@
   },
   {
     "slug": "columbia-300-scout-urethane-hi-flare",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout_Urethane_Hi_Flare_1600x1707_website.png?v=1700600653",
     "brand": "Columbia 300",
     "model": "Scout Urethane Hi Flare",
     "rg": "2.63",
@@ -38381,7 +38381,7 @@
   },
   {
     "slug": "columbia-300-scout-r-hi-flare",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout-R_Hi_Flare_1600x1707_website.png?v=1700600771",
     "brand": "Columbia 300",
     "model": "Scout R Hi Flare",
     "rg": "2.61",
@@ -38401,7 +38401,7 @@
   },
   {
     "slug": "columbia-300-scout-r-particle-hi-flare",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout-R_Particle_1600x1707_website.png?v=1700600904",
     "brand": "Columbia 300",
     "model": "Scout R Particle Hi Flare",
     "rg": "2.61",
@@ -38921,7 +38921,7 @@
   },
   {
     "slug": "columbia-300-super-trooper",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Super_Trooper_1600x1707_website.png?v=1700603213",
     "brand": "Columbia 300",
     "model": "Super Trooper",
     "rg": "2.49",
@@ -39281,7 +39281,7 @@
   },
   {
     "slug": "columbia-300-throttle-up",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Throttle_1600x1707_website.png?v=1755712779",
     "brand": "Columbia 300",
     "model": "Throttle Up",
     "rg": "2.52",
@@ -39321,7 +39321,7 @@
   },
   {
     "slug": "columbia-300-spirit-ii",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Spirit_II_1600x1707_website.png?v=1700602718",
     "brand": "Columbia 300",
     "model": "Spirit Ii",
     "rg": "2.51",
@@ -39361,7 +39361,7 @@
   },
   {
     "slug": "columbia-300-throttle-r",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Throttle-R_1600x1707_website.png?v=1755713618",
     "brand": "Columbia 300",
     "model": "Throttle R",
     "rg": "2.52",
@@ -39541,7 +39541,7 @@
   },
   {
     "slug": "columbia-300-piranha-retro",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Piranha_Retro_1600x1707_website.png?v=1700591849",
     "brand": "Columbia 300",
     "model": "Piranha Retro",
     "rg": "2.52",
@@ -39561,7 +39561,7 @@
   },
   {
     "slug": "columbia-300-throttle",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Throttle_1600x1707_website.png?v=1755712779",
     "brand": "Columbia 300",
     "model": "Throttle",
     "rg": "2.52",
@@ -39981,7 +39981,7 @@
   },
   {
     "slug": "columbia-300-reaction-rev",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Reaction_Rev_1600x1707_website.png?v=1700593375",
     "brand": "Columbia 300",
     "model": "Reaction Rev",
     "rg": "2.48",
@@ -40221,7 +40221,7 @@
   },
   {
     "slug": "columbia-300-reaction-arc",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Reaction_Arc_1600x1707_website.png?v=1700593321",
     "brand": "Columbia 300",
     "model": "Reaction Arc",
     "rg": "2.54",
@@ -40241,7 +40241,7 @@
   },
   {
     "slug": "columbia-300-reaction-ricochet-rebound",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Reaction_Ricochet_Rebound_1600x1707_website.png?v=1700593526",
     "brand": "Columbia 300",
     "model": "Reaction Ricochet Rebound",
     "rg": "2.50",
@@ -40281,7 +40281,7 @@
   },
   {
     "slug": "columbia-300-reaction-rip",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Reaction_RIP_1600x1707_website.png?v=1700593576",
     "brand": "Columbia 300",
     "model": "Reaction Rip",
     "rg": "2.51",
@@ -40321,7 +40321,7 @@
   },
   {
     "slug": "columbia-300-reaction-roll",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Reaction_Roll_1600x1707_website.png?v=1700593620",
     "brand": "Columbia 300",
     "model": "Reaction Roll",
     "rg": "2.49",
@@ -40561,7 +40561,7 @@
   },
   {
     "slug": "columbia-300-rock-star",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Rock_Star_1600x1707_website.png?v=1700599265",
     "brand": "Columbia 300",
     "model": "Rock Star",
     "rg": "2.51",
@@ -40641,7 +40641,7 @@
   },
   {
     "slug": "columbia-300-rock-pearl",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Rock_Pearl_1600x1707_website.png?v=1700599153",
     "brand": "Columbia 300",
     "model": "Rock Pearl",
     "rg": "2.51",
@@ -40661,7 +40661,7 @@
   },
   {
     "slug": "columbia-300-rock-on",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Rock-On_Limited_Edition_1600x1707_website.png?v=1700599364",
     "brand": "Columbia 300",
     "model": "Rock On",
     "rg": "2.52",
@@ -40681,7 +40681,7 @@
   },
   {
     "slug": "columbia-300-scout",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout_Red_Pearl_Urethane_1600x1707_website.png?v=1700600599",
     "brand": "Columbia 300",
     "model": "Scout",
     "rg": "2.65",
@@ -40901,7 +40901,7 @@
   },
   {
     "slug": "columbia-300-messenger",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/TI_Messenger_Pearl_B-S-P_1600x1707_website.png?v=1755719585",
     "brand": "Columbia 300",
     "model": "Messenger",
     "rg": "2.58",
@@ -41101,7 +41101,7 @@
   },
   {
     "slug": "columbia-300-ti-beast",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/TI_Beast_1600x1707_website.png?v=1755717252",
     "brand": "Columbia 300",
     "model": "Ti Beast",
     "rg": "2.52",
@@ -41141,7 +41141,7 @@
   },
   {
     "slug": "columbia-300-pit-boss",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Pit_Boss_1600x1707_website.png?v=1700592004",
     "brand": "Columbia 300",
     "model": "Pit Boss",
     "rg": "2.50",
@@ -41481,7 +41481,7 @@
   },
   {
     "slug": "columbia-300-wine-u-dot",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wine_U-Dot_1600x1707_website.png?v=1756133347",
     "brand": "Columbia 300",
     "model": "Wine U Dot",
     "rg": "2.69",
@@ -41921,7 +41921,7 @@
   },
   {
     "slug": "columbia-300-panic",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Panic_1600x1707_website.png?v=1700516512",
     "brand": "Columbia 300",
     "model": "Panic",
     "rg": "2.53",
@@ -41941,7 +41941,7 @@
   },
   {
     "slug": "columbia-300-scout-r",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Scout-R_Teal_Silver_1600x1707_website.png?v=1700601508",
     "brand": "Columbia 300",
     "model": "Scout R",
     "rg": "2.65",
@@ -41981,7 +41981,7 @@
   },
   {
     "slug": "columbia-300-wicked",
-    "img": "",
+    "img": "https://columbia300.com/cdn/shop/files/Wicked_Black_Red_Teal_1600x1707_website.png?v=1756131124",
     "brand": "Columbia 300",
     "model": "Wicked",
     "rg": "2.50",
@@ -42481,7 +42481,7 @@
   },
   {
     "slug": "motiv-ascend-dark-purple-purple-blue",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Ascend-Dark-Purple-Purple-Blue-Pearl.png?v=1753202173",
     "brand": "Motiv",
     "model": "Ascend Dark Purple Purple Blue",
     "rg": "2.59",
@@ -42501,7 +42501,7 @@
   },
   {
     "slug": "motiv-ascend-green-teal-black",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Ascend-Green-Teal-Black-Pearl.png?v=1753201393",
     "brand": "Motiv",
     "model": "Ascend Green Teal Black",
     "rg": "2.59",
@@ -42521,7 +42521,7 @@
   },
   {
     "slug": "motiv-ascend-navy-teal-yellow",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Ascend-Navy-Teal-Yellow-Pearl.png?v=1753202991",
     "brand": "Motiv",
     "model": "Ascend Navy Teal Yellow",
     "rg": "2.59",
@@ -42641,7 +42641,7 @@
   },
   {
     "slug": "motiv-aspire-navy-red-blue",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Aspire-Navy-Red-Blue-Bowling-Balls.png?v=1753376181",
     "brand": "Motiv",
     "model": "Aspire Navy Red Blue",
     "rg": "2.75",
@@ -42661,7 +42661,7 @@
   },
   {
     "slug": "motiv-aspire-purple-silver-black",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Aspire-Purple-Silver-Black-Bowling-Balls.png?v=1753374279",
     "brand": "Motiv",
     "model": "Aspire Purple Silver Black",
     "rg": "2.75",
@@ -42681,7 +42681,7 @@
   },
   {
     "slug": "motiv-aspire-sky-silver-white",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Aspire-Sky-Silver-White-Bowling-Balls.png?v=1753372797",
     "brand": "Motiv",
     "model": "Aspire Sky Silver White",
     "rg": "2.75",
@@ -42761,7 +42761,7 @@
   },
   {
     "slug": "motiv-jackal",
-    "img": "",
+    "img": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Jackal-Spare-Blue-Copper-Bowling-Ball.png?v=1776275701",
     "brand": "Motiv",
     "model": "Jackal",
     "rg": "2.46",
