@@ -34,6 +34,16 @@ const frontKey = (brand, model) =>
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* 原子寫入：先寫暫存檔再 rename。
+ * 爬蟲被 OOM killer 砍掉時，目標檔不會變成半截 JSON，
+ * 下次執行會沿用完整的上一次結果。
+ */
+function writeAtomic(file, data) {
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, data, 'utf8');
+  fs.renameSync(tmp, file);
+}
+
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
@@ -118,14 +128,17 @@ async function main() {
       await sleep(150);
     }
     slugs = [...new Set(all.filter(u => /\/bowling-ball-database\/[^/]+\/[^/]+$/.test(u)))];
-    fs.writeFileSync(SITEMAP_CACHE, JSON.stringify(slugs), 'utf8');
+    writeAtomic(SITEMAP_CACHE, JSON.stringify(slugs));
   }
   console.log(`球款頁 ${slugs.length} 個`);
 
-  /* 記憶體友善：一次只載一批 HTML，解析後立刻丟 */
+  /* 記憶體友善：一次只載一批 HTML，解析後立刻丟
+   * BATCH 20 是經驗值：40 會讓 RSS 爬到 ~150MB，
+   * 在有瀏覽器/伺服器同時跑的 pod 上容易撞到 960MB 上限。
+   */
   let out = read('ball_weights.json', {});
   let n = 0, hit = 0, fail = 0;
-  const BATCH = 40;
+  const BATCH = 20;
 
   for (let i = 0; i < slugs.length; i += BATCH) {
     const batch = slugs.slice(i, i + BATCH);
@@ -145,14 +158,16 @@ async function main() {
       };
       hit++;
     }
+    /* 釋放本批 HTML，避免累積 */
     htmls.length = 0;
+    if (global.gc) global.gc();
     if (i % 400 === 0) {
       console.log(`  ${n}/${slugs.length} → 解析到 ${hit} 顆`);
-      fs.writeFileSync(OUT, JSON.stringify(out, null, 1), 'utf8');
+      writeAtomic(OUT, JSON.stringify(out, null, 1));
     }
     await sleep(200);
   }
-  fs.writeFileSync(OUT, JSON.stringify(out, null, 1), 'utf8');
+  writeAtomic(OUT, JSON.stringify(out, null, 1));
   console.log(`\n完成：抓 ${n} 頁，解析到 ${hit} 顆球的分磅數規格，失敗 ${fail}`);
   console.log('→ scraper/ball_weights.json');
 }

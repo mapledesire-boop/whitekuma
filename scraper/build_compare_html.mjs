@@ -827,10 +827,19 @@ initFirebase();
 </body>
 </html>`;
 
-fs.writeFileSync(path.join(DIR, 'bowling_compare.html'), html, 'utf8');
+/* 原子寫入：中途被砍掉時不會留下半截 HTML
+ * （balls/index.html 是直接部署到線上的頁面）
+ */
+const writeAtomic = (file, data) => {
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, data, 'utf8');
+  fs.renameSync(tmp, file);
+};
+
+writeAtomic(path.join(DIR, 'bowling_compare.html'), html);
 /* 同時輸出一份短網址版本 /balls/index.html（GitHub Pages 友善） */
 const shortDir = path.join(DIR, '..', 'balls');
 fs.mkdirSync(shortDir, { recursive: true });
-fs.writeFileSync(path.join(shortDir, 'index.html'), html, 'utf8');
+writeAtomic(path.join(shortDir, 'index.html'), html);
 console.log('✅ 短網址版本 → balls/index.html');
 console.log(`✅ 比較圖 → scraper/bowling_compare.html（${db.length} 顆）`);

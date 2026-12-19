@@ -14,6 +14,15 @@ import path from 'node:path';
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
 
+/* 原子寫入： bowling_db.json 是整個網站的資料來源，
+ * 被砍掉時不能留下半截 JSON（那會讓比較頁整頁空白）。
+ */
+function writeAtomic(file, data) {
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, data, 'utf8');
+  fs.renameSync(tmp, file);
+}
+
 const db = read('bowling_db.json', []);
 const weights = read('ball_weights.json', {});
 const japanCore = read('japan_core_imgs.json', {});
@@ -56,7 +65,7 @@ for (const b of db) {
   }
 }
 
-fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2), 'utf8');
+writeAtomic(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
 
 const withW = db.filter(b => b.weights && Object.keys(b.weights).length).length;
 const withC = db.filter(b => b.coreImg).length;
