@@ -12102,6 +12102,12 @@
             const q = (document.getElementById('ballAdminSearchInput').value || '').trim().toLowerCase();
             if (!box) return;
             if (!q) { box.innerHTML = '<div class="empty-text">輸入品牌或型號</div>'; return; }
+            /* 名錄還沒載入就先載入再渲染（讓縮圖預覽一定看得到） */
+            if (!state.bowlingBallCatalog.length) {
+                box.innerHTML = '<div class="empty-text">載入球庫名錄中…</div>';
+                loadBallCatalog().then(() => window.renderBallAdminSearch());
+                return;
+            }
             const hits = state.bowlingBallCatalog.filter(b =>
                 (b.brand || '').toLowerCase().includes(q) || (b.model || '').toLowerCase().includes(q)
             ).slice(0, 50);
