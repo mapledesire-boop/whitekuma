@@ -1,0 +1,100 @@
+{
+ "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak-se": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak-se",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Hybrid Reactive",
+  "coverType": "Hybrid"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/roto-grip/black-grenade": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/roto-grip/black-grenade",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Urethane Solid",
+  "coverType": "Urethane"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/brunswick/black-beauty": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/brunswick/black-beauty",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Rubber",
+  "coverType": "Rubber"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/roto-grip/nomad-pearl": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/roto-grip/nomad-pearl",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/roto-grip/mutant-cell-pearl": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/roto-grip/mutant-cell-pearl",
+  "coreTypeRaw": "Asymmetric",
+  "coreType": "Asymmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-black": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-black",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Urethane Solid",
+  "coverType": "Urethane"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-blue": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-blue",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Urethane Solid",
+  "coverType": "Urethane"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-purple": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-purple",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-green": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-green",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/genesis-honey-pearl-urethane": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/genesis-honey-pearl-urethane",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Urethane Pearl",
+  "coverType": "Urethane"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-burgundy-pearl": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-burgundy-pearl",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/columbia-300/gold-pearl-quake": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/columbia-300/gold-pearl-quake",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Pearl Reactive",
+  "coverType": "Pearl"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/lane-1/black-cherry-bomb": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/lane-1/black-cherry-bomb",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Solid Reactive",
+  "coverType": "Solid"
+ },
+ "https://www.bowwwl.com/bowling-ball-database/ebonite/tornado": {
+  "url": "https://www.bowwwl.com/bowling-ball-database/ebonite/tornado",
+  "coreTypeRaw": "Symmetric",
+  "coreType": "Symmetric",
+  "coverTypeRaw": "Rubber",
+  "coverType": "Rubber"
+ }
+}

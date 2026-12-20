@@ -41,6 +41,9 @@ function decodeRsc(html) {
 const KNOWN_LABELS = new Set([
   'Core', 'Coverstock', 'Cover type', 'Factory finish', 'Released',
   'Surface', 'Layout', 'Weight', 'Brand', 'Color', 'Length', 'Rigid',
+  /* 來源站實際的對稱性欄位名是 "Symmetry"（不是 "Layout"）。
+     另外還有更細的 "Asymmetry"（Weakly/Strongly asymmetric）與 "Core tech"。 */
+  'Symmetry', 'Asymmetry', 'Core tech',
 ]);
 
 function pickSpecValue(payload, label) {
@@ -207,7 +210,7 @@ async function fetchBall(slug) {
       finish: pickSpecValue(payload, 'Factory finish'),
       released: pickSpecValue(payload, 'Released'),
       surface: pickSpecValue(payload, 'Surface'),
-      layout: pickSpecValue(payload, 'Layout'),
+      layout: pickSpecValue(payload, 'Symmetry') || pickSpecValue(payload, 'Layout'),
       weight: pickSpecValue(payload, 'Weight'),
     };
     /* 上市日期在 header 的第一個 div：

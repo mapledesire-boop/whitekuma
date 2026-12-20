@@ -35,6 +35,11 @@ node $NODE_MEM scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取�
 node $NODE_MEM scraper/extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
 node $NODE_MEM scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗，沿用既有縮圖"
 
+echo "=== [2c/6] 抓 SUNBRIDGE 自有品牌球款（sunbridge-group.com） ==="
+# SUNBRIDGE 是日本廠商的自有品牌（代理 Brunswick / RADICAL / DV8 等），
+# 美國站的 ReRack / bowwwl / 123Bowl 都查不到，只能從日本官方站抓。
+node $NODE_MEM scraper/crawl_sunbridge_balls.mjs || echo "⚠️ SUNBRIDGE 球款抓取失敗，沿用既有資料"
+
 echo "=== [3/6] 抓真實球照 URL ==="
 # 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
 node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
@@ -55,6 +60,9 @@ node $NODE_MEM scraper/merge_bowling_balls.mjs
 echo "=== [5b/6] 併入日本品牌球款（必須在 merge_bowling_balls 之後，會覆寫 bowling_db.json） ==="
 node $NODE_MEM scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗，沿用既有資料"
 
+echo "=== [5b2/6] 併入 SUNBRIDGE 自有品牌球款（同樣必須在 merge_bowling_balls 之後） ==="
+node $NODE_MEM scraper/merge_sunbridge_balls.mjs || echo "⚠️ SUNBRIDGE 球款合併失敗，沿用既有資料"
+
 echo "=== [5c/6] 抓分磅數規格 + 核心圖（bowwwl） ==="
 node $NODE_MEM scraper/crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓取失敗，沿用既有資料"
 node $NODE_MEM scraper/merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗，沿用既有資料"
@@ -64,6 +72,19 @@ echo "=== [5c2/6] 抓色款（多顏色版本）並併入資料庫 ==="
 node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗，沿用既有資料"
 node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗，沿用既有資料"
 node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗，沿用既有圖片"
+
+echo "=== [5d/6] 補齊材質類型與核心對稱性（珍珠/霧面/… 、對稱/非對稱）==="
+# 來源站 ReRack 的對稱性欄位名是 "Symmetry"，舊版抓 "Layout" 所以永遠抓不到；
+# 舊球頁面又常缺 "Cover type"，因此另外用 bowwwl 的欄位頁與品牌目錄表補齊。
+node $NODE_MEM scraper/backfill_symmetry_cover.mjs 6 || echo "⚠️ ReRack 對稱性/材質補抓失敗，沿用既有資料"
+node $NODE_MEM scraper/backfill_bowwwl_types.mjs 6 || echo "⚠️ bowwwl 類型補抓失敗，沿用既有資料"
+node $NODE_MEM scraper/backfill_bowwwl_dir_types.mjs 6 || echo "⚠️ bowwwl 品牌目錄表抓取失敗，沿用既有資料"
+# 新增來源：
+#   PBA 註冊頁的「顏色+材質」欄（官方登記資料，材質詞最明確）
+#   ABS 日本官方站的產品頁材質 tag（pearl-cover / hybrid-cover / …，官方分類）
+node $NODE_MEM scraper/backfill_pba_cover_types.mjs || echo "⚠️ PBA 材質欄抓取失敗，沿用既有資料"
+node $NODE_MEM scraper/backfill_abs_cover_tags.mjs || echo "⚠️ ABS 材質 tag 抓取失敗，沿用既有資料"
+node $NODE_MEM scraper/enrich_cover_core_types.mjs || echo "⚠️ 材質/對稱性合併失敗，沿用既有資料"
 
 echo "=== [6/6] 產生比較圖 ==="
 node $NODE_MEM scraper/build_compare_html.mjs

@@ -1,0 +1,32 @@
+{
+  "_note": "人工查證的覆寫值（官方來源已人工核對）。key = slug；source 欄位說明依據。",
+  "columbia-300-over-drive": {
+    "coverType": "Solid",
+    "source": "123Bowl 官方產品頁 Coverstock Benefit: 'Reactive 3-color solid formula'（規格表 Coverstock: Accelerator Reactive，與同系列 Drive 的 'Reactive Pearl' 區隔）"
+  },
+  "track-rev-master": {
+    "coverType": "Pearl",
+    "coreType": "Asymmetric",
+    "source": "Track 官方頁 Core: Multi-Density 4 Piece（4-piece 結構 = 非對稱）、Coverstock: Power Plus Reactive with Mica"
+  },
+  "track-untamed-animal": {
+    "coverType": "Pearl",
+    "source": "Track 官方頁內文 'Our Power Plus resin cover stock'；123Bowl 摘要 'Coverstock Powerplus Reactive'（規格表的 'Smooth' 是表面處理）"
+  },
+  "track-solution-power-plus": {
+    "coreType": "Symmetric",
+    "source": "Track 官方頁 Core: Core 2 Technology ＝ Triton Elite 的 MC2 對稱核心（trackbowling.com/products/triton-elite 列 Core Type Symmetrical）"
+  },
+  "track-solution-power-plus-ex": {
+    "coreType": "Symmetric",
+    "source": "Track 官方頁 Core: Core 2 Technology（= Triton Elite MC2 對稱核心）；123Bowl 標 Core 2-piece"
+  },
+  "track-crunch-time": {
+    "coreType": "Symmetric",
+    "source": "Track 官方頁內文明寫 'The Crunch Time uses the core of the Triton Elite'；Triton Elite = MC2 對稱核心"
+  },
+  "track-havoc": {
+    "coreType": "Asymmetric",
+    "source": "Track 官方頁內文 'the first mass bias technology ball … Horizontally Biased Plate (HBP)' → 有質量偏置即非對稱"
+  }
+}

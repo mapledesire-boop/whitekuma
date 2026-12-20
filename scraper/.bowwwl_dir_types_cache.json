@@ -1,0 +1,8628 @@
+{
+ "storm/cores": {
+  "core": {
+   "aeroflo": {
+    "name": "Aeroflo",
+    "type": "Asymmetric"
+   },
+   "atmosai": {
+    "name": "Atmos A.I.",
+    "type": "Symmetric"
+   },
+   "atomic": {
+    "name": "Atomic",
+    "type": "Asymmetric"
+   },
+   "atomicai": {
+    "name": "Atomic A.I.",
+    "type": "Asymmetric"
+   },
+   "axisgradientai": {
+    "name": "Axis Gradient A.I.",
+    "type": "Asymmetric"
+   },
+   "booster": {
+    "name": "Booster",
+    "type": "Symmetric"
+   },
+   "boosterai": {
+    "name": "Booster A.I.",
+    "type": "Symmetric"
+   },
+   "boosterhv": {
+    "name": "Booster HV",
+    "type": "Symmetric"
+   },
+   "cam": {
+    "name": "C.A.M.",
+    "type": "Symmetric"
+   },
+   "c3ai": {
+    "name": "C3 A.I.",
+    "type": "Symmetric"
+   },
+   "c3centripetalcontrol": {
+    "name": "C3 Centripetal Control",
+    "type": "Symmetric"
+   },
+   "camber": {
+    "name": "Camber",
+    "type": "Symmetric"
+   },
+   "capacitor": {
+    "name": "Capacitor",
+    "type": "Symmetric"
+   },
+   "catalyst": {
+    "name": "Catalyst",
+    "type": "Asymmetric"
+   },
+   "catalystai": {
+    "name": "Catalyst A.I.",
+    "type": "Asymmetric"
+   },
+   "centripetal": {
+    "name": "Centripetal",
+    "type": "Symmetric"
+   },
+   "centripetalai": {
+    "name": "Centripetal A.I.",
+    "type": "Symmetric"
+   },
+   "centripetalhd": {
+    "name": "Centripetal HD",
+    "type": "Symmetric"
+   },
+   "centripetalhdai": {
+    "name": "Centripetal HD A.I.",
+    "type": "Symmetric"
+   },
+   "centripetallowflare": {
+    "name": "Centripetal Low Flare",
+    "type": "Symmetric"
+   },
+   "circuit": {
+    "name": "Circuit",
+    "type": "Symmetric"
+   },
+   "continuum": {
+    "name": "Continuum",
+    "type": "Symmetric"
+   },
+   "cruiser": {
+    "name": "Cruiser",
+    "type": "Symmetric"
+   },
+   "dualdrive": {
+    "name": "Dual-Drive",
+    "type": "Symmetric"
+   },
+   "elementmaxai": {
+    "name": "Element Max A.I.",
+    "type": "Asymmetric"
+   },
+   "elementtourai": {
+    "name": "Element Tour A.I.",
+    "type": "Asymmetric"
+   },
+   "emc": {
+    "name": "EMC",
+    "type": "Symmetric"
+   },
+   "equalizerai": {
+    "name": "Equalizer A.I.",
+    "type": "Symmetric"
+   },
+   "externalmotioncontrolquad": {
+    "name": "External Motion Control Quad",
+    "type": "Symmetric"
+   },
+   "f8": {
+    "name": "F-8",
+    "type": "Symmetric"
+   },
+   "fe2thunder": {
+    "name": "FE2 (Thunder)",
+    "type": "Symmetric"
+   },
+   "g2": {
+    "name": "G2+",
+    "type": "Asymmetric"
+   },
+   "g2ai": {
+    "name": "G2 A.I.",
+    "type": "Asymmetric"
+   },
+   "hex": {
+    "name": "Hex",
+    "type": "Symmetric"
+   },
+   "idai": {
+    "name": "ID A.I.",
+    "type": "Asymmetric"
+   },
+   "ignition": {
+    "name": "Ignition",
+    "type": "Asymmetric"
+   },
+   "improvedmotioncontrol": {
+    "name": "Improved Motion Control",
+    "type": "Asymmetric"
+   },
+   "internalmotioncontrol": {
+    "name": "Internal Motion Control",
+    "type": "Symmetric"
+   },
+   "invertedfe2": {
+    "name": "Inverted Fe2",
+    "type": "Symmetric"
+   },
+   "invertedfe2ai": {
+    "name": "Inverted Fe2 A.I.",
+    "type": "Symmetric"
+   },
+   "invertedfe3": {
+    "name": "Inverted Fe3",
+    "type": "Symmetric"
+   },
+   "invertedmultidensitypowermass": {
+    "name": "Inverted Multi-Density Power Mass",
+    "type": "Symmetric"
+   },
+   "invertedtwinv": {
+    "name": "Inverted Twin-V",
+    "type": "Symmetric"
+   },
+   "ironcross": {
+    "name": "Iron Cross",
+    "type": "Symmetric"
+   },
+   "mad": {
+    "name": "M.A.D.",
+    "type": "Asymmetric"
+   },
+   "modified2pieceb": {
+    "name": "Modified 2-piece B",
+    "type": "Symmetric"
+   },
+   "modified2pieced": {
+    "name": "Modified 2-Piece D",
+    "type": "Symmetric"
+   },
+   "modified2piecethunder": {
+    "name": "Modified 2-Piece Thunder",
+    "type": "Asymmetric"
+   },
+   "modified2piecethunderfe2": {
+    "name": "Modified 2-piece Thunder FE2",
+    "type": "Symmetric"
+   },
+   "modified2piecewithpowerballtechnology": {
+    "name": "Modified 2-piece with Power Ball Technology",
+    "type": "Symmetric"
+   },
+   "modified4piece": {
+    "name": "Modified 4-piece",
+    "type": "Symmetric"
+   },
+   "modifiedinverted2piece": {
+    "name": "Modified Inverted 2-piece",
+    "type": "Symmetric"
+   },
+   "modifiedthunder": {
+    "name": "Modified Thunder",
+    "type": "Symmetric"
+   },
+   "motioncontrol": {
+    "name": "Motion Control",
+    "type": "Asymmetric"
+   },
+   "motioncontrola": {
+    "name": "Motion Control A",
+    "type": "Symmetric"
+   },
+   "multidensity2piece": {
+    "name": "Multi-Density 2-Piece",
+    "type": "Symmetric"
+   },
+   "multidensitywithfe2technologyc": {
+    "name": "Multi-Density with FE2 Technology C",
+    "type": "Symmetric"
+   },
+   "multidensitywithpowermasstechnologya": {
+    "name": "Multi-Density with Power Mass Technology A",
+    "type": "Symmetric"
+   },
+   "nos": {
+    "name": "N.O.S.",
+    "type": "Symmetric"
+   },
+   "orbital": {
+    "name": "Orbital",
+    "type": "Symmetric"
+   },
+   "origin": {
+    "name": "Origin",
+    "type": "Asymmetric"
+   },
+   "pbta": {
+    "name": "PBT A",
+    "type": "Symmetric"
+   },
+   "pbtb": {
+    "name": "PBT B",
+    "type": "Symmetric"
+   },
+   "piston": {
+    "name": "Piston",
+    "type": "Symmetric"
+   },
+   "pistonld": {
+    "name": "Piston LD",
+    "type": "Symmetric"
+   },
+   "radmotioncontroltechnology": {
+    "name": "RAD Motion Control Technology",
+    "type": "Asymmetric"
+   },
+   "rada": {
+    "name": "RAD-A",
+    "type": "Asymmetric"
+   },
+   "radaai": {
+    "name": "RAD-A + A.I.",
+    "type": "Asymmetric"
+   },
+   "rade": {
+    "name": "RAD-E",
+    "type": "Asymmetric"
+   },
+   "radtq": {
+    "name": "RAD-TQ",
+    "type": "Asymmetric"
+   },
+   "radx": {
+    "name": "RAD-X",
+    "type": "Asymmetric"
+   },
+   "rad": {
+    "name": "RAD+",
+    "type": "Asymmetric"
+   },
+   "rad3": {
+    "name": "RAD3",
+    "type": "Asymmetric"
+   },
+   "rad4": {
+    "name": "RAD4",
+    "type": "Asymmetric"
+   },
+   "radius": {
+    "name": "Radius",
+    "type": "Symmetric"
+   },
+   "sentinel": {
+    "name": "Sentinel",
+    "type": "Asymmetric"
+   },
+   "shapelock": {
+    "name": "Shape-Lock",
+    "type": "Asymmetric"
+   },
+   "shapelockhd": {
+    "name": "Shape-Lock HD",
+    "type": "Asymmetric"
+   },
+   "shapelockhdai": {
+    "name": "Shape-Lock HD A.I.",
+    "type": "Asymmetric"
+   },
+   "shapelockld": {
+    "name": "Shape-Lock LD",
+    "type": "Asymmetric"
+   },
+   "solarionai": {
+    "name": "Solarion A.I.",
+    "type": "Asymmetric"
+   },
+   "stinger": {
+    "name": "Stinger",
+    "type": "Symmetric"
+   },
+   "stinger20": {
+    "name": "Stinger 2.0",
+    "type": "Symmetric"
+   },
+   "stormtraditional2piece": {
+    "name": "Storm Traditional 2-piece",
+    "type": "Symmetric"
+   },
+   "stormtraditional3piece": {
+    "name": "Storm Traditional 3-piece",
+    "type": "Symmetric"
+   },
+   "stormtraditional3pieceb": {
+    "name": "Storm Traditional 3-piece B",
+    "type": "Symmetric"
+   },
+   "supercoil": {
+    "name": "Supercoil",
+    "type": "Asymmetric"
+   },
+   "surge": {
+    "name": "Surge",
+    "type": "Symmetric"
+   },
+   "tensor": {
+    "name": "Tensor",
+    "type": "Asymmetric"
+   },
+   "torqueai": {
+    "name": "Torque A.I.",
+    "type": "Asymmetric"
+   },
+   "torsionai": {
+    "name": "Torsion A.I.",
+    "type": "Symmetric"
+   },
+   "tourblock": {
+    "name": "Tour Block",
+    "type": "Symmetric"
+   },
+   "tridensity": {
+    "name": "Tri-Density",
+    "type": "Symmetric"
+   },
+   "trisphere": {
+    "name": "Tri-Sphere",
+    "type": "Symmetric"
+   },
+   "trueroll": {
+    "name": "True-Roll",
+    "type": "Symmetric"
+   },
+   "truerolllrg": {
+    "name": "True-Roll LRG",
+    "type": "Symmetric"
+   },
+   "turbine": {
+    "name": "Turbine",
+    "type": "Symmetric"
+   },
+   "twinv": {
+    "name": "Twin-V",
+    "type": "Symmetric"
+   },
+   "vector": {
+    "name": "Vector",
+    "type": "Symmetric"
+   },
+   "velocity": {
+    "name": "Velocity",
+    "type": "Symmetric"
+   },
+   "velocityai": {
+    "name": "Velocity A.I.",
+    "type": "Symmetric"
+   },
+   "verticaldualdensitymotioncontrol": {
+    "name": "Vertical Dual Density Motion Control",
+    "type": "Symmetric"
+   },
+   "warpai": {
+    "name": "Warp A.I.",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "brunswick/coverstocks": {
+  "core": {},
+  "cover": {
+   "3cpearl": {
+    "name": "3C Pearl",
+    "type": "Pearl"
+   },
+   "3csolid": {
+    "name": "3C Solid",
+    "type": "Solid"
+   },
+   "axhhybrid": {
+    "name": "A.X.H. Hybrid",
+    "type": "Hybrid"
+   },
+   "axhpearl": {
+    "name": "A.X.H. Pearl",
+    "type": "Pearl"
+   },
+   "axhsolid": {
+    "name": "A.X.H. Solid",
+    "type": "Solid"
+   },
+   "act20": {
+    "name": "ACT 2.0",
+    "type": "Solid"
+   },
+   "act20hybrid": {
+    "name": "ACT 2.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "act30solid": {
+    "name": "ACT 3.0 Solid",
+    "type": "Solid"
+   },
+   "acthybrid": {
+    "name": "ACT Hybrid",
+    "type": "Hybrid"
+   },
+   "actsolid": {
+    "name": "ACT Solid",
+    "type": "Solid"
+   },
+   "activator": {
+    "name": "Activator",
+    "type": "Pearl"
+   },
+   "activator20pearl": {
+    "name": "Activator 2.0 Pearl",
+    "type": "Pearl"
+   },
+   "activatoradvance": {
+    "name": "Activator Advance",
+    "type": "Pearl"
+   },
+   "activatorparticle": {
+    "name": "Activator Particle",
+    "type": "Solid"
+   },
+   "activatorparticlelowload": {
+    "name": "Activator Particle Low Load",
+    "type": "Solid"
+   },
+   "activatorplus20hybrid": {
+    "name": "Activator Plus 2.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "activatorplus20pearl": {
+    "name": "Activator Plus 2.0 Pearl",
+    "type": "Pearl"
+   },
+   "activatorplus20solid": {
+    "name": "Activator Plus 2.0 Solid",
+    "type": "Solid"
+   },
+   "activatorplus30pearl": {
+    "name": "Activator Plus 3.0 Pearl",
+    "type": "Pearl"
+   },
+   "activatorplus30solid": {
+    "name": "Activator Plus 3.0 Solid",
+    "type": "Solid"
+   },
+   "activatorplus40solid": {
+    "name": "Activator Plus 4.0 Solid",
+    "type": "Solid"
+   },
+   "activatorpluspearl": {
+    "name": "Activator Plus Pearl",
+    "type": "Pearl"
+   },
+   "activatorsolid": {
+    "name": "Activator Solid",
+    "type": "Solid"
+   },
+   "addaptiveppearl": {
+    "name": "Addaptive ƒ(P) Pearl",
+    "type": "Pearl"
+   },
+   "addaptivepfhybrid": {
+    "name": "Addaptive ƒ(P+F) Hybrid",
+    "type": "Hybrid"
+   },
+   "addaptivepfsolid": {
+    "name": "Addaptive ƒ(P+F) Solid",
+    "type": "Solid"
+   },
+   "addaptiveprsolid": {
+    "name": "Addaptive ƒ(P+R) Solid",
+    "type": "Solid"
+   },
+   "addaptivepspearl": {
+    "name": "Addaptive ƒ(P+S) Pearl",
+    "type": "Pearl"
+   },
+   "addaptivepssolid": {
+    "name": "Addaptive ƒ(P+S) Solid",
+    "type": "Solid"
+   },
+   "addaptivep2pearl": {
+    "name": "Addaptive ƒ(P2) Pearl",
+    "type": "Pearl"
+   },
+   "aggressivereactive": {
+    "name": "Aggressive Reactive",
+    "type": "Pearl"
+   },
+   "alphapremierhybrid": {
+    "name": "Alpha Premier Hybrid",
+    "type": "Hybrid"
+   },
+   "arrowdynamicdfiance": {
+    "name": "ArrowDynamic DFiance",
+    "type": "Solid"
+   },
+   "btu": {
+    "name": "BTU",
+    "type": "Solid"
+   },
+   "btupearl": {
+    "name": "BTU Pearl",
+    "type": "Pearl"
+   },
+   "bvpgoliathhighloadparticle": {
+    "name": "BVP Goliath High Load Particle",
+    "type": "Solid"
+   },
+   "bvppearlizedlowloadparticle": {
+    "name": "BVP Pearlized Low Load Particle",
+    "type": "Pearl"
+   },
+   "bvpsolidpearllowloadparticle": {
+    "name": "BVP Solid/Pearl Low Load Particle",
+    "type": "Pearl"
+   },
+   "cft25": {
+    "name": "CFT 2.5",
+    "type": "Pearl"
+   },
+   "cft35": {
+    "name": "CFT 3.5",
+    "type": "Pearl"
+   },
+   "cftalphamax": {
+    "name": "CFT alpha-max",
+    "type": "Solid"
+   },
+   "cftmaxxedout": {
+    "name": "CFT Maxxed-Out",
+    "type": "Solid"
+   },
+   "cftultimax": {
+    "name": "CFT ulti-max",
+    "type": "Pearl"
+   },
+   "cftv45": {
+    "name": "CFT v4.5",
+    "type": "Pearl"
+   },
+   "cftversamax": {
+    "name": "CFT versa-max",
+    "type": "Solid"
+   },
+   "connexion": {
+    "name": "ConneXion",
+    "type": "Solid"
+   },
+   "connexiongrip": {
+    "name": "ConneXion Grip",
+    "type": "Pearl"
+   },
+   "cpt": {
+    "name": "CPT",
+    "type": "Pearl"
+   },
+   "cptcontrol": {
+    "name": "CPT - Control",
+    "type": "Solid"
+   },
+   "cptflip": {
+    "name": "CPT - Flip",
+    "type": "Pearl"
+   },
+   "cptv2control": {
+    "name": "CPTv2 - Control",
+    "type": "Solid"
+   },
+   "cptv2flip": {
+    "name": "CPTv2 - Flip",
+    "type": "Pearl"
+   },
+   "ecasolid": {
+    "name": "ECA Solid",
+    "type": "Solid"
+   },
+   "ecaxpearl": {
+    "name": "ECA-X Pearl",
+    "type": "Pearl"
+   },
+   "ecaxsolid": {
+    "name": "ECA-X Solid",
+    "type": "Solid"
+   },
+   "ecaxrpearl": {
+    "name": "ECA-XR Pearl",
+    "type": "Pearl"
+   },
+   "ecaxrsolid": {
+    "name": "ECA-XR Solid",
+    "type": "Solid"
+   },
+   "ecshookpearl": {
+    "name": "ECS Hook Pearl",
+    "type": "Pearl"
+   },
+   "ecshooksolid": {
+    "name": "ECS Hook Solid",
+    "type": "Solid"
+   },
+   "ecshybrid": {
+    "name": "ECS Hybrid",
+    "type": "Hybrid"
+   },
+   "ecssolid": {
+    "name": "ECS Solid",
+    "type": "Solid"
+   },
+   "enmotion": {
+    "name": "EnMotion",
+    "type": "Pearl"
+   },
+   "evolution": {
+    "name": "Evolution",
+    "type": "Pearl"
+   },
+   "evolutionhybrid": {
+    "name": "Evolution Hybrid",
+    "type": "Hybrid"
+   },
+   "evolutionsolid": {
+    "name": "Evolution Solid",
+    "type": "Solid"
+   },
+   "fortifyhybrid": {
+    "name": "Fortify Hybrid",
+    "type": "Hybrid"
+   },
+   "fortifypearl": {
+    "name": "Fortify Pearl",
+    "type": "Pearl"
+   },
+   "groovedynamicreactive": {
+    "name": "Groove Dynamic Reactive",
+    "type": "Solid"
+   },
+   "highoctane": {
+    "name": "High Octane",
+    "type": "Solid"
+   },
+   "hk22axhpearl": {
+    "name": "HK22 - A.X.H. Pearl",
+    "type": "Pearl"
+   },
+   "hk22act30hybrid": {
+    "name": "HK22 - ACT 3.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22act30pearl": {
+    "name": "HK22 - ACT 3.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22activatorplus30pearl": {
+    "name": "HK22 - Activator Plus 3.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22ecshook20pearl": {
+    "name": "HK22 - ECS Hook 2.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22evolutionhybrid": {
+    "name": "HK22 - Evolution Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22evolutionpearl": {
+    "name": "HK22 - Evolution Pearl",
+    "type": "Pearl"
+   },
+   "hk22hk22savvyhook40pearl": {
+    "name": "HK22 - HK22+ Savvy Hook 4.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22hk22savvyhook50pearl": {
+    "name": "HK22 - HK22+ Savvy Hook 5.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22powerkoil26pearl": {
+    "name": "HK22 - PowerKoil 26 Pearl",
+    "type": "Pearl"
+   },
+   "hk22powerkoil26solid": {
+    "name": "HK22 - PowerKoil 26 Solid",
+    "type": "Solid"
+   },
+   "hk22powerkoil27solid": {
+    "name": "HK22 - PowerKoil 27 Solid",
+    "type": "Solid"
+   },
+   "hk22savvyhook40pearl": {
+    "name": "HK22 - Savvy Hook 4.0 Pearl",
+    "type": "Pearl"
+   },
+   "hk22savvyhookhybrid": {
+    "name": "HK22 - Savvy Hook Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22savvyhookpearl": {
+    "name": "HK22 - Savvy Hook Pearl",
+    "type": "Pearl"
+   },
+   "hk22savvyhooksolid": {
+    "name": "HK22 - Savvy Hook Solid",
+    "type": "Solid"
+   },
+   "hk22calphapremierpearl": {
+    "name": "HK22C - Alpha Premier Pearl",
+    "type": "Pearl"
+   },
+   "hk22cecshooksolidultra20": {
+    "name": "HK22C - ECS Hook Solid Ultra 2.0",
+    "type": "Solid"
+   },
+   "hk22cevohybrid": {
+    "name": "HK22C - EVO Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cevopearl": {
+    "name": "HK22C - EVO Pearl",
+    "type": "Pearl"
+   },
+   "hk22cevopearl20": {
+    "name": "HK22C - EVO Pearl 2.0",
+    "type": "Pearl"
+   },
+   "hk22cevopearlplus": {
+    "name": "HK22C - EVO Pearl Plus+",
+    "type": "Pearl"
+   },
+   "hk22cevosolid": {
+    "name": "HK22C - EVO Solid",
+    "type": "Solid"
+   },
+   "hk22csavvyhook40hybrid": {
+    "name": "HK22C - Savvy Hook 4.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22c2alphapremiersolid": {
+    "name": "HK22C2 - Alpha Premier Solid",
+    "type": "Solid"
+   },
+   "hk22c2evohybrid": {
+    "name": "HK22C2 - EVO Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22c2evopearl": {
+    "name": "HK22C2 - EVO Pearl",
+    "type": "Pearl"
+   },
+   "honorrollapearl": {
+    "name": "Honor Roll A+ Pearl",
+    "type": "Pearl"
+   },
+   "honorrollasolid": {
+    "name": "Honor Roll A+ Solid",
+    "type": "Solid"
+   },
+   "honorrollhybrid": {
+    "name": "Honor Roll Hybrid",
+    "type": "Hybrid"
+   },
+   "honorrollsolid": {
+    "name": "Honor Roll Solid",
+    "type": "Solid"
+   },
+   "hrhighlyresponsive": {
+    "name": "HR - Highly Responsive",
+    "type": "Solid"
+   },
+   "kingquantum": {
+    "name": "King Quantum",
+    "type": "Pearl"
+   },
+   "lowfrictionreactive": {
+    "name": "Low Friction Reactive",
+    "type": "Pearl"
+   },
+   "lt48gold": {
+    "name": "LT-48 Gold",
+    "type": "Solid"
+   },
+   "octane": {
+    "name": "Octane",
+    "type": "Pearl"
+   },
+   "octanegription": {
+    "name": "Octane Gription",
+    "type": "Pearl"
+   },
+   "optimumflipsolid": {
+    "name": "Optimum Flip Solid",
+    "type": "Solid"
+   },
+   "optimumhook": {
+    "name": "Optimum Hook",
+    "type": "Solid"
+   },
+   "optimumversatility": {
+    "name": "Optimum Versatility",
+    "type": "Hybrid"
+   },
+   "pearlizedrhinopro": {
+    "name": "Pearlized Rhino Pro",
+    "type": "Pearl"
+   },
+   "pk2016pearl": {
+    "name": "PK 2016 Pearl",
+    "type": "Pearl"
+   },
+   "pk2016solid": {
+    "name": "PK 2016 Solid",
+    "type": "Solid"
+   },
+   "pk26hybrid": {
+    "name": "PK-26 Hybrid",
+    "type": "Hybrid"
+   },
+   "pk26pearl": {
+    "name": "PK-26 Pearl",
+    "type": "Pearl"
+   },
+   "plazma": {
+    "name": "PlaZma",
+    "type": "Solid"
+   },
+   "powrkoil17": {
+    "name": "PowrKoil 17",
+    "type": "Pearl"
+   },
+   "powrkoil18pearl": {
+    "name": "PowrKoil 18 Pearl",
+    "type": "Pearl"
+   },
+   "powrkoil18solid": {
+    "name": "PowrKoil 18 Solid",
+    "type": "Solid"
+   },
+   "powrkoilxd": {
+    "name": "PowrKoil XD",
+    "type": "Pearl"
+   },
+   "proactivemtx4": {
+    "name": "Proactive MTX4",
+    "type": "Solid"
+   },
+   "proactiveultrahighload": {
+    "name": "Proactive Ultra High Load",
+    "type": "Solid"
+   },
+   "propelpearl": {
+    "name": "Propel Pearl",
+    "type": "Pearl"
+   },
+   "propelsolid": {
+    "name": "Propel Solid",
+    "type": "Solid"
+   },
+   "propelxpearl": {
+    "name": "Propel X Pearl",
+    "type": "Pearl"
+   },
+   "propelxsolid": {
+    "name": "Propel X Solid",
+    "type": "Solid"
+   },
+   "r16": {
+    "name": "R-16",
+    "type": "Pearl"
+   },
+   "r16solid": {
+    "name": "R-16 Solid",
+    "type": "Solid"
+   },
+   "reactiveurethane": {
+    "name": "Reactive Urethane",
+    "type": "Solid"
+   },
+   "relativity20hybrid": {
+    "name": "Relativity 2.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "relativity20solid": {
+    "name": "Relativity 2.0 Solid",
+    "type": "Solid"
+   },
+   "relativity30pearl": {
+    "name": "Relativity 3.0 Pearl",
+    "type": "Pearl"
+   },
+   "relativity30solid": {
+    "name": "Relativity 3.0 Solid",
+    "type": "Solid"
+   },
+   "relativitycontrolsolid": {
+    "name": "Relativity Control Solid",
+    "type": "Solid"
+   },
+   "relativityflippearl": {
+    "name": "Relativity Flip Pearl",
+    "type": "Pearl"
+   },
+   "relativityflipsolid": {
+    "name": "Relativity Flip Solid",
+    "type": "Solid"
+   },
+   "relativityhookhybrid": {
+    "name": "Relativity Hook Hybrid",
+    "type": "Hybrid"
+   },
+   "relativityhooksolid": {
+    "name": "Relativity Hook Solid",
+    "type": "Solid"
+   },
+   "relativityhybrid": {
+    "name": "Relativity Hybrid",
+    "type": "Hybrid"
+   },
+   "relativitymax": {
+    "name": "Relativity Max",
+    "type": "Solid"
+   },
+   "relativitypearl": {
+    "name": "Relativity Pearl",
+    "type": "Pearl"
+   },
+   "relativitysolid": {
+    "name": "Relativity Solid",
+    "type": "Solid"
+   },
+   "relativitytractionsolid": {
+    "name": "Relativity Traction Solid",
+    "type": "Solid"
+   },
+   "relativityvmax": {
+    "name": "Relativity V Max",
+    "type": "Pearl"
+   },
+   "relentless": {
+    "name": "Relentless",
+    "type": "Solid"
+   },
+   "rhinoprourethane": {
+    "name": "Rhino Pro Urethane",
+    "type": "Urethane"
+   },
+   "savvyhook20": {
+    "name": "Savvy Hook 2.0",
+    "type": "Pearl"
+   },
+   "savvyhook20solid": {
+    "name": "Savvy Hook 2.0 Solid",
+    "type": "Solid"
+   },
+   "savvyhook30": {
+    "name": "Savvy Hook 3.0",
+    "type": "Pearl"
+   },
+   "savvyhook30solid": {
+    "name": "Savvy Hook 3.0 Solid",
+    "type": "Solid"
+   },
+   "savvyhook35solid": {
+    "name": "Savvy Hook 3.5 Solid",
+    "type": "Solid"
+   },
+   "savvyhook40solid": {
+    "name": "Savvy Hook 4.0 Solid",
+    "type": "Solid"
+   },
+   "savvyhookhybrid": {
+    "name": "Savvy Hook Hybrid",
+    "type": "Hybrid"
+   },
+   "savvyhookpearl": {
+    "name": "Savvy Hook Pearl",
+    "type": "Pearl"
+   },
+   "savvyhooksolid": {
+    "name": "Savvy Hook Solid",
+    "type": "Solid"
+   },
+   "savvysolid": {
+    "name": "Savvy Solid",
+    "type": "Solid"
+   },
+   "sk13": {
+    "name": "SK13",
+    "type": "Pearl"
+   },
+   "solidurethane": {
+    "name": "Solid Urethane",
+    "type": "Urethane"
+   },
+   "synthesishybrid": {
+    "name": "Synthesis Hybrid",
+    "type": "Hybrid"
+   },
+   "synthesissolid": {
+    "name": "Synthesis Solid",
+    "type": "Solid"
+   },
+   "trueurethane": {
+    "name": "True Urethane",
+    "type": "Urethane"
+   },
+   "urultraresponsive": {
+    "name": "UR (Ultra Responsive)",
+    "type": "Pearl"
+   },
+   "urethanepearlplus": {
+    "name": "Urethane Pearl Plus+",
+    "type": "Urethane"
+   },
+   "urethanesolid78d": {
+    "name": "Urethane Solid 78D",
+    "type": "Urethane"
+   },
+   "urg": {
+    "name": "URG",
+    "type": "Pearl"
+   }
+  }
+ },
+ "columbia-300/cores": {
+  "core": {
+   "action": {
+    "name": "Action",
+    "type": "Symmetric"
+   },
+   "asymmetricalshapedcorewithtopflipblock": {
+    "name": "Asymmetrical Shaped Core with Top Flip Block",
+    "type": "Asymmetric"
+   },
+   "atlas": {
+    "name": "Atlas",
+    "type": "Asymmetric"
+   },
+   "authority": {
+    "name": "Authority",
+    "type": "Asymmetric"
+   },
+   "beast": {
+    "name": "Beast",
+    "type": "Symmetric"
+   },
+   "beast2piece": {
+    "name": "Beast 2-Piece",
+    "type": "Symmetric"
+   },
+   "bedlam": {
+    "name": "Bedlam",
+    "type": "Asymmetric"
+   },
+   "bedlam20": {
+    "name": "Bedlam 2.0",
+    "type": "Asymmetric"
+   },
+   "bigtimebefore2023": {
+    "name": "Big Time (Before 2023)",
+    "type": "Asymmetric"
+   },
+   "blur": {
+    "name": "Blur",
+    "type": "Symmetric"
+   },
+   "bulletwithdualflipblocks": {
+    "name": "Bullet With Dual Flip Blocks",
+    "type": "Symmetric"
+   },
+   "camshaft": {
+    "name": "Cam Shaft",
+    "type": "Symmetric"
+   },
+   "capstone": {
+    "name": "Capstone",
+    "type": "Asymmetric"
+   },
+   "capsule": {
+    "name": "Capsule",
+    "type": "Symmetric"
+   },
+   "centrifuge": {
+    "name": "Centrifuge",
+    "type": "Symmetric"
+   },
+   "chaos": {
+    "name": "Chaos",
+    "type": "Symmetric"
+   },
+   "craze": {
+    "name": "Craze",
+    "type": "Asymmetric"
+   },
+   "cudapowercor": {
+    "name": "Cuda PowerCOR",
+    "type": "Symmetric"
+   },
+   "densepolymer": {
+    "name": "Dense Polymer",
+    "type": "Symmetric"
+   },
+   "detonate": {
+    "name": "Detonate",
+    "type": "Symmetric"
+   },
+   "encounter": {
+    "name": "Encounter",
+    "type": "Asymmetric"
+   },
+   "epx": {
+    "name": "EPX",
+    "type": "Symmetric"
+   },
+   "fullswing": {
+    "name": "Full Swing",
+    "type": "Asymmetric"
+   },
+   "fullswingmodified": {
+    "name": "Full Swing (modified)",
+    "type": "Asymmetric"
+   },
+   "fullswingv2": {
+    "name": "Full Swing V2",
+    "type": "Asymmetric"
+   },
+   "hidynamix": {
+    "name": "Hi-Dynamix",
+    "type": "Asymmetric"
+   },
+   "hidynamixii": {
+    "name": "Hi-Dynamix II",
+    "type": "Asymmetric"
+   },
+   "impulse": {
+    "name": "Impulse",
+    "type": "Symmetric"
+   },
+   "invertedstairstepwithdualflipblocks": {
+    "name": "Inverted Stair Step with Dual Flip Blocks",
+    "type": "Symmetric"
+   },
+   "ironman": {
+    "name": "Ironman",
+    "type": "Asymmetric"
+   },
+   "jazz": {
+    "name": "Jazz",
+    "type": "Symmetric"
+   },
+   "lit": {
+    "name": "Lit",
+    "type": "Asymmetric"
+   },
+   "mallet": {
+    "name": "Mallet",
+    "type": "Symmetric"
+   },
+   "messenger": {
+    "name": "Messenger",
+    "type": "Symmetric"
+   },
+   "messengerpowercor": {
+    "name": "Messenger PowerCOR",
+    "type": "Symmetric"
+   },
+   "modifiedmessenger": {
+    "name": "Modified Messenger",
+    "type": "Symmetric"
+   },
+   "modifiedmessenger2": {
+    "name": "Modified Messenger 2",
+    "type": "Symmetric"
+   },
+   "modifiedresurgence": {
+    "name": "Modified Resurgence",
+    "type": "Symmetric"
+   },
+   "modifiedsd": {
+    "name": "Modified SD",
+    "type": "Symmetric"
+   },
+   "movement": {
+    "name": "Movement",
+    "type": "Asymmetric"
+   },
+   "newdynamix": {
+    "name": "New Dynamix",
+    "type": "Asymmetric"
+   },
+   "next30": {
+    "name": "Next 3.0",
+    "type": "Asymmetric"
+   },
+   "nitrous": {
+    "name": "Nitrous",
+    "type": "Symmetric"
+   },
+   "outlook": {
+    "name": "Outlook",
+    "type": "Symmetric"
+   },
+   "piranha": {
+    "name": "Piranha",
+    "type": "Symmetric"
+   },
+   "piranhapowercor": {
+    "name": "Piranha PowerCOR",
+    "type": "Symmetric"
+   },
+   "powerdrive": {
+    "name": "Power Drive",
+    "type": "Symmetric"
+   },
+   "pulse2piece": {
+    "name": "Pulse 2-piece",
+    "type": "Symmetric"
+   },
+   "pulsepowercor": {
+    "name": "Pulse PowerCOR",
+    "type": "Symmetric"
+   },
+   "quake2piece": {
+    "name": "Quake 2-Piece",
+    "type": "Symmetric"
+   },
+   "reactionarc": {
+    "name": "Reaction Arc",
+    "type": "Symmetric"
+   },
+   "reactionrev": {
+    "name": "Reaction Rev",
+    "type": "Symmetric"
+   },
+   "reactionricochet": {
+    "name": "Reaction Ricochet",
+    "type": "Symmetric"
+   },
+   "reactionrip": {
+    "name": "Reaction Rip",
+    "type": "Symmetric"
+   },
+   "reactionroll": {
+    "name": "Reaction Roll",
+    "type": "Symmetric"
+   },
+   "resurgence": {
+    "name": "Resurgence",
+    "type": "Symmetric"
+   },
+   "resurgence20072019": {
+    "name": "Resurgence (2007 - 2019)",
+    "type": "Symmetric"
+   },
+   "ricochet": {
+    "name": "Ricochet",
+    "type": "Symmetric"
+   },
+   "rock2piece": {
+    "name": "Rock 2-Piece",
+    "type": "Symmetric"
+   },
+   "savage": {
+    "name": "Savage",
+    "type": "Asymmetric"
+   },
+   "sdmediumrg": {
+    "name": "SD Medium RG",
+    "type": "Asymmetric"
+   },
+   "shifter": {
+    "name": "Shifter",
+    "type": "Asymmetric"
+   },
+   "sideswipe": {
+    "name": "Sideswipe",
+    "type": "Symmetric"
+   },
+   "spinner": {
+    "name": "Spinner",
+    "type": "Symmetric"
+   },
+   "spirit": {
+    "name": "Spirit",
+    "type": "Symmetric"
+   },
+   "spoiler": {
+    "name": "Spoiler",
+    "type": "Symmetric"
+   },
+   "swerve": {
+    "name": "Swerve",
+    "type": "Asymmetric"
+   },
+   "tiboss": {
+    "name": "Ti Boss",
+    "type": "Symmetric"
+   },
+   "tibossii": {
+    "name": "TI Boss II",
+    "type": "Symmetric"
+   },
+   "tilowrg": {
+    "name": "Ti Low RG",
+    "type": "Symmetric"
+   },
+   "torq": {
+    "name": "Torq",
+    "type": "Symmetric"
+   },
+   "tririb": {
+    "name": "Tri-Rib",
+    "type": "Symmetric"
+   },
+   "tyrant": {
+    "name": "Tyrant",
+    "type": "Asymmetric"
+   },
+   "uturn": {
+    "name": "U-Turn",
+    "type": "Symmetric"
+   },
+   "wineudot3piece": {
+    "name": "Wine U-Dot 3-Piece",
+    "type": "Symmetric"
+   },
+   "wrath": {
+    "name": "Wrath",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "visionary/cores": {
+  "core": {
+   "centaur": {
+    "name": "Centaur",
+    "type": "Symmetric"
+   },
+   "centauramb": {
+    "name": "Centaur AMB",
+    "type": "Asymmetric"
+   },
+   "classic": {
+    "name": "Classic",
+    "type": "Asymmetric"
+   },
+   "dc": {
+    "name": "DC",
+    "type": "Asymmetric"
+   },
+   "executioner": {
+    "name": "Executioner",
+    "type": "Asymmetric"
+   },
+   "gargoyle": {
+    "name": "Gargoyle",
+    "type": "Symmetric"
+   },
+   "gargoyleinnerwithsphericalwrap": {
+    "name": "Gargoyle Inner With Spherical Wrap",
+    "type": "Symmetric"
+   },
+   "gryphon": {
+    "name": "Gryphon",
+    "type": "Symmetric"
+   },
+   "gryphonii": {
+    "name": "Gryphon II",
+    "type": "Symmetric"
+   },
+   "gryphoniig3": {
+    "name": "Gryphon II (G-3)",
+    "type": "Symmetric"
+   },
+   "immortalamb": {
+    "name": "Immortal AMB",
+    "type": "Asymmetric"
+   },
+   "mixedbreed": {
+    "name": "Mixed Breed",
+    "type": "Asymmetric"
+   },
+   "mixedbreedcrossover": {
+    "name": "Mixed Breed Crossover",
+    "type": "Asymmetric"
+   },
+   "mohawk": {
+    "name": "Mohawk",
+    "type": "Asymmetric"
+   },
+   "ogre": {
+    "name": "Ogre",
+    "type": "Symmetric"
+   },
+   "ogrehdc": {
+    "name": "Ogre HDC",
+    "type": "Symmetric"
+   },
+   "ogrehdcraven": {
+    "name": "Ogre HDC (Raven)",
+    "type": "Symmetric"
+   },
+   "ogreurethane": {
+    "name": "Ogre Urethane",
+    "type": "Symmetric"
+   },
+   "scorchernpt": {
+    "name": "Scorcher NPT",
+    "type": "Asymmetric"
+   },
+   "serpentine": {
+    "name": "Serpentine",
+    "type": "Asymmetric"
+   },
+   "warlock": {
+    "name": "Warlock",
+    "type": "Symmetric"
+   },
+   "wrath": {
+    "name": "Wrath",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "visionary/coverstocks": {
+  "core": {},
+  "cover": {
+   "ambcentaurparticle": {
+    "name": "AMB Centaur Particle",
+    "type": "Solid"
+   },
+   "ambcentaurpearl": {
+    "name": "AMB Centaur Pearl",
+    "type": "Pearl"
+   },
+   "centaur": {
+    "name": "Centaur",
+    "type": "Solid"
+   },
+   "destroyerpearl": {
+    "name": "Destroyer Pearl",
+    "type": "Pearl"
+   },
+   "drakonianpearl": {
+    "name": "Drakonian Pearl",
+    "type": "Pearl"
+   },
+   "drakoniansolid": {
+    "name": "Drakonian Solid",
+    "type": "Solid"
+   },
+   "eradicatorpearl": {
+    "name": "Eradicator Pearl",
+    "type": "Pearl"
+   },
+   "eradicatorsolid": {
+    "name": "Eradicator Solid",
+    "type": "Solid"
+   },
+   "executionerparticle": {
+    "name": "Executioner Particle",
+    "type": "Solid"
+   },
+   "executionerpearl": {
+    "name": "Executioner Pearl",
+    "type": "Pearl"
+   },
+   "executionersolid": {
+    "name": "Executioner Solid",
+    "type": "Solid"
+   },
+   "g3": {
+    "name": "G-3",
+    "type": "Pearl"
+   },
+   "galeapearl": {
+    "name": "Galea Pearl",
+    "type": "Pearl"
+   },
+   "galeasolid": {
+    "name": "Galea Solid",
+    "type": "Solid"
+   },
+   "gargoyle": {
+    "name": "Gargoyle",
+    "type": "Pearl"
+   },
+   "gargoyleparticle": {
+    "name": "Gargoyle Particle",
+    "type": "Solid"
+   },
+   "gargoylesolid": {
+    "name": "Gargoyle Solid",
+    "type": "Solid"
+   },
+   "gargoyleurethane": {
+    "name": "Gargoyle Urethane",
+    "type": "Urethane"
+   },
+   "gladiatorempire": {
+    "name": "Gladiator Empire",
+    "type": "Solid"
+   },
+   "gladiatorrage": {
+    "name": "Gladiator Rage",
+    "type": "Hybrid"
+   },
+   "gladiatorwrathpearl": {
+    "name": "Gladiator Wrath Pearl",
+    "type": "Pearl"
+   },
+   "gladiatorwrathsolid": {
+    "name": "Gladiator Wrath Solid",
+    "type": "Solid"
+   },
+   "gryphonparticle": {
+    "name": "Gryphon Particle",
+    "type": "Solid"
+   },
+   "gryphonsolid": {
+    "name": "Gryphon Solid",
+    "type": "Solid"
+   },
+   "hardurethane": {
+    "name": "Hard Urethane",
+    "type": "Urethane"
+   },
+   "hputhrowback": {
+    "name": "HPU Throwback",
+    "type": "Urethane"
+   },
+   "hybridagp": {
+    "name": "Hybrid AGP",
+    "type": "Hybrid"
+   },
+   "hybridxv": {
+    "name": "Hybrid XV",
+    "type": "Hybrid"
+   },
+   "immortalpearl": {
+    "name": "Immortal Pearl",
+    "type": "Pearl"
+   },
+   "immortalsolid": {
+    "name": "Immortal Solid",
+    "type": "Solid"
+   },
+   "implexiipearl": {
+    "name": "Implex II Pearl",
+    "type": "Pearl"
+   },
+   "implexiisolid": {
+    "name": "Implex II Solid",
+    "type": "Solid"
+   },
+   "implexlp": {
+    "name": "Implex LP",
+    "type": "Pearl"
+   },
+   "incross": {
+    "name": "Incross",
+    "type": "Hybrid"
+   },
+   "ionicparticle": {
+    "name": "Ionic Particle",
+    "type": "Solid"
+   },
+   "leviathan": {
+    "name": "Leviathan",
+    "type": "Pearl"
+   },
+   "npt": {
+    "name": "NPT",
+    "type": "Urethane"
+   },
+   "panopticpearl": {
+    "name": "Panoptic Pearl",
+    "type": "Pearl"
+   },
+   "reactatackhybrid": {
+    "name": "React A Tack Hybrid",
+    "type": "Pearl"
+   },
+   "reactatackpearl": {
+    "name": "React A Tack Pearl",
+    "type": "Pearl"
+   },
+   "reactatacksolid": {
+    "name": "React A Tack Solid",
+    "type": "Solid"
+   },
+   "retroactive": {
+    "name": "Retro-Active",
+    "type": "Urethane"
+   },
+   "sorcererurethane": {
+    "name": "Sorcerer Urethane",
+    "type": "Urethane"
+   },
+   "warlockdctour": {
+    "name": "Warlock DC Tour",
+    "type": "Solid"
+   },
+   "warlockpearl": {
+    "name": "Warlock Pearl",
+    "type": "Pearl"
+   },
+   "warlocksolid": {
+    "name": "Warlock Solid",
+    "type": "Solid"
+   },
+   "xiphosii": {
+    "name": "Xiphos II",
+    "type": "Solid"
+   },
+   "xiphosiipearl": {
+    "name": "Xiphos II Pearl",
+    "type": "Pearl"
+   },
+   "xiphossolid": {
+    "name": "Xiphos Solid",
+    "type": "Solid"
+   },
+   "xvpearl": {
+    "name": "XV Pearl",
+    "type": "Pearl"
+   }
+  }
+ },
+ "columbia-300/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "dv8/cores": {
+  "core": {
+   "activ8": {
+    "name": "Activ8",
+    "type": "Symmetric"
+   },
+   "adversary": {
+    "name": "Adversary",
+    "type": "Asymmetric"
+   },
+   "alleycat": {
+    "name": "Alley Cat",
+    "type": "Asymmetric"
+   },
+   "antagonist": {
+    "name": "Antagonist",
+    "type": "Asymmetric"
+   },
+   "assailant": {
+    "name": "Assailant",
+    "type": "Asymmetric"
+   },
+   "captiv8": {
+    "name": "Captiv8",
+    "type": "Symmetric"
+   },
+   "captive": {
+    "name": "Captive",
+    "type": "Asymmetric"
+   },
+   "collision": {
+    "name": "Collision",
+    "type": "Asymmetric"
+   },
+   "command": {
+    "name": "Command",
+    "type": "Symmetric"
+   },
+   "creed": {
+    "name": "Creed",
+    "type": "Asymmetric"
+   },
+   "deviant": {
+    "name": "Deviant",
+    "type": "Symmetric"
+   },
+   "diva": {
+    "name": "Diva",
+    "type": "Symmetric"
+   },
+   "diva20": {
+    "name": "Diva 2.0",
+    "type": "Symmetric"
+   },
+   "divergent": {
+    "name": "Divergent",
+    "type": "Asymmetric"
+   },
+   "dualistic": {
+    "name": "Dualistic",
+    "type": "Symmetric"
+   },
+   "duality": {
+    "name": "Duality",
+    "type": "Symmetric"
+   },
+   "dude": {
+    "name": "Dude",
+    "type": "Symmetric"
+   },
+   "duplexity": {
+    "name": "Duplexity",
+    "type": "Symmetric"
+   },
+   "freakshow": {
+    "name": "Freakshow",
+    "type": "Symmetric"
+   },
+   "grudge": {
+    "name": "Grudge",
+    "type": "Asymmetric"
+   },
+   "hater": {
+    "name": "Hater",
+    "type": "Asymmetric"
+   },
+   "hellraiser": {
+    "name": "Hell Raiser",
+    "type": "Asymmetric"
+   },
+   "hellraiserdot": {
+    "name": "Hell Raiser D.O.T.",
+    "type": "Asymmetric"
+   },
+   "hellraiserultralowrg": {
+    "name": "Hell Raiser Ultra Low RG",
+    "type": "Asymmetric"
+   },
+   "hitman": {
+    "name": "Hitman",
+    "type": "Asymmetric"
+   },
+   "hooligan": {
+    "name": "Hooligan",
+    "type": "Symmetric"
+   },
+   "larceny": {
+    "name": "Larceny",
+    "type": "Symmetric"
+   },
+   "mantra": {
+    "name": "Mantra",
+    "type": "Asymmetric"
+   },
+   "marauder": {
+    "name": "Marauder",
+    "type": "Symmetric"
+   },
+   "medusa": {
+    "name": "Medusa",
+    "type": "Asymmetric"
+   },
+   "misfithighrg": {
+    "name": "Misfit High RG",
+    "type": "Symmetric"
+   },
+   "misfitmediumrg": {
+    "name": "Misfit Medium RG",
+    "type": "Symmetric"
+   },
+   "nightmare": {
+    "name": "Nightmare",
+    "type": "Asymmetric"
+   },
+   "outcast": {
+    "name": "Outcast",
+    "type": "Symmetric"
+   },
+   "pitbull": {
+    "name": "Pitbull",
+    "type": "Asymmetric"
+   },
+   "reckless": {
+    "name": "Reckless",
+    "type": "Symmetric"
+   },
+   "renegade": {
+    "name": "Renegade",
+    "type": "Asymmetric"
+   },
+   "ruckus": {
+    "name": "Ruckus",
+    "type": "Asymmetric"
+   },
+   "rumor": {
+    "name": "Rumor",
+    "type": "Symmetric"
+   },
+   "threshold": {
+    "name": "Threshold",
+    "type": "Symmetric"
+   },
+   "thresholdmd": {
+    "name": "Threshold M.D.",
+    "type": "Symmetric"
+   },
+   "thug": {
+    "name": "Thug",
+    "type": "Asymmetric"
+   },
+   "toxicity": {
+    "name": "Toxicity",
+    "type": "Symmetric"
+   },
+   "turmoil": {
+    "name": "Turmoil",
+    "type": "Symmetric"
+   },
+   "unholy": {
+    "name": "Unholy",
+    "type": "Asymmetric"
+   },
+   "vandal": {
+    "name": "Vandal",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "ebonite/cores": {
+  "core": {
+   "adrenaline": {
+    "name": "Adrenaline",
+    "type": "Symmetric"
+   },
+   "aero": {
+    "name": "Aero",
+    "type": "Asymmetric"
+   },
+   "affinity": {
+    "name": "Affinity",
+    "type": "Symmetric"
+   },
+   "allure": {
+    "name": "Allure",
+    "type": "Symmetric"
+   },
+   "axs": {
+    "name": "AXS",
+    "type": "Asymmetric"
+   },
+   "bigtime": {
+    "name": "Big Time",
+    "type": "Symmetric"
+   },
+   "bombsaway": {
+    "name": "Bombs Away",
+    "type": "Asymmetric"
+   },
+   "cb2asymmetric": {
+    "name": "CB-2 Asymmetric",
+    "type": "Asymmetric"
+   },
+   "centrexsymmetricalmassbias": {
+    "name": "Centrex Symmetrical Mass Bias",
+    "type": "Asymmetric"
+   },
+   "centrexsymmetricalmassbias20052019": {
+    "name": "Centrex Symmetrical Mass Bias (2005-2019)",
+    "type": "Symmetric"
+   },
+   "crush": {
+    "name": "Crush",
+    "type": "Symmetric"
+   },
+   "crushr": {
+    "name": "Crush/R",
+    "type": "Symmetric"
+   },
+   "crusher": {
+    "name": "Crusher",
+    "type": "Asymmetric"
+   },
+   "cyclonetorque": {
+    "name": "Cyclone Torque",
+    "type": "Symmetric"
+   },
+   "dynamictwopiece": {
+    "name": "Dynamic Two-Piece",
+    "type": "Symmetric"
+   },
+   "emerge": {
+    "name": "Emerge",
+    "type": "Asymmetric"
+   },
+   "enhancedv2": {
+    "name": "Enhanced V2",
+    "type": "Symmetric"
+   },
+   "entity": {
+    "name": "Entity",
+    "type": "Asymmetric"
+   },
+   "envision": {
+    "name": "Envision",
+    "type": "Asymmetric"
+   },
+   "fireball": {
+    "name": "Fireball",
+    "type": "Symmetric"
+   },
+   "futurahdhighdensity": {
+    "name": "Futura HD (High Density)",
+    "type": "Symmetric"
+   },
+   "invertedcentrexsymmetricalmassbias": {
+    "name": "Inverted Centrex Symmetrical Mass Bias",
+    "type": "Symmetric"
+   },
+   "iron": {
+    "name": "Iron",
+    "type": "Asymmetric"
+   },
+   "ironfist": {
+    "name": "Iron Fist",
+    "type": "Asymmetric"
+   },
+   "ironfistv2": {
+    "name": "Iron Fist V2",
+    "type": "Asymmetric"
+   },
+   "justice": {
+    "name": "Justice",
+    "type": "Symmetric"
+   },
+   "lowdifferentialy": {
+    "name": "Low Differential Y",
+    "type": "Asymmetric"
+   },
+   "magicsymmetricmassbias": {
+    "name": "Magic Symmetric Mass Bias",
+    "type": "Asymmetric"
+   },
+   "matrixreload": {
+    "name": "Matrix Reload",
+    "type": "Asymmetric"
+   },
+   "maverick": {
+    "name": "Maverick",
+    "type": "Asymmetric"
+   },
+   "megax": {
+    "name": "Mega X",
+    "type": "Asymmetric"
+   },
+   "mission": {
+    "name": "Mission",
+    "type": "Asymmetric"
+   },
+   "mission10": {
+    "name": "Mission 1.0",
+    "type": "Asymmetric"
+   },
+   "mission10withmagnetite": {
+    "name": "Mission 1.0 with Magnetite",
+    "type": "Asymmetric"
+   },
+   "mod1": {
+    "name": "MOD-1",
+    "type": "Symmetric"
+   },
+   "modifiedasymmetric": {
+    "name": "Modified Asymmetric",
+    "type": "Asymmetric"
+   },
+   "modifiedaxs": {
+    "name": "Modified AXS",
+    "type": "Asymmetric"
+   },
+   "nvversion1b": {
+    "name": "NV Version 1B",
+    "type": "Asymmetric"
+   },
+   "omni": {
+    "name": "Omni",
+    "type": "Asymmetric"
+   },
+   "polaris": {
+    "name": "Polaris",
+    "type": "Asymmetric"
+   },
+   "predator": {
+    "name": "Predator",
+    "type": "Symmetric"
+   },
+   "puma": {
+    "name": "Puma",
+    "type": "Symmetric"
+   },
+   "scalien": {
+    "name": "Scalien",
+    "type": "Asymmetric"
+   },
+   "shockwave": {
+    "name": "Shock Wave",
+    "type": "Symmetric"
+   },
+   "skull": {
+    "name": "Skull",
+    "type": "Symmetric"
+   },
+   "spikesymmetricalmassbias": {
+    "name": "Spike Symmetrical Mass Bias",
+    "type": "Asymmetric"
+   },
+   "spikeversion2": {
+    "name": "Spike Version 2",
+    "type": "Symmetric"
+   },
+   "srsymmetricbias": {
+    "name": "SR Symmetric Bias",
+    "type": "Symmetric"
+   },
+   "stinger": {
+    "name": "Stinger",
+    "type": "Symmetric"
+   },
+   "stinger2piecelowflare": {
+    "name": "Stinger 2-Piece Low Flare",
+    "type": "Symmetric"
+   },
+   "thunderbolt": {
+    "name": "Thunder Bolt",
+    "type": "Symmetric"
+   },
+   "tpsiidualflipblock": {
+    "name": "TPS II Dual Flip Block",
+    "type": "Asymmetric"
+   },
+   "turbo": {
+    "name": "Turbo",
+    "type": "Symmetric"
+   },
+   "turbo2025": {
+    "name": "Turbo (2025+)",
+    "type": "Symmetric"
+   },
+   "turbor": {
+    "name": "Turbo/R",
+    "type": "Symmetric"
+   },
+   "v2modified": {
+    "name": "V2 (modified)",
+    "type": "Symmetric"
+   },
+   "v2asymmetrical": {
+    "name": "V2 Asymmetrical",
+    "type": "Asymmetric"
+   },
+   "v5": {
+    "name": "V5",
+    "type": "Symmetric"
+   },
+   "verve": {
+    "name": "Verve",
+    "type": "Asymmetric"
+   },
+   "vif20": {
+    "name": "VIF 2.0",
+    "type": "Asymmetric"
+   },
+   "vii": {
+    "name": "VII",
+    "type": "Symmetric"
+   },
+   "vital": {
+    "name": "Vital",
+    "type": "Asymmetric"
+   },
+   "wolf": {
+    "name": "Wolf",
+    "type": "Symmetric"
+   },
+   "wolf1990s": {
+    "name": "Wolf (1990s)",
+    "type": "Symmetric"
+   },
+   "xenex": {
+    "name": "Xenex",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "brunswick/cores": {
+  "core": {
+   "alert": {
+    "name": "Alert",
+    "type": "Symmetric"
+   },
+   "aura": {
+    "name": "Aura",
+    "type": "Asymmetric"
+   },
+   "bellcap": {
+    "name": "Bell-Cap",
+    "type": "Symmetric"
+   },
+   "brink": {
+    "name": "Brink",
+    "type": "Symmetric"
+   },
+   "brunswicklightbulb": {
+    "name": "Brunswick Light Bulb",
+    "type": "Symmetric"
+   },
+   "brute": {
+    "name": "Brute",
+    "type": "Symmetric"
+   },
+   "bullet": {
+    "name": "Bullet",
+    "type": "Symmetric"
+   },
+   "bvpambush": {
+    "name": "BVP Ambush",
+    "type": "Symmetric"
+   },
+   "bvpmediumrg": {
+    "name": "BVP Medium RG",
+    "type": "Symmetric"
+   },
+   "contra": {
+    "name": "Contra",
+    "type": "Symmetric"
+   },
+   "cuttingedgelowrg": {
+    "name": "Cutting Edge Low RG",
+    "type": "Symmetric"
+   },
+   "cynosure": {
+    "name": "Cynosure",
+    "type": "Symmetric"
+   },
+   "dangerzone": {
+    "name": "Danger Zone",
+    "type": "Symmetric"
+   },
+   "disc": {
+    "name": "DISC",
+    "type": "Symmetric"
+   },
+   "dualcentric": {
+    "name": "Dual Centric",
+    "type": "Asymmetric"
+   },
+   "dualflipiblock": {
+    "name": "Dual Flip I-Block",
+    "type": "Asymmetric"
+   },
+   "dualflipsymmetriclowrg": {
+    "name": "Dual Flip Symmetric Low RG",
+    "type": "Symmetric"
+   },
+   "edgelowrg": {
+    "name": "Edge Low RG",
+    "type": "Symmetric"
+   },
+   "ethos": {
+    "name": "Ethos",
+    "type": "Symmetric"
+   },
+   "forteraflip": {
+    "name": "Fortera Flip",
+    "type": "Asymmetric"
+   },
+   "fury": {
+    "name": "Fury",
+    "type": "Symmetric"
+   },
+   "fuze": {
+    "name": "Fuze",
+    "type": "Symmetric"
+   },
+   "highdifferentialvintage": {
+    "name": "High Differential Vintage",
+    "type": "Symmetric"
+   },
+   "highrgperformance": {
+    "name": "High RG Performance",
+    "type": "Symmetric"
+   },
+   "iblock": {
+    "name": "I-Block",
+    "type": "Symmetric"
+   },
+   "iblocksymmetric": {
+    "name": "I-Block Symmetric",
+    "type": "Symmetric"
+   },
+   "infernomodified": {
+    "name": "Inferno (modified)",
+    "type": "Symmetric"
+   },
+   "infernomediumrg": {
+    "name": "Inferno Medium RG",
+    "type": "Symmetric"
+   },
+   "infernotwocomponentdynamicallysymmetrical": {
+    "name": "Inferno Two-Component Dynamically Symmetrical",
+    "type": "Symmetric"
+   },
+   "infinity": {
+    "name": "Infinity",
+    "type": "Asymmetric"
+   },
+   "jack": {
+    "name": "Jack",
+    "type": "Symmetric"
+   },
+   "kingpinultralowrg": {
+    "name": "Kingpin Ultra Low RG",
+    "type": "Asymmetric"
+   },
+   "lowdifferentialiblock": {
+    "name": "Low Differential I-Block",
+    "type": "Symmetric"
+   },
+   "lowrgperformance": {
+    "name": "Low RG Performance",
+    "type": "Symmetric"
+   },
+   "lowrgquantum": {
+    "name": "Low RG Quantum",
+    "type": "Symmetric"
+   },
+   "lt48": {
+    "name": "LT-48",
+    "type": "Symmetric"
+   },
+   "lt48gold": {
+    "name": "LT-48 Gold",
+    "type": "Symmetric"
+   },
+   "macelowrg": {
+    "name": "MACE Low RG",
+    "type": "Asymmetric"
+   },
+   "macemediumrg": {
+    "name": "MACE Medium RG",
+    "type": "Asymmetric"
+   },
+   "magnitude035lowdiff": {
+    "name": "Magnitude 035 Low Diff",
+    "type": "Symmetric"
+   },
+   "magnitude055highdiff": {
+    "name": "Magnitude 055 High Diff",
+    "type": "Symmetric"
+   },
+   "mastermind": {
+    "name": "Mastermind",
+    "type": "Asymmetric"
+   },
+   "mastermindmodified": {
+    "name": "Mastermind (modified)",
+    "type": "Asymmetric"
+   },
+   "maxxxzone": {
+    "name": "MaxxX Zone",
+    "type": "Symmetric"
+   },
+   "meanstreakhighrg": {
+    "name": "Meanstreak High RG",
+    "type": "Symmetric"
+   },
+   "meanstreakmediumrg": {
+    "name": "Meanstreak Medium RG",
+    "type": "Symmetric"
+   },
+   "mediuminvertedlightbulb": {
+    "name": "Medium Inverted Lightbulb",
+    "type": "Symmetric"
+   },
+   "mediumrgperformance": {
+    "name": "Medium RG Performance",
+    "type": "Symmetric"
+   },
+   "meleelowrg": {
+    "name": "Melee Low RG",
+    "type": "Symmetric"
+   },
+   "meleemediumrg": {
+    "name": "Melee Medium RG",
+    "type": "Symmetric"
+   },
+   "monster": {
+    "name": "Monster",
+    "type": "Symmetric"
+   },
+   "newnirvanaultralowrg40": {
+    "name": "New Nirvana Ultra Low RG 4.0+",
+    "type": "Asymmetric"
+   },
+   "nexusarrowhead": {
+    "name": "Nexus Arrowhead",
+    "type": "Asymmetric"
+   },
+   "nexusrotor": {
+    "name": "Nexus Rotor",
+    "type": "Asymmetric"
+   },
+   "nirvanaultralowrg": {
+    "name": "Nirvana Ultra Low RG",
+    "type": "Asymmetric"
+   },
+   "paragontwocomponent": {
+    "name": "Paragon Two-Component",
+    "type": "Symmetric"
+   },
+   "portal": {
+    "name": "Portal",
+    "type": "Asymmetric"
+   },
+   "portalx": {
+    "name": "Portal X",
+    "type": "Asymmetric"
+   },
+   "qcs12": {
+    "name": "QCS-12",
+    "type": "Asymmetric"
+   },
+   "qcs18": {
+    "name": "QCS-18",
+    "type": "Asymmetric"
+   },
+   "qcs24": {
+    "name": "QCS-24",
+    "type": "Asymmetric"
+   },
+   "quantummushroomhighrgasymmetric": {
+    "name": "Quantum Mushroom High RG Asymmetric",
+    "type": "Asymmetric"
+   },
+   "quantummushroomhighrgsymmetric": {
+    "name": "Quantum Mushroom High RG Symmetric",
+    "type": "Symmetric"
+   },
+   "rampart": {
+    "name": "Rampart",
+    "type": "Asymmetric"
+   },
+   "rhinopro2piece": {
+    "name": "Rhino Pro 2-Piece",
+    "type": "Symmetric"
+   },
+   "ringer": {
+    "name": "Ringer",
+    "type": "Symmetric"
+   },
+   "rocket": {
+    "name": "Rocket",
+    "type": "Symmetric"
+   },
+   "rocketbvp": {
+    "name": "Rocket (BVP)",
+    "type": "Symmetric"
+   },
+   "soul": {
+    "name": "Soul",
+    "type": "Symmetric"
+   },
+   "speedzone": {
+    "name": "Speed Zone",
+    "type": "Symmetric"
+   },
+   "strikeking": {
+    "name": "Strike King",
+    "type": "Symmetric"
+   },
+   "superultralowrginferno": {
+    "name": "Super Ultra Low RG Inferno",
+    "type": "Symmetric"
+   },
+   "tealrhinoprolightbulb": {
+    "name": "Teal Rhino Pro Lightbulb",
+    "type": "Symmetric"
+   },
+   "tenacitylowrg": {
+    "name": "Tenacity Low RG",
+    "type": "Asymmetric"
+   },
+   "tieredhexagon": {
+    "name": "Tiered Hexagon",
+    "type": "Symmetric"
+   },
+   "tieredhexagonurethane": {
+    "name": "Tiered Hexagon (Urethane)",
+    "type": "Symmetric"
+   },
+   "torsionasymmetric": {
+    "name": "Torsion Asymmetric",
+    "type": "Asymmetric"
+   },
+   "torsionsymmetric": {
+    "name": "Torsion Symmetric",
+    "type": "Symmetric"
+   },
+   "trielliptic": {
+    "name": "Tri-Elliptic",
+    "type": "Asymmetric"
+   },
+   "twistlowdiff": {
+    "name": "Twist Low Diff",
+    "type": "Symmetric"
+   },
+   "twopieceshapeddynamic": {
+    "name": "Two-Piece Shaped Dynamic",
+    "type": "Symmetric"
+   },
+   "umotion": {
+    "name": "U-Motion",
+    "type": "Symmetric"
+   },
+   "ultralowdualflipiblock": {
+    "name": "Ultra Low Dual Flip I-Block",
+    "type": "Symmetric"
+   },
+   "ultralowrginferno": {
+    "name": "Ultra Low RG Inferno",
+    "type": "Symmetric"
+   },
+   "updatedphantom": {
+    "name": "Updated Phantom",
+    "type": "Asymmetric"
+   },
+   "vintageinfernolowrg": {
+    "name": "Vintage Inferno Low RG",
+    "type": "Symmetric"
+   },
+   "vintagelightbulb": {
+    "name": "Vintage Light Bulb",
+    "type": "Symmetric"
+   },
+   "vintagelightbulblowrg": {
+    "name": "Vintage Light Bulb Low RG",
+    "type": "Symmetric"
+   },
+   "vintagelightbulbplus": {
+    "name": "Vintage Light Bulb Plus",
+    "type": "Symmetric"
+   },
+   "z01": {
+    "name": "Z01",
+    "type": "Asymmetric"
+   },
+   "zenith": {
+    "name": "Zenith",
+    "type": "Asymmetric"
+   },
+   "zone2000s": {
+    "name": "Zone (2000s)",
+    "type": "Asymmetric"
+   },
+   "zoneasymmetric": {
+    "name": "Zone Asymmetric",
+    "type": "Asymmetric"
+   },
+   "zoneclassic": {
+    "name": "Zone Classic",
+    "type": "Asymmetric"
+   },
+   "zonepro": {
+    "name": "Zone Pro",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "hammer/cores": {
+  "core": {
+   "40watt": {
+    "name": "40 Watt",
+    "type": "Symmetric"
+   },
+   "aftermath": {
+    "name": "Aftermath",
+    "type": "Symmetric"
+   },
+   "aon": {
+    "name": "AON",
+    "type": "Asymmetric"
+   },
+   "arson": {
+    "name": "Arson",
+    "type": "Symmetric"
+   },
+   "biohazard": {
+    "name": "Biohazard",
+    "type": "Asymmetric"
+   },
+   "blade": {
+    "name": "Blade",
+    "type": "Symmetric"
+   },
+   "bullet": {
+    "name": "Bullet",
+    "type": "Symmetric"
+   },
+   "classichammer": {
+    "name": "Classic Hammer",
+    "type": "Symmetric"
+   },
+   "contrusion": {
+    "name": "Contrusion",
+    "type": "Symmetric"
+   },
+   "deadcenter": {
+    "name": "Dead Center",
+    "type": "Asymmetric"
+   },
+   "diesel": {
+    "name": "Diesel",
+    "type": "Symmetric"
+   },
+   "fab": {
+    "name": "FAB",
+    "type": "Asymmetric"
+   },
+   "fatmax": {
+    "name": "FatMax",
+    "type": "Symmetric"
+   },
+   "firstblood": {
+    "name": "First Blood",
+    "type": "Asymmetric"
+   },
+   "fugitive": {
+    "name": "Fugitive",
+    "type": "Symmetric"
+   },
+   "gasmask": {
+    "name": "Gas Mask",
+    "type": "Asymmetric"
+   },
+   "gasmasklowdiff": {
+    "name": "Gas Mask Low Diff",
+    "type": "Asymmetric"
+   },
+   "gauntlet": {
+    "name": "Gauntlet",
+    "type": "Asymmetric"
+   },
+   "gauntlet20172025": {
+    "name": "Gauntlet (2017-2025)",
+    "type": "Asymmetric"
+   },
+   "hart": {
+    "name": "HART",
+    "type": "Asymmetric"
+   },
+   "hawg": {
+    "name": "Hawg",
+    "type": "Symmetric"
+   },
+   "hazmat": {
+    "name": "Hazmat",
+    "type": "Symmetric"
+   },
+   "highrev": {
+    "name": "High Rev",
+    "type": "Symmetric"
+   },
+   "highrevoffset": {
+    "name": "High Rev Offset",
+    "type": "Asymmetric"
+   },
+   "huntsman": {
+    "name": "Huntsman",
+    "type": "Asymmetric"
+   },
+   "huntsmantour": {
+    "name": "Huntsman Tour",
+    "type": "Asymmetric"
+   },
+   "infamous": {
+    "name": "Infamous",
+    "type": "Symmetric"
+   },
+   "jigsaw": {
+    "name": "Jigsaw",
+    "type": "Asymmetric"
+   },
+   "launcher": {
+    "name": "Launcher",
+    "type": "Asymmetric"
+   },
+   "launcherlrg": {
+    "name": "Launcher LRG",
+    "type": "Asymmetric"
+   },
+   "led": {
+    "name": "LED",
+    "type": "Symmetric"
+   },
+   "ledwreactivecoverstock": {
+    "name": "LED (w/ reactive coverstock)",
+    "type": "Symmetric"
+   },
+   "led20": {
+    "name": "LED 2.0",
+    "type": "Symmetric"
+   },
+   "led30": {
+    "name": "LED 3.0",
+    "type": "Symmetric"
+   },
+   "led30lowflare": {
+    "name": "LED 3.0 Low Flare",
+    "type": "Symmetric"
+   },
+   "mpa": {
+    "name": "M.P.A.",
+    "type": "Asymmetric"
+   },
+   "mirrorplane": {
+    "name": "Mirror Plane",
+    "type": "Asymmetric"
+   },
+   "modifiedarson": {
+    "name": "Modified Arson",
+    "type": "Symmetric"
+   },
+   "modifiedarson2": {
+    "name": "Modified Arson 2",
+    "type": "Symmetric"
+   },
+   "modifiedcontrusion": {
+    "name": "Modified Contrusion",
+    "type": "Symmetric"
+   },
+   "modifieddoom": {
+    "name": "Modified Doom",
+    "type": "Symmetric"
+   },
+   "modifiedhawg": {
+    "name": "Modified Hawg",
+    "type": "Symmetric"
+   },
+   "modifiedhawgasymmetric": {
+    "name": "Modified Hawg Asymmetric",
+    "type": "Asymmetric"
+   },
+   "modifiedinfamous": {
+    "name": "Modified Infamous",
+    "type": "Symmetric"
+   },
+   "modifiedmpa": {
+    "name": "Modified M.P.A.",
+    "type": "Asymmetric"
+   },
+   "modifiedspheroid": {
+    "name": "Modified Spheroid",
+    "type": "Symmetric"
+   },
+   "modifiedultima": {
+    "name": "Modified Ultima",
+    "type": "Symmetric"
+   },
+   "modifiedvibe": {
+    "name": "Modified Vibe",
+    "type": "Symmetric"
+   },
+   "obsession": {
+    "name": "Obsession",
+    "type": "Asymmetric"
+   },
+   "obsessiontour": {
+    "name": "Obsession Tour",
+    "type": "Asymmetric"
+   },
+   "phobia": {
+    "name": "Phobia",
+    "type": "Symmetric"
+   },
+   "plague": {
+    "name": "Plague",
+    "type": "Asymmetric"
+   },
+   "powershot": {
+    "name": "PowerShot",
+    "type": "Symmetric"
+   },
+   "rawhammer": {
+    "name": "Raw Hammer",
+    "type": "Symmetric"
+   },
+   "rawhammer2021": {
+    "name": "Raw Hammer (2021)",
+    "type": "Symmetric"
+   },
+   "rawhammerassault": {
+    "name": "Raw Hammer Assault",
+    "type": "Symmetric"
+   },
+   "rebel": {
+    "name": "Rebel",
+    "type": "Symmetric"
+   },
+   "redemption": {
+    "name": "Redemption",
+    "type": "Asymmetric"
+   },
+   "rip039d": {
+    "name": "Rip&#039;D",
+    "type": "Asymmetric"
+   },
+   "sauce": {
+    "name": "Sauce",
+    "type": "Symmetric"
+   },
+   "saucer": {
+    "name": "Saucer",
+    "type": "Symmetric"
+   },
+   "scandal": {
+    "name": "Scandal",
+    "type": "Symmetric"
+   },
+   "scorpioncarbonfiberouter": {
+    "name": "Scorpion Carbon Fiber Outer",
+    "type": "Asymmetric"
+   },
+   "spheroid": {
+    "name": "Spheroid",
+    "type": "Symmetric"
+   },
+   "spheroid2025": {
+    "name": "Spheroid (2025)",
+    "type": "Symmetric"
+   },
+   "spheroidasymmetric": {
+    "name": "Spheroid Asymmetric",
+    "type": "Asymmetric"
+   },
+   "spheroidte": {
+    "name": "Spheroid TE",
+    "type": "Symmetric"
+   },
+   "stackedled": {
+    "name": "Stacked LED",
+    "type": "Symmetric"
+   },
+   "statement": {
+    "name": "Statement",
+    "type": "Asymmetric"
+   },
+   "superled": {
+    "name": "Super LED",
+    "type": "Symmetric"
+   },
+   "superoffset": {
+    "name": "Super Offset",
+    "type": "Asymmetric"
+   },
+   "taboomodifiedgasmask": {
+    "name": "Taboo (modified Gas Mask)",
+    "type": "Asymmetric"
+   },
+   "vibe": {
+    "name": "Vibe",
+    "type": "Symmetric"
+   },
+   "vibe20052019": {
+    "name": "Vibe (2005-2019)",
+    "type": "Symmetric"
+   },
+   "vibe20": {
+    "name": "Vibe 2.0",
+    "type": "Symmetric"
+   },
+   "vindicator": {
+    "name": "Vindicator",
+    "type": "Asymmetric"
+   },
+   "widow": {
+    "name": "Widow",
+    "type": "Asymmetric"
+   },
+   "widownasty": {
+    "name": "Widow Nasty",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "ebonite/coverstocks": {
+  "core": {},
+  "cover": {
+   "bigbangpearl": {
+    "name": "Big Bang Pearl",
+    "type": "Pearl"
+   },
+   "bigbangsolid": {
+    "name": "Big Bang Solid",
+    "type": "Solid"
+   },
+   "bigwheelparticle": {
+    "name": "Big Wheel Particle",
+    "type": "Solid"
+   },
+   "bomberparticle": {
+    "name": "Bomber Particle",
+    "type": "Solid"
+   },
+   "bomberpearl": {
+    "name": "Bomber Pearl",
+    "type": "Pearl"
+   },
+   "bs20": {
+    "name": "BS-20",
+    "type": "Pearl"
+   },
+   "crushr": {
+    "name": "Crush/R",
+    "type": "Solid"
+   },
+   "detonator2020hybrid": {
+    "name": "Detonator 2020 Hybrid",
+    "type": "Hybrid"
+   },
+   "detonator2020pearl": {
+    "name": "Detonator 2020 Pearl",
+    "type": "Pearl"
+   },
+   "eboniteurethanepearl": {
+    "name": "Ebonite Urethane Pearl",
+    "type": "Urethane"
+   },
+   "flexol": {
+    "name": "FLEXOL",
+    "type": "Pearl"
+   },
+   "flexolsupercharge": {
+    "name": "Flexol Super Charge",
+    "type": "Solid"
+   },
+   "fx12": {
+    "name": "FX12",
+    "type": "Solid"
+   },
+   "gb107hybrid": {
+    "name": "GB 10.7 Hybrid",
+    "type": "Hybrid"
+   },
+   "gb107pearl": {
+    "name": "GB 10.7 Pearl",
+    "type": "Pearl"
+   },
+   "gb107solid": {
+    "name": "GB 10.7 Solid",
+    "type": "Solid"
+   },
+   "gb112hybrid": {
+    "name": "GB 11.2 Hybrid",
+    "type": "Hybrid"
+   },
+   "gb112pearl": {
+    "name": "GB 11.2 Pearl",
+    "type": "Pearl"
+   },
+   "gb112solid": {
+    "name": "GB 11.2 Solid",
+    "type": "Solid"
+   },
+   "gb120hybrid": {
+    "name": "GB 12.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "gb120pearl": {
+    "name": "GB 12.0 Pearl",
+    "type": "Pearl"
+   },
+   "gb120solid": {
+    "name": "GB 12.0 Solid",
+    "type": "Solid"
+   },
+   "gb127hybrid": {
+    "name": "GB 12.7 Hybrid",
+    "type": "Hybrid"
+   },
+   "gb127pearl": {
+    "name": "GB 12.7 Pearl",
+    "type": "Pearl"
+   },
+   "gb127solid": {
+    "name": "GB 12.7 Solid",
+    "type": "Solid"
+   },
+   "gb133hybrid": {
+    "name": "GB 13.3 Hybrid",
+    "type": "Hybrid"
+   },
+   "gb133pearl": {
+    "name": "GB 13.3 Pearl",
+    "type": "Pearl"
+   },
+   "gb133solid": {
+    "name": "GB 13.3 Solid",
+    "type": "Solid"
+   },
+   "gb140pearl": {
+    "name": "GB 14.0 Pearl",
+    "type": "Pearl"
+   },
+   "gb140solid": {
+    "name": "GB 14.0 Solid",
+    "type": "Solid"
+   },
+   "gb144solid": {
+    "name": "GB 14.4 Solid",
+    "type": "Solid"
+   },
+   "gbv121": {
+    "name": "GBV 12.1",
+    "type": "Solid"
+   },
+   "gbv127pearl": {
+    "name": "GBV 12.7 Pearl",
+    "type": "Pearl"
+   },
+   "gsv20": {
+    "name": "GSV 2.0",
+    "type": "Solid"
+   },
+   "gsv20hybrid": {
+    "name": "GSV 2.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "gsv1hybrid": {
+    "name": "GSV-1 Hybrid",
+    "type": "Hybrid"
+   },
+   "gsv1pearl": {
+    "name": "GSV-1 Pearl",
+    "type": "Pearl"
+   },
+   "gsv1solid": {
+    "name": "GSV-1 Solid",
+    "type": "Solid"
+   },
+   "gsv3hybrid": {
+    "name": "GSV-3 Hybrid",
+    "type": "Hybrid"
+   },
+   "gsv3solid": {
+    "name": "GSV-3 Solid",
+    "type": "Solid"
+   },
+   "gsvx": {
+    "name": "GSV-X",
+    "type": "Solid"
+   },
+   "gsvxhybrid": {
+    "name": "GSV-X Hybrid",
+    "type": "Hybrid"
+   },
+   "hightractionhybrid2": {
+    "name": "High Traction Hybrid-2",
+    "type": "Hybrid"
+   },
+   "hk22gb107pearl": {
+    "name": "HK22 - GB10.7 Pearl",
+    "type": "Pearl"
+   },
+   "hk22gb107solid": {
+    "name": "HK22 - GB 10.7 Solid",
+    "type": "Solid"
+   },
+   "hk22gb112pearl": {
+    "name": "HK22 - GB 11.2 Pearl",
+    "type": "Pearl"
+   },
+   "hk22gb120hybrid": {
+    "name": "HK22 - GB 12.0 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22gb127hybrid": {
+    "name": "HK22 - GB 12.7 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22gb127pearl": {
+    "name": "HK22 - GB 12.7 Pearl",
+    "type": "Pearl"
+   },
+   "hk22gb137pearl": {
+    "name": "HK22 - GB 13.7 Pearl",
+    "type": "Pearl"
+   },
+   "hk22gb137solid": {
+    "name": "HK22 - GB 13.7 Solid",
+    "type": "Solid"
+   },
+   "hk22gb144hybrid": {
+    "name": "HK22 - GB 14.4 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22gb144solid": {
+    "name": "HK22 - GB 14.4 Solid",
+    "type": "Solid"
+   },
+   "hk22gsvxpearl": {
+    "name": "HK22 - GSV-X Pearl",
+    "type": "Pearl"
+   },
+   "hk22optimizehybrid": {
+    "name": "HK22 - Optimize Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22optimizepearl": {
+    "name": "HK22 - Optimize Pearl",
+    "type": "Pearl"
+   },
+   "hk22xl3500": {
+    "name": "HK22 - XL3500",
+    "type": "Solid"
+   },
+   "hk22xl7900solidplus": {
+    "name": "HK22 - XL7900 Solid Plus",
+    "type": "Solid"
+   },
+   "hk22xl8500": {
+    "name": "HK22 - XL8500",
+    "type": "Hybrid"
+   },
+   "hk22xl8700": {
+    "name": "HK22 - XL8700",
+    "type": "Hybrid"
+   },
+   "hk22xl8900": {
+    "name": "HK22 - XL8900",
+    "type": "Pearl"
+   },
+   "hk22cfx13": {
+    "name": "HK22C - FX13",
+    "type": "Solid"
+   },
+   "hk22cfx14": {
+    "name": "HK22C - FX14",
+    "type": "Pearl"
+   },
+   "hk22cgb107hybrid": {
+    "name": "HK22C - GB 10.7 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cgb144hybrid": {
+    "name": "HK22C - GB 14.4 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cgb151hybrid": {
+    "name": "HK22C - GB 15.1 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cgb151pearl": {
+    "name": "HK22C - GB 15.1 Pearl",
+    "type": "Pearl"
+   },
+   "hk22cgb151solid": {
+    "name": "HK22C - GB 15.1 Solid",
+    "type": "Solid"
+   },
+   "hk22coptimizehybrid": {
+    "name": "HK22C - Optimize Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22coptimizepearl": {
+    "name": "HK22C - Optimize Pearl",
+    "type": "Pearl"
+   },
+   "hk22coptimizesolid": {
+    "name": "HK22C - Optimize Solid",
+    "type": "Solid"
+   },
+   "hk22cxl3500plus": {
+    "name": "HK22C - XL3500 Plus",
+    "type": "Hybrid"
+   },
+   "hk22cxl4000plus": {
+    "name": "HK22C - XL4000 Plus",
+    "type": "Solid"
+   },
+   "hk22cxl4500plus": {
+    "name": "HK22C - XL4500 Plus",
+    "type": "Solid"
+   },
+   "hk22cxl8900": {
+    "name": "HK22C - XL8900",
+    "type": "Pearl"
+   },
+   "hk22cxl8900plus": {
+    "name": "HK22C - XL8900 Plus",
+    "type": "Pearl"
+   },
+   "hk22c2gb151solid": {
+    "name": "HK22C2 - GB 15.1 Solid",
+    "type": "Solid"
+   },
+   "hk22c2optimizehybrid": {
+    "name": "HK22C2 - Optimize Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22c2optimizepearl": {
+    "name": "HK22C2 - Optimize Pearl",
+    "type": "Pearl"
+   },
+   "hk22c2optimizesolid": {
+    "name": "HK22C2 - Optimize Solid",
+    "type": "Solid"
+   },
+   "hk22c2xl9000plus": {
+    "name": "HK22C2 - XL9000 Plus",
+    "type": "Pearl"
+   },
+   "htr30": {
+    "name": "HTR 3.0",
+    "type": "Pearl"
+   },
+   "megabite": {
+    "name": "Mega Bite",
+    "type": "Solid"
+   },
+   "megabitepearl": {
+    "name": "Mega Bite Pearl",
+    "type": "Pearl"
+   },
+   "megaxsuperhookparticle": {
+    "name": "Mega X Super Hook Particle",
+    "type": "Solid"
+   },
+   "missioncomplete": {
+    "name": "Mission Complete",
+    "type": "Pearl"
+   },
+   "modifiedphazedbomberreactive": {
+    "name": "Modified Phazed Bomber Reactive",
+    "type": "Solid"
+   },
+   "nitrourethane": {
+    "name": "Nitro Urethane",
+    "type": "Urethane"
+   },
+   "optimizehybrid": {
+    "name": "Optimize Hybrid",
+    "type": "Hybrid"
+   },
+   "optyxreactive": {
+    "name": "OPTYX Reactive",
+    "type": "Solid"
+   },
+   "phazedbomber": {
+    "name": "Phazed Bomber",
+    "type": "Solid"
+   },
+   "rcmhybrid": {
+    "name": "RCM Hybrid",
+    "type": "Hybrid"
+   },
+   "rcpmax": {
+    "name": "RCP MAX",
+    "type": "Pearl"
+   },
+   "rcs": {
+    "name": "RCS",
+    "type": "Solid"
+   },
+   "rcs50": {
+    "name": "RCS 5.0",
+    "type": "Solid"
+   },
+   "rcspearl": {
+    "name": "RCS Pearl",
+    "type": "Pearl"
+   },
+   "shockwave": {
+    "name": "Shock Wave",
+    "type": "Solid"
+   },
+   "solidurethane": {
+    "name": "Solid Urethane",
+    "type": "Urethane"
+   },
+   "solidurethane78d": {
+    "name": "Solid Urethane 78D",
+    "type": "Urethane"
+   },
+   "tpsii": {
+    "name": "TPS II",
+    "type": "Solid"
+   },
+   "traxionreactive030hybrid": {
+    "name": "Traxion Reactive 0.30 Hybrid",
+    "type": "Hybrid"
+   },
+   "traxionreactive030pearl": {
+    "name": "Traxion Reactive 0.30 Pearl",
+    "type": "Pearl"
+   },
+   "traxionreactive039hybrid": {
+    "name": "Traxion Reactive 0.39 Hybrid",
+    "type": "Hybrid"
+   },
+   "traxionreactive039pearl": {
+    "name": "Traxion Reactive 0.39 Pearl",
+    "type": "Pearl"
+   },
+   "traxionreactive039solid": {
+    "name": "Traxion Reactive 0.39 Solid",
+    "type": "Solid"
+   },
+   "traxionreactive045": {
+    "name": "Traxion Reactive 0.45",
+    "type": "Pearl"
+   },
+   "traxionreactive048": {
+    "name": "Traxion Reactive 0.48",
+    "type": "Solid"
+   },
+   "traxionsf": {
+    "name": "Traxion SF",
+    "type": "Pearl"
+   },
+   "traxionsfsolid": {
+    "name": "Traxion SF Solid",
+    "type": "Solid"
+   },
+   "trimax": {
+    "name": "Trimax",
+    "type": "Pearl"
+   },
+   "trimax19": {
+    "name": "TRIMAX19",
+    "type": "Solid"
+   },
+   "turboxreactive": {
+    "name": "Turbo X Reactive",
+    "type": "Solid"
+   },
+   "xl1200": {
+    "name": "XL1200",
+    "type": "Solid"
+   },
+   "xl1250": {
+    "name": "XL1250",
+    "type": "Pearl"
+   },
+   "xl1300": {
+    "name": "XL1300",
+    "type": "Solid"
+   },
+   "xl1350": {
+    "name": "XL1350",
+    "type": "Solid"
+   },
+   "xl2000": {
+    "name": "XL2000",
+    "type": "Pearl"
+   },
+   "xl2010": {
+    "name": "XL2010",
+    "type": "Hybrid"
+   },
+   "xl4500": {
+    "name": "XL4500",
+    "type": "Hybrid"
+   },
+   "xl8100": {
+    "name": "XL8100",
+    "type": "Pearl"
+   }
+  }
+ },
+ "hammer/coverstocks": {
+  "core": {},
+  "cover": {
+   "aggressionbitepearl": {
+    "name": "Aggression Bite Pearl",
+    "type": "Pearl"
+   },
+   "aggressionhybrid": {
+    "name": "Aggression Hybrid",
+    "type": "Hybrid"
+   },
+   "aggressionhybridcfi": {
+    "name": "Aggression Hybrid CFI",
+    "type": "Hybrid"
+   },
+   "aggressionnehybrid": {
+    "name": "Aggression NE Hybrid",
+    "type": "Hybrid"
+   },
+   "aggressionnepearl": {
+    "name": "Aggression NE Pearl",
+    "type": "Pearl"
+   },
+   "aggressionnesolid": {
+    "name": "Aggression NE Solid",
+    "type": "Solid"
+   },
+   "aggressionpearl": {
+    "name": "Aggression Pearl",
+    "type": "Pearl"
+   },
+   "aggressionpearlcfi": {
+    "name": "Aggression Pearl CFI",
+    "type": "Pearl"
+   },
+   "aggressionplushybrid": {
+    "name": "Aggression Plus Hybrid",
+    "type": "Hybrid"
+   },
+   "aggressionsolid": {
+    "name": "Aggression Solid",
+    "type": "Solid"
+   },
+   "aggressionsolidcfi": {
+    "name": "Aggression Solid CFI",
+    "type": "Solid"
+   },
+   "aggressiveedge": {
+    "name": "Aggressive Edge",
+    "type": "Solid"
+   },
+   "bigblockdiesel": {
+    "name": "Big Block Diesel",
+    "type": "Solid"
+   },
+   "bigblue": {
+    "name": "Big Blue",
+    "type": "Solid"
+   },
+   "bpurethane": {
+    "name": "BP Urethane",
+    "type": "Urethane"
+   },
+   "c2touredition": {
+    "name": "C2 Tour Edition",
+    "type": "Solid"
+   },
+   "ctmax": {
+    "name": "CT Max",
+    "type": "Solid"
+   },
+   "ctpearl": {
+    "name": "CT Pearl",
+    "type": "Pearl"
+   },
+   "ctplus": {
+    "name": "CT Plus",
+    "type": "Solid"
+   },
+   "ctpluspearl": {
+    "name": "CT Plus Pearl",
+    "type": "Pearl"
+   },
+   "ctsolid": {
+    "name": "CT Solid",
+    "type": "Solid"
+   },
+   "cutthroatenhancedhybrid": {
+    "name": "Cut Throat Enhanced Hybrid",
+    "type": "Hybrid"
+   },
+   "cutthroat": {
+    "name": "Cut-Throat",
+    "type": "Solid"
+   },
+   "envypearlcfi": {
+    "name": "Envy Pearl CFI",
+    "type": "Pearl"
+   },
+   "envysolid": {
+    "name": "Envy Solid",
+    "type": "Solid"
+   },
+   "envysolidcfi": {
+    "name": "Envy Solid CFI",
+    "type": "Solid"
+   },
+   "gription54": {
+    "name": "Gription 5/4",
+    "type": "Solid"
+   },
+   "gtrhybrid": {
+    "name": "GTR Hybrid",
+    "type": "Hybrid"
+   },
+   "gtriihybrid": {
+    "name": "GTR II Hybrid",
+    "type": "Hybrid"
+   },
+   "gtriipearl": {
+    "name": "GTR II Pearl",
+    "type": "Pearl"
+   },
+   "gtriiihybrid": {
+    "name": "GTR III Hybrid",
+    "type": "Hybrid"
+   },
+   "gtriiipearl": {
+    "name": "GTR III Pearl",
+    "type": "Pearl"
+   },
+   "gtriiisolid": {
+    "name": "GTR III Solid",
+    "type": "Solid"
+   },
+   "gtrivhybrid": {
+    "name": "GTR IV Hybrid",
+    "type": "Hybrid"
+   },
+   "gtrivpearl": {
+    "name": "GTR IV Pearl",
+    "type": "Pearl"
+   },
+   "gtrpearl": {
+    "name": "GTR Pearl",
+    "type": "Pearl"
+   },
+   "gtrsolid": {
+    "name": "GTR Solid",
+    "type": "Solid"
+   },
+   "h150crossover": {
+    "name": "H-150 Crossover",
+    "type": "Hybrid"
+   },
+   "h200pearl": {
+    "name": "H-200 Pearl",
+    "type": "Pearl"
+   },
+   "h200solid": {
+    "name": "H-200 Solid",
+    "type": "Solid"
+   },
+   "hitparticlepearl": {
+    "name": "H.I.T. Particle Pearl",
+    "type": "Pearl"
+   },
+   "hammerblacksolidurethane": {
+    "name": "Hammer Black Solid Urethane",
+    "type": "Urethane"
+   },
+   "hammerredpearlurethane": {
+    "name": "Hammer Red Pearl Urethane",
+    "type": "Urethane"
+   },
+   "hammersolidurethane": {
+    "name": "Hammer Solid Urethane",
+    "type": "Urethane"
+   },
+   "highrev": {
+    "name": "High Rev",
+    "type": "Solid"
+   },
+   "hk22aggressionhybrid": {
+    "name": "HK22 - Aggression Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22aggressionsolid": {
+    "name": "HK22 - Aggression Solid",
+    "type": "Solid"
+   },
+   "hk22aggressivepearl": {
+    "name": "HK22 - Aggressive Pearl",
+    "type": "Pearl"
+   },
+   "hk22ctmaxhybrid": {
+    "name": "HK22 - CT Max Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22ctmaxpearl": {
+    "name": "HK22 - CT Max Pearl",
+    "type": "Pearl"
+   },
+   "hk22ctreactiveflip": {
+    "name": "HK22 - CT Reactive Flip",
+    "type": "Pearl"
+   },
+   "hk22ctreactivemax": {
+    "name": "HK22 - CT Reactive Max",
+    "type": "Solid"
+   },
+   "hk22ctreactivepluspearl": {
+    "name": "HK22 - CT Reactive Plus Pearl",
+    "type": "Pearl"
+   },
+   "hk22ctreactiveplussolid": {
+    "name": "HK22 - CT Reactive Plus Solid",
+    "type": "Solid"
+   },
+   "hk22envypearl": {
+    "name": "HK22 - Envy Pearl",
+    "type": "Pearl"
+   },
+   "hk22maxsolid": {
+    "name": "HK22 - Max Solid",
+    "type": "Solid"
+   },
+   "hk22neoflip25": {
+    "name": "HK22 - Neoflip 25",
+    "type": "Pearl"
+   },
+   "hk22semtexhybrid": {
+    "name": "HK22 - Semtex Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22semtexpearl": {
+    "name": "HK22 - Semtex Pearl",
+    "type": "Pearl"
+   },
+   "hk22ccohesionhybrid": {
+    "name": "HK22C - Cohesion Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22ccohesionhybridcfi": {
+    "name": "HK22C - Cohesion Hybrid CFI",
+    "type": "Hybrid"
+   },
+   "hk22ccohesionpearl": {
+    "name": "HK22C - Cohesion Pearl",
+    "type": "Pearl"
+   },
+   "hk22ccohesionsolid": {
+    "name": "HK22C - Cohesion Solid",
+    "type": "Solid"
+   },
+   "hk22csemtexhybrid": {
+    "name": "HK22C - Semtex Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22c2hybrid": {
+    "name": "HK22C2 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22c2pearl": {
+    "name": "HK22C2 Pearl",
+    "type": "Pearl"
+   },
+   "hk22c2solid": {
+    "name": "HK22C2 Solid",
+    "type": "Solid"
+   },
+   "hyperaggressionpluspearl": {
+    "name": "Hyper Aggression Plus Pearl",
+    "type": "Pearl"
+   },
+   "hyperaggressionsolid": {
+    "name": "Hyper Aggression Solid",
+    "type": "Solid"
+   },
+   "juicedextremehybrid": {
+    "name": "Juiced Extreme Hybrid",
+    "type": "Hybrid"
+   },
+   "juicedhybrid": {
+    "name": "Juiced Hybrid",
+    "type": "Hybrid"
+   },
+   "juicedmaxx": {
+    "name": "Juiced Maxx",
+    "type": "Solid"
+   },
+   "juicedmaxxpearl": {
+    "name": "Juiced Maxx Pearl",
+    "type": "Pearl"
+   },
+   "juicedpearl": {
+    "name": "Juiced Pearl",
+    "type": "Pearl"
+   },
+   "juicedsolid": {
+    "name": "Juiced Solid",
+    "type": "Solid"
+   },
+   "juicedxtreme": {
+    "name": "Juiced Xtreme",
+    "type": "Solid"
+   },
+   "lethalbite": {
+    "name": "Lethal Bite",
+    "type": "Solid"
+   },
+   "level2": {
+    "name": "Level 2",
+    "type": "Solid"
+   },
+   "level3": {
+    "name": "Level 3",
+    "type": "Solid"
+   },
+   "level5": {
+    "name": "Level 5",
+    "type": "Pearl"
+   },
+   "maxcontrolhybrid": {
+    "name": "Max-Control Hybrid",
+    "type": "Hybrid"
+   },
+   "maxcontrolpearl": {
+    "name": "Max-Control Pearl",
+    "type": "Pearl"
+   },
+   "maxcontrolsolid": {
+    "name": "Max-Control Solid",
+    "type": "Solid"
+   },
+   "maxcornerpearl": {
+    "name": "Max-Corner Pearl",
+    "type": "Pearl"
+   },
+   "maxflip": {
+    "name": "Max-Flip",
+    "type": "Pearl"
+   },
+   "maxhookhybrid": {
+    "name": "Max-Hook Hybrid",
+    "type": "Hybrid"
+   },
+   "maxhookpearl": {
+    "name": "Max-Hook Pearl",
+    "type": "Pearl"
+   },
+   "maxhooksolid": {
+    "name": "Max-Hook Solid",
+    "type": "Solid"
+   },
+   "maxlength": {
+    "name": "Max-Length",
+    "type": "Solid"
+   },
+   "nbthybrid": {
+    "name": "NBT Hybrid",
+    "type": "Hybrid"
+   },
+   "nbtpearl": {
+    "name": "NBT Pearl",
+    "type": "Pearl"
+   },
+   "nbtsolid": {
+    "name": "NBT Solid",
+    "type": "Solid"
+   },
+   "neoflex25": {
+    "name": "Neoflex 25",
+    "type": "Pearl"
+   },
+   "neoflex25solid": {
+    "name": "Neoflex 25 Solid",
+    "type": "Solid"
+   },
+   "neoflip20pearl": {
+    "name": "Neoflip 2.0 Pearl",
+    "type": "Pearl"
+   },
+   "noturethanehammer": {
+    "name": "Not Urethane (Hammer)",
+    "type": "Urethane"
+   },
+   "nuactive": {
+    "name": "NU Active",
+    "type": "Urethane"
+   },
+   "overdrivehybrid": {
+    "name": "Overdrive Hybrid",
+    "type": "Hybrid"
+   },
+   "overdrivepearl": {
+    "name": "Overdrive Pearl",
+    "type": "Pearl"
+   },
+   "performanceurethane": {
+    "name": "Performance Urethane",
+    "type": "Urethane"
+   },
+   "polythane": {
+    "name": "Polythane",
+    "type": "Polyester"
+   },
+   "powergrip": {
+    "name": "Power Grip",
+    "type": "Solid"
+   },
+   "powertrack": {
+    "name": "Power Track",
+    "type": "Pearl"
+   },
+   "powertraksf26": {
+    "name": "Power Trak SF-26",
+    "type": "Solid"
+   },
+   "primerhybrid": {
+    "name": "Primer Hybrid",
+    "type": "Hybrid"
+   },
+   "quickcorner54": {
+    "name": "Quick Corner 5/4",
+    "type": "Solid"
+   },
+   "quickcornerpearl": {
+    "name": "Quick Corner Pearl",
+    "type": "Pearl"
+   },
+   "reactathane": {
+    "name": "React-a-Thane",
+    "type": "Solid"
+   },
+   "reactivesolid": {
+    "name": "Reactive Solid",
+    "type": "Solid"
+   },
+   "recoil": {
+    "name": "Recoil",
+    "type": "Solid"
+   },
+   "semtexhybrid": {
+    "name": "Semtex Hybrid",
+    "type": "Hybrid"
+   },
+   "semtexhybridcfi": {
+    "name": "Semtex Hybrid CFI",
+    "type": "Hybrid"
+   },
+   "semtexnepearl": {
+    "name": "Semtex NE Pearl",
+    "type": "Pearl"
+   },
+   "semtexpearl": {
+    "name": "Semtex Pearl",
+    "type": "Pearl"
+   },
+   "semtexpearlcfi": {
+    "name": "Semtex Pearl CFI",
+    "type": "Pearl"
+   },
+   "semtexslayeriicfi": {
+    "name": "Semtex Slayer II CFI",
+    "type": "Solid"
+   },
+   "semtexsolid": {
+    "name": "Semtex Solid",
+    "type": "Solid"
+   },
+   "semtexsolidcfi": {
+    "name": "Semtex Solid CFI",
+    "type": "Solid"
+   },
+   "shredderpearl": {
+    "name": "Shredder Pearl",
+    "type": "Pearl"
+   },
+   "shreddersolid": {
+    "name": "Shredder Solid",
+    "type": "Solid"
+   },
+   "skidflipaggressiveedge": {
+    "name": "Skid/Flip Aggressive Edge",
+    "type": "Pearl"
+   },
+   "tourv1hybrid": {
+    "name": "TourV1 Hybrid",
+    "type": "Hybrid"
+   },
+   "tourv1solid": {
+    "name": "TourV1 Solid",
+    "type": "Solid"
+   },
+   "tourv2pearl": {
+    "name": "TourV2 Pearl",
+    "type": "Pearl"
+   },
+   "tourv2solid": {
+    "name": "TourV2 Solid",
+    "type": "Solid"
+   },
+   "tourv3solid": {
+    "name": "TourV3 Solid",
+    "type": "Solid"
+   },
+   "ultraviolent": {
+    "name": "Ultra-Violent",
+    "type": "Solid"
+   },
+   "urethane": {
+    "name": "Urethane",
+    "type": "Urethane"
+   },
+   "urethanepearl": {
+    "name": "Urethane Pearl",
+    "type": "Urethane"
+   },
+   "urethanepearl78d": {
+    "name": "Urethane Pearl 78D",
+    "type": "Urethane"
+   },
+   "violent": {
+    "name": "Violent",
+    "type": "Solid"
+   },
+   "violentbite": {
+    "name": "Violent Bite",
+    "type": "Solid"
+   },
+   "violentflip": {
+    "name": "Violent Flip",
+    "type": "Pearl"
+   },
+   "violentfliphybrid": {
+    "name": "Violent Flip Hybrid",
+    "type": "Hybrid"
+   },
+   "violentflipsolid": {
+    "name": "Violent Flip Solid",
+    "type": "Solid"
+   },
+   "violenthook": {
+    "name": "Violent Hook",
+    "type": "Solid"
+   },
+   "violentpearl": {
+    "name": "Violent Pearl",
+    "type": "Pearl"
+   },
+   "violentresponse": {
+    "name": "Violent Response",
+    "type": "Solid"
+   },
+   "violentwheel": {
+    "name": "Violent Wheel",
+    "type": "Solid"
+   }
+  }
+ },
+ "radical/coverstocks": {
+  "core": {},
+  "cover": {
+   "advantageplushybrid": {
+    "name": "Advantage Plus Hybrid",
+    "type": "Hybrid"
+   },
+   "ai20pearl": {
+    "name": "Ai-20 Pearl",
+    "type": "Pearl"
+   },
+   "ai20solid": {
+    "name": "Ai-20 Solid",
+    "type": "Solid"
+   },
+   "ai25": {
+    "name": "Ai-25",
+    "type": "Solid"
+   },
+   "ai27pearl": {
+    "name": "Ai-27 Pearl",
+    "type": "Pearl"
+   },
+   "ai27pearlplus": {
+    "name": "Ai-27 Pearl Plus",
+    "type": "Pearl"
+   },
+   "ai30": {
+    "name": "Ai-30",
+    "type": "Solid"
+   },
+   "ai30pearl": {
+    "name": "Ai-30 Pearl",
+    "type": "Pearl"
+   },
+   "ai35": {
+    "name": "Ai-35",
+    "type": "Pearl"
+   },
+   "ai38": {
+    "name": "Ai-38",
+    "type": "Solid"
+   },
+   "ai39hybrid": {
+    "name": "Ai-39 Hybrid",
+    "type": "Hybrid"
+   },
+   "ai39pearl": {
+    "name": "Ai-39 Pearl",
+    "type": "Pearl"
+   },
+   "ai39solid": {
+    "name": "Ai-39 Solid",
+    "type": "Solid"
+   },
+   "ai40": {
+    "name": "Ai-40",
+    "type": "Pearl"
+   },
+   "ai43": {
+    "name": "Ai-43",
+    "type": "Solid"
+   },
+   "ai45": {
+    "name": "Ai-45",
+    "type": "Solid"
+   },
+   "cashhybrid": {
+    "name": "Cash Hybrid",
+    "type": "Hybrid"
+   },
+   "cashsolid": {
+    "name": "Cash Solid",
+    "type": "Solid"
+   },
+   "cyclopshybrid": {
+    "name": "Cyclops Hybrid",
+    "type": "Hybrid"
+   },
+   "cyclopspearl": {
+    "name": "Cyclops Pearl",
+    "type": "Pearl"
+   },
+   "forged": {
+    "name": "Forged",
+    "type": "Pearl"
+   },
+   "forgedpearl": {
+    "name": "Forged + Pearl",
+    "type": "Pearl"
+   },
+   "forgedsolid": {
+    "name": "Forged Solid",
+    "type": "Solid"
+   },
+   "forged2hybrid": {
+    "name": "Forged 2 Hybrid",
+    "type": "Hybrid"
+   },
+   "forged2pearl": {
+    "name": "Forged 2 Pearl",
+    "type": "Pearl"
+   },
+   "forged2solid": {
+    "name": "Forged 2 Solid",
+    "type": "Solid"
+   },
+   "forgedx": {
+    "name": "Forged-X",
+    "type": "Solid"
+   },
+   "greasemonkey": {
+    "name": "Grease Monkey",
+    "type": "Hybrid"
+   },
+   "greasemonkeypow": {
+    "name": "Grease Monkey Pow",
+    "type": "Solid"
+   },
+   "greasemonkeywhack": {
+    "name": "Grease Monkey Whack",
+    "type": "Hybrid"
+   },
+   "guru": {
+    "name": "Guru",
+    "type": "Solid"
+   },
+   "gurumaster": {
+    "name": "Guru Master",
+    "type": "Solid"
+   },
+   "gurumighty": {
+    "name": "Guru Mighty",
+    "type": "Pearl"
+   },
+   "gurupearl": {
+    "name": "Guru Pearl",
+    "type": "Pearl"
+   },
+   "gurusupreme": {
+    "name": "Guru Supreme",
+    "type": "Solid"
+   },
+   "hk22hk22pearl": {
+    "name": "HK22 - HK22+ Pearl",
+    "type": "Pearl"
+   },
+   "hk22hk22texturedhybrid": {
+    "name": "HK22 - HK22+ Textured Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22hyperkinetichybrid": {
+    "name": "HK22 - HyperKinetic Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22hyperkineticpearl": {
+    "name": "HK22 - HyperKinetic Pearl",
+    "type": "Pearl"
+   },
+   "hk22hyperkineticsolid": {
+    "name": "HK22 - HyperKinetic Solid",
+    "type": "Solid"
+   },
+   "hk22hyperkinetic": {
+    "name": "HK22 - HyperKinetic+",
+    "type": "Solid"
+   },
+   "hk22utilitypearl": {
+    "name": "HK22 - Utility Pearl",
+    "type": "Pearl"
+   },
+   "hk22ctexturedhybrid": {
+    "name": "HK22C - Textured Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cpearl": {
+    "name": "HK22C+ Pearl",
+    "type": "Pearl"
+   },
+   "hk22csolid": {
+    "name": "HK22C+ Solid",
+    "type": "Solid"
+   },
+   "hk22chybrid": {
+    "name": "HK22C+ Hybrid",
+    "type": "Hybrid"
+   },
+   "hypercontrolsolid": {
+    "name": "Hyper Control Solid",
+    "type": "Solid"
+   },
+   "jackpotpearl": {
+    "name": "Jackpot Pearl",
+    "type": "Pearl"
+   },
+   "jackpotsolid": {
+    "name": "Jackpot Solid",
+    "type": "Solid"
+   },
+   "motionmagic": {
+    "name": "MOtion Magic",
+    "type": "Hybrid"
+   },
+   "motionmagicplus": {
+    "name": "MOtion Magic Plus",
+    "type": "Pearl"
+   },
+   "motionmagicplussolid": {
+    "name": "MOtion Magic Plus Solid",
+    "type": "Solid"
+   },
+   "motionmagicsolid": {
+    "name": "MOtion Magic Solid",
+    "type": "Solid"
+   },
+   "mth1": {
+    "name": "MTH-1",
+    "type": "Hybrid"
+   },
+   "mts1": {
+    "name": "MTS-1",
+    "type": "Solid"
+   },
+   "noturethaneradical": {
+    "name": "Not Urethane (Radical)",
+    "type": "Urethane"
+   },
+   "primohybrid": {
+    "name": "Primo Hybrid",
+    "type": "Hybrid"
+   },
+   "primosolid": {
+    "name": "Primo Solid",
+    "type": "Solid"
+   },
+   "quickfixhybrid": {
+    "name": "Quick Fix Hybrid",
+    "type": "Hybrid"
+   },
+   "rackattackpearl": {
+    "name": "Rack Attack Pearl",
+    "type": "Pearl"
+   },
+   "rackattacksolid": {
+    "name": "Rack Attack Solid",
+    "type": "Solid"
+   },
+   "raveonhybrid": {
+    "name": "Rave On Hybrid",
+    "type": "Hybrid"
+   },
+   "ravepearl": {
+    "name": "Rave Pearl",
+    "type": "Pearl"
+   },
+   "reaxgusto": {
+    "name": "Reax Gusto",
+    "type": "Hybrid"
+   },
+   "reaxpearl": {
+    "name": "Reax Pearl",
+    "type": "Pearl"
+   },
+   "reaxsolid": {
+    "name": "Reax Solid",
+    "type": "Solid"
+   },
+   "reaxversion2pearl": {
+    "name": "Reax Version 2 Pearl",
+    "type": "Pearl"
+   },
+   "reaxversion2solid": {
+    "name": "Reax Version 2 Solid",
+    "type": "Solid"
+   },
+   "ridiculouspearl": {
+    "name": "Ridiculous Pearl",
+    "type": "Pearl"
+   },
+   "ridiculoussolid": {
+    "name": "Ridiculous Solid",
+    "type": "Solid"
+   },
+   "sharp": {
+    "name": "S. H. A. R. P.",
+    "type": "Solid"
+   },
+   "sharpts1": {
+    "name": "S. H. A. R. P. / TS-1",
+    "type": "Solid"
+   },
+   "sharphybrid": {
+    "name": "S. H. A. R. P. Hybrid",
+    "type": "Hybrid"
+   },
+   "sharppearl": {
+    "name": "S. H. A. R. P. Pearl",
+    "type": "Pearl"
+   },
+   "score": {
+    "name": "Score",
+    "type": "Solid"
+   },
+   "texturedpolyester": {
+    "name": "Textured Polyester",
+    "type": "Polyester"
+   },
+   "thefixsolid": {
+    "name": "The Fix Solid",
+    "type": "Solid"
+   },
+   "torridaffair": {
+    "name": "Torrid Affair",
+    "type": "Solid"
+   },
+   "torridelite": {
+    "name": "Torrid Elite",
+    "type": "Pearl"
+   },
+   "tp1texturedpearl1": {
+    "name": "TP-1 (Textured Pearl 1)",
+    "type": "Pearl"
+   },
+   "tp1": {
+    "name": "TP-1+",
+    "type": "Pearl"
+   },
+   "ts1texturedsolid1": {
+    "name": "TS-1 (Textured Solid 1)",
+    "type": "Solid"
+   },
+   "u73pearl": {
+    "name": "U73 Pearl",
+    "type": "Urethane"
+   },
+   "urhybrid": {
+    "name": "UR-Hybrid",
+    "type": "Hybrid"
+   },
+   "utilitysolid": {
+    "name": "Utility Solid",
+    "type": "Solid"
+   },
+   "xenopearl": {
+    "name": "Xeno Pearl",
+    "type": "Pearl"
+   },
+   "xenosolid": {
+    "name": "Xeno Solid",
+    "type": "Solid"
+   },
+   "yeti": {
+    "name": "Yeti",
+    "type": "Pearl"
+   },
+   "yetiuncaged": {
+    "name": "Yeti Uncaged",
+    "type": "Pearl"
+   },
+   "yetiunleashed": {
+    "name": "Yeti Unleashed",
+    "type": "Solid"
+   },
+   "yetiuntamed": {
+    "name": "Yeti Untamed",
+    "type": "Solid"
+   }
+  }
+ },
+ "track/cores": {
+  "core": {
+   "alias": {
+    "name": "Alias",
+    "type": "Asymmetric"
+   },
+   "catback": {
+    "name": "Catback",
+    "type": "Asymmetric"
+   },
+   "clamshell": {
+    "name": "Clam Shell",
+    "type": "Symmetric"
+   },
+   "criterionid": {
+    "name": "Criterion I.D.",
+    "type": "Asymmetric"
+   },
+   "criterionmd": {
+    "name": "Criterion M.D.",
+    "type": "Asymmetric"
+   },
+   "cyborg": {
+    "name": "Cyborg",
+    "type": "Asymmetric"
+   },
+   "dna": {
+    "name": "DNA",
+    "type": "Symmetric"
+   },
+   "edge": {
+    "name": "Edge",
+    "type": "Asymmetric"
+   },
+   "face": {
+    "name": "Face",
+    "type": "Asymmetric"
+   },
+   "helmet": {
+    "name": "Helmet",
+    "type": "Asymmetric"
+   },
+   "highsystem2piece": {
+    "name": "High System 2 Piece",
+    "type": "Symmetric"
+   },
+   "icoredualdensity": {
+    "name": "I-Core (Dual Density)",
+    "type": "Asymmetric"
+   },
+   "icoresingledensity": {
+    "name": "I-Core (Single Density)",
+    "type": "Asymmetric"
+   },
+   "icore20": {
+    "name": "I-Core 2.0",
+    "type": "Asymmetric"
+   },
+   "icore30": {
+    "name": "I-Core 3.0",
+    "type": "Asymmetric"
+   },
+   "icore30slim": {
+    "name": "I-Core 3.0 Slim",
+    "type": "Asymmetric"
+   },
+   "icore40": {
+    "name": "I-Core 4.0",
+    "type": "Asymmetric"
+   },
+   "leggo": {
+    "name": "Leggo",
+    "type": "Asymmetric"
+   },
+   "legion": {
+    "name": "Legion",
+    "type": "Asymmetric"
+   },
+   "legion2turbo": {
+    "name": "Legion 2 Turbo",
+    "type": "Asymmetric"
+   },
+   "lt2": {
+    "name": "LT-2",
+    "type": "Asymmetric"
+   },
+   "mako": {
+    "name": "Mako",
+    "type": "Asymmetric"
+   },
+   "mc2": {
+    "name": "MC2",
+    "type": "Asymmetric"
+   },
+   "mc2latitudepearl": {
+    "name": "MC2 (Latitude Pearl)",
+    "type": "Symmetric"
+   },
+   "mc2latitude": {
+    "name": "MC2 (Latitude)",
+    "type": "Symmetric"
+   },
+   "megatron": {
+    "name": "Mega Tron",
+    "type": "Asymmetric"
+   },
+   "modified2piece": {
+    "name": "Modified 2-Piece",
+    "type": "Symmetric"
+   },
+   "modifiedkinetic": {
+    "name": "Modified Kinetic",
+    "type": "Asymmetric"
+   },
+   "modifiedleggo": {
+    "name": "Modified Leggo",
+    "type": "Asymmetric"
+   },
+   "modifiedleggo2": {
+    "name": "Modified Leggo 2",
+    "type": "Asymmetric"
+   },
+   "modifiedlegion": {
+    "name": "Modified Legion",
+    "type": "Asymmetric"
+   },
+   "modifiedrobot": {
+    "name": "Modified Robot",
+    "type": "Asymmetric"
+   },
+   "modifiedrobot20": {
+    "name": "Modified Robot 2.0",
+    "type": "Asymmetric"
+   },
+   "modifiedtricore": {
+    "name": "Modified Tri-Core",
+    "type": "Symmetric"
+   },
+   "modifiedtricore2021": {
+    "name": "Modified Tri-Core (2021)",
+    "type": "Symmetric"
+   },
+   "morpheushighrevving": {
+    "name": "Morpheus - High Revving",
+    "type": "Asymmetric"
+   },
+   "packman": {
+    "name": "Packman",
+    "type": "Asymmetric"
+   },
+   "precisionsdsingledensity": {
+    "name": "Precision SD (Single Density)",
+    "type": "Asymmetric"
+   },
+   "proof": {
+    "name": "Proof",
+    "type": "Asymmetric"
+   },
+   "quaddensityarsenal": {
+    "name": "Quad Density Arsenal",
+    "type": "Symmetric"
+   },
+   "regulator": {
+    "name": "Regulator",
+    "type": "Symmetric"
+   },
+   "robot": {
+    "name": "Robot",
+    "type": "Asymmetric"
+   },
+   "shuttle": {
+    "name": "Shuttle",
+    "type": "Asymmetric"
+   },
+   "starship": {
+    "name": "Starship",
+    "type": "Asymmetric"
+   },
+   "stealth": {
+    "name": "Stealth",
+    "type": "Symmetric"
+   },
+   "strata": {
+    "name": "Strata",
+    "type": "Asymmetric"
+   },
+   "symmetricicore": {
+    "name": "Symmetric I-Core",
+    "type": "Symmetric"
+   },
+   "synergy": {
+    "name": "Synergy",
+    "type": "Symmetric"
+   },
+   "tshark": {
+    "name": "T-Shark",
+    "type": "Asymmetric"
+   },
+   "tempo": {
+    "name": "Tempo",
+    "type": "Symmetric"
+   },
+   "tracksymmetric": {
+    "name": "Track Symmetric",
+    "type": "Symmetric"
+   },
+   "tracksymmetric20102018": {
+    "name": "Track Symmetric (2010-2018)",
+    "type": "Symmetric"
+   },
+   "voodoo": {
+    "name": "Voodoo",
+    "type": "Symmetric"
+   },
+   "xtype": {
+    "name": "X-Type",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "track/coverstocks": {
+  "core": {},
+  "cover": {
+   "bigfoot": {
+    "name": "Bigfoot",
+    "type": "Solid"
+   },
+   "dr4pearl": {
+    "name": "DR-4 Pearl",
+    "type": "Pearl"
+   },
+   "dr4solid": {
+    "name": "DR-4 Solid",
+    "type": "Solid"
+   },
+   "dr5pearl": {
+    "name": "DR-5 Pearl",
+    "type": "Pearl"
+   },
+   "dr6hybrid": {
+    "name": "DR-6 Hybrid",
+    "type": "Hybrid"
+   },
+   "dr6pearl": {
+    "name": "DR-6 Pearl",
+    "type": "Pearl"
+   },
+   "dr7pearl": {
+    "name": "DR-7 Pearl",
+    "type": "Pearl"
+   },
+   "dr7solid": {
+    "name": "DR-7 Solid",
+    "type": "Solid"
+   },
+   "dr8hybrid": {
+    "name": "DR-8 Hybrid",
+    "type": "Hybrid"
+   },
+   "genea": {
+    "name": "Gen EA",
+    "type": "Pearl"
+   },
+   "genet": {
+    "name": "Gen ET",
+    "type": "Solid"
+   },
+   "genma": {
+    "name": "Gen MA",
+    "type": "Pearl"
+   },
+   "genmc": {
+    "name": "Gen MC",
+    "type": "Solid"
+   },
+   "genmt": {
+    "name": "Gen MT",
+    "type": "Solid"
+   },
+   "genxca": {
+    "name": "Gen X C/A",
+    "type": "Hybrid"
+   },
+   "genxct": {
+    "name": "Gen X C/T",
+    "type": "Hybrid"
+   },
+   "genxa": {
+    "name": "Gen XA",
+    "type": "Pearl"
+   },
+   "genxc": {
+    "name": "Gen XC",
+    "type": "Hybrid"
+   },
+   "genxt": {
+    "name": "Gen XT",
+    "type": "Solid"
+   },
+   "gools": {
+    "name": "Goo LS",
+    "type": "Solid"
+   },
+   "hazehp9c": {
+    "name": "Haze HP9C",
+    "type": "Solid"
+   },
+   "hextrememulticolorreactive": {
+    "name": "Hex-treme Multi-color Reactive",
+    "type": "Solid"
+   },
+   "hk22delayedresponsepearl": {
+    "name": "HK22 - Delayed Response Pearl",
+    "type": "Pearl"
+   },
+   "hk22dr5pearl": {
+    "name": "HK22 - DR-5 Pearl",
+    "type": "Pearl"
+   },
+   "hk22dr6pearl": {
+    "name": "HK22 - Dr-6 Pearl",
+    "type": "Pearl"
+   },
+   "hk22mr8solid": {
+    "name": "HK22 - MR8 Solid",
+    "type": "Solid"
+   },
+   "hk22primeresponsehybrid": {
+    "name": "HK22 - Prime Response Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22primeresponsepearl": {
+    "name": "HK22 - Prime Response Pearl",
+    "type": "Pearl"
+   },
+   "hk22qr11hybrid": {
+    "name": "HK22 - QR-11 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22qr11pearl": {
+    "name": "HK22 - QR-11 Pearl",
+    "type": "Pearl"
+   },
+   "hk22qr7hybrid": {
+    "name": "HK22 - QR-7 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22qr9pearl": {
+    "name": "HK22 - QR-9 Pearl",
+    "type": "Pearl"
+   },
+   "hk22superresponsehybrid": {
+    "name": "HK22 - Super Response Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cqr12hybrid": {
+    "name": "HK22C - QR-12 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cqr12solid": {
+    "name": "HK22C - QR-12 Solid",
+    "type": "Solid"
+   },
+   "hk22cqr13hybrid": {
+    "name": "HK22C - QR-13 Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cqr13pearl": {
+    "name": "HK22C - QR-13 Pearl",
+    "type": "Pearl"
+   },
+   "hk22cqr14pearl": {
+    "name": "HK22C - QR-14 Pearl",
+    "type": "Pearl"
+   },
+   "hk22csuperresponsehybrid": {
+    "name": "HK22C - Super Response Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22csuperresponsepearl": {
+    "name": "HK22C - Super Response Pearl",
+    "type": "Pearl"
+   },
+   "hk22csuperresponsesolid": {
+    "name": "HK22C - Super Response Solid",
+    "type": "Solid"
+   },
+   "hk22c2primeresponsepearl": {
+    "name": "HK22C2 - Prime Response Pearl",
+    "type": "Pearl"
+   },
+   "hk22c2primeresponsesolid": {
+    "name": "HK22C2 - Prime Response Solid",
+    "type": "Solid"
+   },
+   "hpgen2": {
+    "name": "HP Gen 2",
+    "type": "Solid"
+   },
+   "hpgen3": {
+    "name": "HP Gen 3",
+    "type": "Pearl"
+   },
+   "hpgen4allterrain": {
+    "name": "HP Gen 4 All Terrain",
+    "type": "Solid"
+   },
+   "intermixtechnology": {
+    "name": "Inter-Mix Technology",
+    "type": "Hybrid"
+   },
+   "lmpgen1": {
+    "name": "LMP Gen 1",
+    "type": "Pearl"
+   },
+   "lmpgen1t": {
+    "name": "LMP Gen 1 T",
+    "type": "Solid"
+   },
+   "luxurydr4pearl": {
+    "name": "Luxury DR-4 Pearl",
+    "type": "Pearl"
+   },
+   "luxuryma": {
+    "name": "Luxury MA",
+    "type": "Pearl"
+   },
+   "mpgen2": {
+    "name": "MP Gen 2",
+    "type": "Solid"
+   },
+   "mpgen3": {
+    "name": "MP Gen 3",
+    "type": "Pearl"
+   },
+   "mpgen3wperformanceadditive": {
+    "name": "MP Gen 3 w/ Performance Additive",
+    "type": "Pearl"
+   },
+   "mpgen4": {
+    "name": "MP Gen 4",
+    "type": "Solid"
+   },
+   "mpgen4pearl": {
+    "name": "MP Gen 4 Pearl",
+    "type": "Pearl"
+   },
+   "mpgen4c": {
+    "name": "MP Gen 4C",
+    "type": "Pearl"
+   },
+   "mr4pearl": {
+    "name": "MR-4 Pearl",
+    "type": "Pearl"
+   },
+   "mr6hybrid": {
+    "name": "MR-6 Hybrid",
+    "type": "Hybrid"
+   },
+   "mr6solid": {
+    "name": "MR-6 Solid",
+    "type": "Solid"
+   },
+   "mr8hybrid": {
+    "name": "MR-8 Hybrid",
+    "type": "Hybrid"
+   },
+   "powerpeakparticle": {
+    "name": "Power Peak Particle",
+    "type": "Solid"
+   },
+   "primedtpearl": {
+    "name": "Prime DT Pearl",
+    "type": "Pearl"
+   },
+   "primeetextratraction": {
+    "name": "Prime ET (Extra Traction)",
+    "type": "Solid"
+   },
+   "primehybrid": {
+    "name": "Prime Hybrid",
+    "type": "Hybrid"
+   },
+   "primepearl": {
+    "name": "Prime Pearl",
+    "type": "Pearl"
+   },
+   "primeresponse": {
+    "name": "Prime Response",
+    "type": "Solid"
+   },
+   "primeresponsehybrid": {
+    "name": "Prime Response Hybrid",
+    "type": "Hybrid"
+   },
+   "primeresponsepearl": {
+    "name": "Prime Response Pearl",
+    "type": "Pearl"
+   },
+   "primesolid": {
+    "name": "Prime Solid",
+    "type": "Solid"
+   },
+   "qr10hybrid": {
+    "name": "QR-10 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr10solid": {
+    "name": "QR-10 Solid",
+    "type": "Solid"
+   },
+   "qr11hybrid": {
+    "name": "QR-11 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr11solid": {
+    "name": "QR-11 Solid",
+    "type": "Solid"
+   },
+   "qr12hybrid": {
+    "name": "QR-12 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr12solid": {
+    "name": "QR-12 Solid",
+    "type": "Solid"
+   },
+   "qr4hybrid": {
+    "name": "QR-4 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr4solid": {
+    "name": "QR-4 Solid",
+    "type": "Solid"
+   },
+   "qr5solid": {
+    "name": "QR-5 Solid",
+    "type": "Solid"
+   },
+   "qr6pearl": {
+    "name": "QR-6 Pearl",
+    "type": "Pearl"
+   },
+   "qr6solid": {
+    "name": "QR-6 Solid",
+    "type": "Solid"
+   },
+   "qr7hybrid": {
+    "name": "QR-7 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr7pearl": {
+    "name": "QR-7 Pearl",
+    "type": "Pearl"
+   },
+   "qr7solid": {
+    "name": "QR-7 Solid",
+    "type": "Solid"
+   },
+   "qr8pearl": {
+    "name": "QR-8 Pearl",
+    "type": "Pearl"
+   },
+   "qr8solid": {
+    "name": "QR-8 Solid",
+    "type": "Solid"
+   },
+   "qr9hybrid": {
+    "name": "QR-9 Hybrid",
+    "type": "Hybrid"
+   },
+   "qr9pearl": {
+    "name": "QR-9 Pearl",
+    "type": "Pearl"
+   },
+   "qr9solid": {
+    "name": "QR-9 Solid",
+    "type": "Solid"
+   },
+   "se6gen1": {
+    "name": "SE 6 Gen 1",
+    "type": "Pearl"
+   },
+   "se8gen1": {
+    "name": "SE8 Gen 1",
+    "type": "Pearl"
+   },
+   "tr11pearl": {
+    "name": "TR-11 Pearl",
+    "type": "Pearl"
+   },
+   "umpgen4": {
+    "name": "UMP Gen 4",
+    "type": "Solid"
+   },
+   "umpgen4a": {
+    "name": "UMP Gen 4A",
+    "type": "Pearl"
+   },
+   "umpgen4t": {
+    "name": "UMP Gen 4T",
+    "type": "Solid"
+   },
+   "umpgen5c": {
+    "name": "UMP Gen 5C",
+    "type": "Solid"
+   },
+   "wow2": {
+    "name": "Wow 2",
+    "type": "Solid"
+   }
+  }
+ },
+ "storm/coverstocks": {
+  "core": {},
+  "cover": {
+   "a1spearl": {
+    "name": "A1S Pearl",
+    "type": "Pearl"
+   },
+   "a2shybrid": {
+    "name": "A2S Hybrid",
+    "type": "Hybrid"
+   },
+   "a2ssolid": {
+    "name": "A2S Solid",
+    "type": "Solid"
+   },
+   "accutreadmysticpearl": {
+    "name": "ACCU-Tread Mystic Pearl",
+    "type": "Pearl"
+   },
+   "accutreadparticle": {
+    "name": "ACCU-Tread Particle",
+    "type": "Solid"
+   },
+   "accutreadpearl": {
+    "name": "ACCU-Tread Pearl",
+    "type": "Pearl"
+   },
+   "accutreadpearlparticle": {
+    "name": "ACCU-Tread Pearl Particle",
+    "type": "Pearl"
+   },
+   "accutreadsolid": {
+    "name": "ACCU-Tread Solid",
+    "type": "Solid"
+   },
+   "accutreadsolidwithultrafleck": {
+    "name": "ACCU-Tread Solid with Ultra Fleck",
+    "type": "Solid"
+   },
+   "aggressorsolid": {
+    "name": "Aggressor Solid",
+    "type": "Solid"
+   },
+   "arcpearl": {
+    "name": "ARC Pearl",
+    "type": "Pearl"
+   },
+   "ax16hybrid": {
+    "name": "AX-16 Hybrid",
+    "type": "Hybrid"
+   },
+   "ax16pearl": {
+    "name": "AX-16 Pearl",
+    "type": "Pearl"
+   },
+   "ax17pearl": {
+    "name": "AX-17 Pearl",
+    "type": "Pearl"
+   },
+   "balancedpearlreactiveurethane": {
+    "name": "Balanced Pearl Reactive Urethane",
+    "type": "Pearl"
+   },
+   "cadmiumpearl": {
+    "name": "Cadmium Pearl",
+    "type": "Pearl"
+   },
+   "cadmiumsolid": {
+    "name": "Cadmium Solid",
+    "type": "Solid"
+   },
+   "controll78solidurethane": {
+    "name": "Controll 78 Solid Urethane",
+    "type": "Urethane"
+   },
+   "controllpluspearlurethane": {
+    "name": "Controll Plus Pearl Urethane",
+    "type": "Urethane"
+   },
+   "controllsolidurethane": {
+    "name": "Controll Solid Urethane",
+    "type": "Urethane"
+   },
+   "controllxgurethane": {
+    "name": "Controll XG Urethane",
+    "type": "Urethane"
+   },
+   "controllxlsolidurethane": {
+    "name": "Controll XL Solid Urethane",
+    "type": "Urethane"
+   },
+   "curelyon2": {
+    "name": "Curelyon 2",
+    "type": "Solid"
+   },
+   "curelyonpearl": {
+    "name": "Curelyon Pearl",
+    "type": "Pearl"
+   },
+   "curelyonsolid": {
+    "name": "Curelyon Solid",
+    "type": "Solid"
+   },
+   "curelyonrs": {
+    "name": "CurelyonRS",
+    "type": "Pearl"
+   },
+   "elniofatal": {
+    "name": "El Niño Fatal",
+    "type": "Solid"
+   },
+   "eoxpearl": {
+    "name": "EOX Pearl",
+    "type": "Pearl"
+   },
+   "eoxsolid": {
+    "name": "EOX Solid",
+    "type": "Solid"
+   },
+   "erghybrid": {
+    "name": "ERG Hybrid",
+    "type": "Hybrid"
+   },
+   "ergpearl": {
+    "name": "ERG Pearl",
+    "type": "Pearl"
+   },
+   "ergsolid": {
+    "name": "ERG Solid",
+    "type": "Solid"
+   },
+   "exopearl": {
+    "name": "EXO Pearl",
+    "type": "Pearl"
+   },
+   "exosolid": {
+    "name": "EXO Solid",
+    "type": "Solid"
+   },
+   "gi15hybrid": {
+    "name": "GI-15 Hybrid",
+    "type": "Hybrid"
+   },
+   "gi16hybrid": {
+    "name": "GI-16 Hybrid",
+    "type": "Hybrid"
+   },
+   "gi16solid": {
+    "name": "GI-16 Solid",
+    "type": "Solid"
+   },
+   "gi17solid": {
+    "name": "GI-17 Solid",
+    "type": "Solid"
+   },
+   "gi18hybrid": {
+    "name": "GI-18 Hybrid",
+    "type": "Hybrid"
+   },
+   "gi18solid": {
+    "name": "GI-18 Solid",
+    "type": "Solid"
+   },
+   "gi20hybrid": {
+    "name": "GI-20 Hybrid",
+    "type": "Hybrid"
+   },
+   "gi20pearl": {
+    "name": "GI-20 Pearl",
+    "type": "Pearl"
+   },
+   "gi21solid": {
+    "name": "GI-21 Solid",
+    "type": "Solid"
+   },
+   "gi24solid": {
+    "name": "GI-24 Solid",
+    "type": "Solid"
+   },
+   "gi26solid": {
+    "name": "GI-26 Solid",
+    "type": "Solid"
+   },
+   "hyperresponsesolid": {
+    "name": "Hyper Response Solid",
+    "type": "Solid"
+   },
+   "hyperxhybrid": {
+    "name": "Hyper X Hybrid",
+    "type": "Hybrid"
+   },
+   "monsoonmt": {
+    "name": "MONSOON MT",
+    "type": "Solid"
+   },
+   "monsoonpearl": {
+    "name": "MONSOON Pearl",
+    "type": "Pearl"
+   },
+   "monsoonsolid": {
+    "name": "MONSOON Solid",
+    "type": "Solid"
+   },
+   "monsoonxt": {
+    "name": "MONSOON XT",
+    "type": "Solid"
+   },
+   "n2xsolid": {
+    "name": "N2X Solid",
+    "type": "Solid"
+   },
+   "nanopearl": {
+    "name": "Nano Pearl",
+    "type": "Pearl"
+   },
+   "nanosolid": {
+    "name": "Nano Solid",
+    "type": "Solid"
+   },
+   "nexhybrid": {
+    "name": "NeX Hybrid",
+    "type": "Hybrid"
+   },
+   "nexpearl": {
+    "name": "NeX+ Pearl",
+    "type": "Pearl"
+   },
+   "nexsolid": {
+    "name": "NeX+ Solid",
+    "type": "Solid"
+   },
+   "nrg2hybrid": {
+    "name": "NRG 2 Hybrid",
+    "type": "Hybrid"
+   },
+   "nrg2pearl": {
+    "name": "NRG 2 Pearl",
+    "type": "Pearl"
+   },
+   "nrg2solid": {
+    "name": "NRG 2 Solid",
+    "type": "Solid"
+   },
+   "nrg3hybrid": {
+    "name": "NRG 3 Hybrid",
+    "type": "Hybrid"
+   },
+   "nrg3pearl": {
+    "name": "NRG 3 Pearl",
+    "type": "Pearl"
+   },
+   "nrghybrid": {
+    "name": "NRG Hybrid",
+    "type": "Hybrid"
+   },
+   "nrgpearl": {
+    "name": "NRG Pearl",
+    "type": "Pearl"
+   },
+   "nrgpearlnano": {
+    "name": "NRG Pearl NANO",
+    "type": "Pearl"
+   },
+   "nrgpropearl": {
+    "name": "NRG Pro Pearl",
+    "type": "Pearl"
+   },
+   "nrgprosolid": {
+    "name": "NRG Pro Solid",
+    "type": "Solid"
+   },
+   "nrgsmoothhybrid": {
+    "name": "NRG Smooth Hybrid",
+    "type": "Hybrid"
+   },
+   "nrgsmoothpearl": {
+    "name": "NRG Smooth Pearl",
+    "type": "Pearl"
+   },
+   "nrgsmoothsolid": {
+    "name": "NRG Smooth Solid",
+    "type": "Solid"
+   },
+   "nrgsolid": {
+    "name": "NRG Solid",
+    "type": "Solid"
+   },
+   "nrgsolidnano": {
+    "name": "NRG Solid NANO",
+    "type": "Solid"
+   },
+   "pearlurethane": {
+    "name": "Pearl Urethane",
+    "type": "Urethane"
+   },
+   "pfthybrid": {
+    "name": "PFT Hybrid",
+    "type": "Hybrid"
+   },
+   "pftpearl": {
+    "name": "PFT Pearl",
+    "type": "Pearl"
+   },
+   "pftsolid": {
+    "name": "PFT Solid",
+    "type": "Solid"
+   },
+   "proglidepearl": {
+    "name": "PRO-Glide Pearl",
+    "type": "Pearl"
+   },
+   "proglidesolid": {
+    "name": "PRO-Glide Solid",
+    "type": "Solid"
+   },
+   "proglidesolidparticle": {
+    "name": "PRO-Glide Solid Particle",
+    "type": "Solid"
+   },
+   "prothaneltparticle": {
+    "name": "PRO-Thane LT Particle",
+    "type": "Solid"
+   },
+   "prothaneltpearlparticle": {
+    "name": "PRO-Thane LT Pearl Particle",
+    "type": "Pearl"
+   },
+   "prothaneltplus": {
+    "name": "PRO-Thane LT Plus",
+    "type": "Pearl"
+   },
+   "prothaneltpluspearlparticle": {
+    "name": "PRO-Thane LT Plus Pearl Particle",
+    "type": "Pearl"
+   },
+   "prothanemtpearlparticlecrm": {
+    "name": "PRO-Thane MT Pearl Particle CRM",
+    "type": "Pearl"
+   },
+   "prothanextparticle": {
+    "name": "PRO-Thane XT Particle",
+    "type": "Solid"
+   },
+   "prothanextparticlecrm": {
+    "name": "PRO-Thane XT Particle CRM",
+    "type": "Solid"
+   },
+   "pwrctrl": {
+    "name": "PWR+CTRL",
+    "type": "Urethane"
+   },
+   "r2glidesolid": {
+    "name": "R2Glide Solid",
+    "type": "Solid"
+   },
+   "r2sdeephybrid": {
+    "name": "R2S DEEP Hybrid",
+    "type": "Hybrid"
+   },
+   "r2sdeeppearl": {
+    "name": "R2S DEEP Pearl",
+    "type": "Pearl"
+   },
+   "r2sdeepsolid": {
+    "name": "R2S DEEP Solid",
+    "type": "Solid"
+   },
+   "r2sgen3solid": {
+    "name": "R2S Gen3 Solid",
+    "type": "Solid"
+   },
+   "r2sgen4hybrid": {
+    "name": "R2S Gen4 Hybrid",
+    "type": "Hybrid"
+   },
+   "r2sgen4pearl": {
+    "name": "R2S Gen4 Pearl",
+    "type": "Pearl"
+   },
+   "r2sgen4solid": {
+    "name": "R2S Gen4 Solid",
+    "type": "Solid"
+   },
+   "r2shybrid": {
+    "name": "R2S Hybrid",
+    "type": "Hybrid"
+   },
+   "r2slthybridparticle": {
+    "name": "R2S LT Hybrid Particle",
+    "type": "Pearl"
+   },
+   "r2snanohybrid": {
+    "name": "R2S Nano Hybrid",
+    "type": "Hybrid"
+   },
+   "r2snanopearl": {
+    "name": "R2S Nano Pearl",
+    "type": "Pearl"
+   },
+   "r2spearl": {
+    "name": "R2S Pearl",
+    "type": "Pearl"
+   },
+   "r2spearlparticle": {
+    "name": "R2S Pearl Particle",
+    "type": "Pearl"
+   },
+   "r2spearlwithetm": {
+    "name": "R2S Pearl with E.T.M.",
+    "type": "Pearl"
+   },
+   "r2spropearl": {
+    "name": "R2S Pro Pearl",
+    "type": "Pearl"
+   },
+   "r2ssolid": {
+    "name": "R2S Solid",
+    "type": "Solid"
+   },
+   "r2sfpearl": {
+    "name": "R2SF Pearl",
+    "type": "Pearl"
+   },
+   "r2xhybrid": {
+    "name": "R2X Hybrid",
+    "type": "Hybrid"
+   },
+   "r2xlssolidnano": {
+    "name": "R2X LS Solid Nano",
+    "type": "Solid"
+   },
+   "r2xnanopearl": {
+    "name": "R2X Nano Pearl",
+    "type": "Pearl"
+   },
+   "r2xpearl": {
+    "name": "R2X Pearl",
+    "type": "Pearl"
+   },
+   "r2xpearlnano": {
+    "name": "R2X Pearl Nano",
+    "type": "Pearl"
+   },
+   "r2xpearlwithetm": {
+    "name": "R2X Pearl with E.T.M.",
+    "type": "Pearl"
+   },
+   "r2xsolid": {
+    "name": "R2X Solid",
+    "type": "Solid"
+   },
+   "r2xsolidnano": {
+    "name": "R2X Solid Nano",
+    "type": "Solid"
+   },
+   "r3shybrid": {
+    "name": "R3S Hybrid",
+    "type": "Hybrid"
+   },
+   "r3spearl": {
+    "name": "R3S Pearl",
+    "type": "Pearl"
+   },
+   "r3splushybrid": {
+    "name": "R3S Plus Hybrid",
+    "type": "Hybrid"
+   },
+   "r3spluspearl": {
+    "name": "R3S Plus Pearl",
+    "type": "Pearl"
+   },
+   "r3ssolid": {
+    "name": "R3S Solid",
+    "type": "Solid"
+   },
+   "r3xhybrid": {
+    "name": "R3X Hybrid",
+    "type": "Hybrid"
+   },
+   "r3xpearl": {
+    "name": "R3X Pearl",
+    "type": "Pearl"
+   },
+   "r3xpearlnano": {
+    "name": "R3X Pearl Nano",
+    "type": "Pearl"
+   },
+   "r3xsolid": {
+    "name": "R3X Solid",
+    "type": "Solid"
+   },
+   "r3xsolidnano": {
+    "name": "R3X Solid Nano",
+    "type": "Solid"
+   },
+   "r4shybrid": {
+    "name": "R4S Hybrid",
+    "type": "Hybrid"
+   },
+   "r4spearl": {
+    "name": "R4S Pearl",
+    "type": "Pearl"
+   },
+   "r4ssolid": {
+    "name": "R4S Solid",
+    "type": "Solid"
+   },
+   "rdcgrabpearl": {
+    "name": "RDC Grab Pearl",
+    "type": "Pearl"
+   },
+   "reactorhybrid": {
+    "name": "Reactor Hybrid",
+    "type": "Hybrid"
+   },
+   "reactorltpearlparticle": {
+    "name": "Reactor LT Pearl Particle",
+    "type": "Pearl"
+   },
+   "reactorpearl": {
+    "name": "Reactor Pearl",
+    "type": "Pearl"
+   },
+   "reactorpearlnano": {
+    "name": "Reactor Pearl Nano",
+    "type": "Pearl"
+   },
+   "reactorpearlparticle": {
+    "name": "Reactor Pearl Particle",
+    "type": "Pearl"
+   },
+   "reactorsolid": {
+    "name": "Reactor Solid",
+    "type": "Solid"
+   },
+   "reactorxghybrid": {
+    "name": "Reactor XG Hybrid",
+    "type": "Hybrid"
+   },
+   "reactorxgpearl": {
+    "name": "Reactor XG Pearl",
+    "type": "Pearl"
+   },
+   "refinedu2008solidurethane": {
+    "name": "Refined U2008 Solid Urethane",
+    "type": "Urethane"
+   },
+   "reload3reactionenhancedpearlparticle": {
+    "name": "Reload3 Reaction Enhanced Pearl Particle",
+    "type": "Pearl"
+   },
+   "reserveblend85hybrid": {
+    "name": "Reserve Blend 85 Hybrid",
+    "type": "Hybrid"
+   },
+   "reserveblend89solid": {
+    "name": "Reserve Blend 89 Solid",
+    "type": "Solid"
+   },
+   "revcontroll": {
+    "name": "Rev Controll",
+    "type": "Urethane"
+   },
+   "revcontrollsolidurethane": {
+    "name": "Rev-Controll Solid Urethane",
+    "type": "Urethane"
+   },
+   "rexhybrid": {
+    "name": "ReX Hybrid",
+    "type": "Hybrid"
+   },
+   "rexpearl": {
+    "name": "ReX Pearl",
+    "type": "Pearl"
+   },
+   "rpmsolid": {
+    "name": "RPM Solid",
+    "type": "Solid"
+   },
+   "rpmxtsolid": {
+    "name": "RPM-XT Solid",
+    "type": "Solid"
+   },
+   "rxpearl": {
+    "name": "RX Pearl",
+    "type": "Pearl"
+   },
+   "rxpropearl": {
+    "name": "RX Pro Pearl",
+    "type": "Pearl"
+   },
+   "rxsolid": {
+    "name": "RX Solid",
+    "type": "Solid"
+   },
+   "sfaltparticle": {
+    "name": "SFA LT Particle",
+    "type": "Solid"
+   },
+   "sfasolid": {
+    "name": "SFA Solid",
+    "type": "Solid"
+   },
+   "solidurethane": {
+    "name": "Solid Urethane",
+    "type": "Urethane"
+   },
+   "specsolid": {
+    "name": "SPEC Solid",
+    "type": "Solid"
+   },
+   "stabilyze": {
+    "name": "Stabilyze",
+    "type": "Urethane"
+   },
+   "strongpearl": {
+    "name": "Strong Pearl",
+    "type": "Pearl"
+   },
+   "tractionx7hybrid": {
+    "name": "TractionX7 Hybrid",
+    "type": "Hybrid"
+   },
+   "tractionx7pearl": {
+    "name": "TractionX7 Pearl",
+    "type": "Pearl"
+   },
+   "tractionx7solid": {
+    "name": "TractionX7 Solid",
+    "type": "Solid"
+   },
+   "tx16hybrid": {
+    "name": "TX-16 Hybrid",
+    "type": "Hybrid"
+   },
+   "tx16pearl": {
+    "name": "TX-16 Pearl",
+    "type": "Pearl"
+   },
+   "tx16solid": {
+    "name": "TX-16 Solid",
+    "type": "Solid"
+   },
+   "tx22solid": {
+    "name": "TX-22 Solid",
+    "type": "Solid"
+   },
+   "tx23hybrid": {
+    "name": "TX-23 Hybrid",
+    "type": "Hybrid"
+   },
+   "tx23pearl": {
+    "name": "TX-23 Pearl",
+    "type": "Pearl"
+   },
+   "tx23solid": {
+    "name": "TX-23 Solid",
+    "type": "Solid"
+   },
+   "tx25pearl": {
+    "name": "TX-25 Pearl",
+    "type": "Pearl"
+   },
+   "typhoonpearl": {
+    "name": "TYPHOON Pearl",
+    "type": "Pearl"
+   },
+   "typhoonsolid": {
+    "name": "TYPHOON Solid",
+    "type": "Solid"
+   },
+   "u1shybridurethane": {
+    "name": "U1S Hybrid Urethane",
+    "type": "Urethane"
+   },
+   "u1spearlurethane": {
+    "name": "U1S Pearl Urethane",
+    "type": "Urethane"
+   },
+   "u1ssolidurethane": {
+    "name": "U1S Solid Urethane",
+    "type": "Urethane"
+   },
+   "u2spearlurethane": {
+    "name": "U2S Pearl Urethane",
+    "type": "Urethane"
+   },
+   "u2ssolidurethane": {
+    "name": "U2S Solid Urethane",
+    "type": "Urethane"
+   },
+   "u3shybridurethane": {
+    "name": "U3S Hybrid Urethane",
+    "type": "Urethane"
+   },
+   "ultraclearpolyester": {
+    "name": "Ultra Clear Polyester",
+    "type": "Polyester"
+   },
+   "uremax": {
+    "name": "Uremax",
+    "type": "Urethane"
+   },
+   "xtshinepearl": {
+    "name": "XT Shine Pearl",
+    "type": "Pearl"
+   },
+   "xtsolid": {
+    "name": "XT Solid",
+    "type": "Solid"
+   },
+   "xtultimatesolid": {
+    "name": "XT Ultimate Solid",
+    "type": "Solid"
+   },
+   "xtiisolid": {
+    "name": "XT-II Solid",
+    "type": "Solid"
+   }
+  }
+ },
+ "motiv/coverstocks": {
+  "core": {},
+  "cover": {
+   "aerialpropulsionpearl": {
+    "name": "Aerial Propulsion Pearl",
+    "type": "Pearl"
+   },
+   "agilitylfplowfrictionpearl": {
+    "name": "Agility LFP (Low Friction Pearl)",
+    "type": "Pearl"
+   },
+   "agilitymxrmaximumenergyretention": {
+    "name": "Agility MXR (MaXimum energy Retention)",
+    "type": "Solid"
+   },
+   "agilitysfpskidflippearl": {
+    "name": "Agility SFP (Skid/Flip Pearl)",
+    "type": "Pearl"
+   },
+   "agilitysfxskidflipxtreme": {
+    "name": "Agility SFX (Skid/Flip Xtreme)",
+    "type": "Hybrid"
+   },
+   "agilityxpstrikingprecision": {
+    "name": "Agility XP (Striking Precision)",
+    "type": "Solid"
+   },
+   "agitatormxrmaximumenergyretention": {
+    "name": "Agitator MXR (MaXimum energy Retention)",
+    "type": "Pearl"
+   },
+   "agitatorsolid": {
+    "name": "Agitator Solid",
+    "type": "Solid"
+   },
+   "alchemy": {
+    "name": "Alchemy",
+    "type": "Urethane"
+   },
+   "atomicpropulsionpearl": {
+    "name": "Atomic Propulsion Pearl",
+    "type": "Pearl"
+   },
+   "atomix": {
+    "name": "Atomix",
+    "type": "Solid"
+   },
+   "atomixarc": {
+    "name": "Atomix Arc",
+    "type": "Solid"
+   },
+   "atomixhrhybridradial": {
+    "name": "Atomix HR (Hybrid Radial)",
+    "type": "Hybrid"
+   },
+   "atomixhybrid": {
+    "name": "Atomix Hybrid",
+    "type": "Hybrid"
+   },
+   "atomixsfpskidflippearl": {
+    "name": "Atomix SFP (Skid/Flip Pearl)",
+    "type": "Pearl"
+   },
+   "ballistix": {
+    "name": "Ballistix",
+    "type": "Urethane"
+   },
+   "coercionfyssolid": {
+    "name": "Coercion FYS Solid",
+    "type": "Solid"
+   },
+   "coercionhfhhighfrictionhybrid": {
+    "name": "Coercion HFH (High Friction Hybrid)",
+    "type": "Hybrid"
+   },
+   "coercionhfphighfrictionpearl": {
+    "name": "Coercion HFP High Friction Pearl",
+    "type": "Pearl"
+   },
+   "coercionhfshighfrictionsolid": {
+    "name": "Coercion HFS (High Friction Solid)",
+    "type": "Solid"
+   },
+   "coercionhv2highvolume2ndedition": {
+    "name": "Coercion HV2 (High Volume 2nd Edition)",
+    "type": "Solid"
+   },
+   "coercionhv3highvolume3rdgeneration": {
+    "name": "Coercion HV3 (High Volume 3rd Generation)",
+    "type": "Solid"
+   },
+   "coercionhvhhighvolumehybrid": {
+    "name": "Coercion HVH (High Volume Hybrid)",
+    "type": "Hybrid"
+   },
+   "coercionhvshighvolumesolid": {
+    "name": "Coercion HVS (High Volume Solid)",
+    "type": "Solid"
+   },
+   "coercionmfhmediumfrictionhybrid": {
+    "name": "Coercion MFH (Medium Friction Hybrid)",
+    "type": "Hybrid"
+   },
+   "coercionmfsmediumfrictionsolid": {
+    "name": "Coercion MFS (Medium Friction Solid)",
+    "type": "Solid"
+   },
+   "coercionmxcmaximumcontinuation": {
+    "name": "Coercion MXC (MaXimum Continuation)",
+    "type": "Solid"
+   },
+   "coercionmxcmaximumcontinuationhybrid": {
+    "name": "Coercion MXC (MaXimum Continuation) Hybrid",
+    "type": "Hybrid"
+   },
+   "coercionpearl": {
+    "name": "Coercion Pearl",
+    "type": "Pearl"
+   },
+   "coercionucsultimatecontinuationsolid": {
+    "name": "Coercion UCS (Ultimate Continuation Solid)",
+    "type": "Solid"
+   },
+   "coercionxfsxtremefrictionsolid": {
+    "name": "Coercion XFS (Xtreme Friction Solid)",
+    "type": "Solid"
+   },
+   "darkmatterpropulsionpearl": {
+    "name": "Dark Matter Propulsion Pearl",
+    "type": "Pearl"
+   },
+   "dmxpearlurethane": {
+    "name": "DMX Pearl Urethane",
+    "type": "Urethane"
+   },
+   "dmxpolyester": {
+    "name": "DMX Polyester",
+    "type": "Polyester"
+   },
+   "dynamicinfusionpearl": {
+    "name": "Dynamic Infusion Pearl",
+    "type": "Pearl"
+   },
+   "dynamicleveragesolid": {
+    "name": "Dynamic Leverage Solid",
+    "type": "Solid"
+   },
+   "dynamicpropulsionhybrid": {
+    "name": "Dynamic Propulsion Hybrid",
+    "type": "Hybrid"
+   },
+   "formula5hybrid": {
+    "name": "Formula-5 Hybrid",
+    "type": "Hybrid"
+   },
+   "formula5pearl": {
+    "name": "Formula-5 Pearl",
+    "type": "Pearl"
+   },
+   "formula7": {
+    "name": "Formula-7",
+    "type": "Solid"
+   },
+   "foundation": {
+    "name": "Foundation",
+    "type": "Urethane"
+   },
+   "fusionhx": {
+    "name": "Fusion HX",
+    "type": "Pearl"
+   },
+   "fusionhybrid": {
+    "name": "Fusion Hybrid",
+    "type": "Hybrid"
+   },
+   "fusionpearl": {
+    "name": "Fusion Pearl",
+    "type": "Pearl"
+   },
+   "fusionxl": {
+    "name": "Fusion XL",
+    "type": "Pearl"
+   },
+   "helixhfphighfrictionpearl": {
+    "name": "Helix HFP (High Friction Pearl)",
+    "type": "Pearl"
+   },
+   "helixhfshighfrictionsolid": {
+    "name": "Helix HFS (High Friction Solid)",
+    "type": "Solid"
+   },
+   "helixhr": {
+    "name": "Helix HR",
+    "type": "Hybrid"
+   },
+   "helixmxcsolid": {
+    "name": "Helix MXC Solid",
+    "type": "Solid"
+   },
+   "helixpearl": {
+    "name": "Helix Pearl",
+    "type": "Pearl"
+   },
+   "helixsfpskidflippearl": {
+    "name": "Helix SFP (Skid/Flip Pearl)",
+    "type": "Pearl"
+   },
+   "helixsolid": {
+    "name": "Helix Solid",
+    "type": "Solid"
+   },
+   "hexionhybrid": {
+    "name": "Hexion Hybrid",
+    "type": "Hybrid"
+   },
+   "hexionlfplowfrictionpearl": {
+    "name": "Hexion LFP (Low Friction Pearl)",
+    "type": "Pearl"
+   },
+   "hexionmfpmediumfrictionpearl": {
+    "name": "Hexion MFP (Medium Friction Pearl)",
+    "type": "Pearl"
+   },
+   "hexionpearl": {
+    "name": "Hexion Pearl",
+    "type": "Pearl"
+   },
+   "hexionsestrengthenhanced": {
+    "name": "Hexion SE (Strength Enhanced)",
+    "type": "Pearl"
+   },
+   "infusion": {
+    "name": "Infusion",
+    "type": "Solid"
+   },
+   "infusionhvhighvolumehybrid": {
+    "name": "Infusion HV (High Volume) Hybrid",
+    "type": "Hybrid"
+   },
+   "infusionhvhighvolumepearl": {
+    "name": "Infusion HV (High Volume) Pearl",
+    "type": "Pearl"
+   },
+   "infusionhv21hybrid": {
+    "name": "Infusion HV 2:1 Hybrid",
+    "type": "Hybrid"
+   },
+   "infusionhybrid": {
+    "name": "Infusion Hybrid",
+    "type": "Hybrid"
+   },
+   "infusionmvp": {
+    "name": "Infusion MVP",
+    "type": "Pearl"
+   },
+   "infusionmxcmaximumcontinuationhybrid": {
+    "name": "Infusion MXC (MaXimum Continuation) Hybrid",
+    "type": "Hybrid"
+   },
+   "infusionpearl": {
+    "name": "Infusion Pearl",
+    "type": "Pearl"
+   },
+   "leverage": {
+    "name": "Leverage",
+    "type": "Solid"
+   },
+   "leveragehfs": {
+    "name": "Leverage HFS",
+    "type": "Solid"
+   },
+   "leveragehxc": {
+    "name": "Leverage HXC",
+    "type": "Solid"
+   },
+   "leveragemfs": {
+    "name": "Leverage MFS",
+    "type": "Solid"
+   },
+   "leveragemxc": {
+    "name": "Leverage MXC",
+    "type": "Solid"
+   },
+   "leveragemxtmaximumtraction": {
+    "name": "Leverage MXT (MaXimum Traction)",
+    "type": "Solid"
+   },
+   "leveragemxv": {
+    "name": "Leverage MXV",
+    "type": "Solid"
+   },
+   "leveragexfs": {
+    "name": "Leverage XFS",
+    "type": "Solid"
+   },
+   "motivatr": {
+    "name": "MOTIVat-R",
+    "type": "Solid"
+   },
+   "motivatorx": {
+    "name": "MOTIVator-X",
+    "type": "Solid"
+   },
+   "motivatorz": {
+    "name": "MOTIVator-Z",
+    "type": "Solid"
+   },
+   "propulsion": {
+    "name": "Propulsion",
+    "type": "Pearl"
+   },
+   "propulsiondrs": {
+    "name": "Propulsion DRS",
+    "type": "Pearl"
+   },
+   "propulsionfyjpearl": {
+    "name": "Propulsion FYJ Pearl",
+    "type": "Pearl"
+   },
+   "propulsionhv": {
+    "name": "Propulsion HV+",
+    "type": "Pearl"
+   },
+   "propulsionhvh": {
+    "name": "Propulsion HVH",
+    "type": "Hybrid"
+   },
+   "propulsionhvp": {
+    "name": "Propulsion HVP",
+    "type": "Pearl"
+   },
+   "propulsionmvp": {
+    "name": "Propulsion MVP",
+    "type": "Pearl"
+   },
+   "propulsionmxr": {
+    "name": "Propulsion MXR",
+    "type": "Pearl"
+   },
+   "propulsionmxvmaximumversatilityhybrid": {
+    "name": "Propulsion MXV (Maximum Versatility) Hybrid",
+    "type": "Hybrid"
+   },
+   "propulsionmxvmaximumversatilitypearl": {
+    "name": "Propulsion MXV (Maximum Versatility) Pearl",
+    "type": "Pearl"
+   },
+   "propulsionmxvmaximumversatilitysolid": {
+    "name": "Propulsion MXV (Maximum Versatility) Solid",
+    "type": "Solid"
+   },
+   "propulsionxrthybrid": {
+    "name": "Propulsion XRT Hybrid",
+    "type": "Hybrid"
+   },
+   "propulsionxrtpearl": {
+    "name": "Propulsion XRT Pearl",
+    "type": "Pearl"
+   },
+   "purplesolidurethane": {
+    "name": "Purple Solid Urethane",
+    "type": "Urethane"
+   },
+   "rawfusion": {
+    "name": "Raw Fusion",
+    "type": "Hybrid"
+   },
+   "sabotage": {
+    "name": "Sabotage",
+    "type": "Hybrid"
+   },
+   "trushotpolythane": {
+    "name": "TruShot Polythane",
+    "type": "Polyester"
+   },
+   "turmoilhfhhighfrictionhybrid": {
+    "name": "Turmoil HFH (High Friction Hybrid)",
+    "type": "Hybrid"
+   },
+   "turmoilhfphighfrictionpearl": {
+    "name": "Turmoil HFP (High Friction Pearl)",
+    "type": "Pearl"
+   },
+   "turmoilhfshighfrictionsolid": {
+    "name": "Turmoil HFS (High Friction Solid)",
+    "type": "Solid"
+   },
+   "turmoillfplowfrictionpearl": {
+    "name": "Turmoil LFP (Low Friction Pearl)",
+    "type": "Pearl"
+   },
+   "turmoilmax": {
+    "name": "Turmoil Max",
+    "type": "Solid"
+   },
+   "turmoilmfpmediumfrictionpearl": {
+    "name": "Turmoil MFP (Medium Friction Pearl)",
+    "type": "Pearl"
+   },
+   "turmoilmfsmediumfrictionsolid": {
+    "name": "Turmoil MFS (Medium Friction Solid)",
+    "type": "Solid"
+   },
+   "turmoilmxc": {
+    "name": "Turmoil MXC",
+    "type": "Solid"
+   },
+   "turmoilxp": {
+    "name": "Turmoil XP",
+    "type": "Pearl"
+   },
+   "turmoilxp2hybrid": {
+    "name": "Turmoil XP2 Hybrid",
+    "type": "Hybrid"
+   },
+   "turmoilxp2solid": {
+    "name": "Turmoil XP2 Solid",
+    "type": "Solid"
+   },
+   "turmoilxp3hybrid": {
+    "name": "Turmoil XP3 Hybrid",
+    "type": "Hybrid"
+   },
+   "turmoilxp3pearl": {
+    "name": "Turmoil XP3 Pearl",
+    "type": "Pearl"
+   },
+   "turmoilxp3solid": {
+    "name": "Turmoil XP3 Solid",
+    "type": "Solid"
+   },
+   "vicious": {
+    "name": "Vicious",
+    "type": "Pearl"
+   },
+   "vitality": {
+    "name": "Vitality",
+    "type": "Pearl"
+   },
+   "voracity": {
+    "name": "Voracity",
+    "type": "Pearl"
+   },
+   "whiplashhybrid": {
+    "name": "Whiplash Hybrid",
+    "type": "Hybrid"
+   },
+   "whiplashpearl": {
+    "name": "Whiplash Pearl",
+    "type": "Pearl"
+   },
+   "whiplashsolid": {
+    "name": "Whiplash Solid",
+    "type": "Solid"
+   },
+   "zmax": {
+    "name": "Z-Max",
+    "type": "Solid"
+   }
+  }
+ },
+ "900-global/cores": {
+  "core": {
+   "900doublecross": {
+    "name": "900 Double Cross",
+    "type": "Asymmetric"
+   },
+   "adaptorc": {
+    "name": "Adaptor/C",
+    "type": "Symmetric"
+   },
+   "adaptorcld": {
+    "name": "Adaptor/C LD",
+    "type": "Symmetric"
+   },
+   "adaptord": {
+    "name": "Adaptor/D",
+    "type": "Asymmetric"
+   },
+   "amplify": {
+    "name": "Amplify",
+    "type": "Asymmetric"
+   },
+   "blastai": {
+    "name": "Blast A.I.",
+    "type": "Symmetric"
+   },
+   "break": {
+    "name": "Break",
+    "type": "Asymmetric"
+   },
+   "breakld": {
+    "name": "Break LD",
+    "type": "Asymmetric"
+   },
+   "breakpoint": {
+    "name": "Break Point",
+    "type": "Asymmetric"
+   },
+   "breakpointpearl": {
+    "name": "Break Point Pearl",
+    "type": "Asymmetric"
+   },
+   "centroid": {
+    "name": "Centroid",
+    "type": "Symmetric"
+   },
+   "charged": {
+    "name": "Charged",
+    "type": "Symmetric"
+   },
+   "combustion": {
+    "name": "Combustion",
+    "type": "Symmetric"
+   },
+   "conduitai": {
+    "name": "Conduit A.I.",
+    "type": "Asymmetric"
+   },
+   "creature": {
+    "name": "Creature",
+    "type": "Symmetric"
+   },
+   "disturbance": {
+    "name": "Disturbance",
+    "type": "Asymmetric"
+   },
+   "disturbanceai": {
+    "name": "Disturbance AI",
+    "type": "Asymmetric"
+   },
+   "ellipseai": {
+    "name": "Ellipse A.I.",
+    "type": "Asymmetric"
+   },
+   "ellipticon": {
+    "name": "Ellipticon",
+    "type": "Asymmetric"
+   },
+   "ellipticonai": {
+    "name": "Ellipticon A.I.",
+    "type": "Asymmetric"
+   },
+   "epoch": {
+    "name": "Epoch",
+    "type": "Asymmetric"
+   },
+   "foundationgold": {
+    "name": "Foundation Gold",
+    "type": "Asymmetric"
+   },
+   "foundationgoldai": {
+    "name": "Foundation Gold A.I.",
+    "type": "Asymmetric"
+   },
+   "grapnel": {
+    "name": "Grapnel",
+    "type": "Asymmetric"
+   },
+   "grapnel20": {
+    "name": "Grapnel 2.0",
+    "type": "Asymmetric"
+   },
+   "grapnel20ai": {
+    "name": "Grapnel 2.0 A.I.",
+    "type": "Asymmetric"
+   },
+   "highrgasymmetric": {
+    "name": "High RG Asymmetric",
+    "type": "Asymmetric"
+   },
+   "hula": {
+    "name": "Hula",
+    "type": "Symmetric"
+   },
+   "identity": {
+    "name": "Identity",
+    "type": "Asymmetric"
+   },
+   "identityai": {
+    "name": "Identity A.I.",
+    "type": "Asymmetric"
+   },
+   "ignition": {
+    "name": "Ignition",
+    "type": "Symmetric"
+   },
+   "immersed": {
+    "name": "Immersed",
+    "type": "Symmetric"
+   },
+   "immersedai": {
+    "name": "Immersed A.I.",
+    "type": "Symmetric"
+   },
+   "inverteddome": {
+    "name": "Inverted Dome",
+    "type": "Symmetric"
+   },
+   "invertedgrapnel": {
+    "name": "Inverted Grapnel",
+    "type": "Asymmetric"
+   },
+   "lacerate": {
+    "name": "Lacerate",
+    "type": "Symmetric"
+   },
+   "lacerate20": {
+    "name": "Lacerate 2.0",
+    "type": "Symmetric"
+   },
+   "launch": {
+    "name": "Launch",
+    "type": "Symmetric"
+   },
+   "longitude": {
+    "name": "Longitude",
+    "type": "Symmetric"
+   },
+   "magnaai": {
+    "name": "Magna A.I.",
+    "type": "Symmetric"
+   },
+   "meditate": {
+    "name": "Meditate",
+    "type": "Symmetric"
+   },
+   "meditateai": {
+    "name": "Meditate A.I.",
+    "type": "Symmetric"
+   },
+   "meditateld": {
+    "name": "Meditate LD",
+    "type": "Symmetric"
+   },
+   "modifiedbreak": {
+    "name": "Modified Break",
+    "type": "Asymmetric"
+   },
+   "nightfall": {
+    "name": "Nightfall",
+    "type": "Symmetric"
+   },
+   "oloid": {
+    "name": "Oloid",
+    "type": "Symmetric"
+   },
+   "pod": {
+    "name": "Pod",
+    "type": "Symmetric"
+   },
+   "ram": {
+    "name": "RAM",
+    "type": "Asymmetric"
+   },
+   "reflectorsymmetric": {
+    "name": "Reflector Symmetric",
+    "type": "Symmetric"
+   },
+   "shrapnel": {
+    "name": "Shrapnel",
+    "type": "Symmetric"
+   },
+   "shrapnel20": {
+    "name": "Shrapnel 2.0",
+    "type": "Symmetric"
+   },
+   "sphericonld": {
+    "name": "Sphericon LD",
+    "type": "Asymmetric"
+   },
+   "strobeai": {
+    "name": "Strobe A.I.",
+    "type": "Asymmetric"
+   },
+   "tetra": {
+    "name": "Tetra",
+    "type": "Symmetric"
+   },
+   "tetrald": {
+    "name": "Tetra LD",
+    "type": "Symmetric"
+   },
+   "thebreak": {
+    "name": "The Break",
+    "type": "Asymmetric"
+   },
+   "thefoundationgold": {
+    "name": "The Foundation Gold",
+    "type": "Asymmetric"
+   },
+   "volatilityasymmetric": {
+    "name": "Volatility Asymmetric",
+    "type": "Asymmetric"
+   },
+   "wisdom": {
+    "name": "Wisdom",
+    "type": "Symmetric"
+   },
+   "ycore": {
+    "name": "Y-Core",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "dv8/coverstocks": {
+  "core": {},
+  "cover": {
+   "acr": {
+    "name": "ACR",
+    "type": "Solid"
+   },
+   "class1": {
+    "name": "Class 1",
+    "type": "Solid"
+   },
+   "class12": {
+    "name": "Class 12",
+    "type": "Solid"
+   },
+   "class12f": {
+    "name": "Class 12F",
+    "type": "Pearl"
+   },
+   "class13f": {
+    "name": "Class 13F",
+    "type": "Hybrid"
+   },
+   "class13g": {
+    "name": "Class 13G",
+    "type": "Solid"
+   },
+   "class1c": {
+    "name": "Class 1C",
+    "type": "Solid"
+   },
+   "class1l": {
+    "name": "Class 1L",
+    "type": "Pearl"
+   },
+   "class2l": {
+    "name": "Class 2L",
+    "type": "Hybrid"
+   },
+   "class3": {
+    "name": "Class 3",
+    "type": "Pearl"
+   },
+   "class3f": {
+    "name": "Class 3F",
+    "type": "Pearl"
+   },
+   "class3l": {
+    "name": "Class 3L",
+    "type": "Solid"
+   },
+   "class4": {
+    "name": "Class 4",
+    "type": "Hybrid"
+   },
+   "class4f": {
+    "name": "Class 4F",
+    "type": "Solid"
+   },
+   "class5": {
+    "name": "Class 5",
+    "type": "Hybrid"
+   },
+   "class5fpearl": {
+    "name": "Class 5F Pearl",
+    "type": "Pearl"
+   },
+   "class5gpearl": {
+    "name": "Class 5G Pearl",
+    "type": "Pearl"
+   },
+   "class5gsolid": {
+    "name": "Class 5G Solid",
+    "type": "Solid"
+   },
+   "class6": {
+    "name": "Class 6",
+    "type": "Pearl"
+   },
+   "class6g": {
+    "name": "Class 6G",
+    "type": "Solid"
+   },
+   "class6vpearl": {
+    "name": "Class 6V Pearl",
+    "type": "Pearl"
+   },
+   "class7": {
+    "name": "Class 7",
+    "type": "Solid"
+   },
+   "class7ghybrid": {
+    "name": "Class 7G Hybrid",
+    "type": "Hybrid"
+   },
+   "class7gsolid": {
+    "name": "Class 7G Solid",
+    "type": "Solid"
+   },
+   "class8hybrid": {
+    "name": "Class 8 Hybrid",
+    "type": "Hybrid"
+   },
+   "class8solid": {
+    "name": "Class 8 Solid",
+    "type": "Solid"
+   },
+   "class8fhybrid": {
+    "name": "Class 8F Hybrid",
+    "type": "Hybrid"
+   },
+   "class9hybrid": {
+    "name": "Class 9 Hybrid",
+    "type": "Hybrid"
+   },
+   "compositebite": {
+    "name": "Composite Bite",
+    "type": "Solid"
+   },
+   "compositeclawsolid": {
+    "name": "Composite Claw Solid",
+    "type": "Solid"
+   },
+   "compositefanghybrid": {
+    "name": "Composite Fang Hybrid",
+    "type": "Hybrid"
+   },
+   "compositefangmax": {
+    "name": "Composite Fang Max",
+    "type": "Solid"
+   },
+   "compositefangpearl": {
+    "name": "Composite Fang Pearl",
+    "type": "Pearl"
+   },
+   "compositefangsolid": {
+    "name": "Composite Fang Solid",
+    "type": "Solid"
+   },
+   "compositeflippearl": {
+    "name": "Composite Flip Pearl",
+    "type": "Pearl"
+   },
+   "compositeflipsolid": {
+    "name": "Composite Flip Solid",
+    "type": "Solid"
+   },
+   "compositehookhybrid": {
+    "name": "Composite Hook Hybrid",
+    "type": "Hybrid"
+   },
+   "compositehookpearl": {
+    "name": "Composite Hook Pearl",
+    "type": "Pearl"
+   },
+   "compositehooksolid": {
+    "name": "Composite Hook Solid",
+    "type": "Solid"
+   },
+   "compositehybrid": {
+    "name": "Composite Hybrid",
+    "type": "Hybrid"
+   },
+   "compositepearl": {
+    "name": "Composite Pearl",
+    "type": "Pearl"
+   },
+   "compositevsolid": {
+    "name": "Composite V Solid",
+    "type": "Solid"
+   },
+   "controlurethane": {
+    "name": "Control Urethane",
+    "type": "Urethane"
+   },
+   "deceptionpearl": {
+    "name": "Deception Pearl",
+    "type": "Pearl"
+   },
+   "deceptionpearlplus": {
+    "name": "Deception Pearl Plus",
+    "type": "Pearl"
+   },
+   "flexure": {
+    "name": "Flexure",
+    "type": "Hybrid"
+   },
+   "freakyflippearl": {
+    "name": "Freaky Flip Pearl",
+    "type": "Pearl"
+   },
+   "havoc": {
+    "name": "Havoc",
+    "type": "Solid"
+   },
+   "havocsolid": {
+    "name": "Havoc Solid",
+    "type": "Solid"
+   },
+   "hk22havochybrid": {
+    "name": "HK22 - Havoc Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22havocpearl": {
+    "name": "HK22 - Havoc Pearl",
+    "type": "Pearl"
+   },
+   "hk22incitermaxfliphybrid": {
+    "name": "HK22 - Inciter Max Flip Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22incitermaxflippearl": {
+    "name": "HK22 - Inciter Max Flip Pearl",
+    "type": "Pearl"
+   },
+   "hk22inciterpearl": {
+    "name": "HK22 - Inciter Pearl",
+    "type": "Pearl"
+   },
+   "hk22inciterxtremehybrid": {
+    "name": "HK22 - Inciter Xtreme Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22inciterxtremepearl": {
+    "name": "HK22 - Inciter Xtreme Pearl",
+    "type": "Pearl"
+   },
+   "hk22inciterxtremesolid": {
+    "name": "HK22 - Inciter Xtreme Solid",
+    "type": "Solid"
+   },
+   "hk22jailbreakf7": {
+    "name": "HK22 - Jailbreak (F7)",
+    "type": "Solid"
+   },
+   "hk22chavochybrid": {
+    "name": "HK22C - Havoc Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22chavocpearl": {
+    "name": "HK22C - Havoc Pearl",
+    "type": "Pearl"
+   },
+   "hk22chavocsolid": {
+    "name": "HK22C - Havoc Solid",
+    "type": "Solid"
+   },
+   "hk22cmaximumhavochybrid": {
+    "name": "HK22C - Maximum Havoc Hybrid",
+    "type": "Hybrid"
+   },
+   "hk22cmaximumhavocsolid": {
+    "name": "HK22C - Maximum Havoc Solid",
+    "type": "Solid"
+   },
+   "hk22c2havocpearl": {
+    "name": "HK22C2 - Havoc Pearl",
+    "type": "Pearl"
+   },
+   "hk22c2jailbreakt8": {
+    "name": "HK22C2 - Jailbreak (T8)",
+    "type": "Hybrid"
+   },
+   "inciterhybrid": {
+    "name": "Inciter Hybrid",
+    "type": "Hybrid"
+   },
+   "incitermax": {
+    "name": "Inciter Max",
+    "type": "Solid"
+   },
+   "incitermaxcontinuation": {
+    "name": "Inciter Max Continuation",
+    "type": "Hybrid"
+   },
+   "incitermaxflippearl": {
+    "name": "Inciter Max Flip Pearl",
+    "type": "Pearl"
+   },
+   "incitermaxflipsolid": {
+    "name": "Inciter Max Flip Solid",
+    "type": "Solid"
+   },
+   "incitermaxpearl": {
+    "name": "Inciter Max Pearl",
+    "type": "Pearl"
+   },
+   "incitermaxtraction": {
+    "name": "Inciter Max Traction",
+    "type": "Solid"
+   },
+   "inciterpearl": {
+    "name": "Inciter Pearl",
+    "type": "Pearl"
+   },
+   "incitersolid": {
+    "name": "Inciter Solid",
+    "type": "Solid"
+   },
+   "inciterxtremesolid": {
+    "name": "Inciter Xtreme Solid",
+    "type": "Solid"
+   },
+   "intensecompositepearl": {
+    "name": "Intense Composite Pearl",
+    "type": "Pearl"
+   },
+   "intensecompositesolid": {
+    "name": "Intense Composite Solid",
+    "type": "Solid"
+   },
+   "jailbreaks5": {
+    "name": "Jailbreak (S5)",
+    "type": "Hybrid"
+   },
+   "maximumhavochybrid": {
+    "name": "Maximum Havoc Hybrid",
+    "type": "Hybrid"
+   },
+   "maximumhavocsolid": {
+    "name": "Maximum Havoc Solid",
+    "type": "Solid"
+   },
+   "nforcer": {
+    "name": "N-Forcer",
+    "type": "Pearl"
+   },
+   "nforcerplus": {
+    "name": "N-Forcer Plus",
+    "type": "Hybrid"
+   },
+   "nforcersfhybrid": {
+    "name": "N-Forcer SF Hybrid",
+    "type": "Hybrid"
+   },
+   "nforcersfpearl": {
+    "name": "N-Forcer SF Pearl",
+    "type": "Pearl"
+   },
+   "nforcersfsolid": {
+    "name": "N-Forcer SF Solid",
+    "type": "Solid"
+   },
+   "toxinr": {
+    "name": "Toxin-R",
+    "type": "Solid"
+   },
+   "toxinsf": {
+    "name": "Toxin-SF",
+    "type": "Pearl"
+   }
+  }
+ },
+ "roto-grip/cores": {
+  "core": {
+   "actuator": {
+    "name": "Actuator",
+    "type": "Symmetric"
+   },
+   "alteredhotshot": {
+    "name": "Altered Hotshot",
+    "type": "Symmetric"
+   },
+   "cage": {
+    "name": "Cage",
+    "type": "Asymmetric"
+   },
+   "caliber": {
+    "name": "Caliber",
+    "type": "Symmetric"
+   },
+   "cam": {
+    "name": "CAM",
+    "type": "Asymmetric"
+   },
+   "centrum": {
+    "name": "Centrum",
+    "type": "Asymmetric"
+   },
+   "chaotic": {
+    "name": "Chaotic",
+    "type": "Asymmetric"
+   },
+   "clonedet": {
+    "name": "Cloned E.T.",
+    "type": "Asymmetric"
+   },
+   "concaveradiushightorque": {
+    "name": "Concave Radius High Torque",
+    "type": "Asymmetric"
+   },
+   "cyclotron": {
+    "name": "Cyclotron",
+    "type": "Symmetric"
+   },
+   "cyclotronii": {
+    "name": "Cyclotron II",
+    "type": "Asymmetric"
+   },
+   "cyclotroniv": {
+    "name": "Cyclotron IV",
+    "type": "Symmetric"
+   },
+   "cyclotronv": {
+    "name": "Cyclotron V",
+    "type": "Symmetric"
+   },
+   "defenseai": {
+    "name": "Defense A.I.",
+    "type": "Asymmetric"
+   },
+   "defiantlrg": {
+    "name": "Defiant LRG",
+    "type": "Asymmetric"
+   },
+   "earth": {
+    "name": "Earth",
+    "type": "Symmetric"
+   },
+   "equalizertechnologyet": {
+    "name": "Equalizer Technology (E.T.)",
+    "type": "Asymmetric"
+   },
+   "gemai": {
+    "name": "Gem + A.I.",
+    "type": "Asymmetric"
+   },
+   "grenade": {
+    "name": "Grenade",
+    "type": "Symmetric"
+   },
+   "helios": {
+    "name": "Helios",
+    "type": "Symmetric"
+   },
+   "heliosii": {
+    "name": "Helios II",
+    "type": "Symmetric"
+   },
+   "hemi": {
+    "name": "Hemi",
+    "type": "Symmetric"
+   },
+   "highdensitycylinderwithquotflipquotblock": {
+    "name": "High density cylinder with &quot;flip&quot; block",
+    "type": "Symmetric"
+   },
+   "hotshot": {
+    "name": "Hotshot",
+    "type": "Symmetric"
+   },
+   "hustle": {
+    "name": "Hustle",
+    "type": "Symmetric"
+   },
+   "hyped": {
+    "name": "Hyped",
+    "type": "Symmetric"
+   },
+   "hypedup": {
+    "name": "hyped UP",
+    "type": "Symmetric"
+   },
+   "ikon": {
+    "name": "Ikon",
+    "type": "Symmetric"
+   },
+   "ikonai": {
+    "name": "Ikon + A.I.",
+    "type": "Symmetric"
+   },
+   "kingdom": {
+    "name": "Kingdom",
+    "type": "Symmetric"
+   },
+   "lateroll46": {
+    "name": "Late Roll 46",
+    "type": "Symmetric"
+   },
+   "lateroll48": {
+    "name": "Late Roll 48",
+    "type": "Symmetric"
+   },
+   "lateroll51": {
+    "name": "Late Roll 51",
+    "type": "Symmetric"
+   },
+   "lateroll56": {
+    "name": "Late Roll 56",
+    "type": "Symmetric"
+   },
+   "lateroll69": {
+    "name": "Late Roll 69",
+    "type": "Symmetric"
+   },
+   "lockandload": {
+    "name": "Lock and Load",
+    "type": "Symmetric"
+   },
+   "madcap": {
+    "name": "Madcap",
+    "type": "Symmetric"
+   },
+   "maximus": {
+    "name": "Maximus",
+    "type": "Asymmetric"
+   },
+   "maximusii": {
+    "name": "Maximus II",
+    "type": "Asymmetric"
+   },
+   "mentor": {
+    "name": "Mentor",
+    "type": "Symmetric"
+   },
+   "middleroll70": {
+    "name": "Middle Roll 70",
+    "type": "Symmetric"
+   },
+   "middleroll79": {
+    "name": "Middle Roll 79",
+    "type": "Asymmetric"
+   },
+   "modifiedrotary2piece": {
+    "name": "Modified Rotary 2-Piece",
+    "type": "Symmetric"
+   },
+   "modifiedrotaryiii": {
+    "name": "Modified Rotary III",
+    "type": "Symmetric"
+   },
+   "momentous": {
+    "name": "Momentous",
+    "type": "Asymmetric"
+   },
+   "momentousavai": {
+    "name": "Momentous AV + A.I.",
+    "type": "Asymmetric"
+   },
+   "morphwing": {
+    "name": "Morph-Wing",
+    "type": "Asymmetric"
+   },
+   "mutatedrotary": {
+    "name": "Mutated Rotary",
+    "type": "Symmetric"
+   },
+   "neutron": {
+    "name": "Neutron",
+    "type": "Symmetric"
+   },
+   "neutronnxt": {
+    "name": "Neutron NXT",
+    "type": "Symmetric"
+   },
+   "nucleus": {
+    "name": "Nucleus",
+    "type": "Asymmetric"
+   },
+   "nucleusai": {
+    "name": "Nucleus + A.I.",
+    "type": "Asymmetric"
+   },
+   "nucleusii": {
+    "name": "Nucleus II",
+    "type": "Asymmetric"
+   },
+   "orbiter": {
+    "name": "Orbiter",
+    "type": "Symmetric"
+   },
+   "orbiterii": {
+    "name": "Orbiter II",
+    "type": "Symmetric"
+   },
+   "paragon": {
+    "name": "Paragon",
+    "type": "Asymmetric"
+   },
+   "photon": {
+    "name": "Photon",
+    "type": "Symmetric"
+   },
+   "rockerai": {
+    "name": "Rocker A.I.",
+    "type": "Symmetric"
+   },
+   "rondure": {
+    "name": "Rondure",
+    "type": "Asymmetric"
+   },
+   "ronduremaxd": {
+    "name": "Rondure MaxD",
+    "type": "Asymmetric"
+   },
+   "ronduretour": {
+    "name": "Rondure Tour",
+    "type": "Asymmetric"
+   },
+   "ronduretourx": {
+    "name": "Rondure Tour-X",
+    "type": "Asymmetric"
+   },
+   "rotary": {
+    "name": "Rotary",
+    "type": "Symmetric"
+   },
+   "rotaryiii": {
+    "name": "Rotary III",
+    "type": "Symmetric"
+   },
+   "rotarytour": {
+    "name": "Rotary Tour",
+    "type": "Symmetric"
+   },
+   "rotostartourrst": {
+    "name": "Roto Star Tour (RST)",
+    "type": "Asymmetric"
+   },
+   "rstai": {
+    "name": "RST + A.I.",
+    "type": "Asymmetric"
+   },
+   "silverstreakmodifiedrotary": {
+    "name": "Silver Streak (Modified Rotary)",
+    "type": "Symmetric"
+   },
+   "sonicquotboomitquot": {
+    "name": "Sonic &quot;Boom-IT&quot;",
+    "type": "Symmetric"
+   },
+   "sonicquotboomquot": {
+    "name": "Sonic &quot;Boom&quot;",
+    "type": "Symmetric"
+   },
+   "torpex": {
+    "name": "Torpex",
+    "type": "Symmetric"
+   },
+   "triliptic": {
+    "name": "Triliptic",
+    "type": "Asymmetric"
+   },
+   "wheelandtire": {
+    "name": "Wheel and Tire",
+    "type": "Symmetric"
+   },
+   "wreckerai": {
+    "name": "Wrecker A.I.",
+    "type": "Symmetric"
+   },
+   "x1": {
+    "name": "X-1",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "roto-grip/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "900-global/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "radical/cores": {
+  "core": {
+   "incognito": {
+    "name": "Incognito",
+    "type": "Asymmetric"
+   },
+   "beyondridiculous": {
+    "name": "Beyond Ridiculous",
+    "type": "Symmetric"
+   },
+   "bigfoot": {
+    "name": "Bigfoot",
+    "type": "Symmetric"
+   },
+   "bonus": {
+    "name": "Bonus",
+    "type": "Symmetric"
+   },
+   "breakawaypayback": {
+    "name": "Breakaway / Payback",
+    "type": "Symmetric"
+   },
+   "cash": {
+    "name": "Cash",
+    "type": "Asymmetric"
+   },
+   "conspiracy": {
+    "name": "Conspiracy",
+    "type": "Asymmetric"
+   },
+   "conspiracytheory": {
+    "name": "Conspiracy Theory",
+    "type": "Asymmetric"
+   },
+   "crypto": {
+    "name": "Crypto",
+    "type": "Symmetric"
+   },
+   "doublecross": {
+    "name": "Double Cross",
+    "type": "Symmetric"
+   },
+   "evileye": {
+    "name": "Evil Eye",
+    "type": "Symmetric"
+   },
+   "greasemonkey": {
+    "name": "Grease Monkey",
+    "type": "Symmetric"
+   },
+   "guru": {
+    "name": "Guru",
+    "type": "Asymmetric"
+   },
+   "guru20142017": {
+    "name": "Guru (2014-2017)",
+    "type": "Asymmetric"
+   },
+   "hitter": {
+    "name": "Hitter",
+    "type": "Asymmetric"
+   },
+   "informer": {
+    "name": "Informer",
+    "type": "Asymmetric"
+   },
+   "innovator": {
+    "name": "Innovator",
+    "type": "Asymmetric"
+   },
+   "intel": {
+    "name": "Intel",
+    "type": "Symmetric"
+   },
+   "jackpot": {
+    "name": "Jackpot",
+    "type": "Symmetric"
+   },
+   "katana": {
+    "name": "Katana",
+    "type": "Asymmetric"
+   },
+   "katanaassault": {
+    "name": "Katana Assault",
+    "type": "Asymmetric"
+   },
+   "ludicrous": {
+    "name": "Ludicrous",
+    "type": "Asymmetric"
+   },
+   "maximumresults": {
+    "name": "Maximum Results",
+    "type": "Asymmetric"
+   },
+   "modifiedintel": {
+    "name": "Modified Intel",
+    "type": "Symmetric"
+   },
+   "modifiedtorpedo": {
+    "name": "Modified Torpedo",
+    "type": "Asymmetric"
+   },
+   "nodoubt": {
+    "name": "No Doubt",
+    "type": "Symmetric"
+   },
+   "outerlimits": {
+    "name": "Outer Limits",
+    "type": "Asymmetric"
+   },
+   "pandemonium": {
+    "name": "Pandemonium",
+    "type": "Symmetric"
+   },
+   "primo": {
+    "name": "Primo",
+    "type": "Symmetric"
+   },
+   "rackattack": {
+    "name": "Rack Attack",
+    "type": "Symmetric"
+   },
+   "rackattack2": {
+    "name": "Rack Attack 2",
+    "type": "Symmetric"
+   },
+   "rattler": {
+    "name": "Rattler",
+    "type": "Symmetric"
+   },
+   "rave": {
+    "name": "Rave",
+    "type": "Symmetric"
+   },
+   "reax": {
+    "name": "Reax",
+    "type": "Asymmetric"
+   },
+   "reaxversion2": {
+    "name": "Reax Version 2",
+    "type": "Asymmetric"
+   },
+   "results": {
+    "name": "Results",
+    "type": "Asymmetric"
+   },
+   "ridiculous": {
+    "name": "Ridiculous",
+    "type": "Symmetric"
+   },
+   "ridiculousasym": {
+    "name": "Ridiculous Asym",
+    "type": "Asymmetric"
+   },
+   "shapeshiftersymasym": {
+    "name": "Shapeshifter Sym/Asym",
+    "type": "Asymmetric"
+   },
+   "sizzle": {
+    "name": "Sizzle",
+    "type": "Symmetric"
+   },
+   "snapshot": {
+    "name": "Snapshot",
+    "type": "Symmetric"
+   },
+   "sneakattack": {
+    "name": "Sneak Attack",
+    "type": "Symmetric"
+   },
+   "spindlesymmetric": {
+    "name": "Spindle Symmetric",
+    "type": "Symmetric"
+   },
+   "thecloser": {
+    "name": "The Closer",
+    "type": "Symmetric"
+   },
+   "thespymodifiedincognito": {
+    "name": "The Spy (Modified Incognito)",
+    "type": "Asymmetric"
+   },
+   "torpedo": {
+    "name": "Torpedo",
+    "type": "Asymmetric"
+   },
+   "torrid": {
+    "name": "Torrid",
+    "type": "Symmetric"
+   },
+   "trailblazer": {
+    "name": "Trail Blazer",
+    "type": "Asymmetric"
+   },
+   "vexed": {
+    "name": "Vexed",
+    "type": "Asymmetric"
+   },
+   "vexedvariant": {
+    "name": "Vexed Variant",
+    "type": "Asymmetric"
+   },
+   "xeno": {
+    "name": "Xeno",
+    "type": "Asymmetric"
+   },
+   "yeti": {
+    "name": "Yeti",
+    "type": "Symmetric"
+   },
+   "zigzag": {
+    "name": "ZigZag",
+    "type": "Asymmetric"
+   },
+   "zing": {
+    "name": "Zing!",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "motiv/cores": {
+  "core": {
+   "affliction": {
+    "name": "Affliction",
+    "type": "Symmetric"
+   },
+   "afflictionv2": {
+    "name": "Affliction V2",
+    "type": "Symmetric"
+   },
+   "apexpredator": {
+    "name": "Apex Predator",
+    "type": "Asymmetric"
+   },
+   "cruel": {
+    "name": "Cruel",
+    "type": "Asymmetric"
+   },
+   "detonator": {
+    "name": "Detonator",
+    "type": "Symmetric"
+   },
+   "dominion": {
+    "name": "Dominion",
+    "type": "Asymmetric"
+   },
+   "excel": {
+    "name": "Excel",
+    "type": "Symmetric"
+   },
+   "flux": {
+    "name": "Flux",
+    "type": "Symmetric"
+   },
+   "fluxv2": {
+    "name": "Flux V2",
+    "type": "Symmetric"
+   },
+   "gear": {
+    "name": "Gear",
+    "type": "Symmetric"
+   },
+   "gearapg": {
+    "name": "Gear APG",
+    "type": "Asymmetric"
+   },
+   "geardrive": {
+    "name": "Gear Drive",
+    "type": "Symmetric"
+   },
+   "gearv2": {
+    "name": "Gear V2",
+    "type": "Symmetric"
+   },
+   "hadron": {
+    "name": "Hadron",
+    "type": "Symmetric"
+   },
+   "halogen": {
+    "name": "Halogen",
+    "type": "Symmetric"
+   },
+   "halogenv2": {
+    "name": "Halogen V2",
+    "type": "Symmetric"
+   },
+   "highimpulse": {
+    "name": "High Impulse",
+    "type": "Symmetric"
+   },
+   "hollowpoint": {
+    "name": "Hollow Point",
+    "type": "Symmetric"
+   },
+   "impulse": {
+    "name": "Impulse",
+    "type": "Symmetric"
+   },
+   "impulsev2": {
+    "name": "Impulse V2",
+    "type": "Symmetric"
+   },
+   "injector": {
+    "name": "Injector",
+    "type": "Symmetric"
+   },
+   "megathrust": {
+    "name": "Mega-Thrust",
+    "type": "Symmetric"
+   },
+   "oblivion": {
+    "name": "Oblivion",
+    "type": "Symmetric"
+   },
+   "overload": {
+    "name": "Overload",
+    "type": "Asymmetric"
+   },
+   "predator": {
+    "name": "Predator",
+    "type": "Asymmetric"
+   },
+   "predatorv2": {
+    "name": "Predator V2",
+    "type": "Asymmetric"
+   },
+   "predatorv3": {
+    "name": "Predator V3",
+    "type": "Asymmetric"
+   },
+   "quadfire": {
+    "name": "Quadfire",
+    "type": "Symmetric"
+   },
+   "quadfirev2": {
+    "name": "Quadfire V2",
+    "type": "Symmetric"
+   },
+   "recon": {
+    "name": "Recon",
+    "type": "Symmetric"
+   },
+   "sidewinder": {
+    "name": "Sidewinder",
+    "type": "Asymmetric"
+   },
+   "sigma": {
+    "name": "Sigma",
+    "type": "Symmetric"
+   },
+   "sinister": {
+    "name": "Sinister",
+    "type": "Asymmetric"
+   },
+   "thrust": {
+    "name": "Thrust",
+    "type": "Symmetric"
+   },
+   "topgear": {
+    "name": "Top Gear",
+    "type": "Symmetric"
+   },
+   "torx": {
+    "name": "Torx",
+    "type": "Symmetric"
+   },
+   "torxv2": {
+    "name": "Torx V2",
+    "type": "Symmetric"
+   },
+   "torxv3": {
+    "name": "Torx V3",
+    "type": "Symmetric"
+   },
+   "turbulent": {
+    "name": "Turbulent",
+    "type": "Asymmetric"
+   },
+   "tyro": {
+    "name": "Tyro",
+    "type": "Symmetric"
+   },
+   "vanquish": {
+    "name": "Vanquish",
+    "type": "Symmetric"
+   },
+   "vanquishquadfire": {
+    "name": "Vanquish/Quadfire",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "seismic/coverstocks": {
+  "core": {},
+  "cover": {
+   "mss1000": {
+    "name": "MSS1000",
+    "type": "Solid"
+   },
+   "x3p": {
+    "name": "X3P",
+    "type": "Pearl"
+   }
+  }
+ },
+ "banger/cores": {
+  "core": {
+   "holefinder": {
+    "name": "Hole Finder",
+    "type": "Symmetric"
+   },
+   "holepounder": {
+    "name": "Hole Pounder",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "pba/coverstocks": {
+  "core": {},
+  "cover": {
+   "pbaskill302urethane": {
+    "name": "PBA SKILL 3.02 Urethane",
+    "type": "Urethane"
+   }
+  }
+ },
+ "pba/cores": {
+  "core": {
+   "skill2piece": {
+    "name": "SKILL 2-Piece",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "big-bowling/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "seismic/cores": {
+  "core": {
+   "overb2": {
+    "name": "Overb-2",
+    "type": "Symmetric"
+   },
+   "trailblazer": {
+    "name": "Trailblazer",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "dyno-thane/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "banger/coverstocks": {
+  "core": {},
+  "cover": {
+   "controlhookpearl": {
+    "name": "Control Hook Pearl",
+    "type": "Pearl"
+   },
+   "controlhooksolid": {
+    "name": "Control Hook Solid",
+    "type": "Solid"
+   },
+   "isogonichookpearl": {
+    "name": "Isogonic Hook Pearl",
+    "type": "Pearl"
+   },
+   "isogonichooksolid": {
+    "name": "Isogonic Hook Solid",
+    "type": "Solid"
+   }
+  }
+ },
+ "big-bowling/cores": {
+  "core": {
+   "freresponseforwardrollingellipses": {
+    "name": "F. R. E. Response (Forward Rolling Ellipses)",
+    "type": "Asymmetric"
+   },
+   "hourglass": {
+    "name": "Hour Glass",
+    "type": "Symmetric"
+   },
+   "powderkeg": {
+    "name": "Powder Keg",
+    "type": "Symmetric"
+   },
+   "simpleidea": {
+    "name": "Simple Idea",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "dyno-thane/coverstocks": {
+  "core": {},
+  "cover": {
+   "dynahybrid": {
+    "name": "Dyna Hybrid",
+    "type": "Hybrid"
+   },
+   "dynareactive": {
+    "name": "Dyna Reactive",
+    "type": "Solid"
+   },
+   "dynasolidreactive": {
+    "name": "Dyna Solid Reactive",
+    "type": "Solid"
+   },
+   "dynasuperhybrid": {
+    "name": "Dyna Super Hybrid",
+    "type": "Hybrid"
+   },
+   "revengeparticlepearl": {
+    "name": "Revenge Particle Pearl",
+    "type": "Pearl"
+   },
+   "sh3pearl": {
+    "name": "SH-3 Pearl",
+    "type": "Pearl"
+   },
+   "sh3solid": {
+    "name": "SH-3 Solid",
+    "type": "Solid"
+   },
+   "soaker": {
+    "name": "Soaker",
+    "type": "Solid"
+   },
+   "threshold": {
+    "name": "Threshold",
+    "type": "Pearl"
+   }
+  }
+ },
+ "morich/coverstocks": {
+  "core": {},
+  "cover": {
+   "c4enhanced": {
+    "name": "C4 Enhanced",
+    "type": "Solid"
+   },
+   "c4enhancedwithmorichparticle": {
+    "name": "C4 Enhanced with MoRich Particle",
+    "type": "Solid"
+   },
+   "c4pearlizedparticle": {
+    "name": "C4 Pearlized Particle",
+    "type": "Pearl"
+   },
+   "colossussupreme": {
+    "name": "Colossus Supreme",
+    "type": "Solid"
+   },
+   "extendedra": {
+    "name": "Extended RA",
+    "type": "Pearl"
+   },
+   "gripperef": {
+    "name": "GriPper EF",
+    "type": "Solid"
+   },
+   "grippersr": {
+    "name": "GriPper SR",
+    "type": "Pearl"
+   },
+   "performancepearl": {
+    "name": "Performance Pearl",
+    "type": "Pearl"
+   },
+   "rav": {
+    "name": "RAV",
+    "type": "Solid"
+   },
+   "rdxpearl": {
+    "name": "RDX Pearl",
+    "type": "Pearl"
+   },
+   "rebound": {
+    "name": "Rebound",
+    "type": "Pearl"
+   },
+   "sahara": {
+    "name": "Sahara",
+    "type": "Pearl"
+   },
+   "spectrum": {
+    "name": "Spectrum",
+    "type": "Solid"
+   },
+   "vigorhtpearl": {
+    "name": "Vigor HT Pearl",
+    "type": "Pearl"
+   },
+   "vigorpearl": {
+    "name": "Vigor Pearl",
+    "type": "Pearl"
+   }
+  }
+ },
+ "morich/cores": {
+  "core": {
+   "awakening": {
+    "name": "Awakening",
+    "type": "Asymmetric"
+   },
+   "colossusmotiontunedfreeform": {
+    "name": "Colossus MOtion Tuned Free-Form",
+    "type": "Symmetric"
+   },
+   "colossuspearlmotiontunedfreeform": {
+    "name": "Colossus Pearl MOtion Tuned Free-Form",
+    "type": "Asymmetric"
+   },
+   "colossussupreme": {
+    "name": "Colossus Supreme",
+    "type": "Asymmetric"
+   },
+   "dualcapvanguard": {
+    "name": "Dual Cap Vanguard",
+    "type": "Asymmetric"
+   },
+   "ezrev": {
+    "name": "EZ Rev",
+    "type": "Asymmetric"
+   },
+   "ezrevhigherrg": {
+    "name": "EZ Rev Higher RG",
+    "type": "Asymmetric"
+   },
+   "modifiedawakening": {
+    "name": "Modified Awakening",
+    "type": "Asymmetric"
+   },
+   "ravage": {
+    "name": "Ravage",
+    "type": "Asymmetric"
+   },
+   "saharadualflipblock": {
+    "name": "Sahara Dual Flip Block",
+    "type": "Asymmetric"
+   },
+   "unique": {
+    "name": "Unique",
+    "type": "Asymmetric"
+   },
+   "vanguard": {
+    "name": "Vanguard",
+    "type": "Asymmetric"
+   },
+   "vanguardwdenselowertorquecap": {
+    "name": "Vanguard w/ Dense Lower Torque Cap",
+    "type": "Asymmetric"
+   },
+   "vanguardwlowertorquecap": {
+    "name": "Vanguard w/ Lower Torque Cap",
+    "type": "Asymmetric"
+   },
+   "vanguardwtopflipblock": {
+    "name": "Vanguard w/ Top Flip Block",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "hi-nek/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "swag/coverstocks": {
+  "core": {},
+  "cover": {
+   "apexpearl": {
+    "name": "APEX Pearl",
+    "type": "Pearl"
+   },
+   "apexsolid": {
+    "name": "APEX Solid",
+    "type": "Solid"
+   },
+   "bragger1": {
+    "name": "Bragger 1",
+    "type": "Pearl"
+   },
+   "daggerap26pearl": {
+    "name": "Dagger AP26 Pearl",
+    "type": "Pearl"
+   },
+   "dazzler": {
+    "name": "Dazzler",
+    "type": "Solid"
+   },
+   "dazzler2": {
+    "name": "Dazzler 2",
+    "type": "Solid"
+   },
+   "lunacyhybridap26": {
+    "name": "Lunacy Hybrid AP26",
+    "type": "Hybrid"
+   },
+   "lunacypearlap26": {
+    "name": "Lunacy Pearl AP26",
+    "type": "Pearl"
+   },
+   "m56pearl": {
+    "name": "M56 Pearl",
+    "type": "Pearl"
+   },
+   "mysterysolidap26": {
+    "name": "Mystery Solid AP26",
+    "type": "Solid"
+   },
+   "neverquit": {
+    "name": "Never Quit",
+    "type": "Solid"
+   },
+   "neverquitap26solid": {
+    "name": "Never Quit AP26 Solid",
+    "type": "Solid"
+   },
+   "oneshot1": {
+    "name": "One Shot 1",
+    "type": "Pearl"
+   },
+   "oneshot2": {
+    "name": "One Shot 2",
+    "type": "Pearl"
+   },
+   "rageap26pearl": {
+    "name": "Rage AP26 Pearl",
+    "type": "Pearl"
+   },
+   "rageap26solid": {
+    "name": "Rage AP26 Solid",
+    "type": "Solid"
+   },
+   "ragehybrid": {
+    "name": "Rage Hybrid",
+    "type": "Hybrid"
+   },
+   "ragepearl": {
+    "name": "Rage Pearl",
+    "type": "Pearl"
+   },
+   "ragesolid": {
+    "name": "Rage Solid",
+    "type": "Solid"
+   },
+   "reveriervrpearlurethane": {
+    "name": "Reverie (RVR) Pearl Urethane",
+    "type": "Urethane"
+   },
+   "reverie2rvr2": {
+    "name": "Reverie 2 (RVR 2)",
+    "type": "Pearl"
+   },
+   "reverie3rvr3pearl": {
+    "name": "Reverie 3 (RVR 3) Pearl",
+    "type": "Pearl"
+   },
+   "reverie3rvr3solid": {
+    "name": "Reverie 3 (RVR 3) Solid",
+    "type": "Solid"
+   },
+   "reverie4rvr4antivisolid": {
+    "name": "Reverie 4 (RVR 4) ANT-iVi Solid",
+    "type": "Solid"
+   },
+   "reverie4rvr4antivithybrid": {
+    "name": "Reverie 4 (RVR 4) ANT-iViT Hybrid",
+    "type": "Hybrid"
+   },
+   "reverie4rvr4pearl": {
+    "name": "Reverie 4 (RVR 4) Pearl",
+    "type": "Pearl"
+   },
+   "scorchhybridap26": {
+    "name": "Scorch Hybrid AP26",
+    "type": "Hybrid"
+   },
+   "scorchpearl": {
+    "name": "Scorch Pearl",
+    "type": "Pearl"
+   },
+   "scorchsolid": {
+    "name": "Scorch Solid",
+    "type": "Solid"
+   },
+   "serumap26": {
+    "name": "Serum AP26",
+    "type": "Hybrid"
+   },
+   "slayerap26hybrid": {
+    "name": "Slayer AP26 Hybrid",
+    "type": "Hybrid"
+   },
+   "supremesolidap26": {
+    "name": "Supreme Solid AP26",
+    "type": "Solid"
+   },
+   "sweeppearl": {
+    "name": "Sweep Pearl",
+    "type": "Pearl"
+   },
+   "up1hybrid": {
+    "name": "Up 1 Hybrid",
+    "type": "Hybrid"
+   },
+   "up1pearl": {
+    "name": "Up 1 Pearl",
+    "type": "Pearl"
+   },
+   "up1solid": {
+    "name": "Up 1 Solid",
+    "type": "Solid"
+   },
+   "urethane": {
+    "name": "Urethane",
+    "type": "Urethane"
+   },
+   "usy1": {
+    "name": "USY 1",
+    "type": "Pearl"
+   },
+   "usy2hybrid": {
+    "name": "USY 2 Hybrid",
+    "type": "Hybrid"
+   },
+   "usy2pearl": {
+    "name": "USY 2 Pearl",
+    "type": "Pearl"
+   },
+   "usy2solid": {
+    "name": "USY 2 Solid",
+    "type": "Solid"
+   },
+   "usy3d78pearl": {
+    "name": "USY 3 D-78 Pearl",
+    "type": "Pearl"
+   },
+   "usy3d78solid": {
+    "name": "USY 3 D-78 Solid",
+    "type": "Solid"
+   },
+   "usy3pearl": {
+    "name": "USY 3 Pearl",
+    "type": "Pearl"
+   },
+   "v82urethanesolid": {
+    "name": "V82 Urethane Solid",
+    "type": "Urethane"
+   },
+   "witnesspearl": {
+    "name": "Witness Pearl",
+    "type": "Pearl"
+   },
+   "witnesssolid": {
+    "name": "Witness Solid",
+    "type": "Solid"
+   },
+   "xplodehybrid": {
+    "name": "Xplode Hybrid",
+    "type": "Hybrid"
+   },
+   "xplodepearlap26": {
+    "name": "Xplode Pearl AP26",
+    "type": "Pearl"
+   },
+   "xplodesolid": {
+    "name": "Xplode Solid",
+    "type": "Solid"
+   },
+   "xrt1321": {
+    "name": "XRT 1321",
+    "type": "Pearl"
+   }
+  }
+ },
+ "hi-nek/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "lane-masters/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "legends/coverstocks": {
+  "core": {},
+  "cover": {
+   "endurance": {
+    "name": "Endurance",
+    "type": "Solid"
+   },
+   "irondiamondurethane": {
+    "name": "Iron Diamond Urethane",
+    "type": "Urethane"
+   },
+   "xrt1221": {
+    "name": "XRT 1221",
+    "type": "Pearl"
+   },
+   "xrt821": {
+    "name": "XRT 821",
+    "type": "Pearl"
+   },
+   "xrt1321antiivipearl": {
+    "name": "XRT1321 Anti-iVi Pearl",
+    "type": "Pearl"
+   },
+   "xrt1321solid": {
+    "name": "XRT1321 Solid",
+    "type": "Solid"
+   }
+  }
+ },
+ "legends/cores": {
+  "core": {
+   "dynasty": {
+    "name": "Dynasty",
+    "type": "Symmetric"
+   },
+   "dynastyver2": {
+    "name": "Dynasty Ver. 2",
+    "type": "Symmetric"
+   },
+   "objet": {
+    "name": "OBJET",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "lane-masters/cores": {
+  "core": {
+   "lanemasters2piece": {
+    "name": "Lane Masters 2-piece",
+    "type": "Symmetric"
+   },
+   "powerpack": {
+    "name": "Powerpack",
+    "type": "Symmetric"
+   },
+   "terminator": {
+    "name": "Terminator",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "swag/cores": {
+  "core": {
+   "apxv1": {
+    "name": "APX V1",
+    "type": "Symmetric"
+   },
+   "archive": {
+    "name": "Archive",
+    "type": "Asymmetric"
+   },
+   "assassin": {
+    "name": "Assassin",
+    "type": "Symmetric"
+   },
+   "ballistic": {
+    "name": "Ballistic",
+    "type": "Asymmetric"
+   },
+   "blizzard": {
+    "name": "Blizzard",
+    "type": "Asymmetric"
+   },
+   "buzzerbeater": {
+    "name": "Buzzer Beater",
+    "type": "Asymmetric"
+   },
+   "contagionv2": {
+    "name": "Contagion V2",
+    "type": "Asymmetric"
+   },
+   "crank3r": {
+    "name": "Crank3r",
+    "type": "Symmetric"
+   },
+   "craze": {
+    "name": "Craze",
+    "type": "Symmetric"
+   },
+   "dominance": {
+    "name": "Dominance",
+    "type": "Asymmetric"
+   },
+   "dominancev2": {
+    "name": "Dominance V2",
+    "type": "Asymmetric"
+   },
+   "dragon": {
+    "name": "Dragon",
+    "type": "Asymmetric"
+   },
+   "executioner": {
+    "name": "Executioner",
+    "type": "Asymmetric"
+   },
+   "fusion": {
+    "name": "Fusion",
+    "type": "Symmetric"
+   },
+   "geek": {
+    "name": "Geek",
+    "type": "Symmetric"
+   },
+   "grinderv3": {
+    "name": "Grinder V3",
+    "type": "Symmetric"
+   },
+   "guillotine": {
+    "name": "Guillotine",
+    "type": "Asymmetric"
+   },
+   "highimpact": {
+    "name": "High Impact",
+    "type": "Symmetric"
+   },
+   "holic": {
+    "name": "Holic",
+    "type": "Symmetric"
+   },
+   "incredible": {
+    "name": "Incredible",
+    "type": "Asymmetric"
+   },
+   "insanity": {
+    "name": "Insanity",
+    "type": "Symmetric"
+   },
+   "judge": {
+    "name": "Judge",
+    "type": "Asymmetric"
+   },
+   "mushroom": {
+    "name": "Mushroom",
+    "type": "Symmetric"
+   },
+   "prezzie": {
+    "name": "Prezzie",
+    "type": "Symmetric"
+   },
+   "renovator": {
+    "name": "Renovator",
+    "type": "Symmetric"
+   },
+   "serpent": {
+    "name": "Serpent",
+    "type": "Asymmetric"
+   },
+   "sphere": {
+    "name": "Sphere",
+    "type": "Symmetric"
+   },
+   "spirals": {
+    "name": "Spiral-S",
+    "type": "Symmetric"
+   },
+   "turbineversion2": {
+    "name": "Turbine Version 2",
+    "type": "Symmetric"
+   },
+   "unreal": {
+    "name": "Unreal",
+    "type": "Symmetric"
+   },
+   "watcher": {
+    "name": "Watcher",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "circle-athletics/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "lane-hawk/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "lane-hawk/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "pyramid/cores": {
+  "core": {
+   "fractaltorus": {
+    "name": "Fractal Torus",
+    "type": "Asymmetric"
+   },
+   "newera139254rg": {
+    "name": "New Era 139 (2.54 RG)",
+    "type": "Symmetric"
+   },
+   "newera139255rg": {
+    "name": "New Era 139 (2.55 RG)",
+    "type": "Symmetric"
+   },
+   "newera140": {
+    "name": "New Era 140",
+    "type": "Symmetric"
+   },
+   "newera149": {
+    "name": "New Era 149",
+    "type": "Symmetric"
+   },
+   "sg105portal": {
+    "name": "SG 10.5 Portal",
+    "type": "Asymmetric"
+   },
+   "sg195": {
+    "name": "SG 19.5",
+    "type": "Asymmetric"
+   },
+   "sg195ai": {
+    "name": "SG 19.5 AI",
+    "type": "Asymmetric"
+   },
+   "sg195dualdensity": {
+    "name": "SG 19.5 Dual Density",
+    "type": "Asymmetric"
+   },
+   "sg195symmetric": {
+    "name": "SG 19.5 Symmetric",
+    "type": "Symmetric"
+   },
+   "sg195urethane": {
+    "name": "SG 19.5 Urethane",
+    "type": "Asymmetric"
+   },
+   "sgequinox": {
+    "name": "SG Equinox",
+    "type": "Symmetric"
+   },
+   "sgprecessional": {
+    "name": "SG Precessional",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "pyramid/coverstocks": {
+  "core": {},
+  "cover": {
+   "gpsnavigationalatksolid": {
+    "name": "GPS Navigational ATK Solid",
+    "type": "Solid"
+   },
+   "gpsnavigationalatxpearl": {
+    "name": "GPS Navigational ATX Pearl",
+    "type": "Pearl"
+   },
+   "gpsnavigationalatxsolid": {
+    "name": "GPS Navigational ATX Solid",
+    "type": "Solid"
+   },
+   "gpsnavigationalhybrid": {
+    "name": "GPS Navigational Hybrid",
+    "type": "Hybrid"
+   },
+   "gpsnavigationalpearl": {
+    "name": "GPS Navigational Pearl +",
+    "type": "Pearl"
+   },
+   "gpsnavigationalpearlatxxx": {
+    "name": "GPS Navigational Pearl ATX-XX",
+    "type": "Pearl"
+   },
+   "gpsnavigationalsolid": {
+    "name": "GPS Navigational Solid",
+    "type": "Solid"
+   },
+   "gpsnavigationalsolidatxxx": {
+    "name": "GPS Navigational Solid ATX-XX",
+    "type": "Solid"
+   },
+   "gpsnavigationalurethane": {
+    "name": "GPS Navigational Urethane",
+    "type": "Urethane"
+   },
+   "gpsnavigationalurethanepearl": {
+    "name": "GPS Navigational Urethane Pearl",
+    "type": "Urethane"
+   },
+   "pathhybrid": {
+    "name": "Path Hybrid",
+    "type": "Hybrid"
+   },
+   "pathpearl": {
+    "name": "Path Pearl",
+    "type": "Pearl"
+   },
+   "pathsolid": {
+    "name": "Path Solid",
+    "type": "Solid"
+   },
+   "plastic": {
+    "name": "Plastic",
+    "type": "Polyester"
+   },
+   "xfgravitationalhybrid": {
+    "name": "XF Gravitational Hybrid",
+    "type": "Hybrid"
+   },
+   "xfgravitationalpearl": {
+    "name": "XF Gravitational Pearl",
+    "type": "Pearl"
+   }
+  }
+ },
+ "amf/coverstocks": {
+  "core": {},
+  "cover": {
+   "f70pearl": {
+    "name": "F70 Pearl",
+    "type": "Pearl"
+   },
+   "f73": {
+    "name": "F73",
+    "type": "Pearl"
+   },
+   "f74": {
+    "name": "F74",
+    "type": "Solid"
+   },
+   "f84": {
+    "name": "F84",
+    "type": "Solid"
+   },
+   "kingcobra": {
+    "name": "King Cobra",
+    "type": "Solid"
+   },
+   "ninjafuryreactathane": {
+    "name": "Ninja Fury Reactathane",
+    "type": "Solid"
+   },
+   "ninjamasterreactathane": {
+    "name": "Ninja Master Reactathane",
+    "type": "Solid"
+   },
+   "ninjareactathane": {
+    "name": "Ninja Reactathane",
+    "type": "Solid"
+   },
+   "one7up": {
+    "name": "One-7Up",
+    "type": "Solid"
+   },
+   "reactathaneii": {
+    "name": "Reactathane II",
+    "type": "Pearl"
+   },
+   "reactathaneiii": {
+    "name": "Reactathane III",
+    "type": "Solid"
+   },
+   "reactathaneiiipearl": {
+    "name": "Reactathane III Pearl",
+    "type": "Pearl"
+   },
+   "s70solid": {
+    "name": "S70 Solid",
+    "type": "Solid"
+   },
+   "sumourethane": {
+    "name": "Sumo Urethane",
+    "type": "Urethane"
+   }
+  }
+ },
+ "circle-athletics/cores": {
+  "core": {
+   "voltage": {
+    "name": "Voltage",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "lane-1/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "natural-enemies/cores": {
+  "core": {
+   "heavyrotation": {
+    "name": "Heavy Rotation",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "natural-enemies/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "lane-1/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "amf/cores": {
+  "core": {
+   "ceramx": {
+    "name": "Ceram-X",
+    "type": "Symmetric"
+   },
+   "cobra": {
+    "name": "Cobra",
+    "type": "Symmetric"
+   },
+   "highrghighdifferential": {
+    "name": "High RG - High Differential",
+    "type": "Symmetric"
+   },
+   "invertedbell": {
+    "name": "Inverted Bell",
+    "type": "Symmetric"
+   },
+   "ninja": {
+    "name": "Ninja",
+    "type": "Symmetric"
+   },
+   "omg": {
+    "name": "OMG!",
+    "type": "Symmetric"
+   },
+   "rpmninja": {
+    "name": "RPM Ninja",
+    "type": "Symmetric"
+   },
+   "shredder": {
+    "name": "Shredder",
+    "type": "Symmetric"
+   },
+   "sumo2piece": {
+    "name": "Sumo 2-Piece",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "nu-line/coverstocks": {
+  "core": {},
+  "cover": {
+   "deadlyvirus": {
+    "name": "Deadly Virus",
+    "type": "Solid"
+   },
+   "genesishoneypearlurethane": {
+    "name": "Genesis Honey Pearl Urethane",
+    "type": "Urethane"
+   },
+   "micatak": {
+    "name": "MicaTak",
+    "type": "Pearl"
+   },
+   "ripreactiveimprovedperformance": {
+    "name": "R.I.P. Reactive Improved Performance",
+    "type": "Solid"
+   },
+   "superxcaliber": {
+    "name": "Super X-Caliber",
+    "type": "Solid"
+   },
+   "superflex": {
+    "name": "Super-Flex",
+    "type": "Pearl"
+   },
+   "vengeance": {
+    "name": "Vengeance",
+    "type": "Solid"
+   },
+   "xcalibergreen": {
+    "name": "X-Caliber Green",
+    "type": "Pearl"
+   },
+   "xcaliberpurple": {
+    "name": "X-Caliber Purple",
+    "type": "Pearl"
+   },
+   "xcaliburraspberry": {
+    "name": "X-Calibur Raspberry",
+    "type": "Solid"
+   },
+   "xcalibururethane": {
+    "name": "X-Calibur Urethane",
+    "type": "Urethane"
+   },
+   "xcaliburxtreme": {
+    "name": "X-Calibur X-Treme",
+    "type": "Solid"
+   },
+   "xceleratormulticolor": {
+    "name": "X-Celerator Multicolor",
+    "type": "Pearl"
+   },
+   "xpedition": {
+    "name": "X-Pedition",
+    "type": "Solid"
+   }
+  }
+ },
+ "lord-field/cores": {
+  "core": {
+   "grenade": {
+    "name": "Grenade",
+    "type": "Symmetric"
+   },
+   "korrupthd": {
+    "name": "Korrupt HD",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "lord-field/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "monster-bowling/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "monster-bowling/cores": {
+  "core": {
+   "capsize": {
+    "name": "Capsize",
+    "type": "Asymmetric"
+   },
+   "fang": {
+    "name": "Fang",
+    "type": "Symmetric"
+   },
+   "spirit": {
+    "name": "Spirit",
+    "type": "Symmetric"
+   },
+   "torrent": {
+    "name": "Torrent",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "nu-line/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "elite/cores": {
+  "core": {
+   "atomicelite": {
+    "name": "Atomic Elite",
+    "type": "Symmetric"
+   },
+   "titan": {
+    "name": "Titan",
+    "type": "Asymmetric"
+   }
+  },
+  "cover": {}
+ },
+ "elite/coverstocks": {
+  "core": {},
+  "cover": {
+   "solareclipsefeaturingtct": {
+    "name": "Solar Eclipse featuring T.C.T.",
+    "type": "Solid"
+   }
+  }
+ },
+ "faball/cores": {
+  "core": {
+   "2piece": {
+    "name": "2-piece",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "faball/coverstocks": {
+  "core": {},
+  "cover": {
+   "blackhammerurethane": {
+    "name": "Black Hammer Urethane",
+    "type": "Urethane"
+   },
+   "bluehammerurethane": {
+    "name": "Blue Hammer Urethane",
+    "type": "Urethane"
+   }
+  }
+ },
+ "sports-tec/cores": {
+  "core": {
+   "cyberxr": {
+    "name": "Cyber-XR",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "sports-tec/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "abs-300/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "abs-300/cores": {
+  "core": {
+   "battle": {
+    "name": "Battle",
+    "type": "Symmetric"
+   },
+   "modifiedpremiumcorewithshockabsorptioncoresystemiii": {
+    "name": "Modified Premium Core with Shock Absorption Core System III",
+    "type": "Asymmetric"
+   },
+   "nanodesu15002piece": {
+    "name": "Nanodesu 1500 2-piece",
+    "type": "Symmetric"
+   },
+   "outlaw": {
+    "name": "Outlaw",
+    "type": "Symmetric"
+   },
+   "superedge": {
+    "name": "Super Edge",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "pro-am/coverstocks": {
+  "core": {},
+  "cover": {
+   "86x0fusionpearl": {
+    "name": "86x0 Fusion Pearl",
+    "type": "Pearl"
+   }
+  }
+ },
+ "on-the-ball-bowling/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "aloha/coverstocks": {
+  "core": {},
+  "cover": {
+   "zerourethane": {
+    "name": "Zero Urethane",
+    "type": "Urethane"
+   }
+  }
+ },
+ "on-the-ball-bowling/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "probowl/cores": {
+  "core": {
+   "challenger": {
+    "name": "Challenger",
+    "type": "Symmetric"
+   },
+   "grenade": {
+    "name": "Grenade",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "probowl/coverstocks": {
+  "core": {},
+  "cover": {
+   "conqueringpearl": {
+    "name": "Conquering Pearl",
+    "type": "Pearl"
+   },
+   "polyurethane": {
+    "name": "Polyurethane",
+    "type": "Urethane"
+   },
+   "solidurethaneprobowl": {
+    "name": "Solid Urethane Pro Bowl",
+    "type": "Urethane"
+   }
+  }
+ },
+ "pro-am/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "aloha/cores": {
+  "core": {
+   "alohapancake": {
+    "name": "Aloha Pancake",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "hih-bowling/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "kr-strikeforce/cores": {
+  "core": {
+   "launch": {
+    "name": "Launch",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "cores/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "kr-strikeforce/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "hih-bowling/cores": {
+  "core": {
+   "hihsymmetric": {
+    "name": "HIH Symmetric",
+    "type": "Symmetric"
+   }
+  },
+  "cover": {}
+ },
+ "cores/coverstocks": {
+  "core": {},
+  "cover": {}
+ },
+ "coverstocks/cores": {
+  "core": {},
+  "cover": {}
+ },
+ "coverstocks/coverstocks": {
+  "core": {},
+  "cover": {}
+ }
+}

@@ -39,6 +39,8 @@ const COVER_ZH = {
   Hybrid: '混合',
   Urethane: '優利膠',
   Polyester: '聚酯纖維',
+  Polymer: '聚合物',
+  Rubber: '橡膠',
 };
 const CORE_ZH = {
   Symmetric: '對稱核心',
