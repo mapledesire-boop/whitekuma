@@ -2140,7 +2140,6 @@
         <a href="balls/" target="_blank" rel="noopener" class="btn-pool-trigger" style="border-color: var(--poke-blue); color: var(--poke-blue); text-decoration: none;">
             <span>📊 查球皮、球心、RG、Diff</span>
             <span id="ballSpecCountLabel">載入規格數中… ➔</span>
-            <span id="ballSpecCountDetail" style="font-size:.78rem;color:var(--text-sub);font-weight:700;"></span>
         </a>
     </div>
 
@@ -12452,14 +12451,10 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 const balls = Array.isArray(data) ? data.length : 0;
-                const el2 = document.getElementById('ballSpecCountDetail');
-                if (el2) el2.textContent = balls.toLocaleString('en-US') + ' 款球';
-                /* 每顆球有幾個磅數的規格 → 總規格數
-                   磅數資料在 balls/ 頁面的 DATA 裡（每筆球一個 w 物件），
-                   主站沒有同一份，所以以「球數」顯示比較誠實，
-                   規格筆數由 balls/ 頁面自己顯示（那邊才有完整磅數資料）。 */
-                el.textContent = balls.toLocaleString('en-US') + ' 款球規格 ➔';
-                el.title = balls.toLocaleString('en-US') + ' 款球的規格（資料更新時數字會跟著變）';
+                /* 只顯示數字（沿用原本「X 顆規格 ➔」的寫法），
+                   數字從資料庫即時算，資料更新時會跟著變動。 */
+                el.textContent = balls.toLocaleString('en-US') + ' 顆規格 ➔';
+                el.title = balls.toLocaleString('en-US') + ' 顆規格（資料更新時數字會跟著變）';
             } catch (e) {
                 el.textContent = '查看全部規格 ➔';
             }
@@ -12629,7 +12624,13 @@
                 addedAt: Date.now()
             };
             set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + key), payload)
-                .then(() => showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」'))
+                .then(() => {
+                    showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」');
+                    /* 加入成功後清空搜尋，讓使用者可以繼續挑下一顆 */
+                    const inp = document.getElementById('ballSearchInput');
+                    if (inp) inp.value = '';
+                    renderBallSearchResults();
+                })
                 .catch(err => showToast('加入失敗：' + (err && err.message || err)));
         };
 

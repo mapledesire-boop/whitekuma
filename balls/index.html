@@ -470,6 +470,11 @@ async function addMyBall(key){
       brand:x.b, model:x.m, slug:x.sl||'', rg:x.rg||'', df:x.df||'',
       core:x.core||'', cover:x.cs||'', rel:x.rel||'', addedAt:Date.now()
     });
+    /* 加入成功後清空篩選（品牌下拉式選單 + 搜尋），
+       讓使用者回到完整清單，可以繼續挑下一顆加入。 */
+    $('brand').value = '';
+    $('q').value = '';
+    render();
   }catch(e){ alert('加入失敗：' + (e && e.message || e)); }
 }
 async function removeMyBall(key){
