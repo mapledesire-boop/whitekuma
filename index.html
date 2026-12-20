@@ -12866,7 +12866,7 @@
                 btn.style.fontWeight = '';
             });
             const confirmBtn = document.getElementById('ballAddConfirmBtn');
-            if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.style.opacity = '.5'; }
+            if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.style.opacity = '.5'; confirmBtn.textContent = '請先選磅數與打法'; }
             modal.style.display = 'flex';
         };
         window.closeBallAddModal = function() {
@@ -12905,9 +12905,15 @@
             const d = window._ballAddDraft;
             const btn = document.getElementById('ballAddConfirmBtn');
             if (!d || !btn) return;
-            const ok = !!d.weight && !!d.hand;
+            const hasW = !!d.weight, hasH = !!d.hand;
+            const ok = hasW && hasH;
             btn.disabled = !ok;
             btn.style.opacity = ok ? '1' : '.5';
+            /* 讓停用原因直接寫在按鈕上，避免使用者不知道還缺什麼 */
+            if (ok) btn.textContent = '加入球庫';
+            else if (!hasW && !hasH) btn.textContent = '請先選磅數與打法';
+            else if (!hasW) btn.textContent = '請先選磅數';
+            else btn.textContent = '請先選單手／雙手';
         };
         /* 第二階段：確認加入 */
         window.confirmAddMyBall = function() {
@@ -12931,11 +12937,16 @@
                 .then(() => {
                     showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」' + d.weight + ' 磅 · ' + (handInfo ? handInfo.label : ''));
                     closeBallAddModal();
-                    /* 加入成功後清空搜尋，讓使用者可以繼續挑下一顆 */
-                    const inp = document.getElementById('ballSearchInput');
-                    if (inp) inp.value = '';
-                    renderBallSearchResults();
-                    renderMyBallList();
+                    /* 加入成功後清空搜尋，讓使用者可以繼續挑下一顆。
+                       ⚠️ UI 更新失敗不影響已寫入的資料，不可讓它冒泡成「加入失敗」。 */
+                    try {
+                        const inp = document.getElementById('ballSearchInput');
+                        if (inp) inp.value = '';
+                        renderBallSearchResults();
+                        renderMyBallList();
+                    } catch (uiErr) {
+                        console.warn('加入後 UI 更新失敗（資料已儲存）', uiErr);
+                    }
                 })
                 .catch(err => showToast('加入失敗：' + (err && err.message || err)));
         };
@@ -13113,29 +13124,32 @@
             const model = (document.getElementById('ballModelEditModel').value || '').trim();
             if (!brand || !model) { showToast('品牌與型號都要填'); return; }
             const newKey = ballKeyOf(brand, model);
-            /* 讀出磅數規格（空字串 → 不變更） */
-            const wBox = document.getElementById('ballModelEditWeights');
-            const weights = {};
-            if (wBox) {
-                wBox.querySelectorAll('input[data-w]').forEach(inp => {
-                    const w = String(inp.dataset.w);
-                    const f = inp.dataset.f;
-                    const v = (inp.value || '').trim();
-                    if (!weights[w]) weights[w] = {};
-                    if (v) weights[w][f] = v;
-                });
-            }
             /* 取得現有覆寫資料（可能是目錄項，需要先建一份） */
             const over = ballModelOverrides();
             const existing = over[oldKey] || {};
             const src = mergedBallCatalog().find(x => ballKeyOf(x.brand, x.model) === oldKey) || {};
+            /* 讀出磅數規格。空字串 = 不變更（保留原值），不是刪掉。 */
+            const wBox = document.getElementById('ballModelEditWeights');
+            const weights = {};
+            if (wBox) {
+                const srcW = (src.weights && typeof src.weights === 'object') ? src.weights : (existing.weights || {});
+                wBox.querySelectorAll('input[data-w]').forEach(inp => {
+                    const w = String(inp.dataset.w);
+                    const f = inp.dataset.f;
+                    const v = (inp.value || '').trim();
+                    const old = (srcW[w] && srcW[w][f]) || '';
+                    const final = v || old;
+                    if (!weights[w]) weights[w] = {};
+                    if (final) weights[w][f] = final;
+                });
+            }
             const payload = {
                 brand, model,
                 slug: (document.getElementById('ballModelEditSlug').value || '').trim() || (src.slug || existing.slug || ''),
-                rg: (document.getElementById('ballModelEditRg').value || '').trim(),
-                df: (document.getElementById('ballModelEditDiff').value || '').trim(),
-                core: (document.getElementById('ballModelEditCore').value || '').trim(),
-                cover: (document.getElementById('ballModelEditCover').value || '').trim(),
+                rg: (document.getElementById('ballModelEditRg').value || '').trim() || src.rg || existing.rg || '',
+                df: (document.getElementById('ballModelEditDiff').value || '').trim() || src.df || existing.df || '',
+                core: (document.getElementById('ballModelEditCore').value || '').trim() || src.core || existing.core || '',
+                cover: (document.getElementById('ballModelEditCover').value || '').trim() || src.cover || existing.cover || '',
                 rel: existing.rel || src.rel || '',
                 img: existing.img || src.img || '',
                 weights: Object.keys(weights).length ? weights : (existing.weights || src.weights || {}),
