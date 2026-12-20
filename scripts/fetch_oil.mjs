@@ -75,14 +75,14 @@ async function fetchText(url) {
 const IMG_RE = /!\[Image \d+: ([^\]]*)\]\((https:\/\/img\d\.localgymsandfitness\.com\/[^)]+)\)/g;
 const DATE_RE = /#####\s+(\d{4})\/(\d{2})\/(\d{2})/g;
 
-function pickOilPost(md) {
+function collectOilPosts(md) {
   const imgs = [];
   let m;
   IMG_RE.lastIndex = 0;
   while ((m = IMG_RE.exec(md))) {
     imgs.push({ alt: m[1] || '', url: m[2], pos: m.index });
   }
-  if (!imgs.length) return null;
+  if (!imgs.length) return [];
 
   const dates = [];
   DATE_RE.lastIndex = 0;
@@ -94,11 +94,10 @@ function pickOilPost(md) {
     return hit ? hit.iso : '';
   };
 
-  const oil = imgs.filter(it => /油圖|上油|油型/.test(it.alt));
-  if (!oil.length) return null;
-  /* 頁面由新到舊，取第一筆即最新 */
-  const best = oil[0];
-  return { url: best.url, alt: best.alt, postedOn: dateAfter(best.pos) };
+  /* 頁面由新到舊；所有含「油圖／上油／油型」的貼文都是油圖版本 */
+  return imgs
+    .filter(it => /油圖|上油|油型/.test(it.alt))
+    .map(it => ({ url: it.url, alt: it.alt, postedOn: dateAfter(it.pos) }));
 }
 
 /* 從貼文文字抽出油圖適用的日期區間，例如「11/25-12/8油圖」 */
@@ -108,18 +107,34 @@ function pickPeriod(md, alt) {
   return `${m[1]}/${m[2]} - ${m[3]}/${m[4]}`;
 }
 
+/* 鏡像站圖檔實際只有 .webp 副檔名（.jpg 一律 404），因此下載時
+   若 .jpg 失敗就自動改試 .webp。 */
+function imageCandidates(url) {
+  const list = [url];
+  if (/\.jpg$/i.test(url)) list.push(url.replace(/\.jpg$/i, '.webp'));
+  else if (!/\.webp$/i.test(url)) list.push(url + '.webp');
+  return list;
+}
+
 async function download(url, output) {
-  const res = await fetch(url, {
-    headers: {
-      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36',
-      'referer': 'https://www.localgymsandfitness.com/'
+  const headers = {
+    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36',
+    'referer': 'https://www.localgymsandfitness.com/'
+  };
+  let lastErr = null;
+  for (const cand of imageCandidates(url)) {
+    try {
+      const res = await fetch(cand, { headers });
+      if (!res.ok) { lastErr = new Error(`HTTP ${res.status}`); continue; }
+      const bytes = Buffer.from(await res.arrayBuffer());
+      if (bytes.length < 5000) { lastErr = new Error('圖片過小，可能是錯誤頁面'); continue; }
+      fs.writeFileSync(output, bytes);
+      return bytes;
+    } catch (e) {
+      lastErr = e;
     }
-  });
-  if (!res.ok) throw new Error(`下載圖片失敗 HTTP ${res.status}`);
-  const bytes = Buffer.from(await res.arrayBuffer());
-  if (bytes.length < 5000) throw new Error('下載圖片過小，可能是錯誤頁面');
-  fs.writeFileSync(output, bytes);
-  return bytes;
+  }
+  throw new Error(`下載圖片失敗：${lastErr ? lastErr.message : '未知錯誤'}`);
 }
 
 /* 鏡像站回傳的是 animated WebP（VP8X + ANIM + 多個 ANMF），
@@ -177,6 +192,76 @@ function toWebp(input, output, maxSide = 1600) {
   if (r.status !== 0) throw new Error(`WebP 轉檔失敗: ${(r.stderr || '').slice(-400)}`);
 }
 
+/* 把鏡像站上所有歷史油圖版本抓下來存檔（網站可切換版本瀏覽）。
+   每次執行都會補抓缺漏的版本，已存在的略過。 */
+async function archiveHistoryVersions(md, posts, rawFile, frameFile) {
+  const archiveFile = path.join(OUT, 'archive.json');
+  let archive = [];
+  if (fs.existsSync(archiveFile)) {
+    try { archive = JSON.parse(fs.readFileSync(archiveFile, 'utf8')) || []; } catch (_) { archive = []; }
+  }
+  const known = new Set(archive.map(a => a.url));
+  for (const p of posts.slice(1)) {
+    if (!p.url || known.has(p.url)) continue;
+    const pPeriod = pickPeriod(md, p.alt);
+    const base = p.url.split('/').pop().replace(/\.[^.]+$/, '');
+    const pOut = path.join(HISTORY, `v-${base}.webp`);
+    try {
+      const b = await download(p.url, rawFile);
+      extractFirstFrame(rawFile, frameFile);
+      toWebp(frameFile, pOut);
+      for (const f of [rawFile, frameFile]) { try { fs.unlinkSync(f); } catch {} }
+      archive.push({
+        url: p.url,
+        file: 'history/v-' + base + '.webp',
+        period: pPeriod,
+        postedOn: p.postedOn,
+        sha256: crypto.createHash('sha256').update(b).digest('hex')
+      });
+      known.add(p.url);
+      console.log(`   已保存歷史版本：${pPeriod || p.postedOn || p.url}`);
+    } catch (e) {
+      console.warn(`   歷史版本抓取失敗（略過）：${p.url} — ${e.message}`);
+      for (const f of [rawFile, frameFile]) { try { fs.unlinkSync(f); } catch {} }
+    }
+  }
+  if (archive.length) fs.writeFileSync(archiveFile, JSON.stringify(archive, null, 2));
+  return archive;
+}
+
+/* 記錄每個歷史檔案的油圖期間（供網站版本切換時顯示標籤） */
+function readPeriods() {
+  const f = path.join(OUT, 'periods.json');
+  if (!fs.existsSync(f)) return {};
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')) || {}; } catch (_) { return {}; }
+}
+function writePeriods(map) {
+  fs.writeFileSync(path.join(OUT, 'periods.json'), JSON.stringify(map, null, 2));
+}
+
+/* 寫出歷史版本索引（供網站切換版本） */
+function writeHistoryIndex() {
+  /* archive.json 內含每個版本的期間標籤，合併進索引讓網站能顯示 */
+  let archive = [];
+  const archiveFile = path.join(OUT, 'archive.json');
+  if (fs.existsSync(archiveFile)) {
+    try { archive = JSON.parse(fs.readFileSync(archiveFile, 'utf8')) || []; } catch (_) { archive = []; }
+  }
+  const periodByFile = readPeriods();
+  for (const a of archive) if (a.file && a.period) periodByFile[a.file] = a.period;
+  const historyIndex = fs.readdirSync(HISTORY)
+    .filter(name => name.endsWith('.webp'))
+    .sort().reverse()
+    .map(name => ({
+      file: 'history/' + name,
+      photoId: '',
+      period: periodByFile['history/' + name] || '',
+      fetchedAt: fs.statSync(path.join(HISTORY, name)).mtime.toISOString()
+    }));
+  fs.writeFileSync(path.join(OUT, 'history.json'), JSON.stringify(historyIndex, null, 2));
+  return historyIndex;
+}
+
 try {
   console.log(`讀取 ${MIRROR_URL} …`);
   let md = '';
@@ -193,11 +278,13 @@ try {
   }
   if (!md || md.length <= 2000) throw new Error(`無法讀取鏡像頁面：${lastErr ? lastErr.message : '內容過短'}`);
 
-  const post = pickOilPost(md);
-  if (!post) {
+  const posts = collectOilPosts(md);
+  if (!posts.length) {
     console.log('頁面中找不到油圖貼文，保留目前油圖。');
     process.exit(3);
   }
+  /* 頁面由新到舊 → 第一筆是最新 */
+  const post = posts[0];
   const period = pickPeriod(md, post.alt);
 
   const rawFile = path.join(OUT, '.download.tmp');
@@ -210,7 +297,10 @@ try {
   const currentWebp = path.join(OUT, 'current.webp');
 
   if (oldDigest === digest && fs.existsSync(currentWebp)) {
-    console.log('台中館油圖未變更，不覆寫網站檔案。');
+    console.log('台中館油圖未變更，不覆寫網站檔案（仍會補抓歷史版本）。');
+    await archiveHistoryVersions(md, posts, rawFile, frameFile);
+    writeHistoryIndex();
+    for (const f of [rawFile]) { try { fs.unlinkSync(f); } catch {} }
     process.exit(0);
   }
 
@@ -222,6 +312,9 @@ try {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const historyFile = path.join(HISTORY, `${stamp}-oil.webp`);
   fs.copyFileSync(currentWebp, historyFile);
+  const periods = readPeriods();
+  periods['history/' + path.basename(historyFile)] = period || '';
+  writePeriods(periods);
 
   const meta = {
     title: `${PAGE_LABEL}油圖`,
@@ -244,21 +337,13 @@ try {
   };
   fs.writeFileSync(path.join(OUT, 'current.json'), JSON.stringify(meta, null, 2));
   fs.writeFileSync(lastFile, digest + '\n');
-  const historyIndex = fs.readdirSync(HISTORY)
-    .filter(name => name.endsWith('.webp'))
-    .sort().reverse()
-    .map(name => ({
-      file: 'history/' + name,
-      photoId: '',
-      fetchedAt: fs.statSync(path.join(HISTORY, name)).mtime.toISOString()
-    }));
-  fs.writeFileSync(path.join(OUT, 'history.json'), JSON.stringify(historyIndex, null, 2));
-  console.log(`✅ 已更新台中館油圖（${PAGE_LABEL}）`);
-  console.log(`   貼文日期：${meta.createdTime || '未知'}　期間：${period || '未知'}`);
-  console.log(`   來源：${post.url}`);
-  console.log(`   網站圖片：${currentWebp} (${fs.statSync(currentWebp).size} bytes)`);
+
+  await archiveHistoryVersions(md, posts, rawFile, frameFile);
+
+  writeHistoryIndex();
 } catch (err) {
   console.error('❌ 台中館油圖擷取失敗：' + (err?.message || err));
+  if (err?.stack) console.error(err.stack.split('\n').slice(0, 12).join('\n'));
   for (const f of [path.join(OUT, '.download.tmp'), path.join(OUT, '.download.frame.webp')]) {
     try { fs.unlinkSync(f); } catch {}
   }

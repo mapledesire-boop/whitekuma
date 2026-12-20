@@ -775,22 +775,30 @@
         /* ==================== 油圖 ==================== */
         #oilPatternModal { z-index: 2550; }
         .oil-current-card { background: var(--surface-2); border: 1.5px solid var(--border-line); border-radius: var(--radius-sm); padding: 12px; }
-        .oil-image-wrap { background: var(--surface-3); border-radius: 10px; overflow: hidden; max-height: 78vh; display: flex; align-items: center; justify-content: center; }
-        .oil-image-wrap img { display: block; width: 100%; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
         .oil-admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-line); }
         /* 油圖彈窗：只顯示油圖本身，不放標題與說明文案 */
         #oilPatternModal { padding: 8px; align-items: center; }
         #oilPatternModal .modal-content { padding: 6px; max-width: 1100px; }
         #oilPatternModal .modal-header { position: absolute; top: 4px; right: 4px; border-bottom: none; margin: 0; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; z-index: 5; }
         #oilPatternModal .modal-close { background: rgba(15,23,42,0.55); color: #fff; border-radius: 999px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-        /* 手機：油圖全螢幕最大顯示，不用拖曳 */
+        /* 油圖版本切換（歷史） */
+        .oil-versions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px 0; }
+        .oil-version-btn { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--border-line); background: var(--surface-2); color: var(--text-mid); font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+        .oil-version-btn.active { background: var(--warn-bg); border-color: var(--warn-text); color: var(--warn-text); }
+        /* 可縮放的油圖容器（支援雙指縮放 / 拖曳） */
+        .oil-zoom-stage { position: relative; overflow: hidden; background: var(--surface-3); border-radius: 10px; touch-action: none; display: flex; align-items: center; justify-content: center; cursor: grab; }
+        .oil-zoom-stage.dragging { cursor: grabbing; }
+        .oil-zoom-stage img { display: block; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; }
+        #oilPatternModal .oil-zoom-stage { max-height: 78vh; }
+        #oilPatternModal .oil-zoom-stage img { width: 100%; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
+        /* 手機：油圖全螢幕最大顯示，不用拖曳；可雙指縮放 */
         @media (max-width: 560px) {
             #oilPatternModal { padding: 0; align-items: stretch; }
             #oilPatternModal .modal-content { max-width: 100%; width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; padding: 4px; animation: none; }
             #oilPatternModal .modal-header { top: 2px; right: 2px; }
-            #oilPatternModal .oil-image-wrap { max-height: calc(100dvh - 8px); border-radius: 12px; }
-            /* 油圖比例可能是長條，直接以高度撑满画面，宽度自动缩放，无需拖曳 */
-            #oilPatternModal .oil-image-wrap img { width: auto; height: calc(100dvh - 8px); max-width: 100%; max-height: none; min-height: 0; object-fit: contain; }
+            /* 油圖比例可能是長條，撐滿畫面高度，寬度自動縮放 */
+            #oilPatternModal .oil-zoom-stage { height: calc(100dvh - 60px); max-height: calc(100dvh - 60px); border-radius: 12px; }
+            #oilPatternModal .oil-zoom-stage img { width: auto; height: 100%; max-width: none; max-height: none; object-fit: contain; }
             #oilPatternModal .oil-admin-bar { margin-top: 6px; padding-top: 6px; }
         }
 
@@ -3636,6 +3644,7 @@
             oilPatternMeta: null,
             oilPatternImages: {},
             oilPatternCachedMeta: null,
+            oilPatternCachedHistory: [],
             bowlingBallCatalog: [],
             isReviewAdminMode: false,
             rookieProtectionGroups: [],
@@ -10604,7 +10613,8 @@
 
         /* ==================== Tiger 球の運動館（台中館）油圖 ==================== */
         /* 單一場館：台中館。靜態檔由 scripts/fetch_oil.mjs 更新，
-           管理員也可在彈窗內手動上傳（Firebase 優先於自動抓取版本）。 */
+           管理員也可在彈窗內手動上傳（Firebase 優先於自動抓取版本）。
+           彈窗支援：版本切換（保留歷史油圖）、雙指縮放、拖曳。 */
         const OIL_VENUE = {
             key: 'taichung',
             label: '台中館',
@@ -10614,12 +10624,21 @@
             historyUrl: 'oil/taichung/history.json',
             pageUrl: 'https://www.facebook.com/tigerbowlingsports/'
         };
+        /* 油圖版本清單（含目前版與歷史版） */
+        let oilVersions = [];
+        let oilVersionIndex = 0;
 
         function formatOilTime(value) {
             if (!value) return '尚未更新';
             const d = new Date(value);
             if (isNaN(d)) return '尚未更新';
             return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+        function oilHistoryFileUrl(file) {
+            if (!file) return '';
+            if (/^https?:/.test(file)) return file;
+            const rel = String(file).replace(/^oil\/taichung\//, '');
+            return OIL_VENUE.imageUrl.replace(/current\.webp$/, '') + rel;
         }
         async function loadOilPatternData() {
             const v = OIL_VENUE;
@@ -10635,41 +10654,183 @@
             }
             return { meta, history: Array.isArray(history) ? history : [] };
         }
-        function renderOilPatternContent(meta) {
-            const v = OIL_VENUE;
-            const box = document.getElementById('oilPatternContent');
-            /* 誰比較新就用誰：手動上傳時間 > 自動抓取時間 */
-            const manualMeta0 = state.oilPatternMeta;
-            const manualItems0 = (manualMeta0 && Array.isArray(manualMeta0.items)) ? manualMeta0.items : [];
-            let newestManual = 0;
-            manualItems0.forEach(it => { if ((it.updatedAt || 0) > newestManual) newestManual = it.updatedAt || 0; });
-            const autoTime = meta && meta.fetchedAt ? (Date.parse(meta.fetchedAt) || 0) : 0;
-            const useAuto = autoTime >= newestManual;
-            if (useAuto) {
-                box.innerHTML = `
-                    <div class="oil-current-card">
-                        <div class="oil-image-wrap"><img src="${v.imageUrl}?v=${encodeURIComponent(meta.fetchedAt || Date.now())}" alt="${escapeHtml(v.fullLabel)}目前油圖" onerror="this.style.display='none';document.getElementById('oilImageError').style.display='block';"></div>
-                        <div id="oilImageError" class="empty-text" style="display:none;">目前油圖檔案尚未下載完成</div>
-                        ${renderOilAdminBar()}
-                    </div>`;
-                return;
-            }
-            /* 沒有自動版本（或手動上傳較新）時，看管理員手動上傳的 */
+        /* 從「11/25 - 12/8」這類文字取出油圖期間的結束日期（排序用） */
+        function oilPeriodKey(text) {
+            if (!text) return 0;
+            const m = String(text).match(/(\d{1,2})\/(\d{1,2})\s*[-–—~至]\s*(\d{1,2})\/(\d{1,2})/);
+            if (!m) return 0;
+            let mm = Number(m[3]), dd = Number(m[4]);
+            let sm = Number(m[1]);
+            /* 跨月：例如 10/28 - 11/10，結束月份小於起始月份 → 年份加一 */
+            let year = new Date().getFullYear();
+            if (mm < sm) year += 1;
+            return new Date(year, mm - 1, dd, 23, 59, 59).getTime();
+        }
+        /* 組出版本清單：目前版（最新）+ 歷史版 */
+        function buildOilVersions(meta, history) {
+            const list = [];
             const manualMeta = state.oilPatternMeta;
             const manualItems = (manualMeta && Array.isArray(manualMeta.items)) ? manualMeta.items : [];
-            if (manualItems.length) {
-                const sorted = manualItems.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-                const cur = sorted[0];
-                const store = state.oilPatternImages || {};
-                const imgOf = key => store[key] || '';
-                box.innerHTML = `
-                    <div class="oil-current-card">
-                        <div class="oil-image-wrap"><img src="${escapeHtml(imgOf(cur.key))}" alt="${escapeHtml(v.fullLabel)}目前油圖"></div>
-                        ${renderOilAdminBar()}
-                    </div>`;
+            const store = state.oilPatternImages || {};
+            /* 手動上傳的版本 */
+            manualItems.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).forEach(it => {
+                if (store[it.key]) list.push({ src: store[it.key], label: '管理員上傳', time: it.updatedAt, sortKey: it.updatedAt, manual: true });
+            });
+            /* 自動抓取的目前版 */
+            const autoTime = meta && meta.fetchedAt ? (Date.parse(meta.fetchedAt) || 0) : 0;
+            const newestManual = list.reduce((m, v) => Math.max(m, v.time || 0), 0);
+            if (autoTime >= newestManual && meta) {
+                const curPeriod = (meta.caption || '').match(/油圖期間：([^　]+)/);
+                list.push({
+                    src: OIL_VENUE.imageUrl + '?v=' + encodeURIComponent(meta.fetchedAt || Date.now()),
+                    label: curPeriod ? ('油圖 ' + curPeriod[1]) : '目前油圖',
+                    time: autoTime,
+                    sortKey: oilPeriodKey(curPeriod ? curPeriod[1] : meta.caption) || autoTime,
+                    period: meta.caption || ''
+                });
+            }
+            /* 自動抓取的歷史版 */
+            const usedPeriods = new Set(list.map(v => v.periodText || v.label));
+            (history || []).slice().forEach(h => {
+                const t = h.fetchedAt ? (Date.parse(h.fetchedAt) || 0) : 0;
+                /* 與目前版相同的期間就不重複列出 */
+                if (h.period && usedPeriods.has('油圖 ' + h.period)) return;
+                const label = h.period ? ('油圖 ' + h.period) : '油圖歷史';
+                list.push({
+                    src: oilHistoryFileUrl(h.file) + '?v=' + encodeURIComponent(h.fetchedAt || ''),
+                    label: label,
+                    time: t,
+                    sortKey: oilPeriodKey(h.period) || t
+                });
+            });
+            /* 依油圖期間排序（新的在前）；沒有期間資訊才用時間 */
+            list.sort((a, b) => (b.sortKey || b.time || 0) - (a.sortKey || a.time || 0));
+            return list;
+        }
+        function renderOilVersions() {
+            const box = document.getElementById('oilVersionTabs');
+            if (!box) return;
+            if (oilVersions.length <= 1) { box.innerHTML = ''; box.style.display = 'none'; return; }
+            box.style.display = 'flex';
+            box.innerHTML = oilVersions.map((v, i) =>
+                '<button type="button" class="oil-version-btn' + (i === oilVersionIndex ? ' active' : '') + '" onclick="switchOilVersion(' + i + ')">' +
+                escapeHtml(v.label || ('版本 ' + (i + 1))) + '<br><small style="font-weight:600;opacity:.75;">' + escapeHtml(formatOilTime(v.time)) + '</small></button>'
+            ).join('');
+        }
+        window.switchOilVersion = function(index) {
+            if (index < 0 || index >= oilVersions.length) return;
+            oilVersionIndex = index;
+            renderOilVersions();
+            renderOilStage();
+        };
+        /* 油圖縮放/拖曳（雙指縮放、單指拖曳、雙擊還原） */
+        let oilZoom = { scale: 1, x: 0, y: 0 };
+        function applyOilTransform() {
+            const img = document.getElementById('oilZoomImg');
+            if (!img) return;
+            img.style.transform = 'translate(' + oilZoom.x + 'px,' + oilZoom.y + 'px) scale(' + oilZoom.scale + ')';
+        }
+        function clampOilZoom() {
+            oilZoom.scale = Math.max(1, Math.min(6, oilZoom.scale));
+            if (oilZoom.scale <= 1.01) { oilZoom.scale = 1; oilZoom.x = 0; oilZoom.y = 0; }
+        }
+        function renderOilStage() {
+            const stage = document.getElementById('oilZoomStage');
+            const img = document.getElementById('oilZoomImg');
+            if (!stage || !img) return;
+            const v = oilVersions[oilVersionIndex];
+            if (!v) { img.removeAttribute('src'); return; }
+            img.src = v.src;
+            img.alt = OIL_VENUE.fullLabel + '油圖';
+            oilZoom = { scale: 1, x: 0, y: 0 };
+            applyOilTransform();
+        }
+        function setupOilZoomHandlers() {
+            const stage = document.getElementById('oilZoomStage');
+            const img = document.getElementById('oilZoomImg');
+            if (!stage || !img) return;
+            if (stage.dataset.zoomBound) return;
+            stage.dataset.zoomBound = '1';
+
+            const points = new Map();
+            let startDist = 0, startScale = 1;
+            let startX = 0, startY = 0, baseX = 0, baseY = 0;
+
+            stage.addEventListener('touchstart', e => {
+                if (e.touches.length === 2) {
+                    const [a, b] = [e.touches[0], e.touches[1]];
+                    startDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+                    startScale = oilZoom.scale;
+                } else if (e.touches.length === 1) {
+                    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+                    baseX = oilZoom.x; baseY = oilZoom.y;
+                }
+                stage.classList.add('dragging');
+            }, { passive: true });
+
+            stage.addEventListener('touchmove', e => {
+                if (e.touches.length === 2) {
+                    const [a, b] = [e.touches[0], e.touches[1]];
+                    const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+                    if (startDist > 0) oilZoom.scale = startScale * (dist / startDist);
+                    clampOilZoom();
+                    applyOilTransform();
+                    e.preventDefault();
+                } else if (e.touches.length === 1 && oilZoom.scale > 1) {
+                    oilZoom.x = baseX + (e.touches[0].clientX - startX);
+                    oilZoom.y = baseY + (e.touches[0].clientY - startY);
+                    applyOilTransform();
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            stage.addEventListener('touchend', e => {
+                stage.classList.remove('dragging');
+                if (e.touches.length === 0) { startDist = 0; clampOilZoom(); applyOilTransform(); }
+            }, { passive: true });
+
+            /* 滑鼠拖曳 + 滾輪縮放（桌機） */
+            let mouseDown = false;
+            stage.addEventListener('mousedown', e => {
+                mouseDown = true; startX = e.clientX; startY = e.clientY;
+                baseX = oilZoom.x; baseY = oilZoom.y;
+                stage.classList.add('dragging');
+            });
+            window.addEventListener('mouseup', () => { mouseDown = false; stage.classList.remove('dragging'); });
+            stage.addEventListener('mousemove', e => {
+                if (!mouseDown || oilZoom.scale <= 1) return;
+                oilZoom.x = baseX + (e.clientX - startX);
+                oilZoom.y = baseY + (e.clientY - startY);
+                applyOilTransform();
+            });
+            stage.addEventListener('wheel', e => {
+                oilZoom.scale *= (e.deltaY < 0 ? 1.15 : 1 / 1.15);
+                clampOilZoom();
+                applyOilTransform();
+                e.preventDefault();
+            }, { passive: false });
+            stage.addEventListener('dblclick', () => {
+                oilZoom = { scale: 1, x: 0, y: 0 };
+                applyOilTransform();
+            });
+        }
+        function renderOilPatternContent(meta) {
+            const box = document.getElementById('oilPatternContent');
+            oilVersions = buildOilVersions(meta, state.oilPatternCachedHistory || []);
+            oilVersionIndex = 0;
+            if (!oilVersions.length) {
+                box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
                 return;
             }
-            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
+            box.innerHTML = `
+                <div class="oil-current-card">
+                    <div class="oil-versions" id="oilVersionTabs"></div>
+                    <div class="oil-zoom-stage" id="oilZoomStage"><img id="oilZoomImg" alt="油圖"></div>
+                    ${renderOilAdminBar()}
+                </div>`;
+            renderOilVersions();
+            renderOilStage();
+            setupOilZoomHandlers();
         }
         /* 管理員專用：手動上傳油圖（不需 Facebook Token） */
         function canManageOil() {
@@ -10738,8 +10899,9 @@
             modal.style.display = 'flex';
             const box = document.getElementById('oilPatternContent');
             box.innerHTML = '<div class="empty-text">載入油圖中…</div>';
-            loadOilPatternData().then(({ meta }) => {
+            loadOilPatternData().then(({ meta, history }) => {
                 state.oilPatternCachedMeta = meta;
+                state.oilPatternCachedHistory = history;
                 renderOilPatternContent(meta);
             })
                 .catch(err => { box.innerHTML = '<div class="empty-text">油圖載入失敗：' + escapeHtml(err.message || err) + '</div>'; });
@@ -12028,17 +12190,47 @@
                 .replace(/[^a-z0-9一-鿿]+/g, '_')
                 .replace(/^_+|_+$/g, '') || 'ball';
         }
+        /* 圖片路徑正規化：資料庫存的是絕對路徑 /whitekuma/balls/ballimg/xxx.webp，
+           網站實際掛在 /whitekuma/ 子目錄，直接用會變成 /whitekuma/whitekuma/... 404。
+           統一轉成相對於網站根的路徑，之後接上頁面自身的 base。 */
+        /* 網站根路徑：頁面在 /whitekuma/index.html 時 base = /whitekuma/，
+           在根目錄時 base = /。讓本機縮圖路徑在任何部署位置都正確。 */
+        function siteBase() {
+            const p = (location.pathname || '/');
+            const i = p.lastIndexOf('/');
+            const dir = i >= 0 ? p.slice(0, i + 1) : '/';
+            return dir;
+        }
+        function ballImgSrc(src) {
+            if (!src) return '';
+            if (/^https?:|^\/\//.test(src)) return src;
+            const s = normalizeBallImg(src);
+            return siteBase() + s.replace(/^\//, '');
+        }
+        function normalizeBallImg(src) {
+            if (!src) return '';
+            let s = String(src);
+            if (s.startsWith('/whitekuma/')) s = s.slice('/whitekuma'.length);
+            if (s.startsWith('/')) s = s.slice(1);
+            return s;
+        }
         function ballImageUrl(ball) {
             const custom = state.bowlingBallImages && state.bowlingBallImages[ballKeyOf(ball.brand, ball.model)];
             if (custom && custom.url) return custom.url;
-            if (ball.img) return ball.img;
+            if (ball.img) return ballImgSrc(ball.img);
+            /* 舊資料可能沒有 img 欄位 → 從完整名錄補抓（名錄含本機縮圖路徑） */
+            const cat = (state.bowlingBallCatalog || []).find(b =>
+                (ball.slug && b.slug === ball.slug) ||
+                (b.brand === ball.brand && b.model === ball.model));
+            if (cat && cat.img) return ballImgSrc(cat.img);
             if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
             return '';
         }
         /* 本地縮圖壞掉時的退回來源（供 <img onerror> 使用） */
         function ballImageFallback(ball) {
             const cat = (state.bowlingBallCatalog || []).find(b =>
-                b.brand === ball.brand && b.model === ball.model);
+                (ball.slug && b.slug === ball.slug) ||
+                (b.brand === ball.brand && b.model === ball.model));
             if (cat && cat.img && cat.img.indexOf('/ballimg/') < 0) return cat.img;
             if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
             return '';
@@ -12102,7 +12294,7 @@
             box.innerHTML = entries.map(b => {
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img class="mb-thumb" src="' + escapeHtml(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" onerror="this.onerror=null;var fb=ballImageFallback(b);if(fb){this.src=fb;}else{this.style.display=\'none\';}">'
                     : '<div class="mb-thumb mb-nophoto">🖼️</div>';
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
@@ -12142,11 +12334,16 @@
                 const c = (state.bowlingBallCatalog || []).find(b => b.brand === brand && b.model === model);
                 if (c && c.img) src = c.img;
             }
-            if (!src && slug) src = BALL_OG_BASE + encodeURIComponent(slug);
+            src = ballImgSrc(src);
+            const ogUrl = slug ? BALL_OG_BASE + encodeURIComponent(slug) : '';
             nf.style.display = 'none';
             img.style.display = 'block';
             img.onload = function() { nf.style.display = 'none'; img.style.display = 'block'; };
-            img.onerror = function() { img.style.display = 'none'; nf.style.display = 'block'; };
+            img.onerror = function() {
+                /* 本機縮圖壞掉 → 退回 OG 規格卡 */
+                if (ogUrl && img.src !== ogUrl) { img.src = ogUrl; return; }
+                img.style.display = 'none'; nf.style.display = 'block';
+            };
             if (!src) { img.style.display = 'none'; nf.style.display = 'block'; }
             else img.src = src;
             ov.style.display = 'flex';
@@ -12282,7 +12479,7 @@
             box.innerHTML = entries.map(b => {
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img class="mb-thumb" src="' + escapeHtml(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" onerror="this.onerror=null;var fb=ballImageFallback(b);if(fb){this.src=fb;}else{this.style.display=\'none\';}">'
                     : '<div class="mb-thumb mb-nophoto">🖼️</div>';
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
@@ -12333,7 +12530,7 @@
                 const key = ballKeyOf(b.brand, b.model);
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img src="' + escapeHtml(img) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.visibility=\'hidden\'">'
+                    ? '<img src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.visibility=\'hidden\'">'
                     : '<div style="width:44px;height:44px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem">🖼️</div>';
                 return '<div class="bs-item">'
                     + thumb
