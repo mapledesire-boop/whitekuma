@@ -232,5 +232,32 @@
   "dv8-polyester": {
     "coreType": "Symmetric",
     "source": "BOWLERSMART 'DV8 Polyester' 欄位 Core Shape 'Symmetrical Core'；aboutbowlingballs 'Core Type: Symmetric'；123Bowl Core '3-piece'"
+  },
+  "columbia-300-scout": {
+    "coreType": "Symmetric",
+    "source": "Columbia 300 官方頁 Coverstock 'Reactive Pearl'、Core '3-Piece'（3-piece 對稱核心，無質量偏置）"
+  },
+  "track-desert-heat": {
+    "coverType": "Pearl",
+    "coreType": "Symmetric",
+    "source": "Track 官方頁 Coverstock 'Power Plus EX Reactive'；官方內文 'the high-luster polished, pearlized Power Plus EX reactive'；官方 Core 'Modified Tri-Core Technology'（無質量偏置）"
+  },
+  "track-rule-gp2": {
+    "coverType": "Solid",
+    "coreType": "Asymmetric",
+    "source": "Track 官方頁 Coverstock 'Goo Particle'（particle → Solid）、Core 'Morpheus Rev-Lever'；官方內文 'added the high-volume Rev-Lever attachment … for strong mass bias'（有質量偏置 → 非對稱）"
+  },
+  "track-xception": {
+    "coverType": "Solid",
+    "coreType": "Asymmetric",
+    "source": "Track 官方頁 Coverstock 'Goo-LS'；bowwwl Track 材質對照 'Goo-LS → Solid Reactive'；ballreviews 'Morpheus 2.0 rev lever core'（Rev-Lever 有質量偏置 → 非對稱）"
+  },
+  "storm-clear-pink-pwba": {
+    "coverType": "Polyester",
+    "source": "Storm 官方頁 / Storm Clear 系列為透明聚酯（Polyester）外殼；coverstock 原文 'Poly Clear'"
+  },
+  "roto-grip-jester-clear-polyester": {
+    "coverType": "Polyester",
+    "source": "Roto Grip 官方頁 Jester Clear Polyester 為透明聚酯外殼；coverstock 原文 'Clear Poly'"
   }
 }

@@ -22,7 +22,11 @@ const file = path.join(DIR, '.manual_types.json');
 /* ── 已人工查證的覆寫值 ──
  * 每筆：{ coverType?, coreType?, source: '依據' } */
 const MANUAL = {
-  /* ── Columbia 300：官方站（columbia300.com）規格表 + bowwwl 球頁 Type 欄 ── */
+  /* ── Columbia 300 ── */
+  'columbia-300-scout': {
+    coreType: 'Symmetric',
+    source: "Columbia 300 官方頁 Coverstock 'Reactive Pearl'、Core '3-Piece'（3-piece 對稱核心，無質量偏置）",
+  },
   'columbia-300-deep-freeze': {
     coverType: 'Pearl',
     coreType: 'Symmetric',
@@ -99,6 +103,22 @@ const MANUAL = {
   },
 
   /* ── Track ── */
+  /* ── Track（官方 trackbowling.com + 123Bowl / ballreviews） ── */
+  'track-desert-heat': {
+    coverType: 'Pearl',
+    coreType: 'Symmetric',
+    source: "Track 官方頁 Coverstock 'Power Plus EX Reactive'；官方內文 'the high-luster polished, pearlized Power Plus EX reactive'；官方 Core 'Modified Tri-Core Technology'（無質量偏置）",
+  },
+  'track-rule-gp2': {
+    coverType: 'Solid',
+    coreType: 'Asymmetric',
+    source: "Track 官方頁 Coverstock 'Goo Particle'（particle → Solid）、Core 'Morpheus Rev-Lever'；官方內文 'added the high-volume Rev-Lever attachment … for strong mass bias'（有質量偏置 → 非對稱）",
+  },
+  'track-xception': {
+    coverType: 'Solid',
+    coreType: 'Asymmetric',
+    source: "Track 官方頁 Coverstock 'Goo-LS'；bowwwl Track 材質對照 'Goo-LS → Solid Reactive'；ballreviews 'Morpheus 2.0 rev lever core'（Rev-Lever 有質量偏置 → 非對稱）",
+  },
   'track-kinetic-energy': {
     coverType: 'Solid',
     coreType: 'Asymmetric',
@@ -115,6 +135,16 @@ const MANUAL = {
   'track-xception-5-0': {
     coreType: 'Asymmetric',
     source: "123Bowl 規格表 Core 'Morpheus 2.0 Asymmetrical'",
+  },
+
+  /* ── 聚酯（Polyester）透明球 ── */
+  'storm-clear-pink-pwba': {
+    coverType: 'Polyester',
+    source: "Storm 官方頁 / Storm Clear 系列為透明聚酯（Polyester）外殼；coverstock 原文 'Poly Clear'",
+  },
+  'roto-grip-jester-clear-polyester': {
+    coverType: 'Polyester',
+    source: "Roto Grip 官方頁 Jester Clear Polyester 為透明聚酯外殼；coverstock 原文 'Clear Poly'",
   },
 
   /* ── PRO-am（ABS 集團旗下日本品牌，官方站 absbowling.co.jp/product-category/05pro-am/）
