@@ -3646,6 +3646,7 @@
             oilPatternCachedMeta: null,
             oilPatternCachedHistory: [],
             bowlingBallCatalog: [],
+            bowlingBallCatalogLoading: false,
             isReviewAdminMode: false,
             rookieProtectionGroups: [],
             editingRookieData: [],
@@ -12283,6 +12284,14 @@
         function renderMyBallList() {
             const box = document.getElementById('myBallList');
             if (!box) return;
+            /* 名錄還沒載入時先補載（舊資料的球沒有 img 欄位，要從名錄補圖） */
+            if (!state.bowlingBallCatalog.length && !state.bowlingBallCatalogLoading) {
+                state.bowlingBallCatalogLoading = true;
+                loadBallCatalog().then(() => {
+                    state.bowlingBallCatalogLoading = false;
+                    renderMyBallList();
+                }).catch(() => { state.bowlingBallCatalogLoading = false; });
+            }
             const entries = myBallEntries();
             const cnt = document.getElementById('myBallCount');
             if (cnt) cnt.textContent = String(entries.length);
