@@ -83,6 +83,11 @@ echo "=== 有變更，commit + push ==="
 git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
     scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
     scraper/ball_images.json scraper/ball_images_local.json scraper/ball_colourways.json balls/ballimg
+# .github/workflows/ 需要 PAT 的 workflow scope，現有 token 只有 repo scope。
+# 若索引裡殘留 workflow 檔案，commit 會把它一起帶進去，導致 push 被 GitHub 拒絕
+# （refusing to allow a Personal Access Token to create or update workflow ...）。
+# 所以 commit 前先把它們移出索引（檔案本身留在工作目錄，不刪除）。
+git restore --staged .github/workflows 2>/dev/null || true
 git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github.com" commit -m "chore(balls): 每日自動更新保齡球資料庫與圖片 $(date +%Y-%m-%d)"
 
 # git push 帶 token 會回 HTTP 401「Invalid username or token」，改走 GitHub REST API
