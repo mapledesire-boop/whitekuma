@@ -775,10 +775,9 @@
         /* ==================== 油圖 ==================== */
         #oilPatternModal { z-index: 2550; }
         .oil-current-card { background: var(--surface-2); border: 1.5px solid var(--border-line); border-radius: var(--radius-sm); padding: 12px; }
-        .oil-admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-line); }
         /* 油圖彈窗：只顯示油圖本身，不放標題與說明文案 */
         #oilPatternModal { padding: 8px; align-items: center; }
-        #oilPatternModal .modal-content { padding: 6px; max-width: 1100px; display: flex; flex-direction: column; }
+        #oilPatternModal .modal-content { padding: 6px; max-width: 1100px; display: flex; flex-direction: column; background: transparent; border: none; box-shadow: none; }
         #oilPatternModal #oilPatternContent { flex: 1; min-height: 0; display: flex; flex-direction: column; }
         #oilPatternModal .oil-current-card { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px; background: transparent; border: none; }
         #oilPatternModal .modal-header { position: absolute; top: 4px; right: 4px; border-bottom: none; margin: 0; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; z-index: 5; }
@@ -796,17 +795,57 @@
         /* 桌機：油圖長條，讓容器跟著圖寬度，不要一大片空白 */
         #oilPatternModal .oil-zoom-stage { max-height: 78vh; width: fit-content; max-width: 100%; margin: 0 auto; }
         #oilPatternModal .oil-zoom-stage img { width: auto; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
-        /* 手機：油圖全螢幕最大顯示，不用拖曳；可雙指縮放 */
+        /* 手機：油圖「真·滿版」——沒有遮罩、沒有留白、沒有邊框。
+           使用者常常要放大看線條與數字，所以畫面全部留給油圖本身。
+           做法：backdrop 本身透明，內容層直接吃滿整個 viewport。 */
         @media (max-width: 560px) {
-            #oilPatternModal { padding: 0; align-items: stretch; }
-            #oilPatternModal .modal-content { max-width: 100%; width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; padding: 4px; animation: none; overflow: hidden; }
+            #oilPatternModal {
+                padding: 0;
+                align-items: stretch;
+                background: transparent;      /* 沒有遮罩 */
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+            #oilPatternModal .modal-content {
+                max-width: 100%; width: 100%;
+                height: 100dvh; max-height: 100dvh;
+                border-radius: 0; margin: 0;
+                padding: 0;
+                background: transparent;      /* 沒有面板底色 */
+                border: none;
+                box-shadow: none;
+                animation: none;
+                overflow: hidden;
+            }
+            /* 內容層自己當背景（純黑，油圖是白底線條圖，黑底最清楚） */
+            #oilPatternModal #oilPatternContent {
+                background: #0b1220;
+                border-radius: 0;
+                padding: 0;
+            }
             #oilPatternModal .modal-header { top: 2px; right: 2px; }
-            /* 油圖比例可能是長條，用 flex 撐滿剩餘高度，寬度自動縮放 */
-            /* 右上角關閉鈕會蓋到版本列，所以右邊整列縮進留出空間 */
-            #oilPatternModal .oil-versions { margin-right: 52px; }
-            #oilPatternModal .oil-zoom-stage { flex: 1; height: auto; min-height: 0; max-height: none; border-radius: 12px; }
-            #oilPatternModal .oil-zoom-stage img { width: auto; height: 100%; max-width: none; max-height: none; object-fit: contain; }
-            #oilPatternModal .oil-admin-bar { margin-top: 6px; padding-top: 6px; }
+            /* 版本列浮在圖上（半透明），不佔版面高度 */
+            #oilPatternModal .oil-current-card { padding: 0; position: relative; }
+            #oilPatternModal .oil-versions {
+                position: absolute; top: 4px; left: 4px; right: 56px;
+                margin: 0; z-index: 4;
+                background: rgba(11,18,32,.72);
+                border-radius: 12px; padding: 4px;
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+            }
+            #oilPatternModal .oil-versions:empty { display: none; }
+            #oilPatternModal .oil-version-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #e7ecf5; }
+            #oilPatternModal .oil-version-btn.active { background: var(--warn-text); border-color: var(--warn-text); color: #fff; }
+            /* 圖：吃滿整個畫面 */
+            #oilPatternModal .oil-zoom-stage {
+                flex: 1; height: auto; min-height: 0; max-height: none;
+                border-radius: 0; background: #0b1220;
+            }
+            #oilPatternModal .oil-zoom-stage img {
+                width: auto; height: 100%; max-width: none; max-height: none;
+                object-fit: contain;
+            }
         }
 
         /* ==================== 彈窗層級與共用樣式 ==================== */
@@ -2100,7 +2139,8 @@
         </div>
         <a href="balls/" target="_blank" rel="noopener" class="btn-pool-trigger" style="border-color: var(--poke-blue); color: var(--poke-blue); text-decoration: none;">
             <span>📊 查球皮、球心、RG、Diff</span>
-            <span>2,165 顆規格 ➔</span>
+            <span id="ballSpecCountLabel">載入規格數中… ➔</span>
+            <span id="ballSpecCountDetail" style="font-size:.78rem;color:var(--text-sub);font-weight:700;"></span>
         </a>
     </div>
 
@@ -10896,14 +10936,14 @@
             oilVersions = buildOilVersions(meta, state.oilPatternCachedHistory || []);
             oilVersionIndex = 0;
             if (!oilVersions.length) {
-                box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
+                /* 油圖彈窗只顯示油圖本身（不管理功能、不放文案） */
+                box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖</div>';
                 return;
             }
             box.innerHTML = `
                 <div class="oil-current-card">
                     <div class="oil-versions" id="oilVersionTabs"></div>
                     <div class="oil-zoom-stage" id="oilZoomStage"><img id="oilZoomImg" alt="油圖"></div>
-                    ${renderOilAdminBar()}
                 </div>`;
             renderOilVersions();
             renderOilStage();
@@ -10915,13 +10955,8 @@
         function canManageOil() {
             return !!(authState.user && (authState.isAdmin || (authState.perms && authState.perms.oiladmin)));
         }
-        function renderOilAdminBar() {
-            if (!canManageOil()) return '';
-            return '<div class="oil-admin-bar">' +
-                '<button type="button" class="btn btn-sm" onclick="uploadOilPatternImage()">⬆️ 上傳油圖</button>' +
-                '<button type="button" class="btn btn-sm" onclick="clearOilPatternImage()">🗑️ 清除油圖</button>' +
-                '</div>';
-        }
+        /* 注意：油圖「查看」彈窗不放管理按鈕（只顯示油圖本身）。
+           上傳／清除油圖只從後台（油圖管理專區）進入。 */
         window.uploadOilPatternImage = function() {
             if (!canManageOil()) { showToast('需要「🛢️ 油圖管理」權限'); return; }
             const inp = document.createElement('input');
@@ -12383,9 +12418,11 @@
             return !!(authState.isAdmin || (authState.perms && authState.perms.bowladmin));
         }
 
-        /* 載入 2,165 顆球的名錄（供下拉選單搜尋） */
+        /* 載入保齡球名錄（供下拉選單搜尋） */
         async function loadBallCatalog() {
             if (state.bowlingBallCatalog.length) { refreshBallCatalogMerged(); return state.bowlingBallCatalog; }
+            /* 規格數字跟著資料一起算，不寫死 */
+            updateBallSpecCount().catch(() => {});
             try {
                 const res = await fetch(BALL_CATALOG_URL + '?t=' + Date.now());
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -12402,6 +12439,30 @@
             }
             refreshBallCatalogMerged();
             return state.bowlingBallCatalog;
+        }
+
+        /* 規格數字（會隨資料庫更新而變動，所以從資料算，不要寫死）
+           顆數 = 資料庫筆數；規格數 = 每顆球每個磅數各算一列，
+           與 balls/ 頁面「每磅一列」的呈現方式一致。 */
+        async function updateBallSpecCount() {
+            const el = document.getElementById('ballSpecCountLabel');
+            if (!el) return;
+            try {
+                const res = await fetch(BALL_CATALOG_URL + '?t=' + Date.now());
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const balls = Array.isArray(data) ? data.length : 0;
+                const el2 = document.getElementById('ballSpecCountDetail');
+                if (el2) el2.textContent = balls.toLocaleString('en-US') + ' 款球';
+                /* 每顆球有幾個磅數的規格 → 總規格數
+                   磅數資料在 balls/ 頁面的 DATA 裡（每筆球一個 w 物件），
+                   主站沒有同一份，所以以「球數」顯示比較誠實，
+                   規格筆數由 balls/ 頁面自己顯示（那邊才有完整磅數資料）。 */
+                el.textContent = balls.toLocaleString('en-US') + ' 款球規格 ➔';
+                el.title = balls.toLocaleString('en-US') + ' 款球的規格（資料更新時數字會跟著變）';
+            } catch (e) {
+                el.textContent = '查看全部規格 ➔';
+            }
         }
 
         /* 型號覆寫層快照（後台新增／刪除的型號） */
@@ -13288,6 +13349,9 @@
         initReviewAuthorTags();
         renderSignup();
         startDeadlineWatcher();
+
+        /* 規格數字（從資料庫算，資料更新會跟著變） */
+        updateBallSpecCount().catch(() => {});
     </script>
 </body>
 </html>

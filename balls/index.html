@@ -142,7 +142,7 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 <h1>🎳 保齡球規格比較</h1>
 
 <div class="bar" style="justify-content:space-between;align-items:center">
-  <div class="sub" style="margin:0">依上市時間優先顯示近期、即將上市與半年內球款</div>
+  <div class="sub" style="margin:0">依上市時間優先顯示近期、即將上市與半年內球款　<span id="specTotal" style="font-weight:800;color:var(--accent)"></span></div>
   <button type="button" class="btn" id="openmine" style="min-height:44px">🎳 我的球庫 <span id="mycount" style="font-size:.78rem;color:var(--soft);font-weight:700"></span></button>
 </div>
 
@@ -296,6 +296,23 @@ function releaseGroupLabel(rank, count){
  *   15 磅   2.501   0.048   0.016
  *   14 磅   2.518   0.048   0.015
  */
+/* 統計：資料庫實際筆數與規格筆數（隨資料更新而變，不寫死）
+   顆數 = 資料裡的球款數；規格數 = 每顆球每個磅數各一列（無磅數資料算 1 筆）。 */
+function renderSpecTotals(){
+  const WT = ['16','15','14','13'];
+  let balls = DATA.length, specs = 0;
+  for(const b of DATA){
+    const w = b.w || {};
+    const n = WT.filter(lb => w[lb]).length;
+    specs += n > 0 ? n : 1;
+  }
+  const el = document.getElementById('specTotal');
+  if(el){
+    el.textContent = '（' + balls.toLocaleString('en-US') + ' 款球、'
+                   + specs.toLocaleString('en-US') + ' 筆規格）';
+    el.title = '資料更新時數字會跟著變動';
+  }
+}
 const WT_LBS = ['16','15','14','13'];
 function weightCell(w){
   if(!w || !Object.keys(w).length) return '<span style="color:var(--soft)">—</span>';
@@ -584,6 +601,7 @@ function closeBallImage(){ document.getElementById('imgOverlay').style.display='
 
 function render(){
   const rows = filtered();
+  renderSpecTotals();
   $('count').textContent = rows.length + ' 顆符合';
   if(!rows.length){ $('tblwrap').innerHTML = '<div class="empty">沒有符合的球</div>'; return; }
   const isSmart = $('sort').value === 'smart';
