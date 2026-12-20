@@ -4255,6 +4255,14 @@
   "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/tour-dynam-x",
   "source": "bowwwl.com"
  },
+ "pro_am_majority_power": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pro-am-majority-power.png?itok=QdcjGomC",
+  "brand": "PRO-am",
+  "model": "majority POWER",
+  "title": "majority-power",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pro-am/majority-power",
+  "source": "bowwwl.com"
+ },
  "brunswick_infinity": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-infinity.png?itok=ZthhnnEH",
   "brand": "Brunswick",

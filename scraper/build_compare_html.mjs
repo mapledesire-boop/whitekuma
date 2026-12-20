@@ -80,11 +80,10 @@ function translateWords(text, map){
 const zhCoverType = t => translateWords(t, COVER_ZH) || t;
 const zhCoreType = t => CORE_ZH[t] || t;
 const zhCoverstock = s => translateWords(s, COVER_ZH);
-/* 外殼欄位：若 coverstock 文字已含該類型詞，就不再重複掛 badge */
+/* 外殼欄位：材質維持英文原文，只在後面加一個中文小標籤 */
 function coverCell(cs, cv){
-  const text = zhCoverstock(cs || '');
-  const badge = (cv && !new RegExp(cv.replace(/[^A-Za-z]/g,''), 'i').test(cs || ''))
-    ? ' <span class="badge">' + esc(zhCoverType(cv)) + '</span>' : '';
+  const text = cs || '';
+  const badge = cv ? ' <span class="badge type">' + esc(zhCoverType(cv)) + '</span>' : '';
   return esc(text) + badge;
 }
 `;
@@ -118,6 +117,8 @@ tr.sel td{background:#f0e6ff}
 td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
 .pick{width:20px;height:20px;accent-color:var(--accent2)}
 .badge{display:inline-block;font-size:.66rem;padding:2px 7px;border-radius:9px;background:#eee;color:#555;font-weight:800}
+/* 材質中文加註：淡色小標籤，只作註解不搶原文 */
+.badge.type{background:#f3eef7;color:#6b4b8a;border:1px solid #e2d6ee;font-size:.62rem;padding:1px 6px;vertical-align:1px}
 .badge.nw{background:#ffe0b2;color:#b35c00}
 .cmp{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--accent2);padding:10px;border-radius:14px 14px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.12);margin:0 -14px -60px}
 .cmp h3{margin:0 0 8px;font-size:.9rem}
@@ -130,39 +131,38 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 /* 球名連結 */
 .ballname{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:600}
 /* ===== 分磅數規格（16/15/14/13 磅）=====
-   桌機版 .wt-cols：磅數並排成欄
-   手機版 .wt-stack：每個磅數一堆一列 */
-.wt-cols{display:flex;flex-direction:column;gap:2px;min-width:190px}
-.wt-head{display:flex;gap:6px;font-size:.64rem;font-weight:800;color:var(--soft);letter-spacing:.04em;white-space:nowrap}
-.wt-head span{flex:1 1 0;min-width:0;text-align:center}
-.wt-row{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
-.wt-row .wt-lb{flex:none;min-width:30px;font-size:.66rem;font-weight:800;color:var(--soft)}
-.wt-row .wt-v{flex:1 1 0;min-width:0;text-align:center;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
-.wt-row .wt-v.na{color:#c9bcc6}
-/* 手機版結構（桌機隱藏） */
-.wt-stack{display:none}
-.wt-lbcard{background:#f8f4f6;border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin-bottom:6px}
-.wt-lbcard-t{font-size:.78rem;font-weight:800;color:var(--ink);margin-bottom:3px}
-.wt-lbcard-r{display:flex;justify-content:space-between;align-items:baseline;font-size:.76rem;color:var(--soft);padding:1px 0}
-.wt-lbcard-r b{font-family:ui-monospace,Menlo,monospace;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.wt-lbcard-r b.na{color:#c9bcc6}
-/* 核心圖 */
-.core-img{display:block;width:100%;max-width:132px;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
-.core-note{font-size:.66rem;color:var(--soft);margin-top:3px}
-/* 圖片彈窗（球 + 核心並排） */
-.imgpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.imgpair figure{margin:0}
-.imgpair figcaption{font-size:.72rem;color:var(--soft);text-align:center;margin-top:4px;font-weight:700}
-@media (max-width:480px){ .imgpair{grid-template-columns:1fr} }
+   一個磅數一列，桌機與手機共用同一套結構 */
+.wt-list{display:flex;flex-direction:column;gap:2px;min-width:200px}
+.wt-hd,.wt-row{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.wt-hd{font-size:.62rem;font-weight:800;color:var(--soft);letter-spacing:.04em;margin-bottom:1px}
+.wt-hd span,.wt-row .wt-v{flex:1 1 0;min-width:0;text-align:center;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.wt-hd .wt-lb,.wt-row .wt-lb{flex:none;width:42px;text-align:left;font-family:inherit}
+.wt-hd span{font-family:inherit}
+.wt-row .wt-lb{font-size:.72rem;font-weight:800;color:var(--ink)}
+.wt-row .wt-v{font-size:.74rem;font-weight:700}
+.wt-row .wt-v.na{color:#c9bcc6;font-weight:400}
+/* 圖片輪播（球 + 核心，可滑動切換） */
+.car{position:relative;width:100%;overflow:hidden}
+.car-track{display:flex;--i:0;transform:translateX(calc(-1 * var(--i) * 100%));transition:transform .3s ease;touch-action:pan-y}
+.car-track.drag{transition:none}
+.car-slide{flex:0 0 100%;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;padding:2px 2px 0}
+.car-slide img{width:100%;height:auto;max-height:58vh;object-fit:contain;background:#f6f6f6;border-radius:10px}
+.car-slide figcaption{font-size:.76rem;color:var(--soft);text-align:center;margin-top:6px;font-weight:700}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.car-btn{width:42px;height:42px;border-radius:50%;border:none;background:#eee;font-size:1.15rem;font-weight:800;cursor:pointer;line-height:1;color:var(--ink)}
+.car-btn:active{background:#ddd}
+.car-btn[disabled]{opacity:.35}
+.car-dots{display:flex;gap:7px;align-items:center}
+.car-dot{width:10px;height:10px;border-radius:50%;background:#ddd;border:none;padding:0;cursor:pointer}
+.car-dot.on{background:var(--accent)}
+.car-hint{font-size:.68rem;color:var(--soft);text-align:center;margin-top:4px}
 .ballname:hover{opacity:.75}
 /* 圖片彈窗 */
 .imgov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
 .imgbox{background:#fff;border-radius:16px;padding:14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;position:relative;display:flex;flex-direction:column}
 .imgbox h3{flex:none;margin:0 0 10px;font-size:1rem;padding-right:36px}
-.imgbox #imgBig{flex:1 1 auto;min-height:0;object-fit:contain;max-height:70vh}
 .imgclose{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:#eee;font-size:1.1rem;font-weight:800;cursor:pointer;line-height:1}
 .imgclose:hover{background:#ddd}
-#imgBig{width:100%;height:auto;border-radius:10px;display:block;background:#f6f6f6}
 .imgnf{text-align:center;padding:44px 20px;color:var(--soft)}
 .imgnf .big{font-size:2.4rem;display:block;margin-bottom:8px}
 .imgnote{font-size:.75rem;color:var(--soft);margin-top:10px;text-align:center}
@@ -215,12 +215,16 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
   td.mine-td{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
   td.mine-td .btn-mine{width:100%;min-height:44px;font-size:.9rem}
   td.num{font-size:.84rem}
-  /* 分磅數：手機版改成每磅一列 */
+  /* 分磅數：手機版縮窄欄位，仍是一個磅數一列 */
   td[data-l="分磅數"]{display:block}
   td[data-l="分磅數"]::before{display:block;margin-bottom:4px}
-  .wt-cols{display:none}
-  .wt-stack{display:block}
-  .core-img{max-width:110px}
+  .wt-list{min-width:0}
+  .wt-hd,.wt-row{gap:4px}
+  .wt-hd .wt-lb,.wt-row .wt-lb{width:36px;font-size:.68rem}
+  /* 手機版欄位標籤已是「分磅數」，表頭就不再重複寫「磅數」 */
+  .wt-hd .wt-lb{visibility:hidden}
+  .wt-row .wt-v{font-size:.72rem}
+  .car-slide img{max-height:46vh}
 }
 </style>
 </head>
@@ -274,29 +278,25 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 
 <div id="tblwrap"></div>
 
-<!-- 球圖片彈窗 -->
+<!-- 球 + 核心 輪播彈窗（可滑動切換） -->
 <div class="imgov" id="imgOverlay" onclick="if(event.target===this)closeBallImage()">
-  <div class="imgbox">
+  <div class="imgbox" style="max-width:560px">
     <button class="imgclose" onclick="closeBallImage()" aria-label="關閉">✕</button>
     <h3 id="imgTitle">球</h3>
-    <img id="imgBig" alt="保齡球圖片">
+    <div class="car" id="car">
+      <div class="car-track" id="carTrack"></div>
+    </div>
     <div class="imgnf" id="imgNotFound" style="display:none">
       <span class="big">🖼️</span>
       找不到圖片
       <div class="imgnote">這顆球目前沒有可用的圖片，可以到「我的球庫」上傳一張</div>
     </div>
-  </div>
-</div>
-
-<!-- 球 + 核心並排彈窗 -->
-<div class="imgov" id="coreOverlay" onclick="if(event.target===this)closeCoreModal()">
-  <div class="imgbox" style="max-width:760px">
-    <button class="imgclose" onclick="closeCoreModal()" aria-label="關閉">✕</button>
-    <h3 id="coreTitle">球 + 核心</h3>
-    <div class="imgpair">
-      <figure><img id="coreBallImg" alt="保齡球圖片" style="width:100%;height:auto;border-radius:10px;background:#f6f6f6"><figcaption>球</figcaption></figure>
-      <figure><img id="coreImgBig" alt="核心圖" style="width:100%;height:auto;border-radius:10px;background:#f6f6f6"><figcaption>核心</figcaption></figure>
+    <div class="car-nav" id="carNav" style="display:none">
+      <button class="car-btn" id="carPrev" aria-label="上一張">‹</button>
+      <div class="car-dots" id="carDots"></div>
+      <button class="car-btn" id="carNext" aria-label="下一張">›</button>
     </div>
+    <div class="car-hint" id="carHint" style="display:none">← 左右滑動切換 →</div>
   </div>
 </div>
 
@@ -363,9 +363,10 @@ function releaseGroupLabel(rank, count){
 }
 
 /* ===== 分磅數規格：16 / 15 / 14 / 13 磅各自的 RG / Diff / MB Diff =====
- * 兩套結構、靠 CSS 切換：
- *   .wt-cols  → 桌機版：磅數並排成欄
- *   .wt-stack → 手機版：每個磅數一堆一列（看得到「16 磅」標籤）
+ * 一個磅數一列（桌機與手機共用），省水平空間：
+ *   16 磅   2.488   0.048   0.017
+ *   15 磅   2.501   0.048   0.016
+ *   14 磅   2.518   0.048   0.015
  */
 const WT_LBS = ['16','15','14','13'];
 function weightCell(w){
@@ -374,38 +375,26 @@ function weightCell(w){
   if(!lbs.length) return '<span style="color:var(--soft)">—</span>';
   const rows = [['RG','rg'],['Diff','diff'],['MB','mbDiff']];
 
-  /* --- 桌機版：每行一個指標，欄位對應各磅數 --- */
-  let cols = '<div class="wt-cols">';
-  cols += '<div class="wt-head"><span class="wt-lb"></span>'
-       + lbs.map(lb => '<span>'+lb+' 磅</span>').join('') + '</div>';
-  for(const [label, key] of rows){
-    cols += '<div class="wt-row"><span class="wt-lb">'+label+'</span>'
-         + lbs.map(lb => {
-             const v = (w[lb] && w[lb][key]) || '';
-             return '<span class="wt-v'+(v?'':' na')+'">'+(v?esc(v):'—')+'</span>';
-           }).join('')
-         + '</div>';
-  }
-  cols += '</div>';
-
-  /* --- 手機版：每個磅數一列 --- */
-  let stack = '<div class="wt-stack">';
+  let h = '<div class="wt-list">';
+  /* 表頭：欄位名（只出現一次） */
+  h += '<div class="wt-hd"><span class="wt-lb">磅數</span>'
+     + rows.map(r => '<span>'+r[0]+'</span>').join('') + '</div>';
+  /* 每個磅數一列 */
   for(const lb of lbs){
-    stack += '<div class="wt-lbcard"><div class="wt-lbcard-t">'+lb+' 磅</div>';
-    for(const [label, key] of rows){
+    h += '<div class="wt-row"><span class="wt-lb">'+lb+' 磅</span>';
+    for(const [, key] of rows){
       const v = (w[lb] && w[lb][key]) || '';
-      stack += '<div class="wt-lbcard-r"><span>'+label+'</span><b class="'+(v?'':'na')+'">'+(v?esc(v):'—')+'</b></div>';
+      h += '<span class="wt-v'+(v?'':' na')+'">'+(v?esc(v):'—')+'</span>';
     }
-    stack += '</div>';
+    h += '</div>';
   }
-  stack += '</div>';
-
-  return cols + stack;
+  h += '</div>';
+  return h;
 }
 
-/* 核心圖（點擊放大） */
+/* 核心圖縮圖：不再是獨立欄位，改為點球名／球照即可在輪播裡看到核心圖 */
 function coreCell(src, brand, model){
-  if(!src) return '<span style="color:var(--soft)">—</span>';
+  if(!src) return '';
   return '<img class="core-img" loading="lazy" src="'+esc(src)+'" alt="'+esc(brand+' '+model)+' 核心圖" '
        + 'data-core="'+esc(src)+'" data-cb="'+esc(brand)+'" data-cm="'+esc(model)+'">';
 }
@@ -556,6 +545,8 @@ function filtered(){
   const newonly = $('newonly').checked;
   const mineonly = $('mineonly').checked;
   let out = DATA.filter(x=>{
+    /* 搜尋含中英文材質名（zhCoverstock / zhCoverType / zhCoreType），
+       所以打「珍珠」「優利膠」「對稱核心」或英文都找得到 */
     if(q && !((x.b+' '+x.m+' '+x.core+' '+x.cs+' '+(x.ct||'')+' '+zhCoverstock(x.cs||'')+' '+zhCoverType(x.cv||'')+' '+zhCoreType(x.ct||'')).toLowerCase().includes(q.toLowerCase()))) return false;
     if(brand && x.b!==brand) return false;
     if(cover && x.cv!==cover) return false;
@@ -591,59 +582,77 @@ let shown = 150;   /* 一次只渲染 150 列，避免手機記憶體爆掉 */
 function ogUrl(slug){ return slug ? 'https://rerackbowling.com/og/ball/'+encodeURIComponent(slug) : ''; }
 function ballLink(x){
   const label = esc(x.m);
-  if(!x.sl) return '<span class="ballname">'+label+'</span>';
-  return '<a href="#" class="ballname" data-slug="'+esc(x.sl)+'" data-brand="'+esc(x.b)+'" data-model="'+esc(x.m)+'">'+label+'</a>';
+  if(!x.sl && !x.ci) return '<span class="ballname">'+label+'</span>';
+  return '<a href="#" class="ballname" data-slug="'+esc(x.sl||'')+'" data-brand="'+esc(x.b)+'" '
+       + 'data-model="'+esc(x.m)+'" data-core="'+esc(x.ci||'')+'">'+label+'</a>';
 }
 
-/* 圖片彈窗 */
-function showBallImage(brand, model, slug, customUrl){
-  const src = customUrl || ogUrl(slug);
-  const ov = document.getElementById('imgOverlay');
-  document.getElementById('imgTitle').textContent = brand + ' ' + model;
-  const img = document.getElementById('imgBig');
+/* ===== 圖片輪播彈窗：球照 + 核心圖 =====
+ * 一個彈窗裡放多張：球照（可含使用者上傳圖）、核心圖。
+ * 可用左右按鈕、圓點、或手指滑動切換。
+ */
+let CAR = { slides: [], i: 0 };
+
+function buildCarousel(slides, title){
+  const track = document.getElementById('carTrack');
+  const nav = document.getElementById('carNav');
+  const dots = document.getElementById('carDots');
   const nf = document.getElementById('imgNotFound');
-  nf.style.display='none';
-  img.style.display='block';
-  img.style.visibility='hidden';           /* 載入完成前先隱藏，避免殘影 */
-  img.classList.remove('imgerr');
-  img.onload = ()=>{ nf.style.display='none'; img.style.display='block'; img.style.visibility='visible'; };
-  img.onerror = ()=>{
-    img.style.display='none'; img.style.visibility='visible';
-    /* 本地縮圖壞掉 → 退回來源 URL 再試一次 */
-    if(src && !img.dataset.fallbackDone && src.indexOf('/ballimg/')>=0){
-      const cat = (DATA.find(x=>x.b===brand && x.m===model)||{});
-      if(cat && cat.im && cat.im.indexOf('/ballimg/')<0){
-        img.dataset.fallbackDone='1';
-        showBallImage(brand, model, slug, cat.im);
-        return;
-      }
-    }
+  const hint = document.getElementById('carHint');
+
+  CAR = { slides, i: 0 };
+  document.getElementById('imgTitle').textContent = title;
+
+  if(!slides.length){
+    track.innerHTML = '';
+    nav.style.display='none';
+    hint.style.display='none';
     nf.style.display='block';
-  };
-  if(!src){
-    img.style.display='none';
-    nf.style.display='block';
-  } else {
-    img.src = src;
+    return;
   }
+  nf.style.display='none';
+
+  track.innerHTML = slides.map((s,idx)=>
+    '<figure class="car-slide"><img src="'+esc(s.src)+'" alt="'+esc(s.label)+'" '
+    + 'data-ci="'+idx+'"><figcaption>'+esc(s.label)+'</figcaption></figure>'
+  ).join('');
+
+  dots.innerHTML = slides.map((s,idx)=>
+    '<button class="car-dot'+(idx===0?' on':'')+'" data-i="'+idx+'" aria-label="'+esc(s.label)+'"></button>'
+  ).join('');
+
+  const multi = slides.length > 1;
+  nav.style.display = multi ? 'flex' : 'none';
+  hint.style.display = multi ? 'block' : 'none';
+
+  setCar(0);
+}
+
+function setCar(i){
+  const slides = CAR.slides;
+  if(!slides.length) return;
+  CAR.i = (i + slides.length) % slides.length;
+  const track = document.getElementById('carTrack');
+  track.style.setProperty('--i', CAR.i);
+  document.querySelectorAll('#carDots .car-dot').forEach(d=>{
+    d.classList.toggle('on', Number(d.dataset.i) === CAR.i);
+  });
+  document.getElementById('carPrev').disabled = slides.length < 2;
+  document.getElementById('carNext').disabled = slides.length < 2;
+}
+
+/* 圖片彈窗：球 + 核心 合併成一個輪播 */
+function showBallImage(brand, model, slug, customUrl, coreSrc){
+  const ov = document.getElementById('imgOverlay');
+  const cat = DATA.find(x=>x.b===brand && x.m===model) || {};
+  const ballSrc = customUrl || cat.im || ogUrl(slug);
+  const slides = [];
+  if(ballSrc) slides.push({src: ballSrc, label: '球'});
+  if(coreSrc) slides.push({src: coreSrc, label: '核心'});
+  buildCarousel(slides, brand + ' ' + model);
   ov.style.display='flex';
 }
 function closeBallImage(){ document.getElementById('imgOverlay').style.display='none'; }
-
-/* 球 + 核心並排彈窗 */
-function showCoreModal(brand, model, coreSrc){
-  const ov = document.getElementById('coreOverlay');
-  document.getElementById('coreTitle').textContent = brand + ' ' + model;
-  const cat = DATA.find(x=>x.b===brand && x.m===model) || {};
-  const ballSrc = cat.im || ogUrl(cat.sl);
-  const bi = document.getElementById('coreBallImg');
-  const ci = document.getElementById('coreImgBig');
-  bi.src = ballSrc || '';
-  bi.style.display = ballSrc ? 'block' : 'none';
-  ci.src = coreSrc || '';
-  ov.style.display='flex';
-}
-function closeCoreModal(){ document.getElementById('coreOverlay').style.display='none'; }
 
 function render(){
   const rows = filtered();
@@ -652,7 +661,7 @@ function render(){
   const isSmart = $('sort').value === 'smart';
   const view = isSmart ? rows : rows.slice(0, shown);
   const buildTable = (items, cls) => {
-    let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>分磅數規格</th><th>核心圖</th><th>我的球</th></tr></thead><tbody>';
+    let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>分磅數規格</th><th>我的球</th></tr></thead><tbody>';
     for(const x of items){
       const key = x.b+'|'+x.m;
       const bkey = ballKeyOf(x.b, x.m);
@@ -664,11 +673,10 @@ function render(){
         + '<td class="num" data-l="上市">'+esc(zhDate(x.rel))+'</td>'
         + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
         + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
-        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge">'+esc(zhCoreType(x.ct))+'</span>':'')+'</td>'
+        + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge type">'+esc(zhCoreType(x.ct))+'</span>':'')+'</td>'
         + '<td data-l="外殼">'+coverCell(x.cs, x.cv)+'</td>'
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
         + '<td data-l="分磅數">'+weightCell(x.w)+'</td>'
-        + '<td data-l="核心圖">'+coreCell(x.ci, x.b, x.m)+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
         + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
         + '</tr>';
@@ -729,10 +737,7 @@ function render(){
 
 function bindTableControls(){
   document.querySelectorAll('#tblwrap .ballname[data-slug]').forEach(a=>{
-    a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug, imgUrlFor(a.dataset.brand, a.dataset.model, a.dataset.slug)); };
-  });
-  document.querySelectorAll('#tblwrap .core-img').forEach(im=>{
-    im.onclick = ()=>{ showCoreModal(im.dataset.cb, im.dataset.cm, im.dataset.core); };
+    a.onclick = (ev)=>{ ev.preventDefault(); showBallImage(a.dataset.brand, a.dataset.model, a.dataset.slug, imgUrlFor(a.dataset.brand, a.dataset.model, a.dataset.slug), a.dataset.core); };
   });
   document.querySelectorAll('#tblwrap [data-mine]').forEach(btn=>{
     btn.onclick = ()=>{
@@ -766,13 +771,58 @@ function renderCmp(){
     + '<div><span class="k">上市</span> '+esc(zhDate(x.rel)||'—')+'</div>'
     + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')
     + (x.w?'<div style="margin-top:6px"><span class="k">分磅數</span>'+weightCell(x.w)+'</div>':'')
-    + (x.ci?'<div style="margin-top:6px"><span class="k">核心圖</span><br>'+coreCell(x.ci, x.b, x.m)+'</div>':'')
+    + (x.ci?'<div style="margin-top:6px"><span class="k">核心圖</span><br>'
+        +'<a href="#" class="core-open" data-b="'+esc(x.b)+'" data-m="'+esc(x.m)+'" data-sl="'+esc(x.sl||'')+'" '
+        +'data-core="'+esc(x.ci)+'"><img class="core-img" loading="lazy" src="'+esc(x.ci)+'" '
+        +'alt="'+esc(x.b+' '+x.m)+' 核心圖"></a></div>':'')
     + '</div>').join('');
 }
 
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape'){ closeBallImage(); closeCoreModal(); }
+  if(e.key==='Escape'){ closeBallImage(); }
+  else if(e.key==='ArrowLeft'){ setCar(CAR.i-1); }
+  else if(e.key==='ArrowRight'){ setCar(CAR.i+1); }
 });
+
+/* ===== 輪播互動：按鈕 / 圓點 / 手指滑動 ===== */
+$('carPrev').onclick = ()=> setCar(CAR.i-1);
+$('carNext').onclick = ()=> setCar(CAR.i+1);
+document.getElementById('carDots').addEventListener('click', e=>{
+  const d = e.target.closest('.car-dot');
+  if(d) setCar(Number(d.dataset.i));
+});
+(function initSwipe(){
+  const car = document.getElementById('car');
+  const track = document.getElementById('carTrack');
+  let x0 = null, y0 = null, moved = false;
+  const onStart = e=>{
+    const t = e.touches ? e.touches[0] : e;
+    x0 = t.clientX; y0 = t.clientY; moved = false;
+    track.classList.add('drag');
+  };
+  const onMove = e=>{
+    if(x0===null) return;
+    const t = e.touches ? e.touches[0] : e;
+    const dx = t.clientX - x0, dy = t.clientY - y0;
+    if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){ moved = true; }
+  };
+  const onEnd = e=>{
+    track.classList.remove('drag');
+    if(x0===null) return;
+    const t = (e.changedTouches ? e.changedTouches[0] : e);
+    const dx = t.clientX - x0;
+    if(Math.abs(dx) > 45){
+      setCar(CAR.i + (dx < 0 ? 1 : -1));
+    }
+    x0 = null; y0 = null;
+  };
+  car.addEventListener('touchstart', onStart, {passive:true});
+  car.addEventListener('touchmove', onMove, {passive:true});
+  car.addEventListener('touchend', onEnd, {passive:true});
+  car.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+})();
 
 ['q','brand','cover','core','rgmax','dfmax','newonly','mineonly','sort'].forEach(id=>{
   const el = $(id);
@@ -787,6 +837,15 @@ $('reset').onclick = ()=>{
   render();
 };
 $('cmpclear').onclick = ()=>{ picked.clear(); render(); renderCmp(); };
+
+/* 比較卡裡的核心圖：點擊也開輪播 */
+document.addEventListener('click', e=>{
+  const a = e.target.closest('.core-open');
+  if(!a) return;
+  e.preventDefault();
+  showBallImage(a.dataset.b, a.dataset.m, a.dataset.sl,
+    imgUrlFor(a.dataset.b, a.dataset.m, a.dataset.sl), a.dataset.core);
+});
 
 /* 我的球庫彈出視窗 */
 function openMyBallModal(){
