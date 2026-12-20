@@ -775,17 +775,24 @@
         /* ==================== 油圖 ==================== */
         #oilPatternModal { z-index: 2550; }
         .oil-current-card { background: var(--surface-2); border: 1.5px solid var(--border-line); border-radius: var(--radius-sm); padding: 12px; }
-        .oil-image-wrap { background: var(--surface-3); border-radius: 10px; overflow: auto; max-height: 62vh; display: flex; align-items: center; justify-content: center; }
-        .oil-image-wrap img { display: block; width: 100%; max-width: 1100px; height: auto; min-height: 180px; object-fit: contain; }
-        .oil-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .oil-history-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap: 8px; }
-        .oil-history-item { border: 1.5px solid var(--border-line); border-radius: 10px; overflow: hidden; background: var(--surface-2); text-decoration: none; color: var(--text-main); }
-        .oil-history-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-        .oil-history-item span { display: block; padding: 6px; font-size: 0.72rem; font-weight: 800; text-align: center; }
+        .oil-image-wrap { background: var(--surface-3); border-radius: 10px; overflow: hidden; max-height: 78vh; display: flex; align-items: center; justify-content: center; }
+        .oil-image-wrap img { display: block; width: 100%; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
         .oil-admin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-line); }
-        .oil-venue-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px 0; }
-        .oil-venue-tab { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--border-line); background: var(--surface-2); color: var(--text-mid); font-weight: 800; font-size: 0.92rem; cursor: pointer; }
-        .oil-venue-tab.active { background: var(--warn-bg); border-color: var(--warn-text); color: var(--warn-text); }
+        /* 油圖彈窗：只顯示油圖本身，不放標題與說明文案 */
+        #oilPatternModal { padding: 8px; align-items: center; }
+        #oilPatternModal .modal-content { padding: 6px; max-width: 1100px; }
+        #oilPatternModal .modal-header { position: absolute; top: 4px; right: 4px; border-bottom: none; margin: 0; padding: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; z-index: 5; }
+        #oilPatternModal .modal-close { background: rgba(15,23,42,0.55); color: #fff; border-radius: 999px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        /* 手機：油圖全螢幕最大顯示，不用拖曳 */
+        @media (max-width: 560px) {
+            #oilPatternModal { padding: 0; align-items: stretch; }
+            #oilPatternModal .modal-content { max-width: 100%; width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; padding: 4px; animation: none; }
+            #oilPatternModal .modal-header { top: 2px; right: 2px; }
+            #oilPatternModal .oil-image-wrap { max-height: calc(100dvh - 8px); border-radius: 12px; }
+            /* 油圖比例可能是長條，直接以高度撑满画面，宽度自动缩放，无需拖曳 */
+            #oilPatternModal .oil-image-wrap img { width: auto; height: calc(100dvh - 8px); max-width: 100%; max-height: none; min-height: 0; object-fit: contain; }
+            #oilPatternModal .oil-admin-bar { margin-top: 6px; padding-top: 6px; }
+        }
 
         /* ==================== 彈窗層級與共用樣式 ==================== */
         .modal-backdrop {
@@ -2461,17 +2468,13 @@
         </div>
     </div>
 
-    <!-- Tiger 球の運動館油圖彈窗 -->
+    <!-- Tiger 球の運動館（台中館）油圖彈窗：只顯示油圖本身 -->
     <div id="oilPatternModal" class="modal-backdrop" style="display: none;" onclick="if(event.target===this)closeOilPatternModal()">
-        <div class="modal-content" style="max-width: 920px;">
+        <div class="modal-content" style="max-width: 1100px;">
             <div class="modal-header">
-                <h3>🛢️ Tiger 球の運動館油圖</h3>
                 <button type="button" class="modal-close" onclick="closeOilPatternModal()">✖</button>
             </div>
-            <div style="padding: 0 16px;">
-                <div class="oil-venue-tabs" id="oilVenueTabs"></div>
-            </div>
-            <div id="oilPatternContent">
+            <div id="oilPatternContent" style="padding: 0 4px;">
                 <div class="empty-text">載入油圖中…</div>
             </div>
         </div>
@@ -3606,12 +3609,10 @@
             /* 球庫後台設定（bowladmin 可改） */
             bowlingBallSettings: ref(db, 'bowlingBallSettings'),
             /* 油圖手動上傳（管理者上傳，優先於排程抓到的版本）
-               bowlingBallSettings/oilPatternMeta/<場館> = { updatedAt, count, items:[{key,updatedAt}] }
-               bowlingBallSettings/oilPatternImages/<場館>/<key> = dataURL（只有開彈窗時才載入） */
-            oilPatternMetaTaichung: ref(db, 'bowlingBallSettings/oilPatternMeta/taichung'),
-            oilPatternMetaHsinchu: ref(db, 'bowlingBallSettings/oilPatternMeta/hsinchu'),
-            oilPatternImagesTaichung: ref(db, 'bowlingBallSettings/oilPatternImages/taichung'),
-            oilPatternImagesHsinchu: ref(db, 'bowlingBallSettings/oilPatternImages/hsinchu')
+               bowlingBallSettings/oilPatternMeta = { updatedAt, count, items:[{key,updatedAt}] }
+               bowlingBallSettings/oilPatternImages/<key> = dataURL（只有開彈窗時才載入） */
+            oilPatternMeta: ref(db, 'bowlingBallSettings/oilPatternMeta'),
+            oilPatternImages: ref(db, 'bowlingBallSettings/oilPatternImages')
         };
 
         /* ==================== 2. 應用程式狀態管理 ==================== */
@@ -3631,12 +3632,10 @@
             myBowlingBalls: {},
             allBowlingBalls: {},
             bowlingBallImages: {},
-            /* 油圖（管理員上傳，依場館分開存） */
-            oilPatternMeta: { taichung: null, hsinchu: null },
-            oilPatternImages: { taichung: {}, hsinchu: {} },
-            oilVenue: 'taichung',
+            /* 油圖（管理員上傳；單一場館＝台中館） */
+            oilPatternMeta: null,
+            oilPatternImages: {},
             oilPatternCachedMeta: null,
-            oilPatternCachedHistory: [],
             bowlingBallCatalog: [],
             isReviewAdminMode: false,
             rookieProtectionGroups: [],
@@ -4905,13 +4904,8 @@
         onValue(DB_REFS.bowlingBallImages, onBowlingBallImagesSnap);
 
         /* 油圖手動上傳的監聽（meta 很小，always OK；圖片只在開彈窗時才拉） */
-        onValue(DB_REFS.oilPatternMetaTaichung, snap => {
-            state.oilPatternMeta.taichung = snap.val() || null;
-            refreshOilModalIfOpen();
-        });
-
-        onValue(DB_REFS.oilPatternMetaHsinchu, snap => {
-            state.oilPatternMeta.hsinchu = snap.val() || null;
+        onValue(DB_REFS.oilPatternMeta, snap => {
+            state.oilPatternMeta = snap.val() || null;
             refreshOilModalIfOpen();
         });
 
@@ -10608,27 +10602,17 @@
         };
         window.closeUpcomingBattlesModal = function() { document.getElementById('upcomingBattlesModal').style.display = 'none'; };
 
-        /* ==================== Tiger 球の運動館油圖 ==================== */
-        /* 兩個場館各自一份靜態油圖：
-             台中館 oil/taichung/（由 scripts/fetch_taichung_oil.mjs 更新）
-             新竹館 oil/（由 scripts/fetch_tiger_oil.mjs 更新） */
-        const OIL_VENUES = {
-            taichung: {
-                label: '台中館',
-                fullLabel: 'Tiger 球の運動館（台中館）',
-                metaUrl: 'oil/taichung/current.json',
-                imageUrl: 'oil/taichung/current.webp',
-                historyUrl: 'oil/taichung/history.json',
-                pageUrl: 'https://www.facebook.com/tigerbowlingsports/'
-            },
-            hsinchu: {
-                label: '新竹館',
-                fullLabel: 'Tiger 複合式運動館（新竹館）',
-                metaUrl: 'oil/current.json',
-                imageUrl: 'oil/current.webp',
-                historyUrl: 'oil/history.json',
-                pageUrl: 'https://www.facebook.com/tigerbowlingsport/'
-            }
+        /* ==================== Tiger 球の運動館（台中館）油圖 ==================== */
+        /* 單一場館：台中館。靜態檔由 scripts/fetch_oil.mjs 更新，
+           管理員也可在彈窗內手動上傳（Firebase 優先於自動抓取版本）。 */
+        const OIL_VENUE = {
+            key: 'taichung',
+            label: '台中館',
+            fullLabel: 'Tiger 球の運動館（台中館）',
+            metaUrl: 'oil/taichung/current.json',
+            imageUrl: 'oil/taichung/current.webp',
+            historyUrl: 'oil/taichung/history.json',
+            pageUrl: 'https://www.facebook.com/tigerbowlingsports/'
         };
 
         function formatOilTime(value) {
@@ -10637,36 +10621,8 @@
             if (isNaN(d)) return '尚未更新';
             return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
         }
-        function currentOilVenue() {
-            const v = state.oilVenue;
-            return OIL_VENUES[v] ? v : 'taichung';
-        }
-        function renderOilVenueTabs() {
-            const box = document.getElementById('oilVenueTabs');
-            if (!box) return;
-            const cur = currentOilVenue();
-            box.innerHTML = Object.keys(OIL_VENUES).map(key => {
-                const v = OIL_VENUES[key];
-                const active = key === cur ? ' active' : '';
-                return '<button type="button" class="oil-venue-tab' + active + '" data-oil-venue="' + key + '" onclick="switchOilVenue(\'' + key + '\')">' + escapeHtml(v.label) + '</button>';
-            }).join('');
-        }
-        window.switchOilVenue = function(venue) {
-            if (!OIL_VENUES[venue]) return;
-            state.oilVenue = venue;
-            renderOilVenueTabs();
-            const box = document.getElementById('oilPatternContent');
-            if (box) box.innerHTML = '<div class="empty-text">載入油圖中…</div>';
-            loadOilPatternData(venue).then(({ meta, history }) => {
-                state.oilPatternCachedMeta = meta;
-                state.oilPatternCachedHistory = history;
-                renderOilPatternContent(meta, history, venue);
-            })
-                .catch(err => { box.innerHTML = '<div class="empty-text">油圖載入失敗：' + escapeHtml(err.message || err) + '</div>'; });
-            loadOilPatternImages(venue);
-        };
-        async function loadOilPatternData(venue) {
-            const v = OIL_VENUES[venue || currentOilVenue()];
+        async function loadOilPatternData() {
+            const v = OIL_VENUE;
             const [metaRes, historyRes] = await Promise.all([
                 fetch(v.metaUrl + '?v=' + Date.now(), { cache: 'no-store' }),
                 fetch(v.historyUrl + '?v=' + Date.now(), { cache: 'no-store' }).catch(() => null)
@@ -10679,88 +10635,55 @@
             }
             return { meta, history: Array.isArray(history) ? history : [] };
         }
-        function renderOilPatternContent(meta, history, venue) {
-            const venueKey = venue || currentOilVenue();
-            const v = OIL_VENUES[venueKey];
+        function renderOilPatternContent(meta) {
+            const v = OIL_VENUE;
             const box = document.getElementById('oilPatternContent');
             /* 誰比較新就用誰：手動上傳時間 > 自動抓取時間 */
-            const manualMeta0 = state.oilPatternMeta ? state.oilPatternMeta[venueKey] : null;
+            const manualMeta0 = state.oilPatternMeta;
             const manualItems0 = (manualMeta0 && Array.isArray(manualMeta0.items)) ? manualMeta0.items : [];
             let newestManual = 0;
             manualItems0.forEach(it => { if ((it.updatedAt || 0) > newestManual) newestManual = it.updatedAt || 0; });
             const autoTime = meta && meta.fetchedAt ? (Date.parse(meta.fetchedAt) || 0) : 0;
             const useAuto = autoTime >= newestManual;
             if (useAuto) {
-                const sourceUrl = meta.sourceUrl || meta.sourcePage || v.pageUrl;
-                const caption = meta.caption ? '<p style="font-size:.86rem;color:var(--text-mid);line-height:1.6;margin:8px 0;">' + escapeHtml(meta.caption.slice(0, 500)) + '</p>' : '';
-                const historyHtml = history.length ? '<h3 style="font-size:.95rem;margin:18px 0 8px;">🗂️ 油圖歷史</h3><div class="oil-history-grid">' +
-                    history.map(item => { const f = item.file && item.file.startsWith('history/') ? (v.imageUrl.replace(/current\.webp$/, '') + item.file) : item.file; return '<a class="oil-history-item" href="' + escapeHtml(f) + '" target="_blank" rel="noopener"><img src="' + escapeHtml(f) + '" alt="油圖歷史版本" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>' + escapeHtml(formatOilTime(item.fetchedAt)) + '</span></a>'; }).join('') +
-                    '</div>' : '';
                 box.innerHTML = `
                     <div class="oil-current-card">
                         <div class="oil-image-wrap"><img src="${v.imageUrl}?v=${encodeURIComponent(meta.fetchedAt || Date.now())}" alt="${escapeHtml(v.fullLabel)}目前油圖" onerror="this.style.display='none';document.getElementById('oilImageError').style.display='block';"></div>
                         <div id="oilImageError" class="empty-text" style="display:none;">目前油圖檔案尚未下載完成</div>
-                        ${caption}
-                        <div class="oil-meta">
-                            <span class="btn-usage-badge">場館：${escapeHtml(v.label)}</span>
-                            <span class="btn-usage-badge">更新：${escapeHtml(formatOilTime(meta.fetchedAt))}</span>
-                            ${meta.createdTime ? `<span class="btn-usage-badge">貼文：${escapeHtml(formatOilTime(meta.createdTime))}</span>` : ''}
-                            <a class="btn-usage-badge" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">查看來源 ↗</a>
-                        </div>
-                        ${renderOilAdminBar(venueKey)}
-                    </div>
-                    ${historyHtml}`;
+                        ${renderOilAdminBar()}
+                    </div>`;
                 return;
             }
             /* 沒有自動版本（或手動上傳較新）時，看管理員手動上傳的 */
-            const manualMeta = state.oilPatternMeta ? state.oilPatternMeta[venueKey] : null;
+            const manualMeta = state.oilPatternMeta;
             const manualItems = (manualMeta && Array.isArray(manualMeta.items)) ? manualMeta.items : [];
             if (manualItems.length) {
                 const sorted = manualItems.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
                 const cur = sorted[0];
-                const older = sorted.slice(1, 5);
-                const store = (state.oilPatternImages && state.oilPatternImages[venueKey]) || {};
+                const store = state.oilPatternImages || {};
                 const imgOf = key => store[key] || '';
-                const mh = older.length ? '<h3 style="font-size:.95rem;margin:18px 0 8px;">🗂️ 油圖歷史</h3><div class="oil-history-grid">' +
-                    older.map(item => '<div class="oil-history-item"><img src="' + escapeHtml(imgOf(item.key)) + '" alt="油圖歷史版本" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>' + escapeHtml(formatOilTime(item.updatedAt)) + '</span></div>').join('') +
-                    '</div>' : '';
                 box.innerHTML = `
                     <div class="oil-current-card">
                         <div class="oil-image-wrap"><img src="${escapeHtml(imgOf(cur.key))}" alt="${escapeHtml(v.fullLabel)}目前油圖"></div>
-                        <div class="oil-meta">
-                            <span class="btn-usage-badge">場館：${escapeHtml(v.label)}</span>
-                            <span class="btn-usage-badge">更新：${escapeHtml(formatOilTime(cur.updatedAt))}</span>
-                            <span class="btn-usage-badge">來源：管理者上傳</span>
-                        </div>
-                        ${renderOilAdminBar(venueKey)}
-                    </div>
-                    ${mh}`;
+                        ${renderOilAdminBar()}
+                    </div>`;
                 return;
             }
-            box.innerHTML = '<div class="empty-text">目前尚未擷取到' + escapeHtml(v.label) + '油圖。每週三 20:00 會自動重新搜尋；若貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar(venueKey);
+            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
         }
         /* 管理員專用：手動上傳油圖（不需 Facebook Token） */
         function canManageOil() {
             return !!(authState.user && (authState.isAdmin || (authState.perms && authState.perms.bowladmin)));
         }
-        function oilMetaRef(venue) {
-            return venue === 'hsinchu' ? DB_REFS.oilPatternMetaHsinchu : DB_REFS.oilPatternMetaTaichung;
-        }
-        function oilImagesRef(venue) {
-            return venue === 'hsinchu' ? DB_REFS.oilPatternImagesHsinchu : DB_REFS.oilPatternImagesTaichung;
-        }
-        function renderOilAdminBar(venue) {
+        function renderOilAdminBar() {
             if (!canManageOil()) return '';
-            const v = OIL_VENUES[venue || currentOilVenue()];
             return '<div class="oil-admin-bar">' +
-                '<button type="button" class="btn btn-sm" onclick="uploadOilPatternImage()">⬆️ 上傳' + escapeHtml(v.label) + '油圖</button>' +
+                '<button type="button" class="btn btn-sm" onclick="uploadOilPatternImage()">⬆️ 上傳油圖</button>' +
                 '<button type="button" class="btn btn-sm" onclick="clearOilPatternImage()">🗑️ 清除油圖</button>' +
-                '<span style="font-size:.75rem;color:var(--text-mid);">沒有 Facebook Token 也可以直接上傳圖片</span>' +
                 '</div>';
         }
         window.uploadOilPatternImage = function() {
             if (!canManageOil()) { showToast('需要管理員權限'); return; }
-            const venue = currentOilVenue();
             const inp = document.createElement('input');
             inp.type = 'file';
             inp.accept = 'image/*';
@@ -10773,18 +10696,16 @@
                     try {
                         const now = Date.now();
                         const key = 'oil_' + now;
-                        const prevMeta = (state.oilPatternMeta && state.oilPatternMeta[venue]) || null;
+                        const prevMeta = state.oilPatternMeta;
                         const prevItems = (prevMeta && Array.isArray(prevMeta.items)) ? prevMeta.items : [];
                         const items = prevItems.concat([{ key: key, updatedAt: now }]).slice(-5);
                         /* 先寫圖片，再寫 meta，避免 meta 先出現但圖片還沒好 */
-                        await set(ref(db, 'bowlingBallSettings/oilPatternImages/' + venue + '/' + key), reader.result);
-                        await set(oilMetaRef(venue), { updatedAt: now, count: items.length, items: items, owner: authState.user.uid });
+                        await set(ref(db, 'bowlingBallSettings/oilPatternImages/' + key), reader.result);
+                        await set(DB_REFS.oilPatternMeta, { updatedAt: now, count: items.length, items: items, owner: authState.user.uid });
                         /* 本機快取同步，彈窗可立刻看到新圖 */
                         if (!state.oilPatternImages) state.oilPatternImages = {};
-                        state.oilPatternImages[venue] = Object.assign({}, state.oilPatternImages[venue] || {});
-                        state.oilPatternImages[venue][key] = reader.result;
-                        if (!state.oilPatternMeta) state.oilPatternMeta = {};
-                        state.oilPatternMeta[venue] = { updatedAt: now, count: items.length, items: items };
+                        state.oilPatternImages[key] = reader.result;
+                        state.oilPatternMeta = { updatedAt: now, count: items.length, items: items };
                         refreshOilModalIfOpen();
                         showToast('✅ 油圖已更新');
                     } catch (e) {
@@ -10798,56 +10719,54 @@
         window.clearOilPatternImage = function() {
             if (!canManageOil()) { showToast('需要管理員權限'); return; }
             if (!confirm('確定要清除目前的油圖嗎？')) return;
-            const venue = currentOilVenue();
-            const meta = (state.oilPatternMeta && state.oilPatternMeta[venue]) || null;
+            const meta = state.oilPatternMeta;
             const items = (meta && Array.isArray(meta.items)) ? meta.items : [];
-            remove(oilMetaRef(venue))
+            remove(DB_REFS.oilPatternMeta)
                 .then(async () => {
                     for (const it of items) {
-                        try { await remove(ref(db, 'bowlingBallSettings/oilPatternImages/' + venue + '/' + it.key)); } catch (_) {}
+                        try { await remove(ref(db, 'bowlingBallSettings/oilPatternImages/' + it.key)); } catch (_) {}
                     }
                     showToast('已清除');
+                    state.oilPatternMeta = null;
+                    state.oilPatternImages = {};
+                    refreshOilModalIfOpen();
                 })
                 .catch(e => showToast('清除失敗：' + (e && e.message || e)));
         };
         window.openOilPatternModal = function() {
             const modal = document.getElementById('oilPatternModal');
             modal.style.display = 'flex';
-            renderOilVenueTabs();
-            const venue = currentOilVenue();
             const box = document.getElementById('oilPatternContent');
             box.innerHTML = '<div class="empty-text">載入油圖中…</div>';
-            loadOilPatternData(venue).then(({ meta, history }) => {
+            loadOilPatternData().then(({ meta }) => {
                 state.oilPatternCachedMeta = meta;
-                state.oilPatternCachedHistory = history;
-                renderOilPatternContent(meta, history, venue);
+                renderOilPatternContent(meta);
             })
                 .catch(err => { box.innerHTML = '<div class="empty-text">油圖載入失敗：' + escapeHtml(err.message || err) + '</div>'; });
             /* 開彈窗才載入管理員上傳的圖片（避免一進頁面就下載大圖） */
-            loadOilPatternImages(venue);
+            loadOilPatternImages();
         };
         window.closeOilPatternModal = function() { document.getElementById('oilPatternModal').style.display = 'none'; };
         /* 載入管理員上傳的油圖圖片（只在開彈窗時呼叫） */
-        async function loadOilPatternImages(venue) {
-            const venueKey = venue || currentOilVenue();
-            const meta = (state.oilPatternMeta && state.oilPatternMeta[venueKey]) || null;
+        async function loadOilPatternImages() {
+            const meta = state.oilPatternMeta;
             const items = (meta && Array.isArray(meta.items)) ? meta.items : [];
             if (!state.oilPatternImages) state.oilPatternImages = {};
-            if (!items.length) { state.oilPatternImages[venueKey] = {}; return; }
-            if (state.oilPatternImages[venueKey] && Object.keys(state.oilPatternImages[venueKey]).length) return;
+            if (!items.length) { state.oilPatternImages = {}; return; }
+            if (state.oilPatternImages && Object.keys(state.oilPatternImages).length) return;
             try {
-                const snap = await get(oilImagesRef(venueKey));
-                state.oilPatternImages[venueKey] = snap.val() || {};
+                const snap = await get(DB_REFS.oilPatternImages);
+                state.oilPatternImages = snap.val() || {};
                 refreshOilModalIfOpen();
             } catch (e) {
-                state.oilPatternImages[venueKey] = {};
+                state.oilPatternImages = {};
             }
         }
         /* 手動上傳的油圖更新時，若彈窗開著就即時重畫 */
         function refreshOilModalIfOpen() {
             const modal = document.getElementById('oilPatternModal');
             if (!modal || modal.style.display === 'none') return;
-            renderOilPatternContent(state.oilPatternCachedMeta || {}, state.oilPatternCachedHistory || [], currentOilVenue());
+            renderOilPatternContent(state.oilPatternCachedMeta || {});
         }
 
         function renderBattleCardList(list) {
