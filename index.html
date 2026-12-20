@@ -10631,7 +10631,7 @@
                 const sourceUrl = meta.sourceUrl || meta.sourcePage || 'https://www.facebook.com/tigerbowlingsport/';
                 const caption = meta.caption ? `<p style="font-size:.86rem;color:var(--text-mid);line-height:1.6;margin:8px 0;">${escapeHtml(meta.caption.slice(0, 500))}</p>` : '';
                 const historyHtml = history.length ? '<h3 style="font-size:.95rem;margin:18px 0 8px;">🗂️ 油圖歷史</h3><div class="oil-history-grid">' +
-                    history.map(item => `<a class="oil-history-item" href="${escapeHtml(item.file)}" target="_blank" rel="noopener"><img src="${escapeHtml(item.file)}" alt="油圖歷史版本" loading="lazy"><span>${escapeHtml(formatOilTime(item.fetchedAt))}</span></a>`).join('') +
+                    history.map(item => { const f = item.file && item.file.startsWith('history/') ? ('oil/' + item.file) : item.file; return `<a class="oil-history-item" href="${escapeHtml(f)}" target="_blank" rel="noopener"><img src="${escapeHtml(f)}" alt="油圖歷史版本" loading="lazy" onerror="this.style.visibility='hidden'"><span>${escapeHtml(formatOilTime(item.fetchedAt))}</span></a>`; }).join('') +
                     '</div>' : '';
                 box.innerHTML = `
                     <div class="oil-current-card">
