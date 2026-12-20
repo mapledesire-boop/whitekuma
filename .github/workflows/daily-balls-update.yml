@@ -77,10 +77,16 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "whitekuma-bot"
           git config user.email "whitekuma-bot@users.noreply.github.com"
-          git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
-              scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
-              scraper/ball_images.json scraper/ball_images_local.json \
-              scraper/ball_colourways.json balls/ballimg
+          # 把所有「已被版控的」scraper/*.json 一起納入。
+          # 為什麼不用列白名單：這些 JSON 彼此有依賴，例如
+          #   ball_core_local.json  → build_compare_html / merge_colourways 會讀
+          #   ball_images_bowwwl*.json → merge_bowwwl_images 會讀
+          # 漏掉任何一個，下次 CI 就會讀到舊的對應表，導致新抓到的核心圖／球照
+          # 對不上網站上的資料（先前版本就是漏了 ball_core_local.json）。
+          git add scraper/*.json balls/index.html balls/ballimg
+          # .github/workflows/ 若在索引裡，push 會被 GitHub 拒絕
+          #（需要 PAT 的 workflow scope），所以先移出索引。
+          git restore --staged .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "::notice::沒有變更，跳過 commit"
             exit 0
