@@ -10628,7 +10628,7 @@
             const autoTime = meta && meta.photoId ? (Date.parse(meta.fetchedAt) || 0) : 0;
             const useAuto = !!(meta && meta.photoId) && autoTime >= newestManual;
             if (useAuto) {
-                const sourceUrl = meta.sourceUrl || meta.sourcePage || 'https://www.facebook.com/tigerbowlingsports/photos';
+                const sourceUrl = meta.sourceUrl || meta.sourcePage || 'https://www.facebook.com/tigerbowlingsport/';
                 const caption = meta.caption ? `<p style="font-size:.86rem;color:var(--text-mid);line-height:1.6;margin:8px 0;">${escapeHtml(meta.caption.slice(0, 500))}</p>` : '';
                 const historyHtml = history.length ? '<h3 style="font-size:.95rem;margin:18px 0 8px;">🗂️ 油圖歷史</h3><div class="oil-history-grid">' +
                     history.map(item => `<a class="oil-history-item" href="${escapeHtml(item.file)}" target="_blank" rel="noopener"><img src="${escapeHtml(item.file)}" alt="油圖歷史版本" loading="lazy"><span>${escapeHtml(formatOilTime(item.fetchedAt))}</span></a>`).join('') +
@@ -10671,7 +10671,7 @@
                     ${mh}`;
                 return;
             }
-            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋；若粉專貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
+            box.innerHTML = '<div class="empty-text">目前尚未擷取到油圖。每週三 20:00 會自動重新搜尋 Tiger 球の運動館粉專；若粉專貼文發布較晚，可能會延到下一次更新，管理員也可以直接上傳油圖。</div>' + renderOilAdminBar();
         }
         /* 管理員專用：手動上傳油圖（不需 Facebook Token） */
         function canManageOil() {
