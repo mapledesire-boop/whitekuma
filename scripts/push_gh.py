@@ -69,6 +69,12 @@ def main():
     deleted = [p for p in remote_map if p not in local_map]
     print(f"changed: {len(changed)}, deleted: {len(deleted)}", flush=True)
 
+    # 檔案內容完全相同 → 不用建 tree（GitHub 會回 422 Invalid tree info）
+    if not changed and not deleted:
+        print("內容與遠端相同，跳過 push")
+        print("tree match:", base_tree_sha == git("rev-parse", "HEAD^{tree}").strip())
+        return
+
     entries = []
     for p in changed:
         content = open(os.path.join(LOCAL, p), "rb").read()
