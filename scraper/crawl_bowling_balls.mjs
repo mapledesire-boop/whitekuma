@@ -122,11 +122,42 @@ async function get(url, { retries = 5 } = {}) {
 const SLUG_CACHE = path.join(process.cwd(), 'scraper', '.slug_cache.json');
 const BALL_CACHE = path.join(process.cwd(), 'scraper', '.ball_cache.json');
 
+/* 快取老化（天）。
+   問題：原本某頁一旦寫入 .slug_cache.json 就永遠不再重抓，
+   結果 ReRack 新上架的球永遠發現不了 → 「每日更新」抓不到新球。
+   解法：快取記錄抓取當下的時間戳，超過老化天數就重新抓該頁。
+   老化天數必須夠長（預設 30 天），否則會退回成每次全抓。 */
+const CACHE_MAX_AGE_DAYS = Number(process.env.SLUG_CACHE_MAX_AGE_DAYS || 30);
+const BALL_CACHE_MAX_AGE_DAYS = Number(process.env.BALL_CACHE_MAX_AGE_DAYS || 30);
+
+/* 讀快取並判斷是否過期。
+   支援兩種格式：
+     v2: { _meta: { fetchedAt: <ISO 字串> }, pages: { "1": [...] } }
+     v1: { "1": [...] }（舊格式，無時間戳 → 視為過期，重抓一次） */
+function readFreshCache(file, maxAgeDays) {
+  let raw;
+  try { raw = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+  const meta = raw && raw._meta;
+  if (!meta || !meta.fetchedAt) return null;
+  const ageDays = (Date.now() - Date.parse(meta.fetchedAt)) / 86400000;
+  if (!(ageDays >= 0 && ageDays <= maxAgeDays)) return null;
+  return raw.pages || {};
+}
+
+/* 寫快取：附上抓取時間戳，供下次判斷老化 */
+function writeCache(file, pages) {
+  const out = { _meta: { fetchedAt: new Date().toISOString() }, pages };
+  fs.writeFileSync(file, JSON.stringify(out), 'utf8');
+  return out;
+}
+
 async function listSlugs(maxPages) {
   const seen = new Set();
   const slugs = [];
-  let cache = {};
-  try { cache = JSON.parse(fs.readFileSync(SLUG_CACHE, 'utf8')); } catch { /* 首次 */ }
+  let cache = readFreshCache(SLUG_CACHE, CACHE_MAX_AGE_DAYS) || {};
+  if (!Object.keys(cache).length) {
+    console.log('  （快取不存在或已過期 → 本次全量重抓）');
+  }
   for (let page = 1; page <= maxPages; page++) {
     if (cache[page]) {
       cache[page].forEach(s => seen.add(s));
@@ -140,7 +171,7 @@ async function listSlugs(maxPages) {
     fresh.forEach(s => seen.add(s));
     slugs.push(...fresh);
     cache[page] = fresh;
-    fs.writeFileSync(SLUG_CACHE, JSON.stringify(cache), 'utf8');
+    writeCache(SLUG_CACHE, cache);
     console.log(`  第 ${page} 頁: +${fresh.length}（累計 ${slugs.length}）`);
     if (!fresh.length) break;
   }
@@ -208,8 +239,26 @@ console.log('=== 1. 抓列表 slug ===');
 const slugs = await listSlugs(maxPages);
 console.log(`\n共 ${slugs.length} 顆\n=== 2. 抓規格 ===`);
 
+/* 球款規格快取：同樣帶老化（超過 BALL_CACHE_MAX_AGE_DAYS 就重抓那一顆，
+   這樣 ReRack 更新規格（例如改 RG）也會被反映到網站上）。 */
 let ballCache = {};
-try { ballCache = JSON.parse(fs.readFileSync(BALL_CACHE, 'utf8')); } catch { /* 首次 */ }
+try {
+  const raw = JSON.parse(fs.readFileSync(BALL_CACHE, 'utf8'));
+  const meta = raw && raw._meta;
+  if (meta && meta.fetchedAt) {
+    const ageDays = (Date.now() - Date.parse(meta.fetchedAt)) / 86400000;
+    if (ageDays >= 0 && ageDays <= BALL_CACHE_MAX_AGE_DAYS) {
+      ballCache = raw.balls || {};
+      console.log(`  （規格快取 ${Object.keys(ballCache).length} 顆，${Math.round(ageDays)} 天前抓取）`);
+    } else {
+      console.log('  （規格快取已過期 → 全部重抓）');
+    }
+  }
+} catch { /* 首次 */ }
+
+function writeBallCache() {
+  fs.writeFileSync(BALL_CACHE, JSON.stringify({ _meta: { fetchedAt: new Date().toISOString() }, balls: ballCache }), 'utf8');
+}
 
 const balls = [];
 let done = 0;
@@ -223,15 +272,15 @@ for (const slug of slugs) {
   if (b) {
     balls.push(b);
     ballCache[slug] = b;
-    if (done % 25 === 0) fs.writeFileSync(BALL_CACHE, JSON.stringify(ballCache), 'utf8');
+    if (done % 25 === 0) writeBallCache();
   }
   done++;
   if (done % 50 === 0) {
-    fs.writeFileSync(BALL_CACHE, JSON.stringify(ballCache), 'utf8');
+    writeBallCache();
     console.log(`  進度 ${done}/${slugs.length}（有效 ${balls.length}）`);
   }
 }
-fs.writeFileSync(BALL_CACHE, JSON.stringify(ballCache), 'utf8');
+writeBallCache();
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(balls, null, 2), 'utf8');

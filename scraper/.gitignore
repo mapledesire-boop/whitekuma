@@ -1,9 +1,7 @@
-.slug_cache.json
-.ball_cache.json
+# 快取：納入版控，讓 CI（GitHub Actions）能增量抓取，不必每次從零。
+# 這些檔案是純公開資料（網址清單／已抓到的規格），不含任何憑證。
+# .ballimg_cache.json 是縮圖下載紀錄（可重建、不含憑證），但因為很大且沒用到，不納入。
 .ballimg_cache.json
-.bowwwl_img_cache.json
-.bowwwl_sitemap_cache.json
-.search_image_cache.json
 .japan_cache/
 .bowwwl_weights_cache.json
 .bowwwl_core_imgs.json

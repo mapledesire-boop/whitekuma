@@ -72,16 +72,16 @@ node $NODE_MEM scraper/build_compare_html.mjs
 cp scraper/bowling_compare.html balls/index.html
 
 # 有沒有變更
-if git diff --quiet -- scraper/*.json scraper/bowling_compare.html balls/index.html balls/ballimg; then
+if git diff --quiet -- scraper/ balls/index.html balls/ballimg; then
   echo "=== 沒有變更，跳過 commit/push ==="
   exit 0
 fi
 
 echo "=== 有變更，commit + push ==="
-# 把所有「已被版控的」scraper/*.json 一起納入（理由見 workflow 註解）：
-# 這些 JSON 彼此有依賴，例如 ball_core_local.json 會被 build_compare_html 讀，
-# 漏掉任何一個就會讓新抓到的核心圖對不上網站資料。
-git add scraper/*.json scraper/bowling_compare.html balls/index.html balls/ballimg
+# 把 scraper/ 底下所有（含點檔快取，例如 .bowwwl_img_cache.json）與 balls/ 的產物一起納入。
+# 理由見 workflow 註解：白名單曾漏掉 ball_core_local.json；而 bash 的 * 不匹配點檔，
+# 所以 glob 也會漏掉點檔快取。用 -A 但把範圍限於 scraper/ 與 balls/。
+git add -A scraper/ scraper/bowling_compare.html balls/index.html balls/ballimg
 # .github/workflows/ 需要 PAT 的 workflow scope，現有 token 只有 repo scope。
 # 若索引裡殘留 workflow 檔案，commit 會把它一起帶進去，導致 push 被 GitHub 拒絕
 # （refusing to allow a Personal Access Token to create or update workflow ...）。

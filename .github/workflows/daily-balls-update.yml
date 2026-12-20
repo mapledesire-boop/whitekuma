@@ -23,7 +23,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # 從零全抓實測約 24 分鐘；有了快取後會更快，但保留 90 分鐘上限
+    # 避免來源站變慢時整條每日更新死掉。
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,13 +79,18 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "whitekuma-bot"
           git config user.email "whitekuma-bot@users.noreply.github.com"
-          # 把所有「已被版控的」scraper/*.json 一起納入。
+          # 把 scraper/ 底下所有（含點檔快取，例如 .bowwwl_img_cache.json）
+          # 與 balls/ 的產物一起納入。
           # 為什麼不用列白名單：這些 JSON 彼此有依賴，例如
           #   ball_core_local.json  → build_compare_html / merge_colourways 會讀
           #   ball_images_bowwwl*.json → merge_bowwwl_images 會讀
           # 漏掉任何一個，下次 CI 就會讀到舊的對應表，導致新抓到的核心圖／球照
           # 對不上網站上的資料（先前版本就是漏了 ball_core_local.json）。
-          git add scraper/*.json balls/index.html balls/ballimg
+          # 為什麼不用 glob `scraper/*.json`：bash 的 * 不匹配點開頭的檔名，
+          # 會漏掉 .bowwwl_img_cache.json / .bowwwl_sitemap_cache.json /
+          # .search_image_cache.json 等點檔快取，CI 每次就得全量重抓。
+          # 用 -A 但範圍限於 scraper/ 與 balls/，避免抓到無關檔案。
+          git add -A scraper/ balls/index.html balls/ballimg
           # .github/workflows/ 若在索引裡，push 會被 GitHub 拒絕
           #（需要 PAT 的 workflow scope），所以先移出索引。
           git restore --staged .github/workflows 2>/dev/null || true
