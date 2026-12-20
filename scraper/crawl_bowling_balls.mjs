@@ -88,7 +88,24 @@ async function get(url, { retries = 5 } = {}) {
     const wait = Math.max(0, MIN_GAP_MS - (Date.now() - lastRequestAt));
     if (wait) await sleep(wait);
     lastRequestAt = Date.now();
-    const res = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' } });
+    let res;
+    try {
+      /* 一定要帶 timeout：沒有 AbortSignal 的話，socket 卡住會讓 fetch 永久掛著，
+         整支爬蟲會停住（之前就出現過 fetch failed 導致整顆球被丟掉）。 */
+      res = await fetch(url, {
+        headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' },
+        signal: AbortSignal.timeout(30000),
+      });
+    } catch (e) {
+      /* 網路層錯誤（連線被 reset、逾時、DNS 抖动…）是可重試的，
+         不能直接讓整顆球被判定抓取失敗而從資料庫消失。 */
+      const msg = (e && e.name) ? `${e.name}: ${e.message}` : String(e);
+      if (attempt >= retries) throw new Error(`網路錯誤 ${msg}`);
+      const waitMs = (attempt + 1) * 2000;
+      console.log(`  ⚠️ 連線失敗（${msg}），${Math.round(waitMs / 1000)}s 後重試 (${url.slice(0, 70)})`);
+      await sleep(waitMs);
+      continue;
+    }
     if (res.status === 429) {
       const ra = Number(res.headers.get('retry-after')) || 0;
       const waitMs = ra ? ra * 1000 : (attempt + 1) * 4000;
