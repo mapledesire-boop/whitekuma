@@ -12,7 +12,11 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-export NO_PROXY='*' no_proxy='*'
+
+# 不要設定 NO_PROXY='*'：那會讓 api.github.com 繞過 egress proxy，
+# 而 proxy 才能正確帶著 GITHUB_TOKEN（直連會被判成 Bad credentials 401）。
+# 爬蟲需要的站（rerackbowling / bowlrevolution / 各品牌官網）走 proxy 都能正常連線。
+unset NO_PROXY no_proxy || true
 
 # 每個 node 行程的 heap 上限。
 # 這台 pod 的總記憶體上限 960MB，同時還有瀏覽器與本機伺服器在跑；

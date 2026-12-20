@@ -15211,5 +15211,33 @@
   "model": "majority POWER",
   "source": "bowwwl.com",
   "title": "majority-power"
+ },
+ "hammer_black_widow_death_blow": {
+  "url": "https://hammerbowling.com/cdn/shop/files/Black_Widow_Death_Blow_1600x1707_website.png?v=1756406622",
+  "brand": "Hammer",
+  "model": "Black Widow Death Blow",
+  "source": "Hammer 官網",
+  "title": "Black Widow Death Blow"
+ },
+ "ebonite_curve_ball": {
+  "url": "https://ebonite.com/cdn/shop/products/Curve_Ball_1600x1600_e5cdefbf-9f4e-4db7-8632-951ff05ffa11.png?v=1657560832",
+  "brand": "Ebonite",
+  "model": "Curve Ball",
+  "source": "Ebonite 官網",
+  "title": "Curve Ball"
+ },
+ "ebonite_big_time_special_edition": {
+  "url": "https://ebonite.com/cdn/shop/files/Big_Time_Special_Edition_1600x1600_64a50420-8c17-4fff-84e9-03208eafff6e.png?v=1696603710",
+  "brand": "Ebonite",
+  "model": "Big Time Special Edition",
+  "source": "Ebonite 官網",
+  "title": "Big Time Special Edition"
+ },
+ "track_arsenal_angular": {
+  "url": "https://trackbowling.com/cdn/shop/products/Arsenal_Angular_1600x1600_fb3123af-04a0-4fd7-867d-1bf54670aa6d.png?v=1663958186",
+  "brand": "Track",
+  "model": "Arsenal Angular",
+  "source": "Track 官網",
+  "title": "Arsenal Angular"
  }
 }

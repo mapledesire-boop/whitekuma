@@ -8910,5 +8910,21 @@
  "track_animal": {
   "file": "track_animal.webp",
   "bytes": 19802
+ },
+ "hammer_black_widow_death_blow": {
+  "file": "hammer_black_widow_death_blow.webp",
+  "bytes": 20338
+ },
+ "ebonite_curve_ball": {
+  "file": "ebonite_curve_ball.webp",
+  "bytes": 25556
+ },
+ "ebonite_big_time_special_edition": {
+  "file": "ebonite_big_time_special_edition.webp",
+  "bytes": 21348
+ },
+ "track_arsenal_angular": {
+  "file": "track_arsenal_angular.webp",
+  "bytes": 28354
  }
 }
