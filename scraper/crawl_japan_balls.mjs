@@ -10,8 +10,8 @@
  *   カバーストック → coverstock
  *   コア        → core
  *   RG          → 各磅數 RG，15 磅（無標示時的預設）寫入 rg
- *   ▲RG         → 各磅數差異值 → intDiff（15 磅優先）
- *   InterDiff   → 各磅數 interdiff → differential
+ *   ▲RG         → 各磅數的 Delta RG（差異值）→ differential（15 磅優先）
+ *   InterDiff   → 各磅數 intermediate diff → intDiff（15 磅優先）
  *   表面仕上げ  → finish
  *   硬度        → hardness（追加欄位）
  *   カラー      → color（追加欄位）
@@ -78,7 +78,7 @@ function parseSpecs(html) {
   const out = {};
   const LABELS = {
     'カバーストック': 'coverstock', 'カバーストック/外皮': 'coverstock',
-    'コア': 'core', 'RG': 'rg', '▲RG': 'intDiff', 'InterDiff': 'differential',
+    'コア': 'core', 'RG': 'rg', '▲RG': 'deltaRg', 'InterDiff': 'interDiff',
     '表面仕上げ': 'finish', '仕上げ': 'finish',
     '硬度': 'hardness', 'カラー': 'color', 'ウエイト': 'weight', '重量': 'weight',
     '適性コンディション': 'condition', '適正コンディション': 'condition',
@@ -120,6 +120,57 @@ function pickPound(text, pound = '15') {
   /* 單一數值 */
   const single = text.match(/^([0-9]+\.[0-9]+)$/);
   return single ? single[1] : '';
+}
+
+/* 只取一個數值（不管有沒有 "15P" 前綴）
+ * 例："対象コア（0.000）" → "0.000" */
+function pickSingleValue(text) {
+  if (!text) return '';
+  const m = String(text).match(/([0-9]+\.[0-9]+)/);
+  return m ? m[1] : '';
+}
+
+/* 把多磅數表字串解析成 { "16": {rg, diff, mbDiff} }
+ *
+ * ABS 日本站的規格表寫成
+ *   RG       → "11P 2.739 / 12P 2.701 / 13P 2.639 / …"
+ *   ▲RG      → "11P 0.015 / 12P 0.030 / …"      （各磅數的 Delta RG = 差異值）
+ *   InterDiff → "対象コア（0.000）" 或 "15P 0.000"
+ *
+ * 「対象コア（0.000）」／「対称コア（0.000）」代表這顆球是對稱核心、
+ * 沒有 InterDiff（目標核心 = 0.000），所以整顆球的 intermediate diff 都是 0.000。
+ */
+function parseWeights(specs) {
+  const rgMap = parseMulti(specs.rg || '');
+  const diffMap = parseMulti(specs.deltaRg || '');
+  const idMap = parseMulti(specs.interDiff || '');
+  const keys = new Set([...Object.keys(rgMap), ...Object.keys(diffMap), ...Object.keys(idMap)]);
+  if (!keys.size) return {};
+  /* InterDiff 只有單一值時（例如 "対象コア（0.000）"）→ 全磅數共用 */
+  let singleDiff = '';
+  if (!idMap.size) {
+    const m = String(specs.interDiff || '').match(/([0-9]+\.[0-9]+)/);
+    if (m) singleDiff = m[1];
+  }
+  const out = {};
+  for (const k of [...keys].sort((a, b) => +b - +a)) {
+    out[k] = {
+      rg: rgMap[k] || '',
+      diff: diffMap[k] || '',
+      mbDiff: idMap[k] || singleDiff || '',
+    };
+  }
+  return out;
+}
+
+/* "11P 2.739 / 12P 2.701" → { "11": "2.739", "12": "2.701" } */
+function parseMulti(text) {
+  const out = {};
+  if (!text) return out;
+  for (const m of String(text).matchAll(/(\d{2})\s*P\s*[　\s]*([0-9]+(?:\.[0-9]+)?)/g)) {
+    out[m[1]] = m[2];
+  }
+  return out;
 }
 
 function parseBall(html, url, brand) {
@@ -188,8 +239,26 @@ function parseBall(html, url, brand) {
   return {
     brand: pageBrand || brand, model, url, title, image,
     rg: pickPound(specs.rg),
-    differential: pickPound(specs.differential),
-    intDiff: pickPound(specs.intDiff),
+    /* ▲RG = Delta RG = 差異值 → differential */
+    differential: pickPound(specs.deltaRg),
+    /* InterDiff = intermediate diff → intDiff
+     * 「対象コア（0.000）」／「対称コア（0.000）」→ 對稱核心，InterDiff 為 0.000 */
+    intDiff: pickPound(specs.interDiff) || pickSingleValue(specs.interDiff),
+    /* 核心對稱性：官方 InterDiff 欄的括號說明是關鍵
+       「対象コア（0.000）」= 目前對應的核心、InterDiff 為 0 → 對稱核心
+       「対称コア（0.000）」= 明確寫對稱核心
+       非 0 的 InterDiff 代表核心有質量偏置 → 非對稱 */
+    coreType: (() => {
+      const raw = String(specs.interDiff || '');
+      if (/対称コア/.test(raw)) return 'Symmetric';
+      if (/対象コア/.test(raw)) {
+        const v = parseFloat(pickSingleValue(raw));
+        return isNaN(v) ? 'Symmetric' : (v === 0 ? 'Symmetric' : 'Asymmetric');
+      }
+      const v = parseFloat(pickSingleValue(raw));
+      if (!isNaN(v)) return v === 0 ? 'Symmetric' : 'Asymmetric';
+      return '';
+    })(),
     coverstock: specs.coverstock || '',
     core: specs.core || '',
     finish: specs.finish || '',
@@ -198,6 +267,7 @@ function parseBall(html, url, brand) {
     weight: specs.weight || '',
     condition: specs.condition || '',
     released,
+    weights: parseWeights(specs),
     specsRaw: specs,
   };
 }

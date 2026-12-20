@@ -949,8 +949,40 @@
     "brand": "NANODESU",
     "model": "Accu Line TOUR PREMIUM INTEL Ⅲ",
     "rg": "2.523",
-    "differential": "0.012",
-    "intDiff": "0.040",
+    "differential": "0.040",
+    "intDiff": "0.012",
+    "weights": {
+      "11": {
+        "rg": "2.688",
+        "diff": "0.021",
+        "mbDiff": "0.006"
+      },
+      "12": {
+        "rg": "2.633",
+        "diff": "0.028",
+        "mbDiff": "0.008"
+      },
+      "13": {
+        "rg": "2.585",
+        "diff": "0.034",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.544",
+        "diff": "0.040",
+        "mbDiff": "0.011"
+      },
+      "15": {
+        "rg": "2.523",
+        "diff": "0.040",
+        "mbDiff": "0.012"
+      },
+      "16": {
+        "rg": "2.531",
+        "diff": "0.036",
+        "mbDiff": "0.010"
+      }
+    },
     "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Bond 2.0 Solid(LEVEL 2.0)",
@@ -981,7 +1013,7 @@
     "core": "Cube",
     "coreType": "Symmetric",
     "coverstock": "Poly Clear",
-    "coverType": "Polyester",
+    "coverType": "",
     "finish": "3500 Grit Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -996,8 +1028,40 @@
     "brand": "NANODESU",
     "model": "MEGA GRASP",
     "rg": "2.501",
-    "differential": "0.014",
-    "intDiff": "0.045",
+    "differential": "0.045",
+    "intDiff": "0.014",
+    "weights": {
+      "11": {
+        "rg": "2.717",
+        "diff": "0.015",
+        "mbDiff": "0.003"
+      },
+      "12": {
+        "rg": "2.656",
+        "diff": "0.022",
+        "mbDiff": "0.006"
+      },
+      "13": {
+        "rg": "2.584",
+        "diff": "0.034",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.521",
+        "diff": "0.044",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.501",
+        "diff": "0.045",
+        "mbDiff": "0.014"
+      },
+      "16": {
+        "rg": "2.497",
+        "diff": "0.043",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified BIG Drum Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Bond 6.0 Solid (LEVEL.6.0)",
@@ -1805,8 +1869,40 @@
     "brand": "NANODESU",
     "model": "Accu Drive Ⅶ",
     "rg": "2.494",
-    "differential": "0.017",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.017",
+    "weights": {
+      "11": {
+        "rg": "2.715",
+        "diff": "0.018",
+        "mbDiff": "0.006"
+      },
+      "12": {
+        "rg": "2.639",
+        "diff": "0.029",
+        "mbDiff": "0.010"
+      },
+      "13": {
+        "rg": "2.573",
+        "diff": "0.040",
+        "mbDiff": "0.014"
+      },
+      "14": {
+        "rg": "2.515",
+        "diff": "0.050",
+        "mbDiff": "0.017"
+      },
+      "15": {
+        "rg": "2.494",
+        "diff": "0.052",
+        "mbDiff": "0.017"
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.017"
+      }
+    },
     "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Symmetric",
     "coverstock": "Nano-Bond 5.5 Pearl (LEVEL.5.5)",
@@ -1960,7 +2056,7 @@
     "core": "Vibe",
     "coreType": "Symmetric",
     "coverstock": "HK22 - CT Reactive Plus",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "500, 1000, 2000 Siaair / Factory Compound",
     "massBias": "",
     "usbcApproved": "2026-06-30",
@@ -3697,8 +3793,40 @@
     "brand": "NANODESU",
     "model": "Accu Line TOUR PREMIUM Ⅸ",
     "rg": "2.460",
-    "differential": "0.016",
-    "intDiff": "0.055",
+    "differential": "0.055",
+    "intDiff": "0.016",
+    "weights": {
+      "11": {
+        "rg": "2.694",
+        "diff": "0.019",
+        "mbDiff": "0.005"
+      },
+      "12": {
+        "rg": "2.619",
+        "diff": "0.031",
+        "mbDiff": "0.009"
+      },
+      "13": {
+        "rg": "2.553",
+        "diff": "0.042",
+        "mbDiff": "0.012"
+      },
+      "14": {
+        "rg": "2.496",
+        "diff": "0.051",
+        "mbDiff": "0.015"
+      },
+      "15": {
+        "rg": "2.460",
+        "diff": "0.055",
+        "mbDiff": "0.016"
+      },
+      "16": {
+        "rg": "2.471",
+        "diff": "0.058",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Bond 4.0 Pearl (LEVEL.4.0)",
@@ -6534,6 +6662,80 @@
     "coreImg": "/whitekuma/balls/ballimg/core_storm_prime_gate.webp"
   },
   {
+    "slug": "sunbridge-just-a-way",
+    "img": "/whitekuma/balls/ballimg/sunbridge_just_a_way.webp",
+    "brand": "SUNBRIDGE",
+    "model": "JUST A WAY™",
+    "rg": "2.514",
+    "differential": "0.047",
+    "intDiff": "",
+    "core": "パンケーキコア（8〜11P） / ハンマーヘッドコア（12〜16P）",
+    "coreType": "Symmetric",
+    "coverstock": "GPS・ナビゲーション・パール",
+    "coverType": "Pearl",
+    "finish": "500、1000、1500メッシュ研磨",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2025-10",
+    "releaseTs": 1760486400000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74〜76",
+    "color": "ブラック・レッド ブルー・ダークブルーパール レッド・ホワイト・ブルーパール ブルー・ピンク・ホワイト パープル・スティールブルーパール",
+    "weight": "8〜16P",
+    "condition": "ミディアムドライ ミディアム ミディアムヘビー",
+    "origin": "Japan",
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/just-a-way/",
+    "coreImg": "",
+    "weights": {
+      "8": {
+        "rg": "2.789",
+        "diff": "0.025",
+        "mbDiff": ""
+      },
+      "9": {
+        "rg": "2.789",
+        "diff": "0.025",
+        "mbDiff": ""
+      },
+      "10": {
+        "rg": "2.789",
+        "diff": "0.025",
+        "mbDiff": ""
+      },
+      "11": {
+        "rg": "2.762",
+        "diff": "0.028",
+        "mbDiff": ""
+      },
+      "12": {
+        "rg": "2.694",
+        "diff": "0.013",
+        "mbDiff": ""
+      },
+      "13": {
+        "rg": "2.629",
+        "diff": "0.025",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.588",
+        "diff": "0.030",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.514",
+        "diff": "0.047",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.559",
+        "diff": "0.029",
+        "mbDiff": ""
+      }
+    }
+  },
+  {
     "slug": "brunswick-alert",
     "img": "/whitekuma/balls/ballimg/brunswick_alert.webp",
     "brand": "Brunswick",
@@ -8044,6 +8246,7 @@
     "rg": "",
     "differential": "",
     "intDiff": "",
+    "weights": {},
     "core": "Battle Core",
     "coreType": "Symmetric",
     "coverstock": "【LV1.0】Reacthane LV1.0 / 【LV2.0】Reacthane LV2.0 / 【LV3.0】Reacthane LV3.0 / 【LV4.0】Reacthane LV4.0 / 【LV5.0】Reacthane LV5.0 / 【LV6.0】Reacthane LV6.0",
@@ -8711,8 +8914,35 @@
     "brand": "PRO-am",
     "model": "SPEED STRIKER",
     "rg": "2.550",
-    "differential": "",
-    "intDiff": "0.030",
+    "differential": "0.030",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.630",
+        "diff": "0.011",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.630",
+        "diff": "0.009",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.550",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.550",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.550",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Turbo Core",
     "coreType": "Symmetric",
     "coverstock": "Pa 55 Solid Reactive",
@@ -9238,10 +9468,37 @@
     "brand": "PRO-am",
     "model": "FLEX ZONE",
     "rg": "2.520",
-    "differential": "",
-    "intDiff": "0.040",
+    "differential": "0.040",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.520",
+        "diff": "0.040",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.520",
+        "diff": "0.040",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.520",
+        "diff": "0.040",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Adjust Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Pa 75 Hybrid Reactive",
     "coverType": "Hybrid",
     "finish": "1500 Grit Polished",
@@ -9927,8 +10184,35 @@
     "brand": "NANODESU",
     "model": "AccuLine TOUR PREMIUM U 78 PEARL",
     "rg": "2.460",
-    "differential": "0.016",
-    "intDiff": "0.055",
+    "differential": "0.055",
+    "intDiff": "0.016",
+    "weights": {
+      "12": {
+        "rg": "2.619",
+        "diff": "0.031",
+        "mbDiff": "0.009"
+      },
+      "13": {
+        "rg": "2.553",
+        "diff": "0.042",
+        "mbDiff": "0.012"
+      },
+      "14": {
+        "rg": "2.496",
+        "diff": "0.051",
+        "mbDiff": "0.015"
+      },
+      "15": {
+        "rg": "2.460",
+        "diff": "0.055",
+        "mbDiff": "0.016"
+      },
+      "16": {
+        "rg": "2.471",
+        "diff": "0.048",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
@@ -9953,10 +10237,37 @@
     "brand": "PRO-am",
     "model": "ELITE PERFORMER",
     "rg": "2.550",
-    "differential": "",
-    "intDiff": "0.035",
+    "differential": "0.035",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.630",
+        "diff": "0.011",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.630",
+        "diff": "0.009",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.550",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.550",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.550",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Innovative Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Pa 65 Pearl Reactive",
     "coverType": "Pearl",
     "finish": "1500 Grit Polished",
@@ -14216,7 +14527,7 @@
     "core": "3 Piece",
     "coreType": "Symmetric",
     "coverstock": "Clear Poly",
-    "coverType": "Polyester",
+    "coverType": "",
     "finish": "3500 Grit Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -15273,8 +15584,40 @@
     "brand": "ABS",
     "model": "60th Anniversary",
     "rg": "2.460",
-    "differential": "0.016",
-    "intDiff": "0.055",
+    "differential": "0.055",
+    "intDiff": "0.016",
+    "weights": {
+      "11": {
+        "rg": "2.694",
+        "diff": "0.019",
+        "mbDiff": "0.005"
+      },
+      "12": {
+        "rg": "2.619",
+        "diff": "0.031",
+        "mbDiff": "0.009"
+      },
+      "13": {
+        "rg": "2.553",
+        "diff": "0.042",
+        "mbDiff": "0.012"
+      },
+      "14": {
+        "rg": "2.496",
+        "diff": "0.051",
+        "mbDiff": "0.015"
+      },
+      "15": {
+        "rg": "2.460",
+        "diff": "0.055",
+        "mbDiff": "0.016"
+      },
+      "16": {
+        "rg": "2.471",
+        "diff": "0.048",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified Premium Core with 衝撃吸収コアシステムⅢ",
     "coreType": "Asymmetric",
     "coverstock": "UG Nano-Thane 2.0 Active-Pearl (LEVEL.2.0)",
@@ -15299,10 +15642,37 @@
     "brand": "PRO-am",
     "model": "majority ACE",
     "rg": "2.560",
-    "differential": "",
-    "intDiff": "0.037",
+    "differential": "0.037",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.570",
+        "diff": "0.038",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.560",
+        "diff": "0.037",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.550",
+        "diff": "0.037",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Ever-true 3.0 Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Hyper-X Pearl Reactive",
     "coverType": "Pearl",
     "finish": "1500 Grit Polished",
@@ -17723,8 +18093,40 @@
     "brand": "NANODESU",
     "model": "MAX GRASP",
     "rg": "2.464",
-    "differential": "0.017",
-    "intDiff": "0.056",
+    "differential": "0.056",
+    "intDiff": "0.017",
+    "weights": {
+      "11": {
+        "rg": "2.722",
+        "diff": "0.013",
+        "mbDiff": "0.002"
+      },
+      "12": {
+        "rg": "2.640",
+        "diff": "0.026",
+        "mbDiff": "0.007"
+      },
+      "13": {
+        "rg": "2.577",
+        "diff": "0.037",
+        "mbDiff": "0.011"
+      },
+      "14": {
+        "rg": "2.516",
+        "diff": "0.047",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.464",
+        "diff": "0.056",
+        "mbDiff": "0.017"
+      },
+      "16": {
+        "rg": "2.463",
+        "diff": "0.053",
+        "mbDiff": "0.017"
+      }
+    },
     "core": "MAX BIG Drum Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "UG Nano-thane 4.5 Solid (LEVEL.4.5)",
@@ -18976,10 +19378,37 @@
     "brand": "PRO-am",
     "model": "Super majority",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.035",
+    "differential": "0.035",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.590",
+        "diff": "0.036",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.570",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.560",
+        "diff": "0.034",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Ever-true 3.0 Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Hyper X Hybrid Reactive",
     "coverType": "Hybrid",
     "finish": "1500 Grit Polished",
@@ -22433,7 +22862,7 @@
     "core": "Vibe",
     "coreType": "Symmetric",
     "coverstock": "HK22 - CT Reactive Plus",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "500/1000/2000 Siaair, Crown Factory Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -23261,25 +23690,8 @@
     "brand": "PRO-am",
     "model": "majority POWER",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.035",
-    "core": "Ever-true 2.0 Core",
-    "coreType": "Symmetric",
-    "coverstock": "86x0 Fusion Pearl Reactive",
-    "coverType": "Pearl",
-    "finish": "1500 Grit Polished",
-    "massBias": "",
-    "usbcApproved": "",
-    "released": "2023-06",
-    "releaseTs": 1686787200000,
-    "status": null,
-    "isNew": false,
-    "hardness": "74～76°",
-    "color": "3-tone Blue",
-    "weight": "10～16lbs",
-    "condition": "ライト～ミディアム",
-    "origin": "Japan",
-    "sourceUrl": "https://www.absbowling.co.jp/product/majority-power/",
+    "differential": "0.035",
+    "intDiff": "0.000",
     "weights": {
       "13": {
         "rg": "2.590",
@@ -23302,6 +23714,23 @@
         "mbDiff": ""
       }
     },
+    "core": "Ever-true 2.0 Core",
+    "coreType": "Symmetric",
+    "coverstock": "86x0 Fusion Pearl Reactive",
+    "coverType": "Pearl",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2023-06",
+    "releaseTs": 1686787200000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "3-tone Blue",
+    "weight": "10～16lbs",
+    "condition": "ライト～ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/majority-power/",
     "coreImg": "/whitekuma/balls/ballimg/core_pro_am_majority_power.webp"
   },
   {
@@ -24439,8 +24868,40 @@
     "brand": "ABS",
     "model": "ABSolution DASH",
     "rg": "2.564",
-    "differential": "0.008",
-    "intDiff": "0.031",
+    "differential": "0.031",
+    "intDiff": "0.008",
+    "weights": {
+      "11": {
+        "rg": "2.711",
+        "diff": "0.016",
+        "mbDiff": "0.004"
+      },
+      "12": {
+        "rg": "2.662",
+        "diff": "0.022",
+        "mbDiff": "0.005"
+      },
+      "13": {
+        "rg": "2.613",
+        "diff": "0.029",
+        "mbDiff": "0.007"
+      },
+      "14": {
+        "rg": "2.587",
+        "diff": "0.030",
+        "mbDiff": "0.008"
+      },
+      "15": {
+        "rg": "2.564",
+        "diff": "0.031",
+        "mbDiff": "0.008"
+      },
+      "16": {
+        "rg": "2.542",
+        "diff": "0.034",
+        "mbDiff": "0.009"
+      }
+    },
     "core": "Modified Premium Core",
     "coreType": "Asymmetric",
     "coverstock": "ReacthaneLV4.0 Pearl Reactive",
@@ -24466,10 +24927,37 @@
     "brand": "PRO-am",
     "model": "DARK HERITAGE",
     "rg": "2.500",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "TWIST High Flare Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "84x1 Atom Pearl Reactive",
     "coverType": "Pearl",
     "finish": "Reacta Gloss",
@@ -24794,8 +25282,35 @@
     "brand": "PRO-am",
     "model": "PRIME TIME NXT",
     "rg": "2.490",
-    "differential": "0.017",
-    "intDiff": "0.050",
+    "differential": "0.050",
+    "intDiff": "0.017",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.029",
+        "mbDiff": "0.008"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.032",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.050",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.017"
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.018"
+      }
+    },
     "core": "Triaxial 1.0 Core",
     "coreType": "Asymmetric",
     "coverstock": "86x0 Ion Pearl Reactive",
@@ -25380,8 +25895,35 @@
     "brand": "NANODESU",
     "model": "AccuLine TOUR PREMIUM U",
     "rg": "2.460",
-    "differential": "0.016",
-    "intDiff": "0.055",
+    "differential": "0.055",
+    "intDiff": "0.016",
+    "weights": {
+      "12": {
+        "rg": "2.619",
+        "diff": "0.031",
+        "mbDiff": "0.009"
+      },
+      "13": {
+        "rg": "2.553",
+        "diff": "0.042",
+        "mbDiff": "0.012"
+      },
+      "14": {
+        "rg": "2.496",
+        "diff": "0.051",
+        "mbDiff": "0.015"
+      },
+      "15": {
+        "rg": "2.460",
+        "diff": "0.055",
+        "mbDiff": "0.016"
+      },
+      "16": {
+        "rg": "2.471",
+        "diff": "0.048",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
     "coreType": "Asymmetric",
     "coverstock": "UG Low Crosslink Urethane with Nano/fullerene C60",
@@ -26249,8 +26791,40 @@
     "brand": "NANODESU",
     "model": "SUPER GRASP",
     "rg": "2.501",
-    "differential": "0.014",
-    "intDiff": "0.045",
+    "differential": "0.045",
+    "intDiff": "0.014",
+    "weights": {
+      "11": {
+        "rg": "2.717",
+        "diff": "0.015",
+        "mbDiff": "0.003"
+      },
+      "12": {
+        "rg": "2.656",
+        "diff": "0.022",
+        "mbDiff": "0.006"
+      },
+      "13": {
+        "rg": "2.584",
+        "diff": "0.034",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.521",
+        "diff": "0.044",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.501",
+        "diff": "0.045",
+        "mbDiff": "0.014"
+      },
+      "16": {
+        "rg": "2.497",
+        "diff": "0.043",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified BIG Drum Core With 衝撃吸収コアシステムⅢ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-thane 5.5 Active Solid (LEVEL.5.5)",
@@ -27688,10 +28262,37 @@
     "brand": "PRO-am",
     "model": "HERITAGE",
     "rg": "2.500",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Modified TWIST High Flare Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "84x0 FUSION Pearl Reactive",
     "coverType": "Pearl",
     "finish": "1500-grit Polished",
@@ -28659,8 +29260,40 @@
     "brand": "NANODESU",
     "model": "Accu Rise Ⅹ",
     "rg": "2.464",
-    "differential": "0.021",
-    "intDiff": "0.050",
+    "differential": "0.050",
+    "intDiff": "0.021",
+    "weights": {
+      "11": {
+        "rg": "2.715",
+        "diff": "0.019",
+        "mbDiff": "0.006"
+      },
+      "12": {
+        "rg": "2.695",
+        "diff": "0.031",
+        "mbDiff": "0.011"
+      },
+      "13": {
+        "rg": "2.616",
+        "diff": "0.042",
+        "mbDiff": "0.015"
+      },
+      "14": {
+        "rg": "2.488",
+        "diff": "0.047",
+        "mbDiff": "0.020"
+      },
+      "15": {
+        "rg": "2.464",
+        "diff": "0.050",
+        "mbDiff": "0.021"
+      },
+      "16": {
+        "rg": "2.462",
+        "diff": "0.047",
+        "mbDiff": "0.019"
+      }
+    },
     "core": "Infinity Core",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Thane 2.0 Pearl (LEVEL 2)",
@@ -29120,6 +29753,75 @@
     "coreImg": "/whitekuma/balls/ballimg/core_storm_infinite_physix.webp"
   },
   {
+    "slug": "sunbridge-dio",
+    "img": "/whitekuma/balls/ballimg/sunbridge_dio.webp",
+    "brand": "SUNBRIDGE",
+    "model": "DIO",
+    "rg": "2.778",
+    "differential": "0.023",
+    "intDiff": "",
+    "core": "パンケーキウェイト",
+    "coreType": "Symmetric",
+    "coverstock": "ポリエステル",
+    "coverType": "Polyester",
+    "finish": "POLISH",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2022-06",
+    "releaseTs": 1655251200000,
+    "status": null,
+    "isNew": false,
+    "hardness": "85",
+    "color": "01：ピンク・パープル・シルバー 02：ピンク・ブルー・ティール 03：アクアブルー・シルバー 04：ブルー・ライトブルー・グリーン 05：ネイビー・ライム・ホワイト 06：パープル・ブラック・ホワイト",
+    "weight": "8〜15P",
+    "condition": "ドライ",
+    "origin": "Japan",
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/dio/",
+    "coreImg": "https://www.sunbridge-group.com/kanri/wp-content/uploads/2022/06/core_large.png",
+    "weights": {
+      "8": {
+        "rg": "2.914",
+        "diff": "0.004",
+        "mbDiff": ""
+      },
+      "9": {
+        "rg": "2.855",
+        "diff": "0.009",
+        "mbDiff": ""
+      },
+      "10": {
+        "rg": "2.893",
+        "diff": "0.020",
+        "mbDiff": ""
+      },
+      "11": {
+        "rg": "2.872",
+        "diff": "0.020",
+        "mbDiff": ""
+      },
+      "12": {
+        "rg": "2.831",
+        "diff": "0.019",
+        "mbDiff": ""
+      },
+      "13": {
+        "rg": "2.809",
+        "diff": "0.017",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.785",
+        "diff": "0.020",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.778",
+        "diff": "0.023",
+        "mbDiff": ""
+      }
+    }
+  },
+  {
     "slug": "900-global-burner-hybrid",
     "img": "/whitekuma/balls/ballimg/900_global_burner_hybrid.webp",
     "brand": "900 Global",
@@ -29546,10 +30248,42 @@
     "brand": "ABS",
     "model": "ABSolution EIGHT",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "11": {
+        "rg": "2.739",
+        "diff": "0.015",
+        "mbDiff": "0.000"
+      },
+      "12": {
+        "rg": "2.701",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.639",
+        "diff": "0.036",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.612",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.570",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.563",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞ 4×8 HV Core with Triple衝撃吸収コアシステム",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Reacthane LV6.0",
     "coverType": "Urethane",
     "finish": "1000AbralonダイヤモンドコンパウンドⅡポリッシュ",
@@ -29937,10 +30671,37 @@
     "brand": "NANODESU",
     "model": "PureRise NANODESU 74D EIGHT",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.701",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.639",
+        "diff": "0.036",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.612",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.570",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.563",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞ 4×8 HV Core with Triple衝撃吸収コアシステム",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Low Crosslink Urethane With Nano/fullerene C60",
     "coverType": "Urethane",
     "finish": "1000 Abralon",
@@ -29964,8 +30725,35 @@
     "brand": "PRO-am",
     "model": "PRIME TIME",
     "rg": "2.490",
-    "differential": "0.017",
-    "intDiff": "0.050",
+    "differential": "0.050",
+    "intDiff": "0.017",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.029",
+        "mbDiff": "0.008"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.032",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.050",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.017"
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.018"
+      }
+    },
     "core": "Triaxial 1.0 Asymmetric Core",
     "coreType": "Asymmetric",
     "coverstock": "Magnigrit Pearl Reactive",
@@ -29991,10 +30779,37 @@
     "brand": "PRO-am",
     "model": "THE EMPEROR LIMITED",
     "rg": "2.480",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.050",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.480",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.470",
+        "diff": "0.050",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "IMPERIAL MAX Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "SELECT Premium Solid Reactive",
     "coverType": "Solid",
     "finish": "2000-Grit Abralon",
@@ -30230,8 +31045,40 @@
     "brand": "NANODESU",
     "model": "GRASP TOUR EDITION",
     "rg": "2.501",
-    "differential": "0.014",
-    "intDiff": "0.045",
+    "differential": "0.045",
+    "intDiff": "0.014",
+    "weights": {
+      "11": {
+        "rg": "2.717",
+        "diff": "0.015",
+        "mbDiff": "0.003"
+      },
+      "12": {
+        "rg": "2.656",
+        "diff": "0.022",
+        "mbDiff": "0.006"
+      },
+      "13": {
+        "rg": "2.584",
+        "diff": "0.034",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.521",
+        "diff": "0.044",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.501",
+        "diff": "0.045",
+        "mbDiff": "0.014"
+      },
+      "16": {
+        "rg": "2.497",
+        "diff": "0.043",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified BIG Drum Core With 衝撃吸収コアシステムⅢ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Thane 4.0 Pearl (LEVEL 4)",
@@ -31182,8 +32029,40 @@
     "brand": "NANODESU",
     "model": "Accu Rise IX",
     "rg": "2.474",
-    "differential": "0.027",
-    "intDiff": "0.051",
+    "differential": "0.051",
+    "intDiff": "0.027",
+    "weights": {
+      "11": {
+        "rg": "2.700",
+        "diff": "0.019",
+        "mbDiff": "0.007"
+      },
+      "12": {
+        "rg": "2.626",
+        "diff": "0.030",
+        "mbDiff": "0.012"
+      },
+      "13": {
+        "rg": "2.572",
+        "diff": "0.041",
+        "mbDiff": "0.018"
+      },
+      "14": {
+        "rg": "2.510",
+        "diff": "0.048",
+        "mbDiff": "0.024"
+      },
+      "15": {
+        "rg": "2.474",
+        "diff": "0.051",
+        "mbDiff": "0.027"
+      },
+      "16": {
+        "rg": "2.471",
+        "diff": "0.049",
+        "mbDiff": "0.025"
+      }
+    },
     "core": "Modified VGI MB MAX Core with 衝撃吸収コアシステムⅢ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Thane 3.5 Pearl(LEVEL 3.5 )",
@@ -32483,8 +33362,35 @@
     "brand": "PRO-am",
     "model": "PRIME",
     "rg": "2.490",
-    "differential": "0.017",
-    "intDiff": "0.050",
+    "differential": "0.050",
+    "intDiff": "0.017",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.029",
+        "mbDiff": "0.008"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.032",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.050",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.017"
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.018"
+      }
+    },
     "core": "Triaxial 1.0 Asymmetric Core",
     "coreType": "Asymmetric",
     "coverstock": "Magnigrit Pearl Reactive",
@@ -32778,10 +33684,42 @@
     "brand": "NANODESU",
     "model": "9",
     "rg": "2.572",
-    "differential": "",
-    "intDiff": "0.060",
+    "differential": "0.060",
+    "intDiff": "0.000",
+    "weights": {
+      "11": {
+        "rg": "2.724",
+        "diff": "0.026",
+        "mbDiff": "0.000"
+      },
+      "12": {
+        "rg": "2.684",
+        "diff": "0.041",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.647",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.606",
+        "diff": "0.056",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.572",
+        "diff": "0.060",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.556",
+        "diff": "0.057",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞ 4×9 HV Core with衝撃吸収コアシステムⅢ",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Nano-Thane LEVEL.3 Solid",
     "coverType": "Solid",
     "finish": "600,1000,4000 Abralon",
@@ -34248,8 +35186,40 @@
     "brand": "NANODESU",
     "model": "GRASP Ⅲ",
     "rg": "2.501",
-    "differential": "0.014",
-    "intDiff": "0.045",
+    "differential": "0.045",
+    "intDiff": "0.014",
+    "weights": {
+      "11": {
+        "rg": "2.717",
+        "diff": "0.015",
+        "mbDiff": "0.003"
+      },
+      "12": {
+        "rg": "2.656",
+        "diff": "0.022",
+        "mbDiff": "0.006"
+      },
+      "13": {
+        "rg": "2.584",
+        "diff": "0.034",
+        "mbDiff": "0.010"
+      },
+      "14": {
+        "rg": "2.521",
+        "diff": "0.044",
+        "mbDiff": "0.014"
+      },
+      "15": {
+        "rg": "2.501",
+        "diff": "0.045",
+        "mbDiff": "0.014"
+      },
+      "16": {
+        "rg": "2.497",
+        "diff": "0.043",
+        "mbDiff": "0.014"
+      }
+    },
     "core": "Modified BIG Drum Core With 衝撃吸収コアシステムⅢ",
     "coreType": "Asymmetric",
     "coverstock": "Nano-Thane 5.0 Solid (LEVEL.5)",
@@ -35099,10 +36069,37 @@
     "brand": "NANODESU",
     "model": "PureRise NANODESU 74D",
     "rg": "2.512",
-    "differential": "",
-    "intDiff": "0.045",
+    "differential": "0.045",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.649",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.583",
+        "diff": "0.039",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.532",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.512",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.516",
+        "diff": "0.040",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Top Dropper Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Low Crosslink Urethane With Nano/fullerene C60",
     "coverType": "Urethane",
     "finish": "1000 Abralon",
@@ -35365,8 +36362,35 @@
     "brand": "PRO-am",
     "model": "majority",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.035",
+    "differential": "0.035",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.590",
+        "diff": "0.036",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.570",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.560",
+        "diff": "0.034",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Ever-true 2.0 Core",
     "coreType": "Symmetric",
     "coverstock": "Hyper X Pearl Reactive",
@@ -38742,10 +39766,42 @@
     "brand": "NANODESU",
     "model": "Accu Road Ⅲ",
     "rg": "2.574",
-    "differential": "",
-    "intDiff": "0.028",
+    "differential": "0.028",
+    "intDiff": "0.000",
+    "weights": {
+      "11": {
+        "rg": "2.679",
+        "diff": "0.023",
+        "mbDiff": "0.000"
+      },
+      "12": {
+        "rg": "2.624",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.603",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.585",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.574",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.572",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Shallot Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Nano-Thane 2.0 Pearl Plus",
     "coverType": "Pearl",
     "finish": "#1000 ⇒ ダイヤモンドコンパウンドⅡポリッシュ",
@@ -38840,10 +39896,42 @@
     "brand": "NANODESU",
     "model": "8",
     "rg": "2.570",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "11": {
+        "rg": "2.739",
+        "diff": "0.015",
+        "mbDiff": "0.000"
+      },
+      "12": {
+        "rg": "2.701",
+        "diff": "0.030",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.639",
+        "diff": "0.036",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.612",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.570",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.563",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞ 4×8 HV Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Nano-Thane 2.0 Solid with衝撃吸収コアシステムⅢ",
     "coverType": "Solid",
     "finish": "#600、#1000、#2000、#4000Abralon",
@@ -42568,10 +43656,17 @@
     "brand": "ABS",
     "model": "ABSolution BEAM PLUS",
     "rg": "2.574",
-    "differential": "",
-    "intDiff": "0.028",
+    "differential": "0.028",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.574",
+        "diff": "0.028",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Shallot Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "SFR Lv.3.0",
     "coverType": "Pearl",
     "finish": "#1000 ダイヤモンドコンパウンドⅡポリッシュ",
@@ -42869,8 +43964,15 @@
     "brand": "ABS",
     "model": "FORTUNE",
     "rg": "2.512",
-    "differential": "",
-    "intDiff": "0.048",
+    "differential": "0.048",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.512",
+        "diff": "0.048",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Modified Dia Symmetry Core",
     "coreType": "Symmetric",
     "coverstock": "【DRAGON】SG78 / 【CYGNUS】SG76 / 【PEGASUS】SG74 / 【ANDROMEDA】SG72",
@@ -43103,10 +44205,32 @@
     "brand": "ABS",
     "model": "GYRATION Ⅱ LRG/MRG/HRG",
     "rg": "2.480",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "13": {
+        "rg": "2.560",
+        "diff": "0.047",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.047",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.560",
+        "diff": "0.047",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.500",
+        "diff": "0.058",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "【LRG】LRG CORE / 【MRG】MRG CORE / 【HRG】HRG CORE",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "【LRG】R78 Pearl / 【MRG】R74 Pearl / 【HRG】R70 Pearl",
     "coverType": "Pearl",
     "finish": "【LRG】10,000 Grit Polish / 【MRG】1,000 Grit Polish / 【HRG】4,000 Grit Polish",
@@ -43398,10 +44522,17 @@
     "brand": "NANODESU",
     "model": "PureRise NANODESU",
     "rg": "2.538",
-    "differential": "",
-    "intDiff": "0.035",
+    "differential": "0.035",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.538",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "HRLΔCore",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Premium Pure Urethane With Nano/fullerene C60",
     "coverType": "Urethane",
     "finish": "#4000アブラロン",
@@ -51570,7 +52701,7 @@
     "core": "Turbo/R",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "500, 2000 Abralon™ Polished w/ Powerhouse Factory Finish Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -54317,7 +55448,7 @@
     "differential": "0.052",
     "intDiff": "0.007",
     "core": "Swerve",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Reflex Pearl",
     "coverType": "Pearl",
     "finish": "500, 2000 Abralon® Polished w/ Power House Factory Finish Polish",
@@ -54360,7 +55491,7 @@
     "differential": "0.052",
     "intDiff": "0.007",
     "core": "Swerve",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Reflex Hybrid",
     "coverType": "Hybrid",
     "finish": "500, 2000 Abralon®",
@@ -57797,7 +58928,7 @@
     "differential": "0.052",
     "intDiff": "0.007",
     "core": "Swerve",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Reflex Solid",
     "coverType": "Solid",
     "finish": "500, 1000, 2000 Abralon®",
@@ -61056,7 +62187,7 @@
     "differential": "0.053",
     "intDiff": "0.004",
     "core": "SD Medium RG",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Bring-It MAX",
     "coverType": "Solid",
     "finish": "500 / 2000 Abralon®",
@@ -61119,7 +62250,7 @@
     "differential": "0.053",
     "intDiff": "0.004",
     "core": "SD Medium RG",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Bring-It Solid",
     "coverType": "Solid",
     "finish": "500, 500, 500, 1000 Abralon® W/ Factory Finish at 300 RPM",
@@ -61501,7 +62632,7 @@
     "core": "CB-2 Asymmetric",
     "coreType": "Asymmetric",
     "coverstock": "RCH 5.0",
-    "coverType": "Solid",
+    "coverType": "Hybrid",
     "finish": "500, 500, 500, 1000 Abralon® W/ Factory Finish",
     "massBias": "",
     "usbcApproved": "",
@@ -69540,7 +70671,7 @@
     "core": "Cyclone Torq",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "800, 1000, 2000, 4000 Abralon® with Power House Factory Finish Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -71036,7 +72167,7 @@
     "core": "Light Bulb",
     "coreType": "Symmetric",
     "coverstock": "GB 11.7",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -71054,7 +72185,7 @@
     "differential": "0.058",
     "intDiff": "",
     "core": "EMP-1",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Traxion Reactive™ .042",
     "coverType": "Hybrid",
     "finish": "",
@@ -71074,9 +72205,9 @@
     "differential": "0.058",
     "intDiff": "",
     "core": "EMP-1",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Traxion Reactive™ .039",
-    "coverType": "Solid",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -71096,7 +72227,7 @@
     "core": "Lightbulb",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -71116,7 +72247,7 @@
     "core": "Vital Asymmetric",
     "coreType": "Asymmetric",
     "coverstock": "Flexol Super Plus Reactive™",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -72860,7 +73991,7 @@
     "differential": "0.058",
     "intDiff": "",
     "core": "New - EMP1",
-    "coreType": "Symmetric",
+    "coreType": "Asymmetric",
     "coverstock": "Traxion Reactive 0.48",
     "coverType": "Solid",
     "finish": "",
@@ -73394,7 +74525,7 @@
     "core": "Catback",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "4000 Grit Abralon®, Polished With Power House Factory Finish Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -73460,7 +74591,7 @@
     "core": "Reactive",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "4000 Grit Abralon® Sanded",
     "massBias": "",
     "usbcApproved": "",
@@ -73862,7 +74993,7 @@
     "core": "VII",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "4000 Abralon",
     "massBias": "",
     "usbcApproved": "",
@@ -74275,7 +75406,7 @@
     "core": "Ti Boss",
     "coreType": "Symmetric",
     "coverstock": "New Era",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "1000 Abralon®",
     "massBias": "",
     "usbcApproved": "",
@@ -74932,7 +76063,7 @@
     "core": "Shuttle",
     "coreType": "Asymmetric",
     "coverstock": "Blue / Orange",
-    "coverType": "Hybrid",
+    "coverType": "Solid",
     "finish": "2000 Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -75268,7 +76399,7 @@
     "core": "VII",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -75595,7 +76726,7 @@
     "core": "Legion",
     "coreType": "Asymmetric",
     "coverstock": "MP Gen 1 Reactive",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "2000 Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -75933,7 +77064,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Fine",
     "massBias": "",
     "usbcApproved": "",
@@ -76089,7 +77220,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -76122,7 +77253,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -76155,7 +77286,7 @@
     "core": "2-Piece Asymmetrical",
     "coreType": "Asymmetric",
     "coverstock": "M80",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -76208,7 +77339,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -76859,7 +77990,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -76984,7 +78115,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -77017,7 +78148,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -77156,7 +78287,7 @@
     "core": "3-Piece Asymmetrical",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -77196,7 +78327,7 @@
     "core": "Centrex Symmetrical Mass Bias",
     "coreType": "Asymmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "500, 1000 Abralon® Polished with Powerhouse Factory Finish Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -77395,7 +78526,7 @@
     "core": "Modified Tri-Core Technology",
     "coreType": "Symmetric",
     "coverstock": "Power Plus EX Reactive",
-    "coverType": "Solid",
+    "coverType": "",
     "finish": "High Luster Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -77455,7 +78586,7 @@
     "core": "Core 2 Technology",
     "coreType": "Symmetric",
     "coverstock": "Power Plus EX Reactive",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "High Luster Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -77795,7 +78926,7 @@
     "core": "2-Piece Asymmetrical",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -77828,7 +78959,7 @@
     "core": "2-Piece Asymmetrical",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -77913,7 +79044,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -78173,7 +79304,7 @@
     "core": "Morpheus Radical Symmetric",
     "coreType": "Symmetric",
     "coverstock": "Power Plus Reactive",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "Compound",
     "massBias": "",
     "usbcApproved": "",
@@ -78231,7 +79362,7 @@
     "differential": "0.052",
     "intDiff": "",
     "core": "Morpheus Rev-Lever",
-    "coreType": "Asymmetric",
+    "coreType": "",
     "coverstock": "Goo Particle",
     "coverType": "Solid",
     "finish": "Ultra-Smooth",
@@ -78251,9 +79382,9 @@
     "differential": "0.047",
     "intDiff": "",
     "core": "Morpheus Rev-Lever",
-    "coreType": "Asymmetric",
+    "coreType": "",
     "coverstock": "Goo-LS",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "Compound",
     "massBias": "",
     "usbcApproved": "",
@@ -78273,7 +79404,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Matte",
     "massBias": "",
     "usbcApproved": "",
@@ -78418,7 +79549,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -78652,7 +79783,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Sheen",
     "massBias": "",
     "usbcApproved": "",
@@ -78692,7 +79823,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Matte",
     "massBias": "",
     "usbcApproved": "",
@@ -78712,7 +79843,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Matte",
     "massBias": "",
     "usbcApproved": "",
@@ -78952,7 +80083,7 @@
     "core": "Morpheus 2.0",
     "coreType": "Asymmetric",
     "coverstock": "Mega Fang",
-    "coverType": "Hybrid",
+    "coverType": "Solid",
     "finish": "Clean N Sheen Compound",
     "massBias": "",
     "usbcApproved": "",
@@ -79598,7 +80729,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -79630,7 +80761,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -80102,7 +81233,7 @@
     "differential": "0.020",
     "intDiff": "",
     "core": "3-Piece",
-    "coreType": "Symmetric",
+    "coreType": "",
     "coverstock": "Reactive Pearl",
     "coverType": "Pearl",
     "finish": "Polished",
@@ -80210,7 +81341,7 @@
     "differential": "0.060",
     "intDiff": "",
     "core": "",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "",
     "coverType": "Pearl",
     "finish": "",
@@ -80400,7 +81531,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Matte",
     "massBias": "",
     "usbcApproved": "",
@@ -80680,7 +81811,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -81824,7 +82955,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "500 Siaair / Crown Factory Compound / Crown Factory Polish",
     "massBias": "",
     "usbcApproved": "",
@@ -81844,7 +82975,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "",
     "massBias": "",
     "usbcApproved": "",
@@ -81940,7 +83071,7 @@
     "core": "3-Piece Asymmetrical",
     "coreType": "Asymmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "2000 Grit Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -82000,7 +83131,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "1200 Grit",
     "massBias": "",
     "usbcApproved": "",
@@ -82020,7 +83151,7 @@
     "core": "2-Piece",
     "coreType": "Symmetric",
     "coverstock": "Reactive",
-    "coverType": "Pearl",
+    "coverType": "Hybrid",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -82261,7 +83392,7 @@
     "core": "Enhanced V2",
     "coreType": "Symmetric",
     "coverstock": "GB 10.7",
-    "coverType": "Solid",
+    "coverType": "Pearl",
     "finish": "500, 2000 Abralon®",
     "massBias": "",
     "usbcApproved": "",
@@ -82768,7 +83899,7 @@
     "core": "Gas Mask",
     "coreType": "Asymmetric",
     "coverstock": "Juiced",
-    "coverType": "Solid",
+    "coverType": "Hybrid",
     "finish": "500 / 2000 Abralon®",
     "massBias": "",
     "usbcApproved": "",
@@ -83300,7 +84431,7 @@
     "core": "Predator",
     "coreType": "Asymmetric",
     "coverstock": "Turmoil HFP Reactive",
-    "coverType": "Pearl",
+    "coverType": "Solid",
     "finish": "3000 Grit LSS",
     "massBias": "",
     "usbcApproved": "",
@@ -84062,10 +85193,37 @@
     "brand": "PRO-am",
     "model": "THE EMPEROR GOLD",
     "rg": "2.500",
-    "differential": "",
-    "intDiff": "0.047",
+    "differential": "0.047",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.044",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.047",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.050",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Imperial Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Select Premium Pearl Reactive",
     "coverType": "Pearl",
     "finish": "1500 Grit Polished",
@@ -84089,10 +85247,37 @@
     "brand": "PRO-am",
     "model": "SUPER VOLANTE",
     "rg": "2.520",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.520",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.520",
+        "diff": "0.053",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Blaster Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Ultra Hook Hybrid Reactive",
     "coverType": "Hybrid",
     "finish": "1500-grit Polished",
@@ -84116,10 +85301,37 @@
     "brand": "PRO-am",
     "model": "INVADER PHOENIX",
     "rg": "2.500",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞(インフィニティー)2.50",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "MO5.7H α",
     "coverType": "Hybrid",
     "finish": "1500 Grit Polished",
@@ -84143,10 +85355,37 @@
     "brand": "PRO-am",
     "model": "VOLANTE",
     "rg": "2.520",
-    "differential": "",
-    "intDiff": "0.052",
+    "differential": "0.052",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.520",
+        "diff": "0.052",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.520",
+        "diff": "0.053",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Blaster Core",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Ultra Hook Hybrid Reactive",
     "coverType": "Hybrid",
     "finish": "1500-grit Polished",
@@ -84170,10 +85409,37 @@
     "brand": "PRO-am",
     "model": "INVADER ENCORE",
     "rg": "2.500",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "∞(インフィニティー)2.50",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "MO5.7P α",
     "coverType": "Hybrid",
     "finish": "1500 Grit Polished",
@@ -84197,10 +85463,17 @@
     "brand": "PRO-am",
     "model": "Race P1000",
     "rg": "2.580",
-    "differential": "",
-    "intDiff": "0.049",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.580",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      }
+    },
     "core": "Explosion Blast",
-    "coreType": "Asymmetric",
+    "coreType": "Symmetric",
     "coverstock": "Ultra Hook Hybrid Reactive",
     "coverType": "Hybrid",
     "finish": "1500 Grit Polished",
@@ -84229,7 +85502,7 @@
     "core": "Full size core w/offset flip puck",
     "coreType": "Symmetric",
     "coverstock": "F5 Reactive",
-    "coverType": "Rubber",
+    "coverType": "Pearl",
     "finish": "Polished",
     "massBias": "",
     "usbcApproved": "",
@@ -84248,7 +85521,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Nano Pearl",
-    "slug": "",
+    "slug": "storm-q-tour-nano-pearl",
     "colourway": "",
     "baseModel": "!Q Tour Nano Pearl",
     "source": "bowwwl",
@@ -84289,7 +85562,7 @@
   {
     "brand": "Storm",
     "model": "Clear Storm Electric Blue",
-    "slug": "",
+    "slug": "storm-clear-storm-electric-blue",
     "colourway": "",
     "baseModel": "Clear Storm Electric Blue",
     "source": "bowwwl",
@@ -85254,7 +86527,7 @@
   {
     "brand": "Visionary",
     "model": "Warlock XV Pearl",
-    "slug": "",
+    "slug": "visionary-warlock-xv-pearl",
     "colourway": "",
     "baseModel": "Warlock XV Pearl",
     "source": "bowwwl",
@@ -85284,7 +86557,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Berry Blast",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Berry Blast",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85310,7 +86583,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Night Sky",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Night Sky",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85336,7 +86609,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Frozen Bliss",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Frozen Bliss",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85362,7 +86635,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Arctic Blast",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Arctic Blast",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85388,7 +86661,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Caribbean Blue",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Caribbean Blue",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85414,7 +86687,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Deep Space",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Deep Space",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85440,7 +86713,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Indigo Swirl",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Indigo Swirl",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85466,7 +86739,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Ocean Reef",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Ocean Reef",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85492,7 +86765,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Razzle Dazzle",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Razzle Dazzle",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85518,7 +86791,7 @@
   {
     "brand": "Brunswick",
     "model": "TZone - Scarlet Shadow",
-    "slug": "",
+    "slug": "brunswick-tzone",
     "colourway": "Scarlet Shadow",
     "baseModel": "TZone",
     "source": "bowwwl",
@@ -85872,7 +87145,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Peek A Boo Berry",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Peek A Boo Berry",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -85898,7 +87171,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Wild Orchid",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Wild Orchid",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -85924,7 +87197,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Lime Swirl",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Lime Swirl",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -85950,7 +87223,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Diamond",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Diamond",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -85976,7 +87249,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Black/Blue",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Black/Blue",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86002,7 +87275,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Lava",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Lava",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86028,7 +87301,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Lava/Fire",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Lava/Fire",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86054,7 +87327,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Patriot Sparkle",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Patriot Sparkle",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86080,7 +87353,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Pink/Black",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Pink/Black",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86106,7 +87379,7 @@
   {
     "brand": "Columbia 300",
     "model": "White Dot - Scarlet",
-    "slug": "",
+    "slug": "columbia-300-white-dot",
     "colourway": "Scarlet",
     "baseModel": "White Dot",
     "source": "bowwwl",
@@ -86132,7 +87405,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Blue Pearl",
-    "slug": "",
+    "slug": "columbia-300-beast-blue-pearl",
     "colourway": "",
     "baseModel": "Beast Blue Pearl",
     "source": "bowwwl",
@@ -86172,7 +87445,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Purple Sparkle",
-    "slug": "",
+    "slug": "columbia-300-beast-purple-sparkle",
     "colourway": "",
     "baseModel": "Beast Purple Sparkle",
     "source": "bowwwl",
@@ -86212,7 +87485,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Black Pink Purple",
-    "slug": "",
+    "slug": "columbia-300-beast-black-pink-purple",
     "colourway": "",
     "baseModel": "Beast Black Pink Purple",
     "source": "bowwwl",
@@ -86252,7 +87525,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Blue Red Black",
-    "slug": "",
+    "slug": "columbia-300-beast-blue-red-black",
     "colourway": "",
     "baseModel": "Beast Blue Red Black",
     "source": "bowwwl",
@@ -86415,7 +87688,7 @@
   {
     "brand": "Ebonite",
     "model": "Game Breaker 3 Black/Blue",
-    "slug": "",
+    "slug": "ebonite-game-breaker-3-black-blue",
     "colourway": "",
     "baseModel": "Game Breaker 3 Black/Blue",
     "source": "bowwwl",
@@ -86456,7 +87729,7 @@
   {
     "brand": "Ebonite",
     "model": "Stinger Pearl",
-    "slug": "",
+    "slug": "ebonite-stinger-pearl",
     "colourway": "",
     "baseModel": "Stinger Pearl",
     "source": "bowwwl",
@@ -86496,7 +87769,7 @@
   {
     "brand": "Ebonite",
     "model": "Stinger Hybrid",
-    "slug": "",
+    "slug": "ebonite-stinger-hybrid",
     "colourway": "",
     "baseModel": "Stinger Hybrid",
     "source": "bowwwl",
@@ -86700,7 +87973,7 @@
   {
     "brand": "Hammer",
     "model": "Web Pearl (2019)",
-    "slug": "",
+    "slug": "hammer-web-pearl-2019",
     "colourway": "",
     "baseModel": "Web Pearl (2019)",
     "source": "bowwwl",
@@ -86741,7 +88014,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Pink",
-    "slug": "",
+    "slug": "hammer-black-widow-pink",
     "colourway": "",
     "baseModel": "Black Widow Pink",
     "source": "bowwwl",
@@ -86782,7 +88055,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Black/Gold",
-    "slug": "",
+    "slug": "hammer-black-widow-black-gold",
     "colourway": "",
     "baseModel": "Black Widow Black/Gold",
     "source": "bowwwl",
@@ -86905,7 +88178,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle PBR (Purple/Black/Red)",
-    "slug": "",
+    "slug": "roto-grip-hustle-pbr-purple-black-red",
     "colourway": "",
     "baseModel": "Hustle PBR (Purple/Black/Red)",
     "source": "bowwwl",
@@ -86946,7 +88219,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle RAP (Royal/Aqua/Purple)",
-    "slug": "",
+    "slug": "roto-grip-hustle-rap-royal-aqua-purple",
     "colourway": "",
     "baseModel": "Hustle RAP (Royal/Aqua/Purple)",
     "source": "bowwwl",
@@ -86987,7 +88260,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle Au (Gold)",
-    "slug": "",
+    "slug": "roto-grip-hustle-au-gold",
     "colourway": "",
     "baseModel": "Hustle Au (Gold)",
     "source": "bowwwl",
@@ -87028,7 +88301,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle 3TP (3 Tone Purple)",
-    "slug": "",
+    "slug": "roto-grip-hustle-3tp-3-tone-purple",
     "colourway": "",
     "baseModel": "Hustle 3TP (3 Tone Purple)",
     "source": "bowwwl",
@@ -87069,7 +88342,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle HSB (Hybrid Silver/Black)",
-    "slug": "",
+    "slug": "roto-grip-hustle-hsb-hybrid-silver-black",
     "colourway": "",
     "baseModel": "Hustle HSB (Hybrid Silver/Black)",
     "source": "bowwwl",
@@ -87110,7 +88383,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle INK (Ink Blue)",
-    "slug": "",
+    "slug": "roto-grip-hustle-ink-ink-blue",
     "colourway": "",
     "baseModel": "Hustle INK (Ink Blue)",
     "source": "bowwwl",
@@ -87151,7 +88424,7 @@
   {
     "brand": "Seismic",
     "model": "Blackout Pearl",
-    "slug": "",
+    "slug": "seismic-blackout-pearl",
     "colourway": "",
     "baseModel": "Blackout Pearl",
     "source": "bowwwl",
@@ -87181,7 +88454,7 @@
   {
     "brand": "Visionary",
     "model": "AMB Centaur Pearl",
-    "slug": "",
+    "slug": "visionary-amb-centaur-pearl",
     "colourway": "",
     "baseModel": "AMB Centaur Pearl",
     "source": "bowwwl",
@@ -87206,7 +88479,7 @@
   {
     "brand": "Visionary",
     "model": "Centaur Green/Blue",
-    "slug": "",
+    "slug": "visionary-centaur-green-blue",
     "colourway": "",
     "baseModel": "Centaur Green/Blue",
     "source": "bowwwl",
@@ -87231,7 +88504,7 @@
   {
     "brand": "Visionary",
     "model": "Purple Ice Executioner",
-    "slug": "",
+    "slug": "visionary-purple-ice-executioner",
     "colourway": "",
     "baseModel": "Purple Ice Executioner",
     "source": "bowwwl",
@@ -87256,7 +88529,7 @@
   {
     "brand": "Visionary",
     "model": "Green Gargoyle",
-    "slug": "",
+    "slug": "visionary-green-gargoyle",
     "colourway": "",
     "baseModel": "Green Gargoyle",
     "source": "bowwwl",
@@ -87281,7 +88554,7 @@
   {
     "brand": "Visionary",
     "model": "Slate Blue Gargoyle",
-    "slug": "",
+    "slug": "visionary-slate-blue-gargoyle",
     "colourway": "",
     "baseModel": "Slate Blue Gargoyle",
     "source": "bowwwl",
@@ -87306,7 +88579,7 @@
   {
     "brand": "Visionary",
     "model": "Violet Gargoyle",
-    "slug": "",
+    "slug": "visionary-violet-gargoyle",
     "colourway": "",
     "baseModel": "Violet Gargoyle",
     "source": "bowwwl",
@@ -87331,7 +88604,7 @@
   {
     "brand": "Visionary",
     "model": "Gladiator Pearl",
-    "slug": "",
+    "slug": "visionary-gladiator-pearl",
     "colourway": "",
     "baseModel": "Gladiator Pearl",
     "source": "bowwwl",
@@ -87356,7 +88629,7 @@
   {
     "brand": "Visionary",
     "model": "Blue Sparkle Gryphon",
-    "slug": "",
+    "slug": "visionary-blue-sparkle-gryphon",
     "colourway": "",
     "baseModel": "Blue Sparkle Gryphon",
     "source": "bowwwl",
@@ -87381,7 +88654,7 @@
   {
     "brand": "Visionary",
     "model": "Immortal Pearl",
-    "slug": "",
+    "slug": "visionary-immortal-pearl",
     "colourway": "",
     "baseModel": "Immortal Pearl",
     "source": "bowwwl",
@@ -87406,7 +88679,7 @@
   {
     "brand": "Visionary",
     "model": "Mixed Breed Pearl",
-    "slug": "",
+    "slug": "visionary-mixed-breed-pearl",
     "colourway": "",
     "baseModel": "Mixed Breed Pearl",
     "source": "bowwwl",
@@ -87431,7 +88704,7 @@
   {
     "brand": "Visionary",
     "model": "New Breed Particle Pearl",
-    "slug": "",
+    "slug": "visionary-new-breed-particle-pearl",
     "colourway": "",
     "baseModel": "New Breed Particle Pearl",
     "source": "bowwwl",
@@ -87456,7 +88729,7 @@
   {
     "brand": "Visionary",
     "model": "New Breed Pearl",
-    "slug": "",
+    "slug": "visionary-new-breed-pearl",
     "colourway": "",
     "baseModel": "New Breed Pearl",
     "source": "bowwwl",
@@ -87481,7 +88754,7 @@
   {
     "brand": "Visionary",
     "model": "Ogre SS Pearl",
-    "slug": "",
+    "slug": "visionary-ogre-ss-pearl",
     "colourway": "",
     "baseModel": "Ogre SS Pearl",
     "source": "bowwwl",
@@ -87506,7 +88779,7 @@
   {
     "brand": "Visionary",
     "model": "Ogre Pearl",
-    "slug": "",
+    "slug": "visionary-ogre-pearl",
     "colourway": "",
     "baseModel": "Ogre Pearl",
     "source": "bowwwl",
@@ -87531,7 +88804,7 @@
   {
     "brand": "Visionary",
     "model": "Clear Gargoyle",
-    "slug": "",
+    "slug": "visionary-clear-gargoyle",
     "colourway": "",
     "baseModel": "Clear Gargoyle",
     "source": "bowwwl",
@@ -87566,7 +88839,7 @@
   {
     "brand": "Visionary",
     "model": "Blue Warlock",
-    "slug": "",
+    "slug": "visionary-blue-warlock",
     "colourway": "",
     "baseModel": "Blue Warlock",
     "source": "bowwwl",
@@ -87596,7 +88869,7 @@
   {
     "brand": "Visionary",
     "model": "Orange Warlock",
-    "slug": "",
+    "slug": "visionary-orange-warlock",
     "colourway": "",
     "baseModel": "Orange Warlock",
     "source": "bowwwl",
@@ -87626,7 +88899,7 @@
   {
     "brand": "Visionary",
     "model": "Purple Warlock DC",
-    "slug": "",
+    "slug": "visionary-purple-warlock-dc",
     "colourway": "",
     "baseModel": "Purple Warlock DC",
     "source": "bowwwl",
@@ -87651,7 +88924,7 @@
   {
     "brand": "Visionary",
     "model": "Gladiator Wrath Black Solid",
-    "slug": "",
+    "slug": "visionary-gladiator-wrath-black-solid",
     "colourway": "",
     "baseModel": "Gladiator Wrath Black Solid",
     "source": "bowwwl",
@@ -87676,7 +88949,7 @@
   {
     "brand": "Visionary",
     "model": "Gladiator Wrath Black Pearl",
-    "slug": "",
+    "slug": "visionary-gladiator-wrath-black-pearl",
     "colourway": "",
     "baseModel": "Gladiator Wrath Black Pearl",
     "source": "bowwwl",
@@ -87701,7 +88974,7 @@
   {
     "brand": "Roto Grip",
     "model": "Assault Pearl",
-    "slug": "",
+    "slug": "roto-grip-assault-pearl",
     "colourway": "",
     "baseModel": "Assault Pearl",
     "source": "bowwwl",
@@ -87726,7 +88999,7 @@
   {
     "brand": "Roto Grip",
     "model": "Crown Clear Polyester",
-    "slug": "",
+    "slug": "roto-grip-crown-clear-polyester",
     "colourway": "",
     "baseModel": "Crown Clear Polyester",
     "source": "bowwwl",
@@ -87751,7 +89024,7 @@
   {
     "brand": "Roto Grip",
     "model": "Golden Globe",
-    "slug": "",
+    "slug": "roto-grip-golden-globe",
     "colourway": "",
     "baseModel": "Golden Globe",
     "source": "bowwwl",
@@ -87776,7 +89049,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle PRO (Purple/Raspberry/Orange)",
-    "slug": "",
+    "slug": "roto-grip-hustle-pro-purple-raspberry-orange",
     "colourway": "",
     "baseModel": "Hustle PRO (Purple/Raspberry/Orange)",
     "source": "bowwwl",
@@ -87817,7 +89090,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle RIG (Red/Indigo/Gold)",
-    "slug": "",
+    "slug": "roto-grip-hustle-rig-red-indigo-gold",
     "colourway": "",
     "baseModel": "Hustle RIG (Red/Indigo/Gold)",
     "source": "bowwwl",
@@ -87858,7 +89131,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle POW (Pink/Onyx/White)",
-    "slug": "",
+    "slug": "roto-grip-hustle-pow-pink-onyx-white",
     "colourway": "",
     "baseModel": "Hustle POW (Pink/Onyx/White)",
     "source": "bowwwl",
@@ -87899,7 +89172,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle SAY (Silver/Aqua/Yellow)",
-    "slug": "",
+    "slug": "roto-grip-hustle-say-silver-aqua-yellow",
     "colourway": "",
     "baseModel": "Hustle SAY (Silver/Aqua/Yellow)",
     "source": "bowwwl",
@@ -87940,7 +89213,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle HYB (Hybrid Black/Blue)",
-    "slug": "",
+    "slug": "roto-grip-hustle-hyb-hybrid-black-blue",
     "colourway": "",
     "baseModel": "Hustle HYB (Hybrid Black/Blue)",
     "source": "bowwwl",
@@ -87981,7 +89254,7 @@
   {
     "brand": "Roto Grip",
     "model": "Loco (Pearl)",
-    "slug": "",
+    "slug": "roto-grip-loco-pearl",
     "colourway": "",
     "baseModel": "Loco (Pearl)",
     "source": "bowwwl",
@@ -88021,7 +89294,7 @@
   {
     "brand": "Banger",
     "model": "Hole Finder Pearl",
-    "slug": "",
+    "slug": "banger-hole-finder-pearl",
     "colourway": "",
     "baseModel": "Hole Finder Pearl",
     "source": "bowwwl",
@@ -88046,7 +89319,7 @@
   {
     "brand": "Roto Grip",
     "model": "Mutant Cell Pearl",
-    "slug": "",
+    "slug": "roto-grip-mutant-cell-pearl",
     "colourway": "",
     "baseModel": "Mutant Cell Pearl",
     "source": "bowwwl",
@@ -88086,7 +89359,7 @@
   {
     "brand": "Roto Grip",
     "model": "Nomad Pearl",
-    "slug": "",
+    "slug": "roto-grip-nomad-pearl",
     "colourway": "",
     "baseModel": "Nomad Pearl",
     "source": "bowwwl",
@@ -88126,7 +89399,7 @@
   {
     "brand": "Roto Grip",
     "model": "Retro Roto Blue",
-    "slug": "",
+    "slug": "roto-grip-retro-roto-blue",
     "colourway": "",
     "baseModel": "Retro Roto Blue",
     "source": "bowwwl",
@@ -88151,7 +89424,7 @@
   {
     "brand": "Roto Grip",
     "model": "Retro Roto Red",
-    "slug": "",
+    "slug": "roto-grip-retro-roto-red",
     "colourway": "",
     "baseModel": "Retro Roto Red",
     "source": "bowwwl",
@@ -88176,7 +89449,7 @@
   {
     "brand": "Roto Grip",
     "model": "RG Clear Poly",
-    "slug": "",
+    "slug": "roto-grip-rg-clear-poly",
     "colourway": "",
     "baseModel": "RG Clear Poly",
     "source": "bowwwl",
@@ -88217,7 +89490,7 @@
   {
     "brand": "Roto Grip",
     "model": "SD-73 Pearl",
-    "slug": "",
+    "slug": "roto-grip-sd-73-pearl",
     "colourway": "",
     "baseModel": "SD-73 Pearl",
     "source": "bowwwl",
@@ -88257,7 +89530,7 @@
   {
     "brand": "Roto Grip",
     "model": "Silver Streak Particle",
-    "slug": "",
+    "slug": "roto-grip-silver-streak-particle",
     "colourway": "",
     "baseModel": "Silver Streak Particle",
     "source": "bowwwl",
@@ -88282,7 +89555,7 @@
   {
     "brand": "Roto Grip",
     "model": "Silver Streak Pearl",
-    "slug": "",
+    "slug": "roto-grip-silver-streak-pearl",
     "colourway": "",
     "baseModel": "Silver Streak Pearl",
     "source": "bowwwl",
@@ -88307,7 +89580,7 @@
   {
     "brand": "Roto Grip",
     "model": "Silver Streak SE",
-    "slug": "",
+    "slug": "roto-grip-silver-streak-se",
     "colourway": "",
     "baseModel": "Silver Streak SE",
     "source": "bowwwl",
@@ -88347,7 +89620,7 @@
   {
     "brand": "Roto Grip",
     "model": "Silver Streak",
-    "slug": "",
+    "slug": "roto-grip-silver-streak",
     "colourway": "",
     "baseModel": "Silver Streak",
     "source": "bowwwl",
@@ -88659,7 +89932,7 @@
   {
     "brand": "Brunswick",
     "model": "Karma Purple/Pink Pearl",
-    "slug": "",
+    "slug": "brunswick-karma-purple-pink-pearl",
     "colourway": "",
     "baseModel": "Karma Purple/Pink Pearl",
     "source": "bowwwl",
@@ -88699,7 +89972,7 @@
   {
     "brand": "Brunswick",
     "model": "Nexus ƒ(P) Pearl",
-    "slug": "",
+    "slug": "brunswick-nexus-p-pearl",
     "colourway": "",
     "baseModel": "Nexus ƒ(P) Pearl",
     "source": "bowwwl",
@@ -88739,7 +90012,7 @@
   {
     "brand": "Brunswick",
     "model": "Karma Black/Blue Solid",
-    "slug": "",
+    "slug": "brunswick-karma-black-blue-solid",
     "colourway": "",
     "baseModel": "Karma Black/Blue Solid",
     "source": "bowwwl",
@@ -88779,7 +90052,7 @@
   {
     "brand": "Brunswick",
     "model": "Karma Blue/Green Pearl",
-    "slug": "",
+    "slug": "brunswick-karma-blue-green-pearl",
     "colourway": "",
     "baseModel": "Karma Blue/Green Pearl",
     "source": "bowwwl",
@@ -89001,7 +90274,7 @@
   {
     "brand": "Brunswick",
     "model": "Avalanche Black/Electric Green",
-    "slug": "",
+    "slug": "brunswick-avalanche-black-electric-green",
     "colourway": "",
     "baseModel": "Avalanche Black/Electric Green",
     "source": "bowwwl",
@@ -89164,7 +90437,7 @@
   {
     "brand": "Dv8",
     "model": "Polyester - Just Black",
-    "slug": "",
+    "slug": "dv8-polyester",
     "colourway": "Just Black",
     "baseModel": "Polyester",
     "source": "bowwwl",
@@ -89199,7 +90472,7 @@
   {
     "brand": "Dv8",
     "model": "Polyester - Fearless Fuchsia",
-    "slug": "",
+    "slug": "dv8-polyester",
     "colourway": "Fearless Fuchsia",
     "baseModel": "Polyester",
     "source": "bowwwl",
@@ -89234,7 +90507,7 @@
   {
     "brand": "Dv8",
     "model": "Polyester - Glitter Gold",
-    "slug": "",
+    "slug": "dv8-polyester",
     "colourway": "Glitter Gold",
     "baseModel": "Polyester",
     "source": "bowwwl",
@@ -89269,7 +90542,7 @@
   {
     "brand": "Dv8",
     "model": "Polyester - Slime Green",
-    "slug": "",
+    "slug": "dv8-polyester",
     "colourway": "Slime Green",
     "baseModel": "Polyester",
     "source": "bowwwl",
@@ -89427,7 +90700,7 @@
   {
     "brand": "Dv8",
     "model": "Misfit Red/Orange",
-    "slug": "",
+    "slug": "dv8-misfit-red-orange",
     "colourway": "",
     "baseModel": "Misfit Red/Orange",
     "source": "bowwwl",
@@ -89467,7 +90740,7 @@
   {
     "brand": "Dv8",
     "model": "Misfit Pearl Neon Yellow",
-    "slug": "",
+    "slug": "dv8-misfit-pearl-neon-yellow",
     "colourway": "",
     "baseModel": "Misfit Pearl Neon Yellow",
     "source": "bowwwl",
@@ -89507,7 +90780,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Red",
-    "slug": "",
+    "slug": "storm-q-tour-red",
     "colourway": "",
     "baseModel": "!Q Tour Red",
     "source": "bowwwl",
@@ -89548,7 +90821,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Black",
-    "slug": "",
+    "slug": "storm-q-tour-black",
     "colourway": "",
     "baseModel": "!Q Tour Black",
     "source": "bowwwl",
@@ -89589,7 +90862,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Pearl SLE",
-    "slug": "",
+    "slug": "storm-q-tour-pearl-sle",
     "colourway": "",
     "baseModel": "!Q Tour Pearl SLE",
     "source": "bowwwl",
@@ -89630,7 +90903,7 @@
   {
     "brand": "Storm",
     "model": "Big Hit Pearl",
-    "slug": "",
+    "slug": "storm-big-hit-pearl",
     "colourway": "",
     "baseModel": "Big Hit Pearl",
     "source": "bowwwl",
@@ -89655,7 +90928,7 @@
   {
     "brand": "Storm",
     "model": "Clear Storm White/Navy",
-    "slug": "",
+    "slug": "storm-clear-storm-white-navy",
     "colourway": "",
     "baseModel": "Clear Storm White/Navy",
     "source": "bowwwl",
@@ -89696,7 +90969,7 @@
   {
     "brand": "Storm",
     "model": "Code Black SP",
-    "slug": "",
+    "slug": "storm-code-black-sp",
     "colourway": "",
     "baseModel": "Code Black SP",
     "source": "bowwwl",
@@ -89737,7 +91010,7 @@
   {
     "brand": "Storm",
     "model": "Code Blue",
-    "slug": "",
+    "slug": "storm-code-blue",
     "colourway": "",
     "baseModel": "Code Blue",
     "source": "bowwwl",
@@ -89778,7 +91051,7 @@
   {
     "brand": "Storm",
     "model": "Code Blue SP",
-    "slug": "",
+    "slug": "storm-code-blue-sp",
     "colourway": "",
     "baseModel": "Code Blue SP",
     "source": "bowwwl",
@@ -89819,7 +91092,7 @@
   {
     "brand": "Storm",
     "model": "Code Gold",
-    "slug": "",
+    "slug": "storm-code-gold",
     "colourway": "",
     "baseModel": "Code Gold",
     "source": "bowwwl",
@@ -89860,7 +91133,7 @@
   {
     "brand": "Storm",
     "model": "Code Green",
-    "slug": "",
+    "slug": "storm-code-green",
     "colourway": "",
     "baseModel": "Code Green",
     "source": "bowwwl",
@@ -89901,7 +91174,7 @@
   {
     "brand": "Storm",
     "model": "Code Red Limited",
-    "slug": "",
+    "slug": "storm-code-red-limited",
     "colourway": "",
     "baseModel": "Code Red Limited",
     "source": "bowwwl",
@@ -89942,7 +91215,7 @@
   {
     "brand": "Storm",
     "model": "Code Red SP",
-    "slug": "",
+    "slug": "storm-code-red-sp",
     "colourway": "",
     "baseModel": "Code Red SP",
     "source": "bowwwl",
@@ -89983,7 +91256,7 @@
   {
     "brand": "Storm",
     "model": "Confidence - Red/Purple",
-    "slug": "",
+    "slug": "storm-confidence",
     "colourway": "Red/Purple",
     "baseModel": "Confidence",
     "source": "bowwwl",
@@ -90024,7 +91297,7 @@
   {
     "brand": "Storm",
     "model": "Confidence - Red/Silver",
-    "slug": "",
+    "slug": "storm-confidence",
     "colourway": "Red/Silver",
     "baseModel": "Confidence",
     "source": "bowwwl",
@@ -90065,7 +91338,7 @@
   {
     "brand": "Storm",
     "model": "Confidence - Blue/Silver",
-    "slug": "",
+    "slug": "storm-confidence",
     "colourway": "Blue/Silver",
     "baseModel": "Confidence",
     "source": "bowwwl",
@@ -90106,7 +91379,7 @@
   {
     "brand": "Storm",
     "model": "Deep Gravity Gold / V",
-    "slug": "",
+    "slug": "storm-deep-gravity-gold-v",
     "colourway": "",
     "baseModel": "Deep Gravity Gold / V",
     "source": "bowwwl",
@@ -90147,7 +91420,7 @@
   {
     "brand": "Storm",
     "model": "Eraser Pearl Particle",
-    "slug": "",
+    "slug": "storm-eraser-pearl-particle",
     "colourway": "",
     "baseModel": "Eraser Pearl Particle",
     "source": "bowwwl",
@@ -90173,7 +91446,7 @@
   {
     "brand": "Storm",
     "model": "Fired Up II",
-    "slug": "",
+    "slug": "storm-fired-up-ii",
     "colourway": "",
     "baseModel": "Fired Up II",
     "source": "bowwwl",
@@ -90199,7 +91472,7 @@
   {
     "brand": "Storm",
     "model": "Flame Reactive - Red/Purple Sanded",
-    "slug": "",
+    "slug": "storm-flame-reactive-red-purple-sanded",
     "colourway": "",
     "baseModel": "Flame Reactive - Red/Purple Sanded",
     "source": "bowwwl",
@@ -90224,7 +91497,7 @@
   {
     "brand": "Storm",
     "model": "Frantic Black/Red",
-    "slug": "",
+    "slug": "storm-frantic-black-red",
     "colourway": "",
     "baseModel": "Frantic Black/Red",
     "source": "bowwwl",
@@ -90264,7 +91537,7 @@
   {
     "brand": "Storm",
     "model": "Glow - Green/Purple/Orange",
-    "slug": "",
+    "slug": "storm-glow",
     "colourway": "Green/Purple/Orange",
     "baseModel": "Glow",
     "source": "bowwwl",
@@ -90305,7 +91578,7 @@
   {
     "brand": "Storm",
     "model": "Glow - Blue/Bronze/Gold",
-    "slug": "",
+    "slug": "storm-glow",
     "colourway": "Blue/Bronze/Gold",
     "baseModel": "Glow",
     "source": "bowwwl",
@@ -90346,7 +91619,7 @@
   {
     "brand": "Storm",
     "model": "Glow - Red/Orange/Gold",
-    "slug": "",
+    "slug": "storm-glow",
     "colourway": "Red/Orange/Gold",
     "baseModel": "Glow",
     "source": "bowwwl",
@@ -90387,7 +91660,7 @@
   {
     "brand": "Storm",
     "model": "Glow - Purple/Royal/Silver",
-    "slug": "",
+    "slug": "storm-glow",
     "colourway": "Purple/Royal/Silver",
     "baseModel": "Glow",
     "source": "bowwwl",
@@ -90428,7 +91701,7 @@
   {
     "brand": "Storm",
     "model": "Glow - Navy/Silver/Black",
-    "slug": "",
+    "slug": "storm-glow",
     "colourway": "Navy/Silver/Black",
     "baseModel": "Glow",
     "source": "bowwwl",
@@ -90469,7 +91742,7 @@
   {
     "brand": "Storm",
     "model": "Golden Gate",
-    "slug": "",
+    "slug": "storm-golden-gate",
     "colourway": "",
     "baseModel": "Golden Gate",
     "source": "bowwwl",
@@ -90510,7 +91783,7 @@
   {
     "brand": "Storm",
     "model": "Hit Pearl - Blue",
-    "slug": "",
+    "slug": "storm-hit-pearl",
     "colourway": "Blue",
     "baseModel": "Hit Pearl",
     "source": "bowwwl",
@@ -90535,7 +91808,7 @@
   {
     "brand": "Storm",
     "model": "Hit Pearl - Purple",
-    "slug": "",
+    "slug": "storm-hit-pearl",
     "colourway": "Purple",
     "baseModel": "Hit Pearl",
     "source": "bowwwl",
@@ -90560,7 +91833,7 @@
   {
     "brand": "Storm",
     "model": "Hit Pearl - Red",
-    "slug": "",
+    "slug": "storm-hit-pearl",
     "colourway": "Red",
     "baseModel": "Hit Pearl",
     "source": "bowwwl",
@@ -90585,7 +91858,7 @@
   {
     "brand": "Storm",
     "model": "Hot Rod Hybrid",
-    "slug": "",
+    "slug": "storm-hot-rod-hybrid",
     "colourway": "",
     "baseModel": "Hot Rod Hybrid",
     "source": "bowwwl",
@@ -90610,7 +91883,7 @@
   {
     "brand": "Storm",
     "model": "Hot Rod Pro Stock Pearl",
-    "slug": "",
+    "slug": "storm-hot-rod-pro-stock-pearl",
     "colourway": "",
     "baseModel": "Hot Rod Pro Stock Pearl",
     "source": "bowwwl",
@@ -90635,7 +91908,7 @@
   {
     "brand": "Storm",
     "model": "Hot Rod Super Sport Pearl",
-    "slug": "",
+    "slug": "storm-hot-rod-super-sport-pearl",
     "colourway": "",
     "baseModel": "Hot Rod Super Sport Pearl",
     "source": "bowwwl",
@@ -90660,7 +91933,7 @@
   {
     "brand": "Storm",
     "model": "Hy-Road Black Pearl",
-    "slug": "",
+    "slug": "storm-hy-road-black-pearl",
     "colourway": "",
     "baseModel": "Hy-Road Black Pearl",
     "source": "bowwwl",
@@ -90701,7 +91974,7 @@
   {
     "brand": "Storm",
     "model": "Hy-Road Purple",
-    "slug": "",
+    "slug": "storm-hy-road-purple",
     "colourway": "",
     "baseModel": "Hy-Road Purple",
     "source": "bowwwl",
@@ -90742,7 +92015,7 @@
   {
     "brand": "Storm",
     "model": "Invasion Nano Pearl",
-    "slug": "",
+    "slug": "storm-invasion-nano-pearl",
     "colourway": "",
     "baseModel": "Invasion Nano Pearl",
     "source": "bowwwl",
@@ -90773,7 +92046,7 @@
   {
     "brand": "Storm",
     "model": "Lights Out TE - Blue",
-    "slug": "",
+    "slug": "storm-lights-out-te",
     "colourway": "Blue",
     "baseModel": "Lights Out TE",
     "source": "bowwwl",
@@ -90814,7 +92087,7 @@
   {
     "brand": "Storm",
     "model": "Lights Out TE - Pink",
-    "slug": "",
+    "slug": "storm-lights-out-te",
     "colourway": "Pink",
     "baseModel": "Lights Out TE",
     "source": "bowwwl",
@@ -90855,7 +92128,7 @@
   {
     "brand": "Storm",
     "model": "Lights Out TE - Black/Red",
-    "slug": "",
+    "slug": "storm-lights-out-te",
     "colourway": "Black/Red",
     "baseModel": "Lights Out TE",
     "source": "bowwwl",
@@ -90896,7 +92169,7 @@
   {
     "brand": "Storm",
     "model": "Lights Out TE Purple/Orange",
-    "slug": "",
+    "slug": "storm-lights-out-te-purple-orange",
     "colourway": "",
     "baseModel": "Lights Out TE Purple/Orange",
     "source": "bowwwl",
@@ -90937,7 +92210,7 @@
   {
     "brand": "Storm",
     "model": "Locked In Gold",
-    "slug": "",
+    "slug": "storm-locked-in-gold",
     "colourway": "",
     "baseModel": "Locked In Gold",
     "source": "bowwwl",
@@ -90978,7 +92251,7 @@
   {
     "brand": "Storm",
     "model": "Marvel Maxx Gold",
-    "slug": "",
+    "slug": "storm-marvel-maxx-gold",
     "colourway": "",
     "baseModel": "Marvel Maxx Gold",
     "source": "bowwwl",
@@ -91019,7 +92292,7 @@
   {
     "brand": "Storm",
     "model": "Marvel Maxx Pearl",
-    "slug": "",
+    "slug": "storm-marvel-maxx-pearl",
     "colourway": "",
     "baseModel": "Marvel Maxx Pearl",
     "source": "bowwwl",
@@ -91060,7 +92333,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Black/Yellow/Royal",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Black/Yellow/Royal",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91100,7 +92373,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Black/Red/Blue",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Black/Red/Blue",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91140,7 +92413,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Blue/Navy/White",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Blue/Navy/White",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91180,7 +92453,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Black/Purple/Silver",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Black/Purple/Silver",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91220,7 +92493,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Black/Red/Silver",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Black/Red/Silver",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91260,7 +92533,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Hybrid - Bronze/Gunmetal",
-    "slug": "",
+    "slug": "storm-match-up-hybrid",
     "colourway": "Bronze/Gunmetal",
     "baseModel": "Match Up Hybrid",
     "source": "bowwwl",
@@ -91300,7 +92573,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Pearl - Black/Pink",
-    "slug": "",
+    "slug": "storm-match-up-pearl",
     "colourway": "Black/Pink",
     "baseModel": "Match Up Pearl",
     "source": "bowwwl",
@@ -91340,7 +92613,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Pearl - Black/Orange/Silver",
-    "slug": "",
+    "slug": "storm-match-up-pearl",
     "colourway": "Black/Orange/Silver",
     "baseModel": "Match Up Pearl",
     "source": "bowwwl",
@@ -91380,7 +92653,7 @@
   {
     "brand": "Storm",
     "model": "Match Up Solid Black/Aqua/Lime",
-    "slug": "",
+    "slug": "storm-match-up-solid-black-aqua-lime",
     "colourway": "",
     "baseModel": "Match Up Solid Black/Aqua/Lime",
     "source": "bowwwl",
@@ -91420,7 +92693,7 @@
   {
     "brand": "Roto Grip",
     "model": "IDOL Lime Green",
-    "slug": "",
+    "slug": "roto-grip-idol-lime-green",
     "colourway": "",
     "baseModel": "IDOL Lime Green",
     "source": "bowwwl",
@@ -91461,7 +92734,7 @@
   {
     "brand": "Storm",
     "model": "Pink Clear Poly",
-    "slug": "",
+    "slug": "storm-pink-clear-poly",
     "colourway": "",
     "baseModel": "Pink Clear Poly",
     "source": "bowwwl",
@@ -91502,7 +92775,7 @@
   {
     "brand": "Storm",
     "model": "Pitch Red",
-    "slug": "",
+    "slug": "storm-pitch-red",
     "colourway": "",
     "baseModel": "Pitch Red",
     "source": "bowwwl",
@@ -91543,7 +92816,7 @@
   {
     "brand": "Storm",
     "model": "Polar Ice Hybrid Black/Blue",
-    "slug": "",
+    "slug": "storm-polar-ice-hybrid-black-blue",
     "colourway": "",
     "baseModel": "Polar Ice Hybrid Black/Blue",
     "source": "bowwwl",
@@ -91584,7 +92857,7 @@
   {
     "brand": "Storm",
     "model": "Polar Ice Solid - Blue/Green",
-    "slug": "",
+    "slug": "storm-polar-ice-solid",
     "colourway": "Blue/Green",
     "baseModel": "Polar Ice Solid",
     "source": "bowwwl",
@@ -91625,7 +92898,7 @@
   {
     "brand": "Storm",
     "model": "Polar Ice Solid - Red/Purple",
-    "slug": "",
+    "slug": "storm-polar-ice-solid",
     "colourway": "Red/Purple",
     "baseModel": "Polar Ice Solid",
     "source": "bowwwl",
@@ -91666,7 +92939,7 @@
   {
     "brand": "Storm",
     "model": "Flame Urethane - Purple Pearl",
-    "slug": "",
+    "slug": "storm-flame-urethane-purple-pearl",
     "colourway": "",
     "baseModel": "Flame Urethane - Purple Pearl",
     "source": "bowwwl",
@@ -91707,7 +92980,7 @@
   {
     "brand": "Storm",
     "model": "Super Power Pearl",
-    "slug": "",
+    "slug": "storm-super-power-pearl",
     "colourway": "",
     "baseModel": "Super Power Pearl",
     "source": "bowwwl",
@@ -91732,7 +93005,7 @@
   {
     "brand": "Storm",
     "model": "Teal 30",
-    "slug": "",
+    "slug": "storm-teal-30",
     "colourway": "",
     "baseModel": "Teal 30",
     "source": "bowwwl",
@@ -91773,7 +93046,7 @@
   {
     "brand": "Storm",
     "model": "Flame Urethane - Teal Pearl",
-    "slug": "",
+    "slug": "storm-flame-urethane-teal-pearl",
     "colourway": "",
     "baseModel": "Flame Urethane - Teal Pearl",
     "source": "bowwwl",
@@ -91925,7 +93198,7 @@
   {
     "brand": "Storm",
     "model": "ThunderStruck Pearl",
-    "slug": "",
+    "slug": "storm-thunderstruck-pearl",
     "colourway": "",
     "baseModel": "ThunderStruck Pearl",
     "source": "bowwwl",
@@ -91956,7 +93229,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Breeze Solid Black / Teal",
-    "slug": "",
+    "slug": "storm-tropical-breeze-solid-black-teal",
     "colourway": "",
     "baseModel": "Tropical Breeze Solid Black / Teal",
     "source": "bowwwl",
@@ -91997,7 +93270,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Breeze Pearl - Blue / Green / Yellow",
-    "slug": "",
+    "slug": "storm-tropical-breeze-pearl",
     "colourway": "Blue / Green / Yellow",
     "baseModel": "Tropical Breeze Pearl",
     "source": "bowwwl",
@@ -92038,7 +93311,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Breeze Pearl - Kona Blue / Silver",
-    "slug": "",
+    "slug": "storm-tropical-breeze-pearl",
     "colourway": "Kona Blue / Silver",
     "baseModel": "Tropical Breeze Pearl",
     "source": "bowwwl",
@@ -92079,7 +93352,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Breeze Pearl - Carbon / Chrome",
-    "slug": "",
+    "slug": "storm-tropical-breeze-pearl",
     "colourway": "Carbon / Chrome",
     "baseModel": "Tropical Breeze Pearl",
     "source": "bowwwl",
@@ -92120,7 +93393,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Breeze Pearl - Purple / Gold / Cherry",
-    "slug": "",
+    "slug": "storm-tropical-breeze-pearl",
     "colourway": "Purple / Gold / Cherry",
     "baseModel": "Tropical Breeze Pearl",
     "source": "bowwwl",
@@ -92161,7 +93434,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Hybrid - Black / Silver",
-    "slug": "",
+    "slug": "storm-tropical-heat-hybrid",
     "colourway": "Black / Silver",
     "baseModel": "Tropical Heat Hybrid",
     "source": "bowwwl",
@@ -92202,7 +93475,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Hybrid - Black / Cherry",
-    "slug": "",
+    "slug": "storm-tropical-heat-hybrid",
     "colourway": "Black / Cherry",
     "baseModel": "Tropical Heat Hybrid",
     "source": "bowwwl",
@@ -92243,7 +93516,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Hybrid Black / Purple",
-    "slug": "",
+    "slug": "storm-tropical-heat-hybrid-black-purple",
     "colourway": "",
     "baseModel": "Tropical Heat Hybrid Black / Purple",
     "source": "bowwwl",
@@ -92284,7 +93557,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Solid Indigo / Violet",
-    "slug": "",
+    "slug": "storm-tropical-heat-solid-indigo-violet",
     "colourway": "",
     "baseModel": "Tropical Heat Solid Indigo / Violet",
     "source": "bowwwl",
@@ -92325,7 +93598,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Pearl - Orange / Purple",
-    "slug": "",
+    "slug": "storm-tropical-heat-pearl",
     "colourway": "Orange / Purple",
     "baseModel": "Tropical Heat Pearl",
     "source": "bowwwl",
@@ -92366,7 +93639,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Heat Pearl - Red / Blue",
-    "slug": "",
+    "slug": "storm-tropical-heat-pearl",
     "colourway": "Red / Blue",
     "baseModel": "Tropical Heat Pearl",
     "source": "bowwwl",
@@ -92953,7 +94226,7 @@
   {
     "brand": "Storm",
     "model": "Zero Gravity Gold",
-    "slug": "",
+    "slug": "storm-zero-gravity-gold",
     "colourway": "",
     "baseModel": "Zero Gravity Gold",
     "source": "bowwwl",
@@ -92978,7 +94251,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Pink",
-    "slug": "",
+    "slug": "storm-q-tour-pink",
     "colourway": "",
     "baseModel": "!Q Tour Pink",
     "source": "bowwwl",
@@ -93019,7 +94292,7 @@
   {
     "brand": "Hammer",
     "model": "Backlash Blue/Silver",
-    "slug": "",
+    "slug": "hammer-backlash-blue-silver",
     "colourway": "",
     "baseModel": "Backlash Blue/Silver",
     "source": "bowwwl",
@@ -93060,7 +94333,7 @@
   {
     "brand": "Hammer",
     "model": "Backlash Red/Purple",
-    "slug": "",
+    "slug": "hammer-backlash-red-purple",
     "colourway": "",
     "baseModel": "Backlash Red/Purple",
     "source": "bowwwl",
@@ -93101,7 +94374,7 @@
   {
     "brand": "Hammer",
     "model": "Big Blue Pearl",
-    "slug": "",
+    "slug": "hammer-big-blue-pearl",
     "colourway": "",
     "baseModel": "Big Blue Pearl",
     "source": "bowwwl",
@@ -93142,7 +94415,7 @@
   {
     "brand": "Hammer",
     "model": "Big Blue Spare",
-    "slug": "",
+    "slug": "hammer-big-blue-spare",
     "colourway": "",
     "baseModel": "Big Blue Spare",
     "source": "bowwwl",
@@ -93183,7 +94456,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Clear",
-    "slug": "",
+    "slug": "hammer-black-widow-clear",
     "colourway": "",
     "baseModel": "Black Widow Clear",
     "source": "bowwwl",
@@ -93224,7 +94497,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Gold",
-    "slug": "",
+    "slug": "hammer-black-widow-gold",
     "colourway": "",
     "baseModel": "Black Widow Gold",
     "source": "bowwwl",
@@ -93265,7 +94538,7 @@
   {
     "brand": "Hammer",
     "model": "Blue Vibe (2017)",
-    "slug": "",
+    "slug": "hammer-blue-vibe-2017",
     "colourway": "",
     "baseModel": "Blue Vibe (2017)",
     "source": "bowwwl",
@@ -93306,7 +94579,7 @@
   {
     "brand": "Hammer",
     "model": "Diesel (2017, Black/Red/Orange)",
-    "slug": "",
+    "slug": "hammer-diesel-2017-black-red-orange",
     "colourway": "",
     "baseModel": "Diesel (2017, Black/Red/Orange)",
     "source": "bowwwl",
@@ -93346,7 +94619,7 @@
   {
     "brand": "Hammer",
     "model": "Hot Sauce Pearl",
-    "slug": "",
+    "slug": "hammer-hot-sauce-pearl",
     "colourway": "",
     "baseModel": "Hot Sauce Pearl",
     "source": "bowwwl",
@@ -93387,7 +94660,7 @@
   {
     "brand": "Hammer",
     "model": "Razyr Black/Red",
-    "slug": "",
+    "slug": "hammer-razyr-black-red",
     "colourway": "",
     "baseModel": "Razyr Black/Red",
     "source": "bowwwl",
@@ -93428,7 +94701,7 @@
   {
     "brand": "Hammer",
     "model": "Razyr Purple",
-    "slug": "",
+    "slug": "hammer-razyr-purple",
     "colourway": "",
     "baseModel": "Razyr Purple",
     "source": "bowwwl",
@@ -93469,7 +94742,7 @@
   {
     "brand": "Hammer",
     "model": "Spike Orange/Blue",
-    "slug": "",
+    "slug": "hammer-spike-orange-blue",
     "colourway": "",
     "baseModel": "Spike Orange/Blue",
     "source": "bowwwl",
@@ -93510,7 +94783,7 @@
   {
     "brand": "Hammer",
     "model": "Spike Black/Blue",
-    "slug": "",
+    "slug": "hammer-spike-black-blue",
     "colourway": "",
     "baseModel": "Spike Black/Blue",
     "source": "bowwwl",
@@ -93551,7 +94824,7 @@
   {
     "brand": "Hammer",
     "model": "Spike Black/Gold",
-    "slug": "",
+    "slug": "hammer-spike-black-gold",
     "colourway": "",
     "baseModel": "Spike Black/Gold",
     "source": "bowwwl",
@@ -93592,7 +94865,7 @@
   {
     "brand": "Hammer",
     "model": "Taboo Blue/Silver",
-    "slug": "",
+    "slug": "hammer-taboo-blue-silver",
     "colourway": "",
     "baseModel": "Taboo Blue/Silver",
     "source": "bowwwl",
@@ -93633,7 +94906,7 @@
   {
     "brand": "Hammer",
     "model": "Taboo Deep Purple",
-    "slug": "",
+    "slug": "hammer-taboo-deep-purple",
     "colourway": "",
     "baseModel": "Taboo Deep Purple",
     "source": "bowwwl",
@@ -93674,7 +94947,7 @@
   {
     "brand": "Hammer",
     "model": "Taboo Jet Black",
-    "slug": "",
+    "slug": "hammer-taboo-jet-black",
     "colourway": "",
     "baseModel": "Taboo Jet Black",
     "source": "bowwwl",
@@ -93715,7 +94988,7 @@
   {
     "brand": "Hammer",
     "model": "Blue Vibe (2006)",
-    "slug": "",
+    "slug": "hammer-blue-vibe-2006",
     "colourway": "",
     "baseModel": "Blue Vibe (2006)",
     "source": "bowwwl",
@@ -93756,7 +95029,7 @@
   {
     "brand": "Hammer",
     "model": "Purple Vibe",
-    "slug": "",
+    "slug": "hammer-purple-vibe",
     "colourway": "",
     "baseModel": "Purple Vibe",
     "source": "bowwwl",
@@ -93797,7 +95070,7 @@
   {
     "brand": "Motiv",
     "model": "Recon RX1 Orange",
-    "slug": "",
+    "slug": "motiv-recon-rx1-orange",
     "colourway": "",
     "baseModel": "Recon RX1 Orange",
     "source": "bowwwl",
@@ -93838,7 +95111,7 @@
   {
     "brand": "Motiv",
     "model": "Ascent Pearl Green/Purple",
-    "slug": "",
+    "slug": "motiv-ascent-pearl-green-purple",
     "colourway": "",
     "baseModel": "Ascent Pearl Green/Purple",
     "source": "bowwwl",
@@ -93963,7 +95236,7 @@
   {
     "brand": "Hammer",
     "model": "Big Blue",
-    "slug": "",
+    "slug": "hammer-big-blue",
     "colourway": "",
     "baseModel": "Big Blue",
     "source": "bowwwl",
@@ -94004,7 +95277,7 @@
   {
     "brand": "Dyno Thane",
     "model": "Vendetta Purple",
-    "slug": "",
+    "slug": "dyno-thane-vendetta-purple",
     "colourway": "",
     "baseModel": "Vendetta Purple",
     "source": "bowwwl",
@@ -94029,7 +95302,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Blue/Black/White",
-    "slug": "",
+    "slug": "columbia-300-beast-blue-black-white",
     "colourway": "",
     "baseModel": "Beast Blue/Black/White",
     "source": "bowwwl",
@@ -94069,7 +95342,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Cherry/Gold/White",
-    "slug": "",
+    "slug": "columbia-300-beast-cherry-gold-white",
     "colourway": "",
     "baseModel": "Beast Cherry/Gold/White",
     "source": "bowwwl",
@@ -94109,7 +95382,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Purple/Lime/Silver",
-    "slug": "",
+    "slug": "columbia-300-beast-purple-lime-silver",
     "colourway": "",
     "baseModel": "Beast Purple/Lime/Silver",
     "source": "bowwwl",
@@ -94149,7 +95422,7 @@
   {
     "brand": "Columbia 300",
     "model": "Deep Freeze Pink Frost",
-    "slug": "",
+    "slug": "columbia-300-deep-freeze-pink-frost",
     "colourway": "",
     "baseModel": "Deep Freeze Pink Frost",
     "source": "bowwwl",
@@ -94999,7 +96272,7 @@
   {
     "brand": "Roto Grip",
     "model": "Black Grenade",
-    "slug": "",
+    "slug": "roto-grip-black-grenade",
     "colourway": "",
     "baseModel": "Black Grenade",
     "source": "bowwwl",
@@ -95025,7 +96298,7 @@
   {
     "brand": "Columbia 300",
     "model": "Scout Black",
-    "slug": "",
+    "slug": "columbia-300-scout-black",
     "colourway": "",
     "baseModel": "Scout Black",
     "source": "bowwwl",
@@ -95066,7 +96339,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Purple/Pink/Silver Pearl",
-    "slug": "",
+    "slug": "hammer-raw-hammer-purple-pink-silver-pearl",
     "colourway": "",
     "baseModel": "Raw Hammer Purple/Pink/Silver Pearl",
     "source": "bowwwl",
@@ -95106,7 +96379,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Blue/Silver/White Pearl",
-    "slug": "",
+    "slug": "hammer-raw-hammer-blue-silver-white-pearl",
     "colourway": "",
     "baseModel": "Raw Hammer Blue/Silver/White Pearl",
     "source": "bowwwl",
@@ -95146,7 +96419,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Orange/Black Hybrid",
-    "slug": "",
+    "slug": "hammer-raw-hammer-orange-black-hybrid",
     "colourway": "",
     "baseModel": "Raw Hammer Orange/Black Hybrid",
     "source": "bowwwl",
@@ -95186,7 +96459,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Black Solid",
-    "slug": "",
+    "slug": "hammer-raw-hammer-black-solid",
     "colourway": "",
     "baseModel": "Raw Hammer Black Solid",
     "source": "bowwwl",
@@ -95226,7 +96499,7 @@
   {
     "brand": "Columbia 300",
     "model": "Beast Lime/Sky/Black",
-    "slug": "",
+    "slug": "columbia-300-beast-lime-sky-black",
     "colourway": "",
     "baseModel": "Beast Lime/Sky/Black",
     "source": "bowwwl",
@@ -95266,7 +96539,7 @@
   {
     "brand": "Track",
     "model": "Strata Hybrid",
-    "slug": "",
+    "slug": "track-strata-hybrid",
     "colourway": "",
     "baseModel": "Strata Hybrid",
     "source": "bowwwl",
@@ -95553,7 +96826,7 @@
   {
     "brand": "Hammer",
     "model": "Web Pearl (2021, Jade/Smoke)",
-    "slug": "",
+    "slug": "hammer-web-pearl-2021-jade-smoke",
     "colourway": "",
     "baseModel": "Web Pearl (2021, Jade/Smoke)",
     "source": "bowwwl",
@@ -95594,7 +96867,7 @@
   {
     "brand": "Legends",
     "model": "Black Pearl Atlantis",
-    "slug": "",
+    "slug": "legends-black-pearl-atlantis",
     "colourway": "",
     "baseModel": "Black Pearl Atlantis",
     "source": "bowwwl",
@@ -95620,7 +96893,7 @@
   {
     "brand": "Swag",
     "model": "Black Pearl Bloody Ocean",
-    "slug": "",
+    "slug": "swag-black-pearl-bloody-ocean",
     "colourway": "",
     "baseModel": "Black Pearl Bloody Ocean",
     "source": "bowwwl",
@@ -95646,7 +96919,7 @@
   {
     "brand": "Legends",
     "model": "Blue Diamond Limited",
-    "slug": "",
+    "slug": "legends-blue-diamond-limited",
     "colourway": "",
     "baseModel": "Blue Diamond Limited",
     "source": "bowwwl",
@@ -95672,7 +96945,7 @@
   {
     "brand": "Hammer",
     "model": "Red Pearl Urethane",
-    "slug": "",
+    "slug": "hammer-red-pearl-urethane",
     "colourway": "",
     "baseModel": "Red Pearl Urethane",
     "source": "bowwwl",
@@ -95708,7 +96981,7 @@
   {
     "brand": "Hammer",
     "model": "Purple Solid Urethane",
-    "slug": "",
+    "slug": "hammer-purple-solid-urethane",
     "colourway": "",
     "baseModel": "Purple Solid Urethane",
     "source": "bowwwl",
@@ -95744,7 +97017,7 @@
   {
     "brand": "Hammer",
     "model": "Black Solid Urethane",
-    "slug": "",
+    "slug": "hammer-black-solid-urethane",
     "colourway": "",
     "baseModel": "Black Solid Urethane",
     "source": "bowwwl",
@@ -95785,7 +97058,7 @@
   {
     "brand": "Pyramid",
     "model": "Blue Moon",
-    "slug": "",
+    "slug": "pyramid-blue-moon",
     "colourway": "",
     "baseModel": "Blue Moon",
     "source": "bowwwl",
@@ -95811,7 +97084,7 @@
   {
     "brand": "Brunswick",
     "model": "Knock Out Black and Blue",
-    "slug": "",
+    "slug": "brunswick-knock-out-black-and-blue",
     "colourway": "",
     "baseModel": "Knock Out Black and Blue",
     "source": "bowwwl",
@@ -95852,7 +97125,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Urethane Pink Pearl",
-    "slug": "",
+    "slug": "hammer-black-widow-urethane-pink-pearl",
     "colourway": "",
     "baseModel": "Black Widow Urethane Pink Pearl",
     "source": "bowwwl",
@@ -95893,7 +97166,7 @@
   {
     "brand": "Brunswick",
     "model": "Black Beauty",
-    "slug": "",
+    "slug": "brunswick-black-beauty",
     "colourway": "",
     "baseModel": "Black Beauty",
     "source": "bowwwl",
@@ -95912,13 +97185,13 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_black_beauty.webp",
-    "coreType": "Symmetric",
-    "coverType": "Rubber"
+    "coverType": "Rubber",
+    "coreType": "Symmetric"
   },
   {
     "brand": "Storm",
     "model": "!Q Tour Blue",
-    "slug": "",
+    "slug": "storm-q-tour-blue",
     "colourway": "",
     "baseModel": "!Q Tour Blue",
     "source": "bowwwl",
@@ -95959,7 +97232,7 @@
   {
     "brand": "Ebonite",
     "model": "Mission Complete Black/Pink/Purple",
-    "slug": "",
+    "slug": "ebonite-mission-complete-black-pink-purple",
     "colourway": "",
     "baseModel": "Mission Complete Black/Pink/Purple",
     "source": "bowwwl",
@@ -95999,7 +97272,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle USA (Ultra-Red/Snow/Azure)",
-    "slug": "",
+    "slug": "roto-grip-hustle-usa-ultra-red-snow-azure",
     "colourway": "",
     "baseModel": "Hustle USA (Ultra-Red/Snow/Azure)",
     "source": "bowwwl",
@@ -96040,7 +97313,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BTP (Black/TealPurple)",
-    "slug": "",
+    "slug": "roto-grip-hustle-btp-black-tealpurple",
     "colourway": "",
     "baseModel": "Hustle BTP (Black/TealPurple)",
     "source": "bowwwl",
@@ -96081,7 +97354,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle RN (Royal/Navy)",
-    "slug": "",
+    "slug": "roto-grip-hustle-rn-royal-navy",
     "colourway": "",
     "baseModel": "Hustle RN (Royal/Navy)",
     "source": "bowwwl",
@@ -96122,7 +97395,7 @@
   {
     "brand": "Columbia 300",
     "model": "Messenger PowerCOR Pearl (Blue/Red)",
-    "slug": "",
+    "slug": "columbia-300-messenger-powercor-pearl-blue-red",
     "colourway": "",
     "baseModel": "Messenger PowerCOR Pearl (Blue/Red)",
     "source": "bowwwl",
@@ -96163,7 +97436,7 @@
   {
     "brand": "Amf",
     "model": "OMG Pearl",
-    "slug": "",
+    "slug": "amf-omg-pearl",
     "colourway": "",
     "baseModel": "OMG Pearl",
     "source": "bowwwl",
@@ -96203,7 +97476,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Pearl",
-    "slug": "",
+    "slug": "storm-q-tour-pearl",
     "colourway": "",
     "baseModel": "!Q Tour Pearl",
     "source": "bowwwl",
@@ -96244,7 +97517,7 @@
   {
     "brand": "Swag",
     "model": "Black Pearl Treasure",
-    "slug": "",
+    "slug": "swag-black-pearl-treasure",
     "colourway": "",
     "baseModel": "Black Pearl Treasure",
     "source": "bowwwl",
@@ -96270,7 +97543,7 @@
   {
     "brand": "900 Global",
     "model": "Honey Badger Teal",
-    "slug": "",
+    "slug": "900-global-honey-badger-teal",
     "colourway": "",
     "baseModel": "Honey Badger Teal",
     "source": "bowwwl",
@@ -96301,7 +97574,7 @@
   {
     "brand": "900 Global",
     "model": "Honey Badger Black/Silver",
-    "slug": "",
+    "slug": "900-global-honey-badger-black-silver",
     "colourway": "",
     "baseModel": "Honey Badger Black/Silver",
     "source": "bowwwl",
@@ -96332,7 +97605,7 @@
   {
     "brand": "900 Global",
     "model": "Honey Badger Extreme Pearl",
-    "slug": "",
+    "slug": "900-global-honey-badger-extreme-pearl",
     "colourway": "",
     "baseModel": "Honey Badger Extreme Pearl",
     "source": "bowwwl",
@@ -96363,7 +97636,7 @@
   {
     "brand": "900 Global",
     "model": "The Break Pearl",
-    "slug": "",
+    "slug": "900-global-the-break-pearl",
     "colourway": "",
     "baseModel": "The Break Pearl",
     "source": "bowwwl",
@@ -96394,7 +97667,7 @@
   {
     "brand": "Hammer",
     "model": "3-D Offset Purple/Silver",
-    "slug": "",
+    "slug": "hammer-3-d-offset-purple-silver",
     "colourway": "",
     "baseModel": "3-D Offset Purple/Silver",
     "source": "bowwwl",
@@ -96435,7 +97708,7 @@
   {
     "brand": "Hammer",
     "model": "3-D Offset Black Solid",
-    "slug": "",
+    "slug": "hammer-3-d-offset-black-solid",
     "colourway": "",
     "baseModel": "3-D Offset Black Solid",
     "source": "bowwwl",
@@ -96476,7 +97749,7 @@
   {
     "brand": "Hammer",
     "model": "Red Scorpion",
-    "slug": "",
+    "slug": "hammer-red-scorpion",
     "colourway": "",
     "baseModel": "Red Scorpion",
     "source": "bowwwl",
@@ -96501,7 +97774,7 @@
   {
     "brand": "Storm",
     "model": "Clear Storm Gold Belmo",
-    "slug": "",
+    "slug": "storm-clear-storm-gold-belmo",
     "colourway": "",
     "baseModel": "Clear Storm Gold Belmo",
     "source": "bowwwl",
@@ -96537,7 +97810,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Red/Smoke/Black Hybrid",
-    "slug": "",
+    "slug": "hammer-raw-hammer-red-smoke-black-hybrid",
     "colourway": "",
     "baseModel": "Raw Hammer Red/Smoke/Black Hybrid",
     "source": "bowwwl",
@@ -96712,7 +97985,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle M-M (Magenta/Midnight)",
-    "slug": "",
+    "slug": "roto-grip-hustle-m-m-magenta-midnight",
     "colourway": "",
     "baseModel": "Hustle M-M (Magenta/Midnight)",
     "source": "bowwwl",
@@ -96753,7 +98026,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle RIP (Royal/Imperial/Purple)",
-    "slug": "",
+    "slug": "roto-grip-hustle-rip-royal-imperial-purple",
     "colourway": "",
     "baseModel": "Hustle RIP (Royal/Imperial/Purple)",
     "source": "bowwwl",
@@ -96794,7 +98067,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Dark Green",
-    "slug": "",
+    "slug": "storm-q-tour-dark-green",
     "colourway": "",
     "baseModel": "!Q Tour Dark Green",
     "source": "bowwwl",
@@ -96835,7 +98108,7 @@
   {
     "brand": "Swag",
     "model": "Shield Pink Pearl",
-    "slug": "",
+    "slug": "swag-shield-pink-pearl",
     "colourway": "",
     "baseModel": "Shield Pink Pearl",
     "source": "bowwwl",
@@ -96876,7 +98149,7 @@
   {
     "brand": "Swag",
     "model": "Shield Black/Pink Solid",
-    "slug": "",
+    "slug": "swag-shield-black-pink-solid",
     "colourway": "",
     "baseModel": "Shield Black/Pink Solid",
     "source": "bowwwl",
@@ -96917,7 +98190,7 @@
   {
     "brand": "Swag",
     "model": "Shield Purple/Lime Hybrid",
-    "slug": "",
+    "slug": "swag-shield-purple-lime-hybrid",
     "colourway": "",
     "baseModel": "Shield Purple/Lime Hybrid",
     "source": "bowwwl",
@@ -96958,7 +98231,7 @@
   {
     "brand": "Swag",
     "model": "Jerk Pink Hybrid",
-    "slug": "",
+    "slug": "swag-jerk-pink-hybrid",
     "colourway": "",
     "baseModel": "Jerk Pink Hybrid",
     "source": "bowwwl",
@@ -96999,7 +98272,7 @@
   {
     "brand": "Swag",
     "model": "Jerk Orange Pearl",
-    "slug": "",
+    "slug": "swag-jerk-orange-pearl",
     "colourway": "",
     "baseModel": "Jerk Orange Pearl",
     "source": "bowwwl",
@@ -97040,7 +98313,7 @@
   {
     "brand": "Swag",
     "model": "Jerk Black Solid",
-    "slug": "",
+    "slug": "swag-jerk-black-solid",
     "colourway": "",
     "baseModel": "Jerk Black Solid",
     "source": "bowwwl",
@@ -97081,7 +98354,7 @@
   {
     "brand": "Swag",
     "model": "Black Pearl Anchor",
-    "slug": "",
+    "slug": "swag-black-pearl-anchor",
     "colourway": "",
     "baseModel": "Black Pearl Anchor",
     "source": "bowwwl",
@@ -97107,7 +98380,7 @@
   {
     "brand": "Pyramid",
     "model": "Antidote Pearl",
-    "slug": "",
+    "slug": "pyramid-antidote-pearl",
     "colourway": "",
     "baseModel": "Antidote Pearl",
     "source": "bowwwl",
@@ -97133,7 +98406,7 @@
   {
     "brand": "Pyramid",
     "model": "Fortress Hybrid",
-    "slug": "",
+    "slug": "pyramid-fortress-hybrid",
     "colourway": "",
     "baseModel": "Fortress Hybrid",
     "source": "bowwwl",
@@ -97159,7 +98432,7 @@
   {
     "brand": "Pyramid",
     "model": "Blood Moon Rising Pearl",
-    "slug": "",
+    "slug": "pyramid-blood-moon-rising-pearl",
     "colourway": "",
     "baseModel": "Blood Moon Rising Pearl",
     "source": "bowwwl",
@@ -97185,7 +98458,7 @@
   {
     "brand": "Pyramid",
     "model": "Pathogen Plague Pearl",
-    "slug": "",
+    "slug": "pyramid-pathogen-plague-pearl",
     "colourway": "",
     "baseModel": "Pathogen Plague Pearl",
     "source": "bowwwl",
@@ -97211,7 +98484,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Red/White/Blue Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Red/White/Blue Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97237,7 +98510,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Aqua/Silver Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Aqua/Silver Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97263,7 +98536,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Blue/Dark Blue Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Blue/Dark Blue Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97289,7 +98562,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Purple/Steel Blue Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Purple/Steel Blue Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97315,7 +98588,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Black/Hot Pink Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Black/Hot Pink Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97341,7 +98614,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Pearl - Path Rising Black/Silver Pearl",
-    "slug": "",
+    "slug": "pyramid-path-rising-pearl",
     "colourway": "Path Rising Black/Silver Pearl",
     "baseModel": "Path Rising Pearl",
     "source": "bowwwl",
@@ -97367,7 +98640,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Solid - Path Rising Purple Solid",
-    "slug": "",
+    "slug": "pyramid-path-rising-solid",
     "colourway": "Path Rising Purple Solid",
     "baseModel": "Path Rising Solid",
     "source": "bowwwl",
@@ -97393,7 +98666,7 @@
   {
     "brand": "Pyramid",
     "model": "Path Rising Solid - Path Rising Black Solid",
-    "slug": "",
+    "slug": "pyramid-path-rising-solid",
     "colourway": "Path Rising Black Solid",
     "baseModel": "Path Rising Solid",
     "source": "bowwwl",
@@ -97419,7 +98692,7 @@
   {
     "brand": "Pyramid",
     "model": "Force Pink Label",
-    "slug": "",
+    "slug": "pyramid-force-pink-label",
     "colourway": "",
     "baseModel": "Force Pink Label",
     "source": "bowwwl",
@@ -97445,7 +98718,7 @@
   {
     "brand": "Pyramid",
     "model": "Pink Moon",
-    "slug": "",
+    "slug": "pyramid-pink-moon",
     "colourway": "",
     "baseModel": "Pink Moon",
     "source": "bowwwl",
@@ -97471,7 +98744,7 @@
   {
     "brand": "Pyramid",
     "model": "Path - Hot Pink/Lime Green",
-    "slug": "",
+    "slug": "pyramid-path",
     "colourway": "Hot Pink/Lime Green",
     "baseModel": "Path",
     "source": "bowwwl",
@@ -97506,7 +98779,7 @@
   {
     "brand": "Pyramid",
     "model": "Path - Pink/Teal/Blue",
-    "slug": "",
+    "slug": "pyramid-path",
     "colourway": "Pink/Teal/Blue",
     "baseModel": "Path",
     "source": "bowwwl",
@@ -97541,7 +98814,7 @@
   {
     "brand": "Pyramid",
     "model": "Path - Orange/Black",
-    "slug": "",
+    "slug": "pyramid-path",
     "colourway": "Orange/Black",
     "baseModel": "Path",
     "source": "bowwwl",
@@ -97576,7 +98849,7 @@
   {
     "brand": "Pyramid",
     "model": "Path - Pink/Yellow/Black",
-    "slug": "",
+    "slug": "pyramid-path",
     "colourway": "Pink/Yellow/Black",
     "baseModel": "Path",
     "source": "bowwwl",
@@ -97611,7 +98884,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Caramel Urethane BGD",
-    "slug": "",
+    "slug": "hammer-black-widow-caramel-urethane-bgd",
     "colourway": "",
     "baseModel": "Black Widow Caramel Urethane BGD",
     "source": "bowwwl",
@@ -97652,7 +98925,7 @@
   {
     "brand": "Nu Line",
     "model": "X-Calibur Purple",
-    "slug": "",
+    "slug": "nu-line-x-calibur-purple",
     "colourway": "",
     "baseModel": "X-Calibur Purple",
     "source": "bowwwl",
@@ -97677,7 +98950,7 @@
   {
     "brand": "Nu Line",
     "model": "X-Calibur Blue",
-    "slug": "",
+    "slug": "nu-line-x-calibur-blue",
     "colourway": "",
     "baseModel": "X-Calibur Blue",
     "source": "bowwwl",
@@ -97702,7 +98975,7 @@
   {
     "brand": "Nu Line",
     "model": "X-Calibur Black",
-    "slug": "",
+    "slug": "nu-line-x-calibur-black",
     "colourway": "",
     "baseModel": "X-Calibur Black",
     "source": "bowwwl",
@@ -97727,7 +99000,7 @@
   {
     "brand": "Nu Line",
     "model": "Genesis Honey Pearl Urethane",
-    "slug": "",
+    "slug": "nu-line-genesis-honey-pearl-urethane",
     "colourway": "",
     "baseModel": "Genesis Honey Pearl Urethane",
     "source": "bowwwl",
@@ -97752,7 +99025,7 @@
   {
     "brand": "Nu Line",
     "model": "X-Calibur Green",
-    "slug": "",
+    "slug": "nu-line-x-calibur-green",
     "colourway": "",
     "baseModel": "X-Calibur Green",
     "source": "bowwwl",
@@ -97777,7 +99050,7 @@
   {
     "brand": "Nu Line",
     "model": "X-Calibur Burgundy Pearl",
-    "slug": "",
+    "slug": "nu-line-x-calibur-burgundy-pearl",
     "colourway": "",
     "baseModel": "X-Calibur Burgundy Pearl",
     "source": "bowwwl",
@@ -97802,7 +99075,7 @@
   {
     "brand": "Brunswick",
     "model": "Zone Pro - Deep Violet",
-    "slug": "",
+    "slug": "brunswick-zone-pro-deep-violet",
     "colourway": "",
     "baseModel": "Zone Pro - Deep Violet",
     "source": "bowwwl",
@@ -97827,7 +99100,7 @@
   {
     "brand": "900 Global",
     "model": "Boost Emerald/Gold",
-    "slug": "",
+    "slug": "900-global-boost-emerald-gold",
     "colourway": "",
     "baseModel": "Boost Emerald/Gold",
     "source": "bowwwl",
@@ -97867,7 +99140,7 @@
   {
     "brand": "Columbia 300",
     "model": "Gold Pearl Quake",
-    "slug": "",
+    "slug": "columbia-300-gold-pearl-quake",
     "colourway": "",
     "baseModel": "Gold Pearl Quake",
     "source": "bowwwl",
@@ -97892,7 +99165,7 @@
   {
     "brand": "Columbia 300",
     "model": "Momentum Black/Silver/Navy",
-    "slug": "",
+    "slug": "columbia-300-momentum-black-silver-navy",
     "colourway": "",
     "baseModel": "Momentum Black/Silver/Navy",
     "source": "bowwwl",
@@ -97917,7 +99190,7 @@
   {
     "brand": "Elite",
     "model": "Blue Alien",
-    "slug": "",
+    "slug": "elite-blue-alien",
     "colourway": "",
     "baseModel": "Blue Alien",
     "source": "bowwwl",
@@ -97942,7 +99215,7 @@
   {
     "brand": "Pyramid",
     "model": "Blueprint Project 1.618",
-    "slug": "",
+    "slug": "pyramid-blueprint-project-1-618",
     "colourway": "",
     "baseModel": "Blueprint Project 1.618",
     "source": "bowwwl",
@@ -97968,7 +99241,7 @@
   {
     "brand": "Pyramid",
     "model": "Blueprint Pearl Project 1.618",
-    "slug": "",
+    "slug": "pyramid-blueprint-pearl-project-1-618",
     "colourway": "",
     "baseModel": "Blueprint Pearl Project 1.618",
     "source": "bowwwl",
@@ -97994,7 +99267,7 @@
   {
     "brand": "Hammer",
     "model": "3-D Offset Red Solid",
-    "slug": "",
+    "slug": "hammer-3-d-offset-red-solid",
     "colourway": "",
     "baseModel": "3-D Offset Red Solid",
     "source": "bowwwl",
@@ -98035,7 +99308,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BRY (Burgundy/Red/Yale Blue)",
-    "slug": "",
+    "slug": "roto-grip-hustle-bry-burgundy-red-yale-blue",
     "colourway": "",
     "baseModel": "Hustle BRY (Burgundy/Red/Yale Blue)",
     "source": "bowwwl",
@@ -98102,7 +99375,7 @@
   {
     "brand": "Ebonite",
     "model": "Pearlized Red Wolf",
-    "slug": "",
+    "slug": "ebonite-pearlized-red-wolf",
     "colourway": "",
     "baseModel": "Pearlized Red Wolf",
     "source": "bowwwl",
@@ -98128,7 +99401,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BMS (Blue/Magenta/Snow)",
-    "slug": "",
+    "slug": "roto-grip-hustle-bms-blue-magenta-snow",
     "colourway": "",
     "baseModel": "Hustle BMS (Blue/Magenta/Snow)",
     "source": "bowwwl",
@@ -98169,7 +99442,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow XR Gold Pearl",
-    "slug": "",
+    "slug": "hammer-black-widow-xr-gold-pearl",
     "colourway": "",
     "baseModel": "Black Widow XR Gold Pearl",
     "source": "bowwwl",
@@ -98210,7 +99483,7 @@
   {
     "brand": "Amf",
     "model": "Ninja SE Pearl",
-    "slug": "",
+    "slug": "amf-ninja-se-pearl",
     "colourway": "",
     "baseModel": "Ninja SE Pearl",
     "source": "bowwwl",
@@ -98235,7 +99508,7 @@
   {
     "brand": "Brunswick",
     "model": "LT-48 Gold",
-    "slug": "",
+    "slug": "brunswick-lt-48-gold",
     "colourway": "",
     "baseModel": "LT-48 Gold",
     "source": "bowwwl",
@@ -98260,7 +99533,7 @@
   {
     "brand": "Brunswick",
     "model": "Groove Dynamic Reactive Blackberry Sparkle",
-    "slug": "",
+    "slug": "brunswick-groove-dynamic-reactive-blackberry-sparkle",
     "colourway": "",
     "baseModel": "Groove Dynamic Reactive Blackberry Sparkle",
     "source": "bowwwl",
@@ -98408,7 +99681,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Purple",
-    "slug": "",
+    "slug": "storm-q-tour-purple",
     "colourway": "",
     "baseModel": "!Q Tour Purple",
     "source": "bowwwl",
@@ -98449,7 +99722,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow 2.0 Ghost Pearl",
-    "slug": "",
+    "slug": "hammer-black-widow-2-0-ghost-pearl",
     "colourway": "",
     "baseModel": "Black Widow 2.0 Ghost Pearl",
     "source": "bowwwl",
@@ -98490,7 +99763,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Surge Purple/Navy Solid",
-    "slug": "",
+    "slug": "storm-tropical-surge-purple-navy-solid",
     "colourway": "",
     "baseModel": "Tropical Surge Purple/Navy Solid",
     "source": "bowwwl",
@@ -98531,7 +99804,7 @@
   {
     "brand": "Storm",
     "model": "Tropical Surge Black/Cherry Hybrid",
-    "slug": "",
+    "slug": "storm-tropical-surge-black-cherry-hybrid",
     "colourway": "",
     "baseModel": "Tropical Surge Black/Cherry Hybrid",
     "source": "bowwwl",
@@ -98572,7 +99845,7 @@
   {
     "brand": "Ebonite",
     "model": "Fireball Purple/Gold",
-    "slug": "",
+    "slug": "ebonite-fireball-purple-gold",
     "colourway": "",
     "baseModel": "Fireball Purple/Gold",
     "source": "bowwwl",
@@ -98613,7 +99886,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Black/Purple/Teal",
-    "slug": "",
+    "slug": "hammer-raw-hammer-black-purple-teal",
     "colourway": "",
     "baseModel": "Raw Hammer Black/Purple/Teal",
     "source": "bowwwl",
@@ -98653,7 +99926,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Blue/Black/Orange",
-    "slug": "",
+    "slug": "hammer-raw-hammer-blue-black-orange",
     "colourway": "",
     "baseModel": "Raw Hammer Blue/Black/Orange",
     "source": "bowwwl",
@@ -98693,7 +99966,7 @@
   {
     "brand": "Amf",
     "model": "Black Mamba",
-    "slug": "",
+    "slug": "amf-black-mamba",
     "colourway": "",
     "baseModel": "Black Mamba",
     "source": "bowwwl",
@@ -98723,7 +99996,7 @@
   {
     "brand": "Brunswick",
     "model": "Purple Rhino Pro (1992)",
-    "slug": "",
+    "slug": "brunswick-purple-rhino-pro-1992",
     "colourway": "",
     "baseModel": "Purple Rhino Pro (1992)",
     "source": "bowwwl",
@@ -98749,7 +100022,7 @@
   {
     "brand": "Brunswick",
     "model": "Black Rhino Pro",
-    "slug": "",
+    "slug": "brunswick-black-rhino-pro",
     "colourway": "",
     "baseModel": "Black Rhino Pro",
     "source": "bowwwl",
@@ -98775,7 +100048,7 @@
   {
     "brand": "Amf",
     "model": "Sumo Black",
-    "slug": "",
+    "slug": "amf-sumo-black",
     "colourway": "",
     "baseModel": "Sumo Black",
     "source": "bowwwl",
@@ -98800,7 +100073,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Purple Pearl Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-purple-pearl-urethane",
     "colourway": "",
     "baseModel": "Black Widow Purple Pearl Urethane",
     "source": "bowwwl",
@@ -98841,7 +100114,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Nano Purple",
-    "slug": "",
+    "slug": "storm-q-tour-nano-purple",
     "colourway": "",
     "baseModel": "!Q Tour Nano Purple",
     "source": "bowwwl",
@@ -98882,7 +100155,7 @@
   {
     "brand": "Elite",
     "model": "Predator Xmax",
-    "slug": "",
+    "slug": "elite-predator-xmax",
     "colourway": "",
     "baseModel": "Predator Xmax",
     "source": "bowwwl",
@@ -98907,7 +100180,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustler Red Pearl",
-    "slug": "",
+    "slug": "roto-grip-hustler-red-pearl",
     "colourway": "",
     "baseModel": "Hustler Red Pearl",
     "source": "bowwwl",
@@ -98948,7 +100221,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BGB (Burgundy/Gold/Black)",
-    "slug": "",
+    "slug": "roto-grip-hustle-bgb-burgundy-gold-black",
     "colourway": "",
     "baseModel": "Hustle BGB (Burgundy/Gold/Black)",
     "source": "bowwwl",
@@ -98989,7 +100262,7 @@
   {
     "brand": "Storm",
     "model": "!Q Tour Teal",
-    "slug": "",
+    "slug": "storm-q-tour-teal",
     "colourway": "",
     "baseModel": "!Q Tour Teal",
     "source": "bowwwl",
@@ -99408,7 +100681,7 @@
   {
     "brand": "Probowl",
     "model": "Challenger Pearl (various colors)",
-    "slug": "",
+    "slug": "probowl-challenger-pearl",
     "colourway": "",
     "baseModel": "Challenger Pearl",
     "source": "bowwwl",
@@ -99444,7 +100717,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BNB (Blue/Navy/Black)",
-    "slug": "",
+    "slug": "roto-grip-hustle-bnb-blue-navy-black",
     "colourway": "",
     "baseModel": "Hustle BNB (Blue/Navy/Black)",
     "source": "bowwwl",
@@ -99485,7 +100758,7 @@
   {
     "brand": "Storm",
     "model": "El Niño Gold",
-    "slug": "",
+    "slug": "storm-el-ni-o-gold",
     "colourway": "",
     "baseModel": "El Niño Gold",
     "source": "bowwwl",
@@ -99510,7 +100783,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Urethane Blue Pearl",
-    "slug": "",
+    "slug": "hammer-black-widow-urethane-blue-pearl",
     "colourway": "",
     "baseModel": "Black Widow Urethane Blue Pearl",
     "source": "bowwwl",
@@ -99551,7 +100824,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Purple Solid Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-purple-solid-urethane",
     "colourway": "",
     "baseModel": "Black Widow Purple Solid Urethane",
     "source": "bowwwl",
@@ -99592,7 +100865,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Grey Solid Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-grey-solid-urethane",
     "colourway": "",
     "baseModel": "Black Widow Grey Solid Urethane",
     "source": "bowwwl",
@@ -99633,7 +100906,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow 3.0 Poison Black Solid",
-    "slug": "",
+    "slug": "hammer-black-widow-3-0-poison-black-solid",
     "colourway": "",
     "baseModel": "Black Widow 3.0 Poison Black Solid",
     "source": "bowwwl",
@@ -99674,7 +100947,7 @@
   {
     "brand": "Hammer",
     "model": "Magenta Solid Urethane",
-    "slug": "",
+    "slug": "hammer-magenta-solid-urethane",
     "colourway": "",
     "baseModel": "Magenta Solid Urethane",
     "source": "bowwwl",
@@ -99715,7 +100988,7 @@
   {
     "brand": "Hammer",
     "model": "3-D Offset Hybrid",
-    "slug": "",
+    "slug": "hammer-3-d-offset-hybrid",
     "colourway": "",
     "baseModel": "3-D Offset Hybrid",
     "source": "bowwwl",
@@ -99756,7 +101029,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow 2.0 Hybrid Black/Gold",
-    "slug": "",
+    "slug": "hammer-black-widow-2-0-hybrid-black-gold",
     "colourway": "",
     "baseModel": "Black Widow 2.0 Hybrid Black/Gold",
     "source": "bowwwl",
@@ -99797,7 +101070,7 @@
   {
     "brand": "Hammer",
     "model": "Vibe Purple/Gold",
-    "slug": "",
+    "slug": "hammer-vibe-purple-gold",
     "colourway": "",
     "baseModel": "Vibe Purple/Gold",
     "source": "bowwwl",
@@ -99838,7 +101111,7 @@
   {
     "brand": "Ebonite",
     "model": "Urethane Pearl Crush Red",
-    "slug": "",
+    "slug": "ebonite-urethane-pearl-crush-red",
     "colourway": "",
     "baseModel": "Urethane Pearl Crush Red",
     "source": "bowwwl",
@@ -99868,7 +101141,7 @@
   {
     "brand": "Track",
     "model": "Theorem Purple/Black",
-    "slug": "",
+    "slug": "track-theorem-purple-black",
     "colourway": "",
     "baseModel": "Theorem Purple/Black",
     "source": "bowwwl",
@@ -99909,7 +101182,7 @@
   {
     "brand": "Track",
     "model": "Archetype Red/Blue",
-    "slug": "",
+    "slug": "track-archetype-red-blue",
     "colourway": "",
     "baseModel": "Archetype Red/Blue",
     "source": "bowwwl",
@@ -99950,7 +101223,7 @@
   {
     "brand": "Track",
     "model": "T-Shark Black/Purple/Mint",
-    "slug": "",
+    "slug": "track-t-shark-black-purple-mint",
     "colourway": "",
     "baseModel": "T-Shark Black/Purple/Mint",
     "source": "bowwwl",
@@ -99985,7 +101258,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow 3.0 Poison Black/Burgundy/Cherry",
-    "slug": "",
+    "slug": "hammer-black-widow-3-0-poison-black-burgundy-cherry",
     "colourway": "",
     "baseModel": "Black Widow 3.0 Poison Black/Burgundy/Cherry",
     "source": "bowwwl",
@@ -100026,7 +101299,7 @@
   {
     "brand": "Ebonite",
     "model": "Clash Blue/Yellow",
-    "slug": "",
+    "slug": "ebonite-clash-blue-yellow",
     "colourway": "",
     "baseModel": "Clash Blue/Yellow",
     "source": "bowwwl",
@@ -100066,7 +101339,7 @@
   {
     "brand": "Ebonite",
     "model": "Clash Turquoise/Purple",
-    "slug": "",
+    "slug": "ebonite-clash-turquoise-purple",
     "colourway": "",
     "baseModel": "Clash Turquoise/Purple",
     "source": "bowwwl",
@@ -100106,7 +101379,7 @@
   {
     "brand": "900 Global",
     "model": "Eagle Pearl",
-    "slug": "",
+    "slug": "900-global-eagle-pearl",
     "colourway": "",
     "baseModel": "Eagle Pearl",
     "source": "bowwwl",
@@ -100147,7 +101420,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle WM (White/Magenta)",
-    "slug": "",
+    "slug": "roto-grip-hustle-wm-white-magenta",
     "colourway": "",
     "baseModel": "Hustle WM (White/Magenta)",
     "source": "bowwwl",
@@ -100188,7 +101461,7 @@
   {
     "brand": "Hammer",
     "model": "Purple Pearl Urethane KR Limited",
-    "slug": "",
+    "slug": "hammer-purple-pearl-urethane-kr-limited",
     "colourway": "",
     "baseModel": "Purple Pearl Urethane KR Limited",
     "source": "bowwwl",
@@ -100229,7 +101502,7 @@
   {
     "brand": "Brunswick",
     "model": "Black Rhino Pro Vintage",
-    "slug": "",
+    "slug": "brunswick-black-rhino-pro-vintage",
     "colourway": "",
     "baseModel": "Black Rhino Pro Vintage",
     "source": "bowwwl",
@@ -100270,7 +101543,7 @@
   {
     "brand": "Brunswick",
     "model": "Raging Red Fuze",
-    "slug": "",
+    "slug": "brunswick-raging-red-fuze",
     "colourway": "",
     "baseModel": "Raging Red Fuze",
     "source": "bowwwl",
@@ -100295,7 +101568,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Green/Silver/White",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Green/Silver/White",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100336,7 +101609,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Green/Silver/White M Logo",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Green/Silver/White M Logo",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100377,7 +101650,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Red/Navy/BLue",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Red/Navy/BLue",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100418,7 +101691,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Red/Navy/BLue M Logo",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Red/Navy/BLue M Logo",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100459,7 +101732,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Yellow/Pink/Blue",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Yellow/Pink/Blue",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100500,7 +101773,7 @@
   {
     "brand": "Motiv",
     "model": "Propel - Yellow/Pink/Blue M Logo",
-    "slug": "",
+    "slug": "motiv-propel",
     "colourway": "Yellow/Pink/Blue M Logo",
     "baseModel": "Propel",
     "source": "bowwwl",
@@ -100541,7 +101814,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Black Pearl Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-black-pearl-urethane",
     "colourway": "",
     "baseModel": "Black Widow Black Pearl Urethane",
     "source": "bowwwl",
@@ -100582,7 +101855,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle PAR (Purple/Azure/Ruby)",
-    "slug": "",
+    "slug": "roto-grip-hustle-par-purple-azure-ruby",
     "colourway": "",
     "baseModel": "Hustle PAR (Purple/Azure/Ruby)",
     "source": "bowwwl",
@@ -100623,7 +101896,7 @@
   {
     "brand": "Amf",
     "model": "RPM Ultra/C Pearl",
-    "slug": "",
+    "slug": "amf-rpm-ultra-c-pearl",
     "colourway": "",
     "baseModel": "RPM Ultra/C Pearl",
     "source": "bowwwl",
@@ -100648,7 +101921,7 @@
   {
     "brand": "Storm",
     "model": "Striking Out Breast Cancer Clear Poly",
-    "slug": "",
+    "slug": "storm-striking-out-breast-cancer-clear-poly",
     "colourway": "",
     "baseModel": "Striking Out Breast Cancer Clear Poly",
     "source": "bowwwl",
@@ -100684,7 +101957,7 @@
   {
     "brand": "Columbia 300",
     "model": "Speed Deep Bruise Pearl",
-    "slug": "",
+    "slug": "columbia-300-speed-deep-bruise-pearl",
     "colourway": "",
     "baseModel": "Speed Deep Bruise Pearl",
     "source": "bowwwl",
@@ -100725,7 +101998,7 @@
   {
     "brand": "Dyno Thane",
     "model": "Crisis Pearl",
-    "slug": "",
+    "slug": "dyno-thane-crisis-pearl",
     "colourway": "",
     "baseModel": "Crisis Pearl",
     "source": "bowwwl",
@@ -100750,7 +102023,7 @@
   {
     "brand": "Brunswick",
     "model": "Vintage Danger Zone Black Ice SE Limited Edition",
-    "slug": "",
+    "slug": "brunswick-vintage-danger-zone-black-ice-se-limited-edition",
     "colourway": "",
     "baseModel": "Vintage Danger Zone Black Ice SE Limited Edition",
     "source": "bowwwl",
@@ -100938,7 +102211,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Red Pearl Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-red-pearl-urethane",
     "colourway": "",
     "baseModel": "Black Widow Red Pearl Urethane",
     "source": "bowwwl",
@@ -100979,7 +102252,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Smoke/Blue/Gold",
-    "slug": "",
+    "slug": "hammer-raw-hammer-smoke-blue-gold",
     "colourway": "",
     "baseModel": "Raw Hammer Smoke/Blue/Gold",
     "source": "bowwwl",
@@ -101019,7 +102292,7 @@
   {
     "brand": "Morich",
     "model": "Colossus Pearl",
-    "slug": "",
+    "slug": "morich-colossus-pearl",
     "colourway": "",
     "baseModel": "Colossus Pearl",
     "source": "bowwwl",
@@ -101044,7 +102317,7 @@
   {
     "brand": "900 Global",
     "model": "After Dark Pearl Blue/Silver",
-    "slug": "",
+    "slug": "900-global-after-dark-pearl-blue-silver",
     "colourway": "",
     "baseModel": "After Dark Pearl Blue/Silver",
     "source": "bowwwl",
@@ -101069,7 +102342,7 @@
   {
     "brand": "Ebonite",
     "model": "Blue Ice",
-    "slug": "",
+    "slug": "ebonite-blue-ice",
     "colourway": "",
     "baseModel": "Blue Ice",
     "source": "bowwwl",
@@ -101094,7 +102367,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow Black Solid Urethane",
-    "slug": "",
+    "slug": "hammer-black-widow-black-solid-urethane",
     "colourway": "",
     "baseModel": "Black Widow Black Solid Urethane",
     "source": "bowwwl",
@@ -101135,7 +102408,7 @@
   {
     "brand": "Hammer",
     "model": "Black Widow 3.0 Hybrid Black/Sapphire",
-    "slug": "",
+    "slug": "hammer-black-widow-3-0-hybrid-black-sapphire",
     "colourway": "",
     "baseModel": "Black Widow 3.0 Hybrid Black/Sapphire",
     "source": "bowwwl",
@@ -101176,7 +102449,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustler Black Solid",
-    "slug": "",
+    "slug": "roto-grip-hustler-black-solid",
     "colourway": "",
     "baseModel": "Hustler Black Solid",
     "source": "bowwwl",
@@ -101217,7 +102490,7 @@
   {
     "brand": "Storm",
     "model": "Spot On - Blue/Black/Silver",
-    "slug": "",
+    "slug": "storm-spot-on",
     "colourway": "Blue/Black/Silver",
     "baseModel": "Spot On",
     "source": "bowwwl",
@@ -101243,7 +102516,7 @@
   {
     "brand": "Storm",
     "model": "Spot On - Pink/Purple/Silver",
-    "slug": "",
+    "slug": "storm-spot-on",
     "colourway": "Pink/Purple/Silver",
     "baseModel": "Spot On",
     "source": "bowwwl",
@@ -101269,7 +102542,7 @@
   {
     "brand": "Storm",
     "model": "Spot On - Blue/Black/White",
-    "slug": "",
+    "slug": "storm-spot-on",
     "colourway": "Blue/Black/White",
     "baseModel": "Spot On",
     "source": "bowwwl",
@@ -101295,7 +102568,7 @@
   {
     "brand": "Storm",
     "model": "Spot On - Black/Silver/Caramel",
-    "slug": "",
+    "slug": "storm-spot-on",
     "colourway": "Black/Silver/Caramel",
     "baseModel": "Spot On",
     "source": "bowwwl",
@@ -101321,7 +102594,7 @@
   {
     "brand": "Swag",
     "model": "Craze Hybrid",
-    "slug": "",
+    "slug": "swag-craze-hybrid",
     "colourway": "",
     "baseModel": "Craze Hybrid",
     "source": "bowwwl",
@@ -101362,7 +102635,7 @@
   {
     "brand": "Lane Masters",
     "model": "Terminator Red Eye",
-    "slug": "",
+    "slug": "lane-masters-terminator-red-eye",
     "colourway": "",
     "baseModel": "Terminator Red Eye",
     "source": "bowwwl",
@@ -101387,7 +102660,7 @@
   {
     "brand": "Storm",
     "model": "Blue !Q",
-    "slug": "",
+    "slug": "storm-blue-q",
     "colourway": "",
     "baseModel": "Blue !Q",
     "source": "bowwwl",
@@ -101428,7 +102701,7 @@
   {
     "brand": "Storm",
     "model": "Ice 30 - Snow White",
-    "slug": "",
+    "slug": "storm-ice-30",
     "colourway": "Snow White",
     "baseModel": "Ice 30",
     "source": "bowwwl",
@@ -101469,7 +102742,7 @@
   {
     "brand": "Storm",
     "model": "Ice 30 - Frozen",
-    "slug": "",
+    "slug": "storm-ice-30",
     "colourway": "Frozen",
     "baseModel": "Ice 30",
     "source": "bowwwl",
@@ -101510,7 +102783,7 @@
   {
     "brand": "Storm",
     "model": "Ice 30 - Flame",
-    "slug": "",
+    "slug": "storm-ice-30",
     "colourway": "Flame",
     "baseModel": "Ice 30",
     "source": "bowwwl",
@@ -101551,7 +102824,7 @@
   {
     "brand": "Kr Strikeforce",
     "model": "Rise Pearl",
-    "slug": "",
+    "slug": "kr-strikeforce-rise-pearl",
     "colourway": "",
     "baseModel": "Rise Pearl",
     "source": "bowwwl",
@@ -101591,7 +102864,7 @@
   {
     "brand": "900 Global",
     "model": "Honey Badger Black Edition",
-    "slug": "",
+    "slug": "900-global-honey-badger-black-edition",
     "colourway": "",
     "baseModel": "Honey Badger Black Edition",
     "source": "bowwwl",
@@ -101632,7 +102905,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle Teal/Black",
-    "slug": "",
+    "slug": "roto-grip-hustle-teal-black",
     "colourway": "",
     "baseModel": "Hustle Teal/Black",
     "source": "bowwwl",
@@ -101673,7 +102946,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle ETF (Electric Blue Teal Fuchsia)",
-    "slug": "",
+    "slug": "roto-grip-hustle-etf-electric-blue-teal-fuchsia",
     "colourway": "",
     "baseModel": "Hustle ETF (Electric Blue Teal Fuchsia)",
     "source": "bowwwl",
@@ -101714,7 +102987,7 @@
   {
     "brand": "Ebonite",
     "model": "Blue Nitro",
-    "slug": "",
+    "slug": "ebonite-blue-nitro",
     "colourway": "",
     "baseModel": "Blue Nitro",
     "source": "bowwwl",
@@ -101739,7 +103012,7 @@
   {
     "brand": "Hammer",
     "model": "head Pearl",
-    "slug": "",
+    "slug": "hammer-head-pearl",
     "colourway": "",
     "baseModel": "head Pearl",
     "source": "bowwwl",
@@ -101780,7 +103053,7 @@
   {
     "brand": "Ebonite",
     "model": "Mission Reload Red/Black/White",
-    "slug": "",
+    "slug": "ebonite-mission-reload-red-black-white",
     "colourway": "",
     "baseModel": "Mission Reload Red/Black/White",
     "source": "bowwwl",
@@ -101820,7 +103093,7 @@
   {
     "brand": "Lane 1",
     "model": "Black Cherry Bomb",
-    "slug": "",
+    "slug": "lane-1-black-cherry-bomb",
     "colourway": "",
     "baseModel": "Black Cherry Bomb",
     "source": "bowwwl",
@@ -101845,7 +103118,7 @@
   {
     "brand": "Swag",
     "model": "Assassin Pearl",
-    "slug": "",
+    "slug": "swag-assassin-pearl",
     "colourway": "",
     "baseModel": "Assassin Pearl",
     "source": "bowwwl",
@@ -101881,7 +103154,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle BP (Black/Pink)",
-    "slug": "",
+    "slug": "roto-grip-hustle-bp-black-pink",
     "colourway": "",
     "baseModel": "Hustle BP (Black/Pink)",
     "source": "bowwwl",
@@ -101922,7 +103195,7 @@
   {
     "brand": "Pyramid",
     "model": "Prime Pearl",
-    "slug": "",
+    "slug": "pyramid-prime-pearl",
     "colourway": "",
     "baseModel": "Prime Pearl",
     "source": "bowwwl",
@@ -101963,7 +103236,7 @@
   {
     "brand": "Roto Grip",
     "model": "Hustle Black/Sky",
-    "slug": "",
+    "slug": "roto-grip-hustle-black-sky",
     "colourway": "",
     "baseModel": "Hustle Black/Sky",
     "source": "bowwwl",
@@ -102004,7 +103277,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Red/White/Purple",
-    "slug": "",
+    "slug": "hammer-raw-hammer-red-white-purple",
     "colourway": "",
     "baseModel": "Raw Hammer Red/White/Purple",
     "source": "bowwwl",
@@ -102044,7 +103317,7 @@
   {
     "brand": "Hammer",
     "model": "Raw Hammer Black/Grey",
-    "slug": "",
+    "slug": "hammer-raw-hammer-black-grey",
     "colourway": "",
     "baseModel": "Raw Hammer Black/Grey",
     "source": "bowwwl",
@@ -102084,7 +103357,7 @@
   {
     "brand": "Hammer",
     "model": "X Twelve Black P",
-    "slug": "",
+    "slug": "hammer-x-twelve-black-p",
     "colourway": "",
     "baseModel": "X Twelve Black P",
     "source": "bowwwl",
@@ -102120,7 +103393,7 @@
   {
     "brand": "900 Global",
     "model": "Honey Badger Wine Pearl",
-    "slug": "",
+    "slug": "900-global-honey-badger-wine-pearl",
     "colourway": "",
     "baseModel": "Honey Badger Wine Pearl",
     "source": "bowwwl",
@@ -102161,7 +103434,7 @@
   {
     "brand": "Brunswick",
     "model": "Fury Pink/Ice/Silver Pearl",
-    "slug": "",
+    "slug": "brunswick-fury-pink-ice-silver-pearl",
     "colourway": "",
     "baseModel": "Fury Pink/Ice/Silver Pearl",
     "source": "bowwwl",
@@ -102202,7 +103475,7 @@
   {
     "brand": "Brunswick",
     "model": "Fury Orange/Red Pearl",
-    "slug": "",
+    "slug": "brunswick-fury-orange-red-pearl",
     "colourway": "",
     "baseModel": "Fury Orange/Red Pearl",
     "source": "bowwwl",
@@ -102243,7 +103516,7 @@
   {
     "brand": "Brunswick",
     "model": "Fury Red/Blue/Black Hybrid",
-    "slug": "",
+    "slug": "brunswick-fury-red-blue-black-hybrid",
     "colourway": "",
     "baseModel": "Fury Red/Blue/Black Hybrid",
     "source": "bowwwl",
@@ -102284,7 +103557,7 @@
   {
     "brand": "Brunswick",
     "model": "Fury Purple/Blue Hybrid",
-    "slug": "",
+    "slug": "brunswick-fury-purple-blue-hybrid",
     "colourway": "",
     "baseModel": "Fury Purple/Blue Hybrid",
     "source": "bowwwl",
@@ -102325,7 +103598,7 @@
   {
     "brand": "Brunswick",
     "model": "Fury Emerald/Black Hybrid",
-    "slug": "",
+    "slug": "brunswick-fury-emerald-black-hybrid",
     "colourway": "",
     "baseModel": "Fury Emerald/Black Hybrid",
     "source": "bowwwl",
@@ -102366,7 +103639,7 @@
   {
     "brand": "Storm",
     "model": "Pitch Black 78/U Blue Label",
-    "slug": "",
+    "slug": "storm-pitch-black-78-u-blue-label",
     "colourway": "",
     "baseModel": "Pitch Black 78/U Blue Label",
     "source": "bowwwl",
@@ -102407,7 +103680,7 @@
   {
     "brand": "900 Global",
     "model": "Origin Black Pearl",
-    "slug": "",
+    "slug": "900-global-origin-black-pearl",
     "colourway": "",
     "baseModel": "Origin Black Pearl",
     "source": "bowwwl",
@@ -102448,7 +103721,7 @@
   {
     "brand": "Storm",
     "model": "Ion Pro Pearl Paint the Lanes Pink",
-    "slug": "",
+    "slug": "storm-ion-pro-pearl-paint-the-lanes-pink",
     "colourway": "",
     "baseModel": "Ion Pro Pearl Paint the Lanes Pink",
     "source": "bowwwl",
@@ -102489,7 +103762,7 @@
   {
     "brand": "900 Global",
     "model": "Reality Magenta",
-    "slug": "",
+    "slug": "900-global-reality-magenta",
     "colourway": "",
     "baseModel": "Reality Magenta",
     "source": "bowwwl",
@@ -102530,7 +103803,7 @@
   {
     "brand": "Storm",
     "model": "Clear Storm Pink PWBA",
-    "slug": "",
+    "slug": "storm-clear-storm-pink-pwba",
     "colourway": "",
     "baseModel": "Clear Storm Pink PWBA",
     "source": "bowwwl",
@@ -102562,148 +103835,5 @@
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
     "coverType": "Polyester",
     "coreType": "Symmetric"
-  },
-  {
-    "slug": "sunbridge-just-a-way",
-    "img": "/whitekuma/balls/ballimg/sunbridge_just_a_way.webp",
-    "brand": "SUNBRIDGE",
-    "model": "JUST A WAY™",
-    "rg": "2.514",
-    "differential": "0.047",
-    "intDiff": "",
-    "core": "パンケーキコア（8〜11P） / ハンマーヘッドコア（12〜16P）",
-    "coreType": "Symmetric",
-    "coverstock": "GPS・ナビゲーション・パール",
-    "coverType": "Pearl",
-    "finish": "500、1000、1500メッシュ研磨",
-    "massBias": "",
-    "usbcApproved": "",
-    "released": "2025-10",
-    "releaseTs": 1760486400000,
-    "status": null,
-    "isNew": false,
-    "hardness": "74〜76",
-    "color": "ブラック・レッド ブルー・ダークブルーパール レッド・ホワイト・ブルーパール ブルー・ピンク・ホワイト パープル・スティールブルーパール",
-    "weight": "8〜16P",
-    "condition": "ミディアムドライ ミディアム ミディアムヘビー",
-    "origin": "Japan",
-    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/just-a-way/",
-    "coreImg": "",
-    "weights": {
-      "8": {
-        "rg": "2.789",
-        "diff": "0.025",
-        "mbDiff": ""
-      },
-      "9": {
-        "rg": "2.789",
-        "diff": "0.025",
-        "mbDiff": ""
-      },
-      "10": {
-        "rg": "2.789",
-        "diff": "0.025",
-        "mbDiff": ""
-      },
-      "11": {
-        "rg": "2.762",
-        "diff": "0.028",
-        "mbDiff": ""
-      },
-      "12": {
-        "rg": "2.694",
-        "diff": "0.013",
-        "mbDiff": ""
-      },
-      "13": {
-        "rg": "2.629",
-        "diff": "0.025",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.588",
-        "diff": "0.030",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.514",
-        "diff": "0.047",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.559",
-        "diff": "0.029",
-        "mbDiff": ""
-      }
-    }
-  },
-  {
-    "slug": "sunbridge-dio",
-    "img": "/whitekuma/balls/ballimg/sunbridge_dio.webp",
-    "brand": "SUNBRIDGE",
-    "model": "DIO",
-    "rg": "2.778",
-    "differential": "0.023",
-    "intDiff": "",
-    "core": "パンケーキウェイト",
-    "coreType": "Symmetric",
-    "coverstock": "ポリエステル",
-    "coverType": "Polyester",
-    "finish": "POLISH",
-    "massBias": "",
-    "usbcApproved": "",
-    "released": "2022-06",
-    "releaseTs": 1655251200000,
-    "status": null,
-    "isNew": false,
-    "hardness": "85",
-    "color": "01：ピンク・パープル・シルバー 02：ピンク・ブルー・ティール 03：アクアブルー・シルバー 04：ブルー・ライトブルー・グリーン 05：ネイビー・ライム・ホワイト 06：パープル・ブラック・ホワイト",
-    "weight": "8〜15P",
-    "condition": "ドライ",
-    "origin": "Japan",
-    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/dio/",
-    "coreImg": "https://www.sunbridge-group.com/kanri/wp-content/uploads/2022/06/core_large.png",
-    "weights": {
-      "8": {
-        "rg": "2.914",
-        "diff": "0.004",
-        "mbDiff": ""
-      },
-      "9": {
-        "rg": "2.855",
-        "diff": "0.009",
-        "mbDiff": ""
-      },
-      "10": {
-        "rg": "2.893",
-        "diff": "0.020",
-        "mbDiff": ""
-      },
-      "11": {
-        "rg": "2.872",
-        "diff": "0.020",
-        "mbDiff": ""
-      },
-      "12": {
-        "rg": "2.831",
-        "diff": "0.019",
-        "mbDiff": ""
-      },
-      "13": {
-        "rg": "2.809",
-        "diff": "0.017",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.785",
-        "diff": "0.020",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.778",
-        "diff": "0.023",
-        "mbDiff": ""
-      }
-    }
   }
 ]

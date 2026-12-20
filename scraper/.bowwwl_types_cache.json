@@ -12521,5 +12521,1475 @@
   "coreRaw": "",
   "coverstockRaw": "Polyester",
   "matchedModel": "clear-storm-pink-pwba"
+ },
+ "visionary-warlock-xv-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "warlock-xv-pearl"
+ },
+ "ebonite-game-breaker-3-black-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "game-breaker-3-blackblue"
+ },
+ "storm-clear-storm-electric-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "clear-storm-electric-blue"
+ },
+ "hammer-web-pearl-2019": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "web-pearl-2019"
+ },
+ "ebonite-stinger-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "stinger-pearl"
+ },
+ "ebonite-stinger-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "stinger-hybrid"
+ },
+ "hammer-black-widow-black-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "black-widow-blackgold"
+ },
+ "hammer-black-widow-pink": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-widow-pink"
+ },
+ "seismic-blackout-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "blackout-pearl"
+ },
+ "visionary-centaur-green-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "centaur-greenblue"
+ },
+ "visionary-purple-ice-executioner": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Particle Reactive",
+  "matchedModel": "purple-ice-executioner"
+ },
+ "visionary-amb-centaur-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "amb-centaur-pearl"
+ },
+ "visionary-slate-blue-gargoyle": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "slate-blue-gargoyle"
+ },
+ "visionary-green-gargoyle": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "green-gargoyle"
+ },
+ "visionary-violet-gargoyle": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "violet-gargoyle"
+ },
+ "visionary-blue-sparkle-gryphon": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-sparkle-gryphon"
+ },
+ "visionary-gladiator-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "gladiator-pearl"
+ },
+ "visionary-immortal-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "immortal-pearl"
+ },
+ "visionary-new-breed-particle-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Particle/Pearl Reactive",
+  "matchedModel": "new-breed-particle-pearl"
+ },
+ "visionary-mixed-breed-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "mixed-breed-pearl"
+ },
+ "visionary-new-breed-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "new-breed-pearl"
+ },
+ "visionary-ogre-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "ogre-pearl"
+ },
+ "visionary-ogre-ss-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "ogre-ss-pearl"
+ },
+ "visionary-clear-gargoyle": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "A generic pancake weight block. Specs are estimated based on weight blocks from similar balls.",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "clear-gargoyle"
+ },
+ "visionary-orange-warlock": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "orange-warlock"
+ },
+ "visionary-blue-warlock": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-warlock"
+ },
+ "visionary-purple-warlock-dc": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "The intermediate differential (.006) of this core is an estimate based on other known information.",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "purple-warlock-dc"
+ },
+ "visionary-gladiator-wrath-black-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "gladiator-wrath-black-solid"
+ },
+ "visionary-gladiator-wrath-black-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "gladiator-wrath-black-pearl"
+ },
+ "banger-hole-finder-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "hole-finder-pearl"
+ },
+ "brunswick-karma-black-blue-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "The Karma incorporates a familiar light bulb shape Medium RG Performance core that provides easy length through the heads, mid-lane stability while maintaining axis rotation for a strong continuous backend motion.",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "karma-blackblue-solid"
+ },
+ "brunswick-karma-purple-pink-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "The Karma incorporates a familiar light bulb shape Medium RG Performance core that provides easy length through the heads, mid-lane stability while maintaining axis rotation for a strong continuous backend motion.",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "karma-purplepink-pearl"
+ },
+ "brunswick-karma-blue-green-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "The Karma incorporates a familiar light bulb shape Medium RG Performance core that provides easy length through the heads, mid-lane stability while maintaining axis rotation for a strong continuous backend motion.",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "karma-bluegreen-pearl"
+ },
+ "dv8-misfit-red-orange": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "misfit-redorange"
+ },
+ "brunswick-avalanche-black-electric-green": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "The Teal Rhino Pro light bulb core has been at the heart of some of the most successful balls of all time.",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "avalanche-blackelectric-green"
+ },
+ "dv8-misfit-pearl-neon-yellow": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "misfit-pearl-neon-yellow"
+ },
+ "storm-q-tour-pearl-sle": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "q-tour-pearl-sle"
+ },
+ "storm-big-hit-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "big-hit-pearl"
+ },
+ "storm-code-black-sp": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "code-black-sp"
+ },
+ "storm-clear-storm-white-navy": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "clear-storm-whitenavy"
+ },
+ "storm-code-blue": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "code-blue"
+ },
+ "storm-q-tour-black": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "q-tour-black"
+ },
+ "storm-code-blue-sp": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "code-blue-sp"
+ },
+ "storm-code-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "code-gold"
+ },
+ "storm-code-green": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "code-green"
+ },
+ "storm-code-red-limited": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "code-red-limited"
+ },
+ "storm-code-red-sp": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "code-red-sp"
+ },
+ "storm-deep-gravity-gold-v": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "deep-gravity-gold-v"
+ },
+ "storm-fired-up-ii": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "fired-up-ii"
+ },
+ "storm-eraser-pearl-particle": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Particle/Pearl Reactive",
+  "matchedModel": "eraser-pearl-particle"
+ },
+ "storm-flame-reactive-red-purple-sanded": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "flame-reactive-redpurple-sanded"
+ },
+ "storm-frantic-black-red": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "frantic-blackred"
+ },
+ "storm-golden-gate": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "golden-gate"
+ },
+ "storm-hot-rod-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "hot-rod-hybrid"
+ },
+ "storm-hot-rod-pro-stock-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "hot-rod-pro-stock-pearl"
+ },
+ "storm-hot-rod-super-sport-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "hot-rod-super-sport-pearl"
+ },
+ "storm-hy-road-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "hy-road-purple"
+ },
+ "storm-lights-out-te": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "lights-out"
+ },
+ "storm-invasion-nano-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "invasion-nano-pearl"
+ },
+ "storm-hy-road-black-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "hy-road-black-pearl"
+ },
+ "storm-lights-out-te-purple-orange": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "lights-out-te-purpleorange"
+ },
+ "storm-locked-in-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "locked-in-gold"
+ },
+ "storm-marvel-maxx-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "marvel-maxx-gold"
+ },
+ "storm-marvel-maxx-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "marvel-maxx-pearl"
+ },
+ "storm-match-up-solid-black-aqua-lime": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "The Stinger™ 2.0 Core offers more flare potential and hook than the original version featured in the Match. This added power allows you to get more entry angle and better pin carry, the key to higher scores.",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "match-up-solid-blackaqualime"
+ },
+ "storm-pink-clear-poly": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "pink-clear-poly"
+ },
+ "storm-pitch-red": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "pitch-red"
+ },
+ "storm-flame-urethane-purple-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "flame-urethane-purple-pearl"
+ },
+ "storm-polar-ice-hybrid-black-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Hybrid",
+  "matchedModel": "polar-ice-hybrid-blackblue"
+ },
+ "storm-super-power-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Particle/Pearl Reactive",
+  "matchedModel": "super-power-pearl"
+ },
+ "storm-teal-30": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "teal-30"
+ },
+ "storm-flame-urethane-teal-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "flame-urethane-teal-pearl"
+ },
+ "storm-thunderstruck-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "thunderstruck-pearl"
+ },
+ "storm-tropical-heat-hybrid-black-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "tropical-heat-hybrid-black-purple"
+ },
+ "storm-tropical-breeze-solid-black-teal": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "tropical-breeze-solid-black-teal"
+ },
+ "storm-zero-gravity-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "zero-gravity-gold"
+ },
+ "storm-tropical-heat-solid-indigo-violet": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "tropical-heat-solid-indigo-violet"
+ },
+ "hammer-backlash-blue-silver": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "backlash-bluesilver"
+ },
+ "hammer-big-blue-spare": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "big-blue-spare"
+ },
+ "hammer-big-blue-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Particle/Pearl Reactive",
+  "matchedModel": "big-blue-pearl"
+ },
+ "hammer-backlash-red-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "backlash-redpurple"
+ },
+ "hammer-black-widow-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-widow-gold"
+ },
+ "hammer-black-widow-clear": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "black-widow-clear"
+ },
+ "hammer-blue-vibe-2017": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-vibe-2017"
+ },
+ "hammer-razyr-black-red": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "razyr-blackred"
+ },
+ "hammer-diesel-2017-black-red-orange": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "diesel-2017-blackredorange"
+ },
+ "hammer-spike-orange-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "spike-orangeblue"
+ },
+ "hammer-razyr-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "razyr-purple"
+ },
+ "hammer-spike-black-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "spike-blackblue"
+ },
+ "hammer-spike-black-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "spike-blackgold"
+ },
+ "hammer-taboo-blue-silver": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "taboo-bluesilver"
+ },
+ "hammer-hot-sauce-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "hot-sauce-pearl"
+ },
+ "hammer-taboo-deep-purple": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "taboo-deep-purple"
+ },
+ "hammer-blue-vibe-2006": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-vibe-2006"
+ },
+ "hammer-taboo-jet-black": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "taboo-jet-black"
+ },
+ "hammer-purple-vibe": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "purple-vibe"
+ },
+ "motiv-ascent-pearl-green-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "ascent-pearl-greenpurple"
+ },
+ "motiv-recon-rx1-orange": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "recon-rx1-orange"
+ },
+ "hammer-big-blue": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Particle Reactive",
+  "matchedModel": "big-blue"
+ },
+ "hammer-raw-hammer-purple-pink-silver-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raw-hammer-purplepinksilver-pearl"
+ },
+ "hammer-raw-hammer-blue-silver-white-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raw-hammer-bluesilverwhite-pearl"
+ },
+ "hammer-raw-hammer-orange-black-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "raw-hammer-orangeblack-hybrid"
+ },
+ "hammer-raw-hammer-black-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "raw-hammer-black-solid"
+ },
+ "track-strata-hybrid": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "strata-hybrid"
+ },
+ "hammer-web-pearl-2021-jade-smoke": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "web-pearl-2021-jadesmoke"
+ },
+ "swag-black-pearl-bloody-ocean": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-pearl-bloody-ocean"
+ },
+ "legends-black-pearl-atlantis": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-pearl-atlantis"
+ },
+ "legends-blue-diamond-limited": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "blue-diamond-limited"
+ },
+ "hammer-red-pearl-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "red-pearl-urethane"
+ },
+ "hammer-purple-solid-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "purple-solid-urethane"
+ },
+ "hammer-black-solid-urethane": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-solid-urethane"
+ },
+ "pyramid-blue-moon": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-moon"
+ },
+ "brunswick-knock-out-black-and-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "knock-out-black-and-blue"
+ },
+ "brunswick-black-beauty": {
+  "coreType": "Symmetric",
+  "coverType": "",
+  "coreRaw": "Core specs are estimated based on other similar balls.",
+  "coverstockRaw": "Rubber",
+  "matchedModel": "black-beauty"
+ },
+ "hammer-black-widow-urethane-pink-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "black-widow-urethane-pink-pearl"
+ },
+ "storm-q-tour-blue": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "q-tour-blue"
+ },
+ "ebonite-mission-complete-black-pink-purple": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "mission-complete-blackpinkpurple"
+ },
+ "amf-omg-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "omg-pearl"
+ },
+ "storm-q-tour-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "q-tour-pearl"
+ },
+ "hammer-3-d-offset-purple-silver": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "3-d-offset-purplesilver"
+ },
+ "swag-black-pearl-treasure": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-pearl-treasure"
+ },
+ "hammer-red-scorpion": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "red-scorpion"
+ },
+ "hammer-3-d-offset-black-solid": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "3-d-offset-black-solid"
+ },
+ "storm-clear-storm-gold-belmo": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "clear-storm-gold-belmo"
+ },
+ "hammer-raw-hammer-red-smoke-black-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "raw-hammer-redsmokeblack-hybrid"
+ },
+ "swag-shield-pink-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "shield-pink-pearl"
+ },
+ "storm-q-tour-dark-green": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "q-tour-dark-green"
+ },
+ "swag-shield-purple-lime-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "shield-purplelime-hybrid"
+ },
+ "swag-jerk-pink-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "jerk-pink-hybrid"
+ },
+ "swag-shield-black-pink-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "shield-blackpink-solid"
+ },
+ "swag-jerk-orange-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jerk-orange-pearl"
+ },
+ "swag-jerk-black-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "jerk-black-solid"
+ },
+ "swag-black-pearl-anchor": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-pearl-anchor"
+ },
+ "pyramid-fortress-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "fortress-hybrid"
+ },
+ "pyramid-blood-moon-rising-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "blood-moon-rising-pearl"
+ },
+ "pyramid-antidote-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "antidote-pearl"
+ },
+ "pyramid-pathogen-plague-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "pathogen-plague-pearl"
+ },
+ "pyramid-force-pink-label": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "force-pink-label"
+ },
+ "pyramid-pink-moon": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "pink-moon"
+ },
+ "elite-blue-alien": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blue-alien"
+ },
+ "brunswick-zone-pro-deep-violet": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "zone-pro-deep-violet"
+ },
+ "pyramid-blueprint-project-1-618": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "blueprint-project-1618"
+ },
+ "hammer-black-widow-caramel-urethane-bgd": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-widow-caramel-urethane-bgd"
+ },
+ "pyramid-blueprint-pearl-project-1-618": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "blueprint-pearl-project-1618"
+ },
+ "hammer-3-d-offset-red-solid": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "3-d-offset-red-solid"
+ },
+ "amf-ninja-se-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "ninja-se-pearl"
+ },
+ "hammer-black-widow-xr-gold-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-widow-xr-gold-pearl"
+ },
+ "ebonite-pearlized-red-wolf": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "pearlized-red-wolf"
+ },
+ "brunswick-lt-48-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "* Core specs are estimated based on similar equipment.",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "lt-48-gold"
+ },
+ "storm-q-tour-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "q-tour-purple"
+ },
+ "brunswick-groove-dynamic-reactive-blackberry-sparkle": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "groove-dynamic-reactive-blackberry-sparkle"
+ },
+ "hammer-black-widow-2-0-ghost-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "black-widow-20-ghost-pearl"
+ },
+ "storm-tropical-surge-purple-navy-solid": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "tropical-surge-purplenavy-solid"
+ },
+ "storm-tropical-surge-black-cherry-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "tropical-surge-blackcherry-hybrid"
+ },
+ "ebonite-fireball-purple-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "fireball-purplegold"
+ },
+ "hammer-raw-hammer-blue-black-orange": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "raw-hammer-blueblackorange"
+ },
+ "hammer-raw-hammer-black-purple-teal": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raw-hammer-blackpurpleteal"
+ },
+ "amf-black-mamba": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "black-mamba"
+ },
+ "brunswick-purple-rhino-pro-1992": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "purple-rhino-pro-1992"
+ },
+ "amf-sumo-black": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "* Specs are esitmated for this core based on similar equipment.",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "sumo-black"
+ },
+ "brunswick-black-rhino-pro": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-rhino-pro"
+ },
+ "hammer-black-widow-purple-pearl-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "black-widow-purple-pearl-urethane"
+ },
+ "storm-q-tour-nano-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "q-tour-nano"
+ },
+ "storm-q-tour-teal": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "q-tour-teal"
+ },
+ "elite-predator-xmax": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "predator-xmax"
+ },
+ "probowl-challenger-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "challenger-pearl-various-colors"
+ },
+ "hammer-black-widow-urethane-blue-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "black-widow-urethane-blue-pearl"
+ },
+ "hammer-black-widow-purple-solid-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-widow-purple-solid-urethane"
+ },
+ "hammer-black-widow-grey-solid-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-widow-grey-solid-urethane"
+ },
+ "hammer-black-widow-3-0-poison-black-solid": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "black-widow-30-poison-black-solid"
+ },
+ "hammer-magenta-solid-urethane": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "magenta-solid-urethane"
+ },
+ "hammer-3-d-offset-hybrid": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "3-d-offset-hybrid"
+ },
+ "hammer-black-widow-2-0-hybrid-black-gold": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "black-widow-20-hybrid-blackgold"
+ },
+ "ebonite-urethane-pearl-crush-red": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "urethane-pearl-crush-red"
+ },
+ "track-theorem-purple-black": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "theorem-purpleblack"
+ },
+ "track-archetype-red-blue": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "archetype-redblue"
+ },
+ "track-t-shark-black-purple-mint": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "t-shark-blackpurplemint"
+ },
+ "hammer-black-widow-3-0-poison-black-burgundy-cherry": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "black-widow-30-poison-blackburgundycherry"
+ },
+ "hammer-vibe-purple-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "vibe-purplegold"
+ },
+ "ebonite-clash-blue-yellow": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "clash-blueyellow"
+ },
+ "ebonite-clash-turquoise-purple": {
+  "coreType": "Asymmetric",
+  "coverType": "Solid",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "clash-turquoisepurple"
+ },
+ "hammer-purple-pearl-urethane-kr-limited": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "purple-pearl-urethane-kr-limited"
+ },
+ "brunswick-black-rhino-pro-vintage": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "black-rhino-pro-vintage"
+ },
+ "brunswick-raging-red-fuze": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raging-red-fuze"
+ },
+ "hammer-black-widow-black-pearl-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "black-widow-black-pearl-urethane"
+ },
+ "amf-rpm-ultra-c-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "rpm-ultrac-pearl"
+ },
+ "brunswick-vintage-danger-zone-black-ice-se-limited-edition": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "vintage-danger-zone-black-ice-se-limited-edition"
+ },
+ "storm-striking-out-breast-cancer-clear-poly": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "striking-out-breast-cancer-clear-poly"
+ },
+ "hammer-black-widow-red-pearl-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Pearl",
+  "matchedModel": "black-widow-red-pearl-urethane"
+ },
+ "hammer-raw-hammer-smoke-blue-gold": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raw-hammer-smoke-blue-gold"
+ },
+ "ebonite-blue-ice": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "blue-ice"
+ },
+ "morich-colossus-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "* Intermediate Diff is estimated based on similar equipment",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "colossus-pearl"
+ },
+ "hammer-black-widow-black-solid-urethane": {
+  "coreType": "Asymmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "black-widow-black-solid-urethane"
+ },
+ "hammer-black-widow-3-0-hybrid-black-sapphire": {
+  "coreType": "Asymmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "black-widow-30-hybrid-blacksapphire"
+ },
+ "swag-craze-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "craze-hybrid"
+ },
+ "ebonite-blue-nitro": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "* Core specs are estimated based on similar equipment.",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "blue-nitro"
+ },
+ "ebonite-mission-reload-red-black-white": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Asymmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "mission-reload-redblackwhite"
+ },
+ "hammer-raw-hammer-red-white-purple": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "raw-hammer-redwhitepurple"
+ },
+ "pyramid-prime-pearl": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "prime-pearl"
+ },
+ "swag-assassin-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "assassin-pearl"
+ },
+ "hammer-x-twelve-black-p": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "x-twelve-black-p"
+ },
+ "hammer-raw-hammer-black-grey": {
+  "coreType": "Symmetric",
+  "coverType": "Solid",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Solid Reactive",
+  "matchedModel": "raw-hammer-blackgrey"
+ },
+ "brunswick-fury-pink-ice-silver-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "fury-pinkicesilver-pearl"
+ },
+ "brunswick-fury-red-blue-black-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "fury-redblueblack-hybrid"
+ },
+ "brunswick-fury-orange-red-pearl": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "fury-orangered-pearl"
+ },
+ "brunswick-fury-purple-blue-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "fury-purpleblue-hybrid"
+ },
+ "storm-pitch-black-78-u-blue-label": {
+  "coreType": "Symmetric",
+  "coverType": "Urethane",
+  "coreRaw": "",
+  "coverstockRaw": "Urethane Solid",
+  "matchedModel": "pitch-black-78u-blue-label"
+ },
+ "brunswick-fury-emerald-black-hybrid": {
+  "coreType": "Symmetric",
+  "coverType": "Hybrid",
+  "coreRaw": "",
+  "coverstockRaw": "Hybrid Reactive",
+  "matchedModel": "fury-emeraldblack-hybrid"
+ },
+ "storm-ion-pro-pearl-paint-the-lanes-pink": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "ion-pro-pearl-paint-the-lanes-pink"
+ },
+ "storm-clear-storm-pink-pwba": {
+  "coreType": "Symmetric",
+  "coverType": "Polyester",
+  "coreRaw": "",
+  "coverstockRaw": "Polyester",
+  "matchedModel": "clear-storm-pink-pwba"
  }
 }

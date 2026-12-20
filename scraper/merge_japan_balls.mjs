@@ -26,6 +26,22 @@ console.log(`既有資料庫: ${db.length} 顆`);
 const slugify = s => String(s || '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
+/* 日本官方頁的「カバータイプ」原文 → 我們的材質類型
+ * 例："パールリアクティブResin" → Pearl、"ポリエステル" → Polyester */
+function mapCoverType(raw) {
+  const t = String(raw || '');
+  if (!t) return '';
+  if (/hybrid|ハイブリッド/i.test(t)) return 'Hybrid';
+  if (/pearl|パール/i.test(t)) return 'Pearl';
+  if (/urethane|ウレタン/i.test(t)) return 'Urethane';
+  if (/polyester|ポリエステル/i.test(t)) return 'Polyester';
+  if (/polymer|ポリマー/i.test(t)) return 'Polymer';
+  if (/rubber|ラバー/i.test(t)) return 'Rubber';
+  if (/particle|パーティクル/i.test(t)) return 'Solid';
+  if (/solid|ソリッド/i.test(t)) return 'Solid';
+  return '';
+}
+
 /* 正規化比對鍵（品牌+型號） */
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /* 保留羅馬數字與全形數字（Ⅹ / Ⅸ / Ⅲ）的正規化，用於區分世代 */
@@ -36,6 +52,12 @@ const keyOf = (brand, model) => norm(brand) + '|' + norm(model);
 
 /* 已有鍵（避免重複加入） */
 const existing = new Set(db.map(b => keyOf(b.brand, b.model)));
+/* 既有條目的索引：讓日本來源能更新既有條目（例如補上分磅數規格） */
+const dbIndex = new Map();
+for (const b of db) {
+  const k = keyOf(b.brand, b.model);
+  if (!dbIndex.has(k)) dbIndex.set(k, b);
+}
 
 /* 1) 型號清理 */
 const cleanModel = m => {
@@ -74,11 +96,36 @@ console.log(`規格去重後: ${deduped.length} 顆（移除 ${japan.length - de
 
 /* 4) 追加 */
 const added = [];
+let updated = 0;
 for (const b of deduped) {
   const model = cleanModel(b.model);
   if (!model) continue;
   const k = keyOf(b.brand, model);
-  if (existing.has(k)) continue;   // 已在資料庫裡
+  if (existing.has(k)) {
+    /* 已在資料庫裡 → 只補日本官方獨有的欄位（不覆蓋美國來源的資料） */
+    const cur = dbIndex.get(k);
+    if (cur) {
+      let changed = false;
+      /* 分磅數規格：日本官方頁有完整的 RG / ▲RG / InterDiff 表 */
+      if (b.weights && Object.keys(b.weights).length
+        && !(cur.weights && Object.keys(cur.weights).length)) {
+        cur.weights = b.weights; changed = true;
+      }
+      /* 日本官方是權威（ReRack 的欄位語意不同），直接覆蓋 */
+      if (b.differential) { cur.differential = b.differential; changed = true; }
+      if (b.intDiff) { cur.intDiff = b.intDiff; changed = true; }
+      /* 材質類型：官方頁的「カバータイプ」欄 */
+      const ct = mapCoverType(b.coverTypeRaw || '') || mapCoverType(b.coverstock || '');
+      if (ct && !cur.coverType) { cur.coverType = ct; changed = true; }
+      /* 核心對稱性：官方頁的 InterDiff 欄（「対象コア（0.000）」= 對稱核心） */
+      if (b.coreType && !cur.coreType) { cur.coreType = b.coreType; changed = true; }
+      if (!cur.hardness && b.hardness) { cur.hardness = b.hardness; changed = true; }
+      if (!cur.color && b.color) { cur.color = b.color; changed = true; }
+      if (!cur.condition && b.condition) { cur.condition = b.condition; changed = true; }
+      if (changed) updated++;
+    }
+    continue;
+  }
   existing.add(k);
 
   /* 圖片優先用本機縮圖（420px webp），沒有才用原始 URL */
@@ -107,13 +154,15 @@ for (const b of deduped) {
     rg: b.rg || '',
     differential: b.differential || '',
     intDiff: b.intDiff || '',
+    /* 分磅數規格（ABS 官方頁的 RG / ▲RG / InterDiff 表） */
+    weights: b.weights || {},
     core: b.core || '',
-    coreType: /asym/i.test(b.core || '') ? 'Asymmetric'
-      : /sym/i.test(b.core || '') ? 'Symmetric' : '',
+    coreType: b.coreType || (/asym/i.test(b.core || '') ? 'Asymmetric'
+      : /sym/i.test(b.core || '') ? 'Symmetric' : ''),
     coverstock: b.coverstock || '',
-    coverType: /solid/i.test(b.coverstock || '') ? 'Solid'
-      : /pearl/i.test(b.coverstock || '') ? 'Pearl'
-      : /hybrid/i.test(b.coverstock || '') ? 'Hybrid' : '',
+    /* 材質類型：優先用官方頁的「カバータイプ」欄（原文），
+       沒有才從 coverstock 字串推估 */
+    coverType: mapCoverType(b.coverTypeRaw || '') || mapCoverType(b.coverstock || ''),
     finish: b.finish || '',
     massBias: '',
     usbcApproved: '',
@@ -131,9 +180,9 @@ for (const b of deduped) {
   });
 }
 
-console.log(`新增 ${added.length} 顆日本品牌球款`);
-if (added.length) {
-  const out = db.concat(added);
+console.log(`新增 ${added.length} 顆日本品牌球款，更新既有 ${updated} 顆`);
+{
+  const out = added.length ? db.concat(added) : db;
   /* 排序：新品優先 → 上市日期新到舊 */
   out.sort((x, y) => {
     if (x.isNew !== y.isNew) return x.isNew ? -1 : 1;
@@ -150,7 +199,7 @@ if (added.length) {
   for (const m of out) brands[m.brand] = (brands[m.brand] || 0) + 1;
   console.log(`\n合併後總數: ${out.length} 顆`);
   console.log('日本品牌分布:');
-  for (const [k, v] of Object.entries(brands).filter(([k]) => added.some(a => a.brand === k)))
+  for (const [k, v] of Object.entries(brands).filter(([k]) => added.some(a => a.brand === k) || updated))
     console.log(`  ${String(k).padEnd(16)} ${v}`);
   console.log('\n=== 新增日本球款（前 25）===');
   added.slice(0, 25).forEach(m => console.log(

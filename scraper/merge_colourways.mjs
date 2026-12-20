@@ -37,6 +37,12 @@ const frontKey = (brand, model) =>
     .replace(/[^a-z0-9一-鿿]+/g, '_')
     .replace(/^_+|_+$/g, '') || 'ball';
 
+/* slug 產生器：跟 merge_bowling_balls 的規則一致 */
+const slugify = (s) => String(s || '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '');
+
 /* 以「去掉色系字」的基底型號找回原型號，重點是能對上現有條目的規格 */
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const baseIndex = new Map();
@@ -71,7 +77,9 @@ for (const [key, c] of Object.entries(cols)) {
   const entry = {
     brand: c.brand,
     model: c.model,
-    slug: '',
+    /* slug 先用基底型號產生；若基底型號在資料庫中不存在（只有色款頁），
+       沿用基底 slug 會變成空字串 → 改用色款自己的品牌+型號產生 */
+    slug: slugify(c.brand + '-' + (c.baseModel || c.model)) || slugify(c.brand + '-' + c.model),
     colourway: c.colour || '',
     baseModel: c.baseModel || c.model,
     source: 'bowwwl',
@@ -90,7 +98,8 @@ for (const [key, c] of Object.entries(cols)) {
     entry.finish = base.finish || '';
     entry.released = base.released || '';
     entry.intDiff = base.intDiff || '';
-    entry.slug = base.slug || '';
+    /* base.slug 可能是空字串（基底型號只有色款頁），這時保留自己產生的 slug */
+    if (base.slug) entry.slug = base.slug;
     specFromBase++;
   }
   /* 色款頁自己的值優先 */
@@ -119,6 +128,19 @@ for (const [key, c] of Object.entries(cols)) {
 
 writeAtomic(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
 
+/* ── 補上歷史條目的空 slug ──
+ * 早期版本新增色款時直接沿用基底型號的 slug，
+ * 若基底型號只存在於色款頁（基底本身没入库），slug 就會是空字串。
+ * 這裡為這些條目補上「品牌-基底型號」形式的 slug。 */
+let slugFixed = 0;
+for (const b of db) {
+  if (b.slug && String(b.slug).trim()) continue;
+  const s = slugify(b.brand + '-' + (b.baseModel || b.model)) || slugify(b.brand + '-' + b.model);
+  if (s) { b.slug = s; slugFixed++; }
+}
+
+writeAtomic(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
+
 const total = db.length;
 const withImg = db.filter(b => b.img).length;
 const withW = db.filter(b => b.weights && Object.keys(b.weights).length).length;
@@ -126,6 +148,7 @@ console.log(`\n合併結果：`);
 console.log(`  新增色款條目 ${added} 筆`);
 console.log(`  補齊既有條目 ${enriched} 筆`);
 console.log(`  從基底型號沿用規格 ${specFromBase} 筆`);
+console.log(`  補上空 slug ${slugFixed} 筆`);
 console.log(`  資料庫總數 ${total} 顆（原本 ${total - added}）`);
 console.log(`  有球圖 ${withImg} 顆、有分磅數規格 ${withW} 顆`);
 console.log(`→ scraper/bowling_db.json`);

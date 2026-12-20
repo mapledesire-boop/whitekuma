@@ -84,6 +84,10 @@ node $NODE_MEM scraper/backfill_bowwwl_dir_types.mjs 6 || echo "⚠️ bowwwl �
 #   ABS 日本官方站的產品頁材質 tag（pearl-cover / hybrid-cover / …，官方分類）
 node $NODE_MEM scraper/backfill_pba_cover_types.mjs || echo "⚠️ PBA 材質欄抓取失敗，沿用既有資料"
 node $NODE_MEM scraper/backfill_abs_cover_tags.mjs || echo "⚠️ ABS 材質 tag 抓取失敗，沿用既有資料"
+# 人工查證值（官方站逐顆核對過、最後幾顆冷門球只存在於人工來源）：
+# Columbia 300 官方站只有 Coverstock 文字沒有 Cover Type 欄、bowwwl 沒有
+# Ebonite/Storm/Track 這幾顆的球頁 → 這些由人工查證檔補上。
+node $NODE_MEM scraper/backfill_manual_types.mjs || echo "⚠️ 人工查證值寫入失敗，沿用既有資料"
 node $NODE_MEM scraper/enrich_cover_core_types.mjs || echo "⚠️ 材質/對稱性合併失敗，沿用既有資料"
 
 echo "=== [6/6] 產生比較圖 ==="

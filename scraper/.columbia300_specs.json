@@ -1,0 +1,268 @@
+{
+ "adelphi-university": {
+  "title": "Adelphi University",
+  "coverstock": "",
+  "coverType": "",
+  "color": "",
+  "core": ""
+ },
+ "aftershock-pearl": {
+  "title": "Aftershock Pearl",
+  "coverstock": "Reactive Pearl",
+  "coverType": "",
+  "color": "Red",
+  "core": "2-Piece"
+ },
+ "abc-white-dot-le": {
+  "title": "ABC White Dot Limited Edition",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "Blue",
+  "core": "3-Piece"
+ },
+ "action-attack": {
+  "title": "Action Attack",
+  "coverstock": "M80-2 Friction Plus",
+  "coverType": "",
+  "color": "Black / Magenta",
+  "core": "2-Piece"
+ },
+ "abc-masters-yellow-dot": {
+  "title": "ABC Masters Yellow Dot",
+  "coverstock": "Urethane",
+  "coverType": "",
+  "color": "Burgundy",
+  "core": "3-Piece"
+ },
+ "aftershock": {
+  "title": "Aftershock",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Blue",
+  "core": "2-Piece"
+ },
+ "action": {
+  "title": "Action",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Purple / Silver",
+  "core": "2-Piece"
+ },
+ "alter-ego": {
+  "title": "Alter Ego",
+  "coverstock": "Particle Solid",
+  "coverType": "",
+  "color": "Yellow / Red / Green",
+  "core": "2-Piece Asymmetrical"
+ },
+ "antics": {
+  "title": "Antics",
+  "coverstock": "AR300",
+  "coverType": "",
+  "color": "Forest / Royal / Cherry / Yellow",
+  "core": "High Dynamix"
+ },
+ "action-max": {
+  "title": "Action Max",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Blue / Red / Copper",
+  "core": "2-Piece"
+ },
+ "action-packed": {
+  "title": "Action Packed",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Blue / Red / Copper",
+  "core": "2-Piece"
+ },
+ "authority-solid": {
+  "title": "AUTHORITY SOLID",
+  "coverstock": "ERT 2.0 Solid",
+  "coverType": "Solid Reactive",
+  "color": "Black / Purple / Lime",
+  "core": "Authority"
+ },
+ "apogee": {
+  "title": "Apogee",
+  "coverstock": "M80",
+  "coverType": "",
+  "color": "Bronze",
+  "core": "2-Piece Asymmetrical"
+ },
+ "arch-rival": {
+  "title": "Arch Rival",
+  "coverstock": "300 Reactive Plus",
+  "coverType": "",
+  "color": "Red / Green / Black",
+  "core": "Spinner"
+ },
+ "baller": {
+  "title": "BALLER",
+  "coverstock": "ERT Hybrid",
+  "coverType": "",
+  "color": "Yellow / Red / Black",
+  "core": "Big Time"
+ },
+ "atlas": {
+  "title": "Atlas",
+  "coverstock": "Formula 1 Solid",
+  "coverType": "Solid Reactive",
+  "color": "Purple / Teal / Navy",
+  "core": "Atlas"
+ },
+ "beast": {
+  "title": "Beast",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Purple",
+  "core": "2-Piece"
+ },
+ "authority": {
+  "title": "AUTHORITY",
+  "coverstock": "ERT 2.0 Pearl",
+  "coverType": "Pearl Reactive",
+  "color": "Black / Lime / Silver",
+  "core": "Authority"
+ },
+ "benchmark": {
+  "title": "Benchmark",
+  "coverstock": "",
+  "coverType": "",
+  "color": "Purple, Silver, Orange, Plum",
+  "core": ""
+ },
+ "black-knight": {
+  "title": "Black Knight",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "Black",
+  "core": "3-Piece"
+ },
+ "big-bully": {
+  "title": "Big Bully",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Black / Red",
+  "core": "2-Piece Asymmetrical"
+ },
+ "belmont-abbey-college": {
+  "title": "BELMONT ABBEY COLLEGE",
+  "coverstock": "",
+  "coverType": "",
+  "color": "",
+  "core": ""
+ },
+ "freeze-scarlet-black": {
+  "title": "Freeze - Scarlet / Black",
+  "coverstock": "NE2",
+  "coverType": "",
+  "color": "Scarlet / Black",
+  "core": "Modified Messenger"
+ },
+ "freeze-hybrid": {
+  "title": "Freeze Hybrid",
+  "coverstock": "New Era Hybrid",
+  "coverType": "",
+  "color": "Black / Blue / Silver",
+  "core": "Symmetric"
+ },
+ "messenger-red-black": {
+  "title": "MESSENGER - RED / BLACK",
+  "coverstock": "Super Flex",
+  "coverType": "",
+  "color": "Red / Black",
+  "core": "Messenger"
+ },
+ "nitrous-silver-black": {
+  "title": "Nitrous - Silver / Black",
+  "coverstock": "Boost/R",
+  "coverType": "",
+  "color": "Silver / Black",
+  "core": "Nitrous"
+ },
+ "oath": {
+  "title": "Oath",
+  "coverstock": "Bend It Pearl",
+  "coverType": "",
+  "color": "Purple / Gold / Silver",
+  "core": "Capsule core with Magnetite"
+ },
+ "purple-quake": {
+  "title": "Purple Quake",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Purple",
+  "core": "2-Piece"
+ },
+ "rally": {
+  "title": "Rally",
+  "coverstock": "HK22C - Formula 1 Hybrid",
+  "coverType": "Hybrid Reactive",
+  "color": "Royal Blue / Lime / Silver",
+  "core": "Shifter"
+ },
+ "pure-swing": {
+  "title": "Pure Swing",
+  "coverstock": "Full Tilt 5.0 Pearl",
+  "coverType": "",
+  "color": "Black / Gold Pearl",
+  "core": "Full Swing"
+ },
+ "shadow-c": {
+  "title": "Shadow/C",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Green",
+  "core": "3-Piece"
+ },
+ "scout-r-particle": {
+  "title": "Scout/R Particle",
+  "coverstock": "Particle",
+  "coverType": "",
+  "color": "Red / Blue",
+  "core": "3-Piece Asymmetrical"
+ },
+ "severe-delirium": {
+  "title": "Severe Delirium",
+  "coverstock": "Bend-It Hybrid",
+  "coverType": "",
+  "color": "Black / Teal / Silver",
+  "core": "Resurgence"
+ },
+ "shock": {
+  "title": "Shock",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Red / Black",
+  "core": "2-Piece"
+ },
+ "sharp-noize": {
+  "title": "Sharp Noize",
+  "coverstock": "300 Plus Reactive",
+  "coverType": "",
+  "color": "Blue / Gold Pearl",
+  "core": "TI Boss II"
+ },
+ "sideswipe": {
+  "title": "Sideswipe",
+  "coverstock": "Bend-It Pearl",
+  "coverType": "",
+  "color": "Silver / Orange",
+  "core": "Sideswipe"
+ },
+ "scout-r-hi-flare": {
+  "title": "Scout/R Hi Flare",
+  "coverstock": "Reactive",
+  "coverType": "",
+  "color": "Blue / Green / Bronze",
+  "core": "3-Piece Asymmetrical"
+ },
+ "smack-down": {
+  "title": "Smack Down",
+  "coverstock": "Bring-It Hybrid",
+  "coverType": "",
+  "color": "Purple / Silver / Purple Pearl",
+  "core": "SD Medium RG Core"
+ }
+}

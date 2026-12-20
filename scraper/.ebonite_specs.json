@@ -1,0 +1,354 @@
+{
+ "https://www.ebonite.com/products/game-breaker-4-pearl.json": {
+  "title": "Game Breaker 4 Pearl",
+  "coverstock": "GB 12.0 Pearl",
+  "coverType": "Pearl Reactive",
+  "color": "Ruby / Smoke",
+  "core": "Enhanced V2",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/polaris.json": {
+  "title": "Polaris",
+  "coverstock": "GSV-3 Solid",
+  "coverType": "Solid Reactive",
+  "color": "Orange / Sky / Purple",
+  "core": "Polaris",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/omni-hybrid.json": {
+  "title": "Omni Hybrid",
+  "coverstock": "GSV 2.0 Hybrid",
+  "coverType": "Hybrid Reactive",
+  "color": "Teal / Purple / Blue",
+  "core": "Omni",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/game-breaker-asym.json": {
+  "title": "Game Breaker ASYM",
+  "coverstock": "GB 12.0 Pearl",
+  "coverType": "Pearl Reactive",
+  "color": "Blue / Silver",
+  "core": "V2 Asymmetrical",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/game-breaker-4.json": {
+  "title": "Game Breaker 4",
+  "coverstock": "GB 12.0 Solid",
+  "coverType": "Solid Reactive",
+  "color": "Dark Red / Red",
+  "core": "Enhanced V2",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/allure-solid.json": {
+  "title": "Allure Solid",
+  "coverstock": "Traxion SF Solid",
+  "coverType": "Solid Reactive",
+  "color": "Purple / Blue",
+  "core": "Allure",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/ebonite-viz-a-ball.json": {
+  "title": "Ebonite Viz-A-Ball",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-peek-a-boo-berry.json": {
+  "title": "Maxim - Peek-A-Boo Berry",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-captain-sting.json": {
+  "title": "Maxim - Captain Sting",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-captain-planet.json": {
+  "title": "Maxim - Captain Planet",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-night-sky.json": {
+  "title": "Maxim - Night Sky",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-northern-lights.json": {
+  "title": "Maxim - Northern Lights",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/envision.json": {
+  "title": "Envision",
+  "coverstock": "GSV-X Solid",
+  "coverType": "Solid Reactive",
+  "color": "Navy / Red / Black",
+  "core": "Envision",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-pink-limeade.json": {
+  "title": "Maxim - Pink Limeade",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/maxim-pumpkin-spice.json": {
+  "title": "Maxim - Pumpkin Spice",
+  "coverstock": "Polyester",
+  "coverType": "",
+  "color": "",
+  "core": "Bullet",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/polaris-hybrid.json": {
+  "title": "Polaris Hybrid",
+  "coverstock": "GSV-3 Hybrid",
+  "coverType": "Hybrid Reactive",
+  "color": "Smoke / Blue / Lime",
+  "core": "Polaris",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/warrior-supreme.json": {
+  "title": "Warrior Supreme",
+  "coverstock": "GB 13.3 Solid",
+  "coverType": "",
+  "color": "Black / Violet / Purple",
+  "core": "Iron Fist",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/warrior-elite.json": {
+  "title": "Warrior Elite",
+  "coverstock": "GB 13.3 Hybrid",
+  "coverType": "",
+  "color": "Green Pearl / Black",
+  "core": "Iron Fist",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/warrior.json": {
+  "title": "Warrior",
+  "coverstock": "GB 13.3 Pearl",
+  "coverType": "",
+  "color": "Red / Black Cherry / Red Pearl",
+  "core": "Iron Fist",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/vortex-v2.json": {
+  "title": "Vortex V2",
+  "coverstock": "TRIMAX19 Reactive",
+  "coverType": "",
+  "color": "",
+  "core": "Modified V2",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/vital-sign.json": {
+  "title": "Vital Sign",
+  "coverstock": "Flexol Super Plus Reactive™",
+  "coverType": "",
+  "color": "",
+  "core": "Vital Asymmetric",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/vital-energy.json": {
+  "title": "Vital Energy",
+  "coverstock": "Flexol Super Charge Reactive™",
+  "coverType": "",
+  "color": "Red / Orange / Silver Pearl",
+  "core": "Vital Asymmetric",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/verdict-pearl.json": {
+  "title": "Verdict Pearl",
+  "coverstock": "GSV-1 Pearl",
+  "coverType": "",
+  "color": "Smoke / Violet / Gold",
+  "core": "Justice",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-purple-red-silver.json": {
+  "title": "Turbo/R - Purple / Red / Silver",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Purple / Red / Silver",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-purple-black.json": {
+  "title": "Turbo/R - Purple / Black",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Purple / Black",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-pink-black-white.json": {
+  "title": "Turbo/R - Pink / Black / White",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Pink / Black / White",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-orange-blue-pearls.json": {
+  "title": "Turbo/R - Orange / Blue Pearls",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Orange / Blue Pearls",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-blue-green-silver.json": {
+  "title": "Turbo/R - Blue / Green / Silver",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Blue / Green / Silver",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-black-purple-gold.json": {
+  "title": "Turbo/R - Black / Purple / Gold",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Black / Purple / Gold",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-black-copper-yellow.json": {
+  "title": "Turbo/R - Black / Copper / Yellow",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Black / Copper / Yellow",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/turbo-r-black-sparkle-aqua.json": {
+  "title": "Turbo/R - Black Sparkle / Aqua",
+  "coverstock": "GB 10.7",
+  "coverType": "",
+  "color": "Black Sparkle / Aqua",
+  "core": "Turbo/R",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/total-nv.json": {
+  "title": "Total NV",
+  "coverstock": "Traxion Reactive 0.30",
+  "coverType": "",
+  "color": "Navy / Purple / Gold",
+  "core": "Spike Symmetrical Mass Bias",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-silver-navy-gold.json": {
+  "title": "Tornado Silver / Navy / Gold",
+  "coverstock": "Super Tack Plus Reactive",
+  "coverType": "",
+  "color": "Silver / Navy / Gold",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-red-white-blue.json": {
+  "title": "Tornado Red / White / Blue",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Red / White / Blue",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-red-orange-gold.json": {
+  "title": "Tornado - Red / Orange / Gold",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Red / Orange / Gold",
+  "core": "Full size core w/offset flip puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-purple-red-gold.json": {
+  "title": "Tornado - Purple / Red / Gold",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Purple / Red / Gold",
+  "core": "Full size core w/offset flip block",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-navy-turquoise-silver.json": {
+  "title": "Tornado - Navy / Turquoise / Silver",
+  "coverstock": "Super Tack Plus Reactive",
+  "coverType": "",
+  "color": "Navy / Turquoise / Silver",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-navy-silver-gold.json": {
+  "title": "Tornado - Navy / Silver / Gold",
+  "coverstock": "Mac Daddy Low Load particle resin (from the Apex Addiction)",
+  "coverType": "",
+  "color": "Navy / Silver / Gold",
+  "core": "Medium RG, low flare elliptical core",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-navy-green-silver-pearl.json": {
+  "title": "Tornado - Navy / Green / Silver Pearl",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Navy / Green / Silver Pearl",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-navy-gold-red.json": {
+  "title": "Tornado - Navy / Gold / Red",
+  "coverstock": "Super Tack Plus Reactive",
+  "coverType": "",
+  "color": "Navy / Gold / Red",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-green-purple-navy.json": {
+  "title": "Tornado - Green / Purple / Navy",
+  "coverstock": "Super Track Plus Reactive Resin",
+  "coverType": "",
+  "color": "Green / Purple / Navy",
+  "core": "Full-sized pancake with offset high-tech flip block",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-black-purple-silver.json": {
+  "title": "Tornado - Black / Purple / Silver",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Black / Purple / Silver",
+  "core": "Full size core w/offset flip puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-black-orange-red.json": {
+  "title": "Tornado - Black / Orange / Red",
+  "coverstock": "Super Tack Plus Reactive",
+  "coverType": "",
+  "color": "Black / Orange / Red",
+  "core": "Full Pancake with Offset Flip Puck",
+  "coreType": ""
+ },
+ "https://www.ebonite.com/products/tornado-black-hot-pink-silver.json": {
+  "title": "Tornado - Black / Hot Pink / Silver",
+  "coverstock": "F5 Reactive",
+  "coverType": "",
+  "color": "Black / Hot Pink / Silver",
+  "core": "Full size core w/offset flip puck",
+  "coreType": ""
+ }
+}

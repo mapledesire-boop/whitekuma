@@ -5630,5 +5630,9 @@
  "pro_am_race_p1000": {
   "file": "core_pro_am_race_p1000.webp",
   "bytes": 17110
+ },
+ "sunbridge_dio": {
+  "file": "core_sunbridge_dio.webp",
+  "bytes": 7380
  }
 }
