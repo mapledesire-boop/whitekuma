@@ -17983,5 +17983,75 @@
   "model": "Cyclone - Purple/Teal/Lime",
   "source": "Ebonite 官網",
   "title": "Cyclone - Purple / Teal / Lime"
+ },
+ "ebonite_bash": {
+  "url": "https://ebonite.com/cdn/shop/products/Bash_Black_Red_1600x1600_c8b31d06-afcc-496b-bea7-1f4ec72ce80a.png?v=1657573098",
+  "brand": "Ebonite",
+  "model": "Bash",
+  "source": "Ebonite 官網",
+  "title": "Bash - Black / Red"
+ },
+ "storm_mix_black_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "brand": "Storm",
+  "model": "Mix - Black/Silver",
+  "source": "bowwwl.com",
+  "title": "marvel-maxx-silver"
+ },
+ "storm_mix_blue_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "brand": "Storm",
+  "model": "Mix - Blue/Silver",
+  "source": "bowwwl.com",
+  "title": "marvel-maxx-silver"
+ },
+ "storm_mix_purple_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "brand": "Storm",
+  "model": "Mix - Purple/Silver",
+  "source": "bowwwl.com",
+  "title": "marvel-maxx-silver"
+ },
+ "storm_mix_red_silver_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "brand": "Storm",
+  "model": "Mix - Red/Silver/Gold",
+  "source": "bowwwl.com",
+  "title": "marvel-maxx-silver"
+ },
+ "storm_mix_blackout": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lightning-blackout.png?itok=CsSJo0pe",
+  "brand": "Storm",
+  "model": "Mix - Blackout",
+  "source": "bowwwl.com",
+  "title": "lightning-blackout"
+ },
+ "brunswick_nexus_p_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-nexus-f-pf-solid.png?itok=hvErEgut",
+  "brand": "Brunswick",
+  "model": "Nexus ƒ(P) Pearl",
+  "source": "bowwwl.com",
+  "title": "nexus-fpf-solid"
+ },
+ "pyramid_path_rising_pearl_path_rising_red_white_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-rising-pearl-red-white-blue.png?itok=fnBxJI1q",
+  "brand": "Pyramid",
+  "model": "Path Rising Pearl - Path Rising Red/White/Blue Pearl",
+  "source": "bowwwl.com",
+  "title": "path-rising-pearl-various-colors"
+ },
+ "pyramid_path_rising_solid_path_rising_purple_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-rising-pearl-red-white-blue.png?itok=fnBxJI1q",
+  "brand": "Pyramid",
+  "model": "Path Rising Solid - Path Rising Purple Solid",
+  "source": "bowwwl.com",
+  "title": "path-rising-pearl-various-colors"
+ },
+ "pyramid_path_rising_solid_path_rising_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-rising-pearl-red-white-blue.png?itok=fnBxJI1q",
+  "brand": "Pyramid",
+  "model": "Path Rising Solid - Path Rising Black Solid",
+  "source": "bowwwl.com",
+  "title": "path-rising-pearl-various-colors"
  }
 }

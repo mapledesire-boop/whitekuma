@@ -10486,5 +10486,45 @@
  "ebonite_cyclone_purple_teal_lime": {
   "file": "ebonite_cyclone_purple_teal_lime.webp",
   "bytes": 14672
+ },
+ "storm_mix_black_silver": {
+  "file": "storm_mix_black_silver.webp",
+  "bytes": 19616
+ },
+ "storm_mix_blue_silver": {
+  "file": "storm_mix_blue_silver.webp",
+  "bytes": 23260
+ },
+ "storm_mix_purple_silver": {
+  "file": "storm_mix_purple_silver.webp",
+  "bytes": 18752
+ },
+ "storm_mix_red_silver_gold": {
+  "file": "storm_mix_red_silver_gold.webp",
+  "bytes": 30776
+ },
+ "storm_mix_blackout": {
+  "file": "storm_mix_blackout.webp",
+  "bytes": 11088
+ },
+ "brunswick_nexus_p_pearl": {
+  "file": "brunswick_nexus_p_pearl.webp",
+  "bytes": 23666
+ },
+ "pyramid_path_rising_pearl_path_rising_red_white_blue_pearl": {
+  "file": "pyramid_path_rising_pearl_path_rising_red_white_blue_pearl.webp",
+  "bytes": 14344
+ },
+ "pyramid_path_rising_solid_path_rising_purple_solid": {
+  "file": "pyramid_path_rising_solid_path_rising_purple_solid.webp",
+  "bytes": 7464
+ },
+ "pyramid_path_rising_solid_path_rising_black_solid": {
+  "file": "pyramid_path_rising_solid_path_rising_black_solid.webp",
+  "bytes": 7644
+ },
+ "ebonite_bash": {
+  "file": "ebonite_bash.webp",
+  "bytes": 19212
  }
 }
