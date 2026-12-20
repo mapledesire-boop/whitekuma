@@ -42,34 +42,34 @@ jobs:
           NODE_OPTIONS: '--max-old-space-size=2048'
         run: |
           set -euo pipefail
-          cd scraper
-          # 每日更新腳本裡的 git commit/push 段在 CI 不用（workflow 會自己 commit），
-          # 所以只跑到產生檔案為止，最後由下面的步驟統一 commit。
+          # 注意：腳本的路徑是相對「repo 根目錄」算的（部分用 process.cwd() + 'scraper/'），
+          # 所以一定要在 repo 根目錄執行，不能 cd scraper，否則路徑會變成 scraper/scraper/。
+          # 每日更新腳本 scraper/daily_update.sh 也是在根目錄執行的。
           bash -c '
             set -euo pipefail
             NODE_MEM="--max-old-space-size=2048"
-            node $NODE_MEM crawl_bowling_balls.mjs
-            node $NODE_MEM crawl_bowlrevolution.mjs
-            node $NODE_MEM crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗"
-            node $NODE_MEM extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
-            node $NODE_MEM download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗"
-            node $NODE_MEM crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗"
-            node $NODE_MEM crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗"
-            node $NODE_MEM crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗"
-            node $NODE_MEM crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ bowwwl 進階抓取失敗"
-            node $NODE_MEM merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗"
-            node $NODE_MEM download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗"
-            node $NODE_MEM merge_bowling_balls.mjs
-            node $NODE_MEM merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗"
-            node $NODE_MEM crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓取失敗"
-            node $NODE_MEM merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗"
-            node $NODE_MEM download_core_thumbs.mjs || echo "⚠️ 核心圖下載失敗"
-            node $NODE_MEM crawl_colourways.mjs || echo "⚠️ 色款抓取失敗"
-            node $NODE_MEM merge_colourways.mjs || echo "⚠️ 色款合併失敗"
-            node $NODE_MEM download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗"
-            node $NODE_MEM build_compare_html.mjs
+            node $NODE_MEM scraper/crawl_bowling_balls.mjs
+            node $NODE_MEM scraper/crawl_bowlrevolution.mjs
+            node $NODE_MEM scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗"
+            node $NODE_MEM scraper/extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
+            node $NODE_MEM scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗"
+            node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗"
+            node $NODE_MEM scraper/crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗"
+            node $NODE_MEM scraper/crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗"
+            node $NODE_MEM scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ bowwwl 進階抓取失敗"
+            node $NODE_MEM scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗"
+            node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗"
+            node $NODE_MEM scraper/merge_bowling_balls.mjs
+            node $NODE_MEM scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗"
+            node $NODE_MEM scraper/crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓取失敗"
+            node $NODE_MEM scraper/merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗"
+            node $NODE_MEM scraper/download_core_thumbs.mjs || echo "⚠️ 核心圖下載失敗"
+            node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗"
+            node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗"
+            node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗"
+            node $NODE_MEM scraper/build_compare_html.mjs
           '
-          cp bowling_compare.html ../balls/index.html
+          cp scraper/bowling_compare.html balls/index.html
 
       - name: 有變更就 commit + push
         run: |
