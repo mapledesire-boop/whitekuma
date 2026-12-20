@@ -9,7 +9,7 @@ Usage: GITHUB_TOKEN=xxx python3 scripts/push_gh.py [branch]
 4. create tree with base_tree=remote tree + changed entries
 5. create commit + update ref
 """
-import base64, json, os, subprocess, sys, urllib.request, urllib.error
+import base64, json, os, subprocess, sys, time, urllib.request, urllib.error
 
 REPO = "mapledesire-boop/whitekuma"
 BRANCH = sys.argv[1] if len(sys.argv) > 1 else "main"
@@ -30,15 +30,30 @@ def api(method, path, data=None, allow404=False):
         body = json.dumps(data).encode()
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            t = r.read()
-            return json.loads(t) if t else {}
-    except urllib.error.HTTPError as e:
-        if allow404 and e.code == 404:
-            return None
-        print("HTTP", e.code, e.read()[:400].decode("utf-8", "replace"), file=sys.stderr)
-        raise
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                t = r.read()
+                return json.loads(t) if t else {}
+        except urllib.error.HTTPError as e:
+            detail = e.read()[:400].decode("utf-8", "replace")
+            if allow404 and e.code == 404:
+                return None
+            # 429/403 secondary rate limit → 退避重試
+            if e.code in (403, 429) and attempt < 5:
+                wait = 20 * (attempt + 1)
+                print(f"HTTP {e.code}（速率限制），{wait}s 後重試 …", file=sys.stderr, flush=True)
+                time.sleep(wait)
+                continue
+            print("HTTP", e.code, detail, file=sys.stderr)
+            raise
+        except urllib.error.URLError as e:
+            if attempt < 5:
+                wait = 15 * (attempt + 1)
+                print(f"網路錯誤 {e}，{wait}s 後重試 …", file=sys.stderr, flush=True)
+                time.sleep(wait)
+                continue
+            raise
 
 def git(*args):
     return subprocess.run(["git", "-C", LOCAL, *args],
@@ -76,16 +91,28 @@ def main():
         return
 
     entries = []
+    # 用 inline content 直接建 tree：一次 API 呼叫就完成，不用先傳 500+ 個 blob
+    # （逐一 POST /git/blobs 會觸發 GitHub secondary rate limit）。
+    inline_count = 0
     for p in changed:
         content = open(os.path.join(LOCAL, p), "rb").read()
-        res = api("POST", "/git/blobs", {
-            "content": base64.b64encode(content).decode(), "encoding": "base64"})
-        if res["sha"] != local_map[p]:
-            print("blob sha mismatch", p, res["sha"], local_map[p], file=sys.stderr)
-        entries.append({"path": p, "mode": modes[p], "type": "blob", "sha": local_map[p]})
+        entry = {"path": p, "mode": modes[p], "type": "blob"}
+        try:
+            entry["content"] = content.decode("utf-8")
+            inline_count += 1
+        except UnicodeDecodeError:
+            # 二進位檔（webp/png）必須走 blob API
+            res = api("POST", "/git/blobs", {
+                "content": base64.b64encode(content).decode(), "encoding": "base64"})
+            if res["sha"] != local_map[p]:
+                print("blob sha mismatch", p, res["sha"], local_map[p], file=sys.stderr)
+            entry["sha"] = local_map[p]
+        entries.append(entry)
+        time.sleep(0.01)  # 避免打太快觸發 rate limit
     for p in deleted:
         entries.append({"path": p, "mode": "100644", "type": "blob", "sha": "0000000000000000000000000000000000000000"})
 
+    print(f"tree entries: {len(entries)}（inline {inline_count}）", flush=True)
     tree = api("POST", "/git/trees", {"base_tree": base_tree_sha, "tree": entries})
     print("tree:", tree["sha"], flush=True)
 

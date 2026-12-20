@@ -139,7 +139,12 @@ async function download(url, output) {
 
 /* 鏡像站回傳的是 animated WebP（VP8X + ANIM + 多個 ANMF），
    ffmpeg / ffprobe 無法解碼，所以自己從 RIFF 取出第一個 frame 的 VP8 chunk，
-   重組成單張 WebP 再交給 ffmpeg 轉檔。 */
+   重組成單張 WebP。
+
+   注意：抽出後**不要**再交給 ffmpeg 重編碼。
+   ffmpeg 會重新 lossy 壓縮（畫質有損、體積反而變大），
+   而油圖是「線條 + 數字」的本來就該用原畫質的圖。
+   直接把抽出來的 VP8 chunk 包成單張 WebP 就是來源原畫質。 */
 function extractFirstFrame(input, output) {
   const buf = fs.readFileSync(input);
   if (buf.length < 12 || buf.toString('latin1', 0, 4) !== 'RIFF' || buf.toString('latin1', 8, 12) !== 'WEBP') {
@@ -178,17 +183,23 @@ function extractFirstFrame(input, output) {
   throw new Error('無法從 animated WebP 取出第一格');
 }
 
-function toWebp(input, output, maxSide = 1600) {
-  const probe = spawnSync('ffprobe', [
-    '-v', 'error', '-select_streams', 'v:0',
-    '-show_entries', 'stream=width,height', '-of', 'csv=s=x:p=0', input
+/* 輸出單張 WebP，**不做縮圖、不做有損重編碼**。
+   - 輸入已經是單張 WebP（extractFirstFrame 抽出來的）→ 直接複製，
+     這樣存檔的就是來源原畫質的 VP8 位元組。
+   - 輸入是其他格式（例如真的 jpg）→ 用 ffmpeg 無損轉 WebP（-lossless 1），
+     仍然不縮放尺寸。 */
+function toWebp(input, output) {
+  const buf = fs.readFileSync(input);
+  const isWebp = buf.length > 12 &&
+    buf.toString('latin1', 0, 4) === 'RIFF' &&
+    buf.toString('latin1', 8, 12) === 'WEBP';
+  if (isWebp) {
+    fs.copyFileSync(input, output);
+    return;
+  }
+  const r = spawnSync('ffmpeg', [
+    '-y', '-i', input, '-c:v', 'libwebp', '-lossless', '1', '-compression_level', '6', output
   ], { encoding: 'utf8' });
-  const [w0, h0] = (probe.stdout || '').trim().split('x').map(Number);
-  if (!w0 || !h0) throw new Error('無法讀取圖片尺寸');
-  const scale = Math.min(1, maxSide / Math.max(w0, h0));
-  const w = Math.max(1, Math.round(w0 * scale));
-  const h = Math.max(1, Math.round(h0 * scale));
-  const r = spawnSync('ffmpeg', ['-y', '-i', input, '-vf', `scale=${w}:${h}`, '-c:v', 'libwebp', '-quality', '88', output], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`WebP 轉檔失敗: ${(r.stderr || '').slice(-400)}`);
 }
 
@@ -201,7 +212,7 @@ async function archiveHistoryVersions(md, posts, rawFile, frameFile) {
     try { archive = JSON.parse(fs.readFileSync(archiveFile, 'utf8')) || []; } catch (_) { archive = []; }
   }
   const known = new Set(archive.map(a => a.url));
-  for (const p of posts.slice(1)) {
+  for (const p of posts) {
     if (!p.url || known.has(p.url)) continue;
     const pPeriod = pickPeriod(md, p.alt);
     const base = p.url.split('/').pop().replace(/\.[^.]+$/, '');
@@ -227,6 +238,49 @@ async function archiveHistoryVersions(md, posts, rawFile, frameFile) {
   }
   if (archive.length) fs.writeFileSync(archiveFile, JSON.stringify(archive, null, 2));
   return archive;
+}
+
+/* 用原畫質重新輸出所有已存的油圖版本（來源圖其實一直是原畫質，
+   早期版本是經 ffmpeg 有損重編碼 + 縮圖，所以要重跑一次）。
+   archive.json 記了每個版本的原始網址，直接重新下載抽第一格即可。 */
+async function rebuildAllOriginalQuality(rawFile, frameFile) {
+  const archiveFile = path.join(OUT, 'archive.json');
+  if (!fs.existsSync(archiveFile)) return 0;
+  let archive = [];
+  try { archive = JSON.parse(fs.readFileSync(archiveFile, 'utf8')) || []; } catch (_) { archive = []; }
+  let n = 0;
+  for (const a of archive) {
+    if (!a.url || !a.file) continue;
+    const target = path.join(OUT, a.file);
+    try {
+      await download(a.url, rawFile);
+      extractFirstFrame(rawFile, frameFile);
+      toWebp(frameFile, target);
+      n++;
+      console.log(`   已改用原畫質重出：${a.file}`);
+    } catch (e) {
+      console.warn(`   原畫質重出失敗（略過）：${a.file} — ${e.message}`);
+    }
+    for (const f of [rawFile, frameFile]) { try { fs.unlinkSync(f); } catch {} }
+  }
+  /* current.webp 也一併用原畫質重出（來源網址記在 current.json） */
+  const metaFile = path.join(OUT, 'current.json');
+  if (fs.existsSync(metaFile)) {
+    try {
+      const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+      if (meta.imageUrl) {
+        await download(meta.imageUrl, rawFile);
+        extractFirstFrame(rawFile, frameFile);
+        toWebp(frameFile, path.join(OUT, 'current.webp'));
+        n++;
+        console.log('   已改用原畫質重出：current.webp');
+      }
+    } catch (e) {
+      console.warn(`   current.webp 原畫質重出失敗：${e.message}`);
+    }
+    for (const f of [rawFile, frameFile]) { try { fs.unlinkSync(f); } catch {} }
+  }
+  return n;
 }
 
 /* 記錄每個歷史檔案的油圖期間（供網站版本切換時顯示標籤） */
@@ -308,6 +362,15 @@ try {
   if (oldDigest === digest && fs.existsSync(currentWebp)) {
     console.log('台中館油圖未變更，不覆寫網站檔案（仍會補抓歷史版本）。');
     await archiveHistoryVersions(md, posts, rawFile, frameFile);
+    /* 舊版存檔是有損重編碼的，若還沒重出過原畫質就重出一次 */
+    const encFile = path.join(OUT, '.encoder-version');
+    const wantEnc = 'original-v1';
+    const curEnc = fs.existsSync(encFile) ? fs.readFileSync(encFile, 'utf8').trim() : '';
+    if (curEnc !== wantEnc) {
+      console.log('   重新輸出原畫質版本…');
+      await rebuildAllOriginalQuality(rawFile, frameFile);
+      fs.writeFileSync(encFile, wantEnc + '\n');
+    }
     writeHistoryIndex();
     for (const f of [rawFile]) { try { fs.unlinkSync(f); } catch {} }
     process.exit(0);
@@ -346,6 +409,7 @@ try {
   };
   fs.writeFileSync(path.join(OUT, 'current.json'), JSON.stringify(meta, null, 2));
   fs.writeFileSync(lastFile, digest + '\n');
+  fs.writeFileSync(path.join(OUT, '.encoder-version'), 'original-v1\n');
 
   await archiveHistoryVersions(md, posts, rawFile, frameFile);
 

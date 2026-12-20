@@ -2235,8 +2235,14 @@
 
             <div class="hub-item" id="itemBowlAdmin" data-perm="bowladmin" style="border-color:var(--poke-blue);background:var(--poke-blue-light);">
                 <div class="hub-title" style="color:var(--poke-blue);">🎳 球庫管理</div>
-                <div class="hub-sub">編輯所有成員的球庫、維護球種圖片</div>
+                <div class="hub-sub">維護球款型號（新增／刪除）、維護球種圖片</div>
                 <button type="button" class="hub-btn" style="background:var(--poke-blue);" onclick="closeAdminHub(); openBallAdminModal();">進入</button>
+            </div>
+
+            <div class="hub-item" id="itemOilAdmin" data-perm="oiladmin" style="border-color:var(--warn-text);background:var(--warn-bg);">
+                <div class="hub-title" style="color:var(--warn-text);">🛢️ 油圖管理</div>
+                <div class="hub-sub">上傳／清除台中館油圖（不影響其他人資料）</div>
+                <button type="button" class="hub-btn" style="background:var(--warn-text);" onclick="closeAdminHub(); openOilAdminModal();">進入</button>
             </div>
 
             <div class="hub-item" id="itemChild" data-perm="child" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
@@ -2491,6 +2497,36 @@
             </div>
             <div id="oilPatternContent" style="padding: 0 4px;">
                 <div class="empty-text">載入油圖中…</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 油圖管理專區彈窗（oiladmin 權限或總管理員） -->
+    <div id="oilAdminModal" class="modal-backdrop" style="display: none; z-index: 2560;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>🛢️ 油圖管理</h3>
+                <button type="button" class="modal-close" onclick="closeOilAdminModal()">✖</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.7;">
+                管理台中館的油圖。<br>
+                一般情況下油圖會由排程自動更新；<b>只有這裡上傳的版本會覆蓋排程結果</b>，
+                所以除非拿到新油圖想先顶上，否則建議不要動。
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <button type="button" class="btn" style="min-height:48px;font-size:0.95rem;"
+                        onclick="closeOilAdminModal(); openOilPatternModal();">👁️ 檢視目前油圖（含歷史版本）</button>
+                <button type="button" class="btn" style="min-height:48px;font-size:0.95rem;"
+                        onclick="uploadOilPatternImage()">⬆️ 上傳油圖（取代目前版本）</button>
+                <button type="button" class="btn-danger" style="min-height:48px;font-size:0.95rem;"
+                        onclick="clearOilPatternImage()">🗑️ 清除油圖</button>
+            </div>
+
+            <div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border-soft);">
+                <div style="font-size:0.78rem;color:var(--text-sub);line-height:1.7;">
+                    <b>目前狀態：</b><span id="oilAdminStatus">載入中…</span>
+                </div>
             </div>
         </div>
     </div>
@@ -2996,37 +3032,54 @@
         </div>
     </div>
 
-    <!-- 球庫管理後台（bowladmin 權限或總管理員） -->
+    <!-- 球庫管理後台（bowladmin 權限或總管理員）：管理「球款型號」 -->
     <div id="ballAdminModal" class="modal-backdrop" style="display: none; z-index: 2160;">
-        <div class="modal-content" style="max-width: 720px;">
+        <div class="modal-content" style="max-width: 760px;">
             <div class="modal-header">
-                <h3>🎳 球庫管理</h3>
+                <h3>🎳 球款型號管理</h3>
                 <button type="button" class="modal-close" onclick="closeBallAdminModal()">✖</button>
             </div>
-            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                選擇一位成員，查看／新增／移除他擁有的球，也可以幫他上傳球的圖片。
+            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.7;">
+                維護全站可選用的<b>保齡球型號</b>：新增新型號、刪除不要的型號、替型號換圖片。<br>
+                <span style="color:var(--warn-text);">這裡不會動到任何人的「我的球庫」紀錄。</span>
             </p>
 
             <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
-                <select id="ballAdminUserSelect" style="flex:1;min-width:200px;font-size:0.92rem;min-height:44px;padding:6px 10px;"
-                        onchange="onBallAdminUserChange()">
-                    <option value="">— 選擇成員 —</option>
-                </select>
-                <button type="button" class="btn" style="min-height:44px;" onclick="openBallAdminSearch()">＋ 新增球</button>
+                <input type="text" id="ballAdminSearchInput" placeholder="搜尋品牌或型號（例：Rhino）"
+                    style="flex:1;min-width:180px;font-size:0.95rem;min-height:44px;padding:8px 12px;"
+                    oninput="renderBallAdminList()">
+                <button type="button" class="btn" style="min-height:44px;" onclick="openBallModelAddForm()">＋ 新增型號</button>
             </div>
 
-            <div id="ballAdminSearchBox" style="display:none;margin-bottom:12px;">
-                <input type="text" id="ballAdminSearchInput" placeholder="搜尋品牌或型號"
-                    style="width:100%;font-size:0.95rem;min-height:44px;padding:8px 12px;margin-bottom:8px;"
-                    oninput="renderBallAdminSearch()">
-                <div id="ballAdminSearchResults" style="max-height:30vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:6px;"></div>
+            <div id="ballModelAddBox" style="display:none;margin-bottom:12px;padding:12px;border:1px solid var(--border-soft);border-radius:12px;">
+                <div style="font-size:0.88rem;font-weight:700;margin-bottom:10px;">➕ 新增球款型號</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <input type="text" id="ballModelAddBrand" placeholder="品牌（例：Brunswick）"
+                        style="width:100%;font-size:0.95rem;min-height:44px;padding:8px 12px;">
+                    <input type="text" id="ballModelAddModel" placeholder="型號（例：Rhino Pro Purple）"
+                        style="width:100%;font-size:0.95rem;min-height:44px;padding:8px 12px;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <input type="text" id="ballModelAddRg" placeholder="RG（例：2.55）"
+                            style="flex:1;min-width:90px;font-size:0.92rem;min-height:44px;padding:8px 12px;">
+                        <input type="text" id="ballModelAddDiff" placeholder="Diff（例：0.015）"
+                            style="flex:1;min-width:90px;font-size:0.92rem;min-height:44px;padding:8px 12px;">
+                        <input type="text" id="ballModelAddCore" placeholder="核心（選填）"
+                            style="flex:1;min-width:120px;font-size:0.92rem;min-height:44px;padding:8px 12px;">
+                    </div>
+                    <input type="text" id="ballModelAddCover" placeholder="外層材質（選填，例：HK22 Solid）"
+                        style="width:100%;font-size:0.92rem;min-height:44px;padding:8px 12px;">
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="btn" style="flex:1;min-height:46px;" onclick="saveBallModelAdd()">✅ 儲存型號</button>
+                        <button type="button" class="btn" style="flex:1;min-height:46px;" onclick="closeBallModelAddForm()">取消</button>
+                    </div>
+                </div>
             </div>
 
             <div class="section-header" style="margin-bottom:8px;">
-                <h3 style="font-size:0.95rem;">📦 <span id="ballAdminOwnerName">—</span> 的球（<span id="ballAdminCount">0</span>）</h3>
+                <h3 style="font-size:0.95rem;">📋 型號清單（<span id="ballAdminCount">0</span>）</h3>
             </div>
             <div id="ballAdminList" style="max-height:44vh;overflow-y:auto;">
-                <div class="empty-text">請先選擇一位成員</div>
+                <div class="empty-text">載入型號中…</div>
             </div>
         </div>
     </div>
@@ -3627,7 +3680,11 @@
                bowlingBallSettings/oilPatternMeta = { updatedAt, count, items:[{key,updatedAt}] }
                bowlingBallSettings/oilPatternImages/<key> = dataURL（只有開彈窗時才載入） */
             oilPatternMeta: ref(db, 'bowlingBallSettings/oilPatternMeta'),
-            oilPatternImages: ref(db, 'bowlingBallSettings/oilPatternImages')
+            oilPatternImages: ref(db, 'bowlingBallSettings/oilPatternImages'),
+            /* 球款型號覆寫（bowladmin 可改）：bowlingBallSettings/ballModels/<ballKey>
+               = { brand, model, rg, df, core, cover, img, deleted, addedAt }
+               後台新增的型號會合併進全站型號清單；deleted:true 代表從清單移除。 */
+            ballModelSettings: ref(db, 'bowlingBallSettings/ballModels')
         };
 
         /* ==================== 2. 應用程式狀態管理 ==================== */
@@ -3654,6 +3711,10 @@
             oilPatternCachedHistory: [],
             bowlingBallCatalog: [],
             bowlingBallCatalogLoading: false,
+            /* 型號覆寫層（後台管理）：{ <ballKey>: {brand, model, ..., deleted} } */
+            ballModelSettings: {},
+            /* 合併後的型號清單（目錄 + 後台新增 - 後台刪除） */
+            bowlingBallCatalogMerged: [],
             isReviewAdminMode: false,
             rookieProtectionGroups: [],
             editingRookieData: [],
@@ -3761,7 +3822,7 @@
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto', 'child', 'bowladmin'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto', 'child', 'bowladmin', 'oiladmin'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -3780,7 +3841,8 @@
             mealregular: '🍚 常客名單管理',
             mealauto: '🔁 常態帶入切換',
             child: '👶 兒童設定',
-            bowladmin: '🎳 球庫管理'
+            bowladmin: '🎳 球庫管理',
+            oiladmin: '🛢️ 油圖管理'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -3981,7 +4043,8 @@
             { perm: 'meal', icon: '📋', label: '所有人忌口管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openDietAdminModal' },
             { perm: 'mealroster', icon: '📝', label: '用餐名單編輯', color: 'var(--ok-text)', bg: 'var(--ok-bg)', fn: 'openMealStatsModal' },
             { perm: 'child', icon: '👶', label: '兒童設定', color: 'var(--poke-purple)', bg: 'var(--poke-purple-light)', fn: 'openChildSettingsModal' },
-            { perm: 'bowladmin', icon: '🎳', label: '球庫管理', color: 'var(--poke-blue)', bg: 'var(--poke-blue-light)', fn: 'openBallAdminModal' }
+            { perm: 'bowladmin', icon: '🎳', label: '球庫管理', color: 'var(--poke-blue)', bg: 'var(--poke-blue-light)', fn: 'openBallAdminModal' },
+            { perm: 'oiladmin', icon: '🛢️', label: '油圖管理', color: 'var(--warn-text)', bg: 'var(--warn-bg)', fn: 'openOilAdminModal' }
         ];
 
         function renderMyAdminBox() {
@@ -4919,6 +4982,9 @@
 
         /* 球庫圖片（公開讀取，任何人都能看已上傳的圖） */
         onValue(DB_REFS.bowlingBallImages, onBowlingBallImagesSnap);
+
+        /* 球款型號覆寫（公開讀取：後台新增／刪除的型號，全站共用） */
+        onValue(DB_REFS.ballModelSettings, onBallModelSettingsSnap);
 
         /* 油圖手動上傳的監聽（meta 很小，always OK；圖片只在開彈窗時才拉） */
         onValue(DB_REFS.oilPatternMeta, snap => {
@@ -10843,9 +10909,11 @@
             renderOilStage();
             setupOilZoomHandlers();
         }
-        /* 管理員專用：手動上傳油圖（不需 Facebook Token） */
+        /* 管理員專用：手動上傳油圖（不需 Facebook Token）
+           獨立權限「🛢️ 油圖管理」(oiladmin)：可以授權給別人單獨管理油圖，
+           不需要給「🎳 球庫管理」這種會動到其他人資料的權限。 */
         function canManageOil() {
-            return !!(authState.user && (authState.isAdmin || (authState.perms && authState.perms.bowladmin)));
+            return !!(authState.user && (authState.isAdmin || (authState.perms && authState.perms.oiladmin)));
         }
         function renderOilAdminBar() {
             if (!canManageOil()) return '';
@@ -10855,14 +10923,16 @@
                 '</div>';
         }
         window.uploadOilPatternImage = function() {
-            if (!canManageOil()) { showToast('需要管理員權限'); return; }
+            if (!canManageOil()) { showToast('需要「🛢️ 油圖管理」權限'); return; }
             const inp = document.createElement('input');
             inp.type = 'file';
             inp.accept = 'image/*';
             inp.onchange = () => {
                 const file = inp.files && inp.files[0];
                 if (!file) return;
-                if (file.size > 700 * 1024) { showToast('圖片太大了（上限 700KB）'); return; }
+                /* 油圖是「線條＋數字」的圖，放大看要清楚，
+                   所以上限放大到 3MB（原畫質油圖約 100KB，dataURL 約 130KB）。 */
+                if (file.size > 3 * 1024 * 1024) { showToast('圖片太大了（上限 3MB）'); return; }
                 const reader = new FileReader();
                 reader.onload = async () => {
                     try {
@@ -10889,7 +10959,7 @@
             inp.click();
         };
         window.clearOilPatternImage = function() {
-            if (!canManageOil()) { showToast('需要管理員權限'); return; }
+            if (!canManageOil()) { showToast('需要「🛢️ 油圖管理」權限'); return; }
             if (!confirm('確定要清除目前的油圖嗎？')) return;
             const meta = state.oilPatternMeta;
             const items = (meta && Array.isArray(meta.items)) ? meta.items : [];
@@ -10918,6 +10988,29 @@
                 .catch(err => { box.innerHTML = '<div class="empty-text">油圖載入失敗：' + escapeHtml(err.message || err) + '</div>'; });
             /* 開彈窗才載入管理員上傳的圖片（避免一進頁面就下載大圖） */
             loadOilPatternImages();
+        };
+        /* 油圖管理專區（oiladmin 權限或總管理員） */
+        window.openOilAdminModal = function() {
+            if (!authState.user) { signInWithGoogle(); return; }
+            if (!canManageOil()) { showToast('需要「🛢️ 油圖管理」權限'); return; }
+            document.getElementById('oilAdminModal').style.display = 'flex';
+            const el = document.getElementById('oilAdminStatus');
+            if (el) el.textContent = '讀取中…';
+            loadOilPatternData().then(({ meta, history }) => {
+                state.oilPatternCachedMeta = meta;
+                state.oilPatternCachedHistory = history;
+                if (!el) return;
+                if (!meta) {
+                    el.textContent = '目前沒有管理者上傳的版本（網站顯示的是排程自動抓的油圖）';
+                    return;
+                }
+                const t = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('zh-TW') : '未知時間';
+                const n = (history && history.length) ? ('，歷史版本 ' + history.length + ' 個') : '';
+                el.textContent = '有管理者上傳的版本（' + t + '）' + n;
+            }).catch(e => { if (el) el.textContent = '讀取失敗：' + (e && e.message || e); });
+        };
+        window.closeOilAdminModal = function() {
+            document.getElementById('oilAdminModal').style.display = 'none';
         };
         window.closeOilPatternModal = function() { document.getElementById('oilPatternModal').style.display = 'none'; };
         /* 載入管理員上傳的油圖圖片（只在開彈窗時呼叫） */
@@ -12292,7 +12385,7 @@
 
         /* 載入 2,165 顆球的名錄（供下拉選單搜尋） */
         async function loadBallCatalog() {
-            if (state.bowlingBallCatalog.length) return state.bowlingBallCatalog;
+            if (state.bowlingBallCatalog.length) { refreshBallCatalogMerged(); return state.bowlingBallCatalog; }
             try {
                 const res = await fetch(BALL_CATALOG_URL + '?t=' + Date.now());
                 if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -12307,7 +12400,23 @@
                 console.warn('球庫名錄載入失敗', e);
                 state.bowlingBallCatalog = [];
             }
+            refreshBallCatalogMerged();
             return state.bowlingBallCatalog;
+        }
+
+        /* 型號覆寫層快照（後台新增／刪除的型號） */
+        function onBallModelSettingsSnap(snap) {
+            state.ballModelSettings = snap.val() || {};
+            refreshBallCatalogMerged();
+            if (document.getElementById('ballAdminModal')
+                && document.getElementById('ballAdminModal').style.display === 'flex') {
+                renderBallAdminList();
+            }
+            if (document.getElementById('ballSearchResults')
+                && document.getElementById('myBallsModal')
+                && document.getElementById('myBallsModal').style.display === 'flex') {
+                renderBallSearchResults();
+            }
         }
 
         function onBowlingBallsSnap(snap) {
@@ -12429,7 +12538,7 @@
             const q = (document.getElementById('ballSearchInput').value || '').trim().toLowerCase();
             if (!box) return;
             if (!q) { box.innerHTML = '<div class="empty-text">輸入品牌或型號開始搜尋</div>'; return; }
-            const hits = state.bowlingBallCatalog.filter(b =>
+            const hits = mergedBallCatalog().filter(b =>
                 (b.brand || '').toLowerCase().includes(q) || (b.model || '').toLowerCase().includes(q)
             ).slice(0, 60);
             if (!hits.length) { box.innerHTML = '<div class="empty-text">找不到「' + escapeHtml(q) + '」相關的球</div>'; return; }
@@ -12449,7 +12558,7 @@
         /* 新增到我的球庫 */
         window.addMyBall = function(key) {
             if (!authState.user) { signInWithGoogle(); return; }
-            const catalog = state.bowlingBallCatalog.find(b => ballKeyOf(b.brand, b.model) === key);
+            const catalog = mergedBallCatalog().find(b => ballKeyOf(b.brand, b.model) === key);
             if (!catalog) { showToast('找不到這顆球，請重新搜尋'); return; }
             const payload = {
                 brand: catalog.brand, model: catalog.model, slug: catalog.slug || '',
@@ -12471,15 +12580,42 @@
                 .catch(err => showToast('移除失敗：' + (err && err.message || err)));
         };
 
-        /* ==================== 球庫管理後台 ====================
+        /* ==================== 球款型號管理後台 ====================
            有「🎳 球庫管理」權限（bowladmin）或總管理員，可以
-           - 選擇成員，查看／新增／移除他擁有的球
-           - 幫成員上傳球種圖片（存在 bowlingBallImages，全站共用） */
+           - 新增／刪除全站可選用的球款型號（存 bowlingBallSettings/ballModels）
+           - 替某個型號上傳圖片（存 bowlingBallImages，全站共用）
+           注意：這裡管的是「型號目錄」，不是任何人的個人球庫紀錄。 */
+
+        /* 型號覆寫層：管理後台新增／刪除的型號，優先於抓來的目錄 */
+        function ballModelOverrides() {
+            const s = state.ballModelSettings || {};
+            return s.models || {};
+        }
+        /* 合併後的完整型號清單（目錄 + 後台新增 - 後台刪除） */
+        function mergedBallCatalog() {
+            const over = ballModelOverrides();
+            const added = Object.values(over).filter(m => m && m.deleted !== true);
+            const base = (state.bowlingBallCatalog || []).filter(b => {
+                const k = ballKeyOf(b.brand, b.model);
+                const o = over[k];
+                return !(o && o.deleted === true);
+            });
+            return base.concat(added.map(m => ({
+                brand: m.brand, model: m.model, slug: m.slug || '',
+                rg: m.rg || '', df: m.df || '', core: m.core || '',
+                cover: m.cover || '', rel: m.rel || '', img: m.img || '',
+                custom: true
+            })));
+        }
+        function refreshBallCatalogMerged() {
+            state.bowlingBallCatalogMerged = mergedBallCatalog();
+            return state.bowlingBallCatalogMerged;
+        }
+
         window.openBallAdminModal = function() {
             if (!authState.user) { signInWithGoogle(); return; }
             if (!canManageBalls()) { showToast('需要「🎳 球庫管理」權限'); return; }
             document.getElementById('ballAdminModal').style.display = 'flex';
-            renderBallAdminUserSelect();
             renderBallAdminList();
         };
         window.closeBallAdminModal = function() {
@@ -12492,133 +12628,144 @@
             const links = state.myLinks || {};
             return uid.slice(0, 8) + '…';
         }
-        function renderBallAdminUserSelect() {
-            const sel = document.getElementById('ballAdminUserSelect');
-            if (!sel) return;
-            const all = state.allBowlingBalls || {};
-            const uids = new Set(Object.keys(all));
-            /* 有球庫資料的使用者 + 現有成員 */
-            Object.keys(memberState.members || {}).forEach(u => uids.add(u));
-            const prev = sel.value;
-            sel.innerHTML = '<option value="">— 選擇成員 —</option>'
-                + Array.from(uids).sort().map(u =>
-                    '<option value="' + escapeHtml(u) + '">' + escapeHtml(memberDisplayName(u))
-                    + '（' + escapeHtml(u.slice(0, 6)) + '）'
-                    + (all[u] ? ' · ' + Object.keys(all[u]).length + ' 顆' : '') + '</option>'
-                ).join('');
-            if (prev && uids.has(prev)) sel.value = prev;
-        }
-        window.onBallAdminUserChange = function() {
-            renderBallAdminList();
-        };
-        function ballAdminCurrentUid() {
-            const sel = document.getElementById('ballAdminUserSelect');
-            return sel && sel.value ? sel.value : '';
-        }
+
+        /* 顯示型號清單（可搜尋） */
         function renderBallAdminList() {
             const box = document.getElementById('ballAdminList');
-            const nameEl = document.getElementById('ballAdminOwnerName');
             const cntEl = document.getElementById('ballAdminCount');
             if (!box) return;
-            const uid = ballAdminCurrentUid();
-            if (!uid) {
-                box.innerHTML = '<div class="empty-text">請先選擇一位成員</div>';
-                if (nameEl) nameEl.textContent = '—';
-                if (cntEl) cntEl.textContent = '0';
+            const qEl = document.getElementById('ballAdminSearchInput');
+            const q = qEl ? (qEl.value || '').trim().toLowerCase() : '';
+            const all = mergedBallCatalog();
+            const hits = q
+                ? all.filter(b => (b.brand || '').toLowerCase().includes(q) || (b.model || '').toLowerCase().includes(q))
+                : all;
+            if (cntEl) cntEl.textContent = String(hits.length);
+            if (!hits.length) {
+                box.innerHTML = q
+                    ? '<div class="empty-text">找不到符合「' + escapeHtml(q) + '」的型號</div>'
+                    : '<div class="empty-text">還沒有任何型號，按「＋ 新增型號」建立</div>';
                 return;
             }
-            const balls = (state.allBowlingBalls || {})[uid] || {};
-            const entries = Object.entries(balls).map(([key, v]) => ({ key, ...v }));
-            if (nameEl) nameEl.textContent = memberDisplayName(uid);
-            if (cntEl) cntEl.textContent = String(entries.length);
-            if (!entries.length) {
-                box.innerHTML = '<div class="empty-text">這位成員還沒有球，用「＋ 新增球」幫他加</div>';
-                return;
-            }
-            box.innerHTML = entries.map(b => {
+            /* 同品牌內依型號排序；先顯示剛新增的 */
+            hits.sort((a, b) => (a.brand || '').localeCompare(b.brand || '') || (a.model || '').localeCompare(b.model || ''));
+            box.innerHTML = hits.slice(0, 400).map(b => {
+                const key = ballKeyOf(b.brand, b.model);
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" data-fb="' + escapeHtml(ballImageCandidates(b).slice(1).join('|')) + '" onerror="onBallThumbError(this)">'
+                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
                     : '<div class="mb-thumb mb-nophoto">🖼️</div>';
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
                 if (b.df) extra.push('Diff ' + escapeHtml(b.df));
-                return '<div class="mb-item">'
+                if (b.custom) extra.push('（後台新增）');
+                return '<div class="mb-item" data-key="' + escapeHtml(key) + '">'
                     + thumb
                     + '<div class="mb-info">'
                     + '<div class="mb-name">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</div>'
                     + (extra.length ? '<div class="mb-spec">' + extra.join(' · ') + '</div>' : '')
                     + '</div>'
-                    + '<button type="button" class="mb-del" title="上傳圖片" onclick="openBallImageUpload(\'' + escapeHtml(b.key) + '\')">🖼️</button>'
-                    + '<button type="button" class="mb-del" title="移除" onclick="adminRemoveBall(\'' + escapeHtml(uid) + '\',\'' + escapeHtml(b.key) + '\')">🗑️</button>'
+                    + '<button type="button" class="mb-del" title="上傳圖片" onclick="openBallImageUpload(\'' + escapeHtml(key) + '\')">🖼️</button>'
+                    + '<button type="button" class="mb-del" title="刪除型號" onclick="adminDeleteBallModel(\'' + escapeHtml(key) + '\')">🗑️</button>'
                     + '</div>';
             }).join('');
+            if (hits.length > 400) {
+                box.insertAdjacentHTML('beforeend',
+                    '<div style="text-align:center;padding:10px;color:var(--text-sub);font-size:0.82rem;">只顯示前 400 筆，請用搜尋縮小範圍</div>');
+            }
         }
-        window.adminRemoveBall = function(uid, key) {
+
+        /* 新增型號表單 */
+        window.openBallModelAddForm = function() {
             if (!canManageBalls()) { showToast('沒有權限'); return; }
-            remove(ref(db, 'bowlingBalls/' + uid + '/' + key))
-                .then(() => showToast('已移除'))
-                .catch(e => showToast('移除失敗：' + (e && e.message || e)));
+            const box = document.getElementById('ballModelAddBox');
+            if (box) box.style.display = 'block';
+            const f = document.getElementById('ballModelAddBrand');
+            if (f) f.focus();
         };
-        window.openBallAdminSearch = function() {
-            const box = document.getElementById('ballAdminSearchBox');
-            if (!box) return;
-            const open = box.style.display === 'none';
-            box.style.display = open ? 'block' : 'none';
-            if (open) {
-                loadBallCatalog().then(renderBallAdminSearch);
-                document.getElementById('ballAdminSearchInput').focus();
+        window.closeBallModelAddForm = function() {
+            const box = document.getElementById('ballModelAddBox');
+            if (box) box.style.display = 'none';
+            ['ballModelAddBrand', 'ballModelAddModel', 'ballModelAddRg', 'ballModelAddDiff', 'ballModelAddCore', 'ballModelAddCover']
+                .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+        };
+        window.saveBallModelAdd = async function() {
+            if (!canManageBalls()) { showToast('沒有權限'); return; }
+            const brand = (document.getElementById('ballModelAddBrand').value || '').trim();
+            const model = (document.getElementById('ballModelAddModel').value || '').trim();
+            if (!brand || !model) { showToast('品牌與型號都要填'); return; }
+            const key = ballKeyOf(brand, model);
+            const payload = {
+                brand, model,
+                rg: (document.getElementById('ballModelAddRg').value || '').trim(),
+                df: (document.getElementById('ballModelAddDiff').value || '').trim(),
+                core: (document.getElementById('ballModelAddCore').value || '').trim(),
+                cover: (document.getElementById('ballModelAddCover').value || '').trim(),
+                slug: '', img: '',
+                addedAt: Date.now(), deleted: false,
+            };
+            try {
+                await set(ref(db, 'bowlingBallSettings/ballModels/' + key), payload);
+                if (!state.ballModelSettings) state.ballModelSettings = {};
+                if (!state.ballModelSettings.models) state.ballModelSettings.models = {};
+                state.ballModelSettings.models[key] = payload;
+                refreshBallCatalogMerged();
+                closeBallModelAddForm();
+                renderBallAdminList();
+                showToast('✅ 已新增型號：' + brand + ' ' + model);
+            } catch (e) {
+                showToast('新增失敗：' + (e && e.message || e));
             }
         };
-        window.renderBallAdminSearch = function() {
-            const box = document.getElementById('ballAdminSearchResults');
-            const q = (document.getElementById('ballAdminSearchInput').value || '').trim().toLowerCase();
-            if (!box) return;
-            if (!q) { box.innerHTML = '<div class="empty-text">輸入品牌或型號</div>'; return; }
-            /* 名錄還沒載入就先載入再渲染（讓縮圖預覽一定看得到） */
-            if (!state.bowlingBallCatalog.length) {
-                box.innerHTML = '<div class="empty-text">載入球庫名錄中…</div>';
-                loadBallCatalog().then(() => window.renderBallAdminSearch());
-                return;
-            }
-            const hits = state.bowlingBallCatalog.filter(b =>
-                (b.brand || '').toLowerCase().includes(q) || (b.model || '').toLowerCase().includes(q)
-            ).slice(0, 50);
-            if (!hits.length) { box.innerHTML = '<div class="empty-text">找不到相關的球</div>'; return; }
-            box.innerHTML = hits.map(b => {
-                const key = ballKeyOf(b.brand, b.model);
-                const img = ballImageUrl(b);
-                const thumb = img
-                    ? '<img src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.display=\'none\'">'
-                    : '<div style="width:44px;height:44px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem">🖼️</div>';
-                return '<div class="bs-item">'
-                    + thumb
-                    + '<div class="bs-name"><b>' + escapeHtml(b.brand) + '</b> ' + escapeHtml(b.model)
-                    + (b.rg ? ' <span class="bs-spec">RG ' + escapeHtml(b.rg) + '</span>' : '') + '</div>'
-                    + '<button type="button" class="btn btn-sm" onclick="adminAddBall(\'' + escapeHtml(key) + '\')">＋ 加入</button>'
-                    + '</div>';
-            }).join('');
-            /* 有縮圖的球在按鈕旁標記「已有圖」，不用再手動補 */
-            box.querySelectorAll('.bs-item').forEach((el, i) => {
-                const b = hits[i];
-                if (!b || !ballImageUrl(b)) return;
-                const btn = el.querySelector('button');
-                if (!btn || btn.textContent.indexOf('已有圖') >= 0) return;
-                btn.insertAdjacentHTML('beforebegin', ' <span class="bs-spec" style="color:#2e7d32;font-weight:700">已有圖</span>');
-            });
-        };
-        window.adminAddBall = function(key) {
+
+        /* 刪除型號（軟刪除：加 deleted 旗標，不會動到別人的球庫紀錄） */
+        window.adminDeleteBallModel = function(key) {
             if (!canManageBalls()) { showToast('沒有權限'); return; }
-            const uid = ballAdminCurrentUid();
-            if (!uid) { showToast('請先選擇成員'); return; }
-            const catalog = state.bowlingBallCatalog.find(b => ballKeyOf(b.brand, b.model) === key);
-            if (!catalog) { showToast('找不到這顆球'); return; }
-            set(ref(db, 'bowlingBalls/' + uid + '/' + key), {
-                brand: catalog.brand, model: catalog.model, slug: catalog.slug || '',
-                rg: catalog.rg || '', df: catalog.df || '', core: catalog.core || '',
-                cover: catalog.cover || '', rel: catalog.rel || '', addedAt: Date.now()
-            }).then(() => showToast('已加入 ' + catalog.brand + ' ' + catalog.model))
-              .catch(e => showToast('加入失敗：' + (e && e.message || e)));
+            const cat = mergedBallCatalog().find(b => ballKeyOf(b.brand, b.model) === key);
+            const name = cat ? (cat.brand + ' ' + cat.model) : key;
+            window.showConfirm(
+                '確定要從型號清單移除「' + name + '」嗎？\n\n' +
+                '之後大家就不能再從清單裡選到這顆球。\n' +
+                '（已經記錄在個人球庫裡的球不會消失）',
+                async () => {
+                    try {
+                        const patch = { deleted: true, deletedAt: Date.now() };
+                        await set(ref(db, 'bowlingBallSettings/ballModels/' + key + '/deleted'), true);
+                        await set(ref(db, 'bowlingBallSettings/ballModels/' + key + '/deletedAt'), Date.now());
+                        const existing = (state.ballModelSettings && state.ballModelSettings.models && state.ballModelSettings.models[key]) || { brand: cat ? cat.brand : '', model: cat ? cat.model : '' };
+                        await update(ref(db, 'bowlingBallSettings/ballModels/' + key), { ...existing, ...patch });
+                        if (!state.ballModelSettings) state.ballModelSettings = {};
+                        if (!state.ballModelSettings.models) state.ballModelSettings.models = {};
+                        state.ballModelSettings.models[key] = { ...existing, ...patch };
+                        refreshBallCatalogMerged();
+                        renderBallAdminList();
+                        showToast('已移除型號：' + name);
+                    } catch (e) {
+                        showToast('刪除失敗：' + (e && e.message || e));
+                    }
+                }
+            );
+        };
+
+        /* 恢復被刪除的型號 */
+        window.adminRestoreBallModel = async function(key) {
+            if (!canManageBalls()) { showToast('沒有權限'); return; }
+            try {
+                await remove(ref(db, 'bowlingBallSettings/ballModels/' + key + '/deleted'));
+                await remove(ref(db, 'bowlingBallSettings/ballModels/' + key + '/deletedAt'));
+                const m = (state.ballModelSettings && state.ballModelSettings.models && state.ballModelSettings.models[key]) || {};
+                const restored = { ...m, deleted: false };
+                delete restored.deletedAt;
+                await update(ref(db, 'bowlingBallSettings/ballModels/' + key), restored);
+                if (state.ballModelSettings && state.ballModelSettings.models) {
+                    state.ballModelSettings.models[key] = restored;
+                }
+                refreshBallCatalogMerged();
+                renderBallAdminList();
+                showToast('已恢復');
+            } catch (e) {
+                showToast('恢復失敗：' + (e && e.message || e));
+            }
         };
 
         /* 上傳球種圖片（存成 data URL；全站共用這張圖） */

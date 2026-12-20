@@ -60,6 +60,11 @@ node $NODE_MEM scraper/crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓
 node $NODE_MEM scraper/merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗，沿用既有資料"
 node $NODE_MEM scraper/download_core_thumbs.mjs || echo "⚠️ 核心圖下載失敗，沿用既有縮圖"
 
+echo "=== [5c2/6] 抓色款（多顏色版本）並併入資料庫 ==="
+node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗，沿用既有資料"
+node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗，沿用既有資料"
+node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗，沿用既有圖片"
+
 echo "=== [6/6] 產生比較圖 ==="
 node $NODE_MEM scraper/build_compare_html.mjs
 
@@ -69,7 +74,7 @@ cp scraper/bowling_compare.html balls/index.html
 # 有沒有變更
 if git diff --quiet -- scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
    scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
-   scraper/ball_images.json scraper/ball_images_local.json balls/ballimg; then
+   scraper/ball_images.json scraper/ball_images_local.json scraper/ball_colourways.json balls/ballimg; then
   echo "=== 沒有變更，跳過 commit/push ==="
   exit 0
 fi
@@ -77,7 +82,7 @@ fi
 echo "=== 有變更，commit + push ==="
 git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
     scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
-    scraper/ball_images.json scraper/ball_images_local.json balls/ballimg
+    scraper/ball_images.json scraper/ball_images_local.json scraper/ball_colourways.json balls/ballimg
 git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github.com" commit -m "chore(balls): 每日自動更新保齡球資料庫與圖片 $(date +%Y-%m-%d)"
 
 # git push 帶 token 會回 HTTP 401「Invalid username or token」，改走 GitHub REST API
