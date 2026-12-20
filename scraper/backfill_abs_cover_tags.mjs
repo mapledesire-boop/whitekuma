@@ -29,7 +29,11 @@ const TAG_TYPE = [
 ];
 
 const files = fs.readdirSync(CACHE).filter(f => f.endsWith('.html'));
-const out = {};
+/* 合併既有結果：若 .japan_cache 是空的（刚 clone 下来），
+   直接重写会把之前查好的资料清掉。 */
+let out = {};
+try { out = JSON.parse(fs.readFileSync(path.join(DIR, '.abs_cover_tags.json'), 'utf8')); } catch { }
+const before = Object.keys(out).length;
 let hit = 0;
 
 for (const f of files) {
@@ -66,4 +70,4 @@ for (const f of files) {
 const file = path.join(DIR, '.abs_cover_tags.json');
 fs.writeFileSync(file, JSON.stringify(out, null, 1), 'utf8');
 console.log(`解析 ${files.length} 個快取頁 → ${hit} 顆有官方材質 tag`);
-console.log(`→ ${file}（${Object.keys(out).length} 筆）`);
+console.log(`→ ${file}（${Object.keys(out).length} 筆，原本 ${before} 筆）`);

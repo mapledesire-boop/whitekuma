@@ -75,11 +75,18 @@ const BRANDS = ['track', 'ebonite', 'brunswick', '900-global', 'motiv', 'storm',
   'dv8', 'radical', 'columbia-300', 'absolute', 'lane-1', 'big-bowling', 'nu-line',
   'pro-am', 'abs-300', 'kaos', 'amf', 'brunswick-legacy', 'columbia-300-legacy'];
 
-const out = {};
+/* 合併既有結果，不要整份重寫。
+ * PBA 有速率限制，某一輪可能只抓到部分品牌；
+ * 若直接覆寫，enrich 補不到那些球的材質 → bowling_db.json 的覆蓋率會退步。
+ * 所以這裡讀入既有的 .pba_cover_types.json，再把新抓到的覆蓋上去。 */
+const OUT_FILE = path.join(DIR, '.pba_cover_types.json');
+let out = {};
+try { out = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')); } catch { }
+const before = Object.keys(out).length;
+
 for (const brand of BRANDS) {
   const html = await fetchBrand(brand);
-  if (!html) { console.log(`  ✗ ${brand} 抓不到`); continue; }
-  const rows = parseRows(html);
+  if (!html) { console.log(`  ✗ ${brand} 抓不到（保留既有資料）`); continue; }  const rows = parseRows(html);
   let hit = 0;
   for (const r of rows) {
     let t = typeFromMaterial(r.material);
@@ -95,4 +102,4 @@ for (const brand of BRANDS) {
 
 const file = path.join(DIR, '.pba_cover_types.json');
 fs.writeFileSync(file, JSON.stringify(out, null, 1), 'utf8');
-console.log(`\n→ ${file}（${Object.keys(out).length} 筆）`);
+console.log(`\n→ ${file}（${Object.keys(out).length} 筆，原本 ${before} 筆）`);
