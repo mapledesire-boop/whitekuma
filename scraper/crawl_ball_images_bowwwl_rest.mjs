@@ -84,6 +84,12 @@ for (const b of db) {
   hit++;
 }
 
-fs.writeFileSync(path.join(DIR, 'ball_images_bowwwl_rest.json'), JSON.stringify(out, null, 1));
+/* 抓不到東西時不要把檔案清空（會造成工作目錄一直有未提交變更，
+   而且這些是補充用的快取，清空反而會讓 merge 少資料）。 */
+if (out && Object.keys(out).length) {
+  fs.writeFileSync(path.join(DIR, 'ball_images_bowwwl_rest.json'), JSON.stringify(out, null, 1));
+} else {
+  console.log('本次沒有補到新球，保留既有 ball_images_bowwwl_rest.json');
+}
 console.log(`補到 ${hit} 顆（其中多候選自動挑選 ${multi} 顆）`);
 console.log(`→ ball_images_bowwwl_rest.json`);

@@ -85,6 +85,12 @@ for (const b of db) {
   detail.push(`${best.kind.toUpperCase()} ${b.brand} ${b.model} -> ${best.e.slug}`);
 }
 
-fs.writeFileSync(path.join(DIR, 'ball_images_bowwwl_aggressive.json'), JSON.stringify(out, null, 1));
+/* 抓不到東西時不要把檔案清空（會造成工作目錄一直有未提交變更，
+   而且這些是補充用的快取，清空反而會讓 merge 少資料）。 */
+if (out && Object.keys(out).length) {
+  fs.writeFileSync(path.join(DIR, 'ball_images_bowwwl_aggressive.json'), JSON.stringify(out, null, 1));
+} else {
+  console.log('本次沒有補到新球，保留既有 ball_images_bowwwl_aggressive.json');
+}
 console.log(`最後一批補到 ${hit} 顆`);
 console.log(detail.join('\n'));
