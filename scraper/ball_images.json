@@ -15239,5 +15239,19 @@
   "model": "Arsenal Angular",
   "source": "Track 官網",
   "title": "Arsenal Angular"
+ },
+ "columbia_300_power_surge": {
+  "url": "https://columbia300.com/cdn/shop/files/Power_Surge_1600x1707_website.png?v=1700592358",
+  "brand": "Columbia 300",
+  "model": "Power Surge",
+  "source": "Columbia 300 官網",
+  "title": "Power Surge"
+ },
+ "nanodesu_8": {
+  "url": "https://www.bowlersparadise.com/cdn/shop/files/Dexter_Womens_SST_8_Pro_White_Crackle_Wide_-_BowlersParadise.com-1998314_600x.jpg?v=1722470454",
+  "brand": "NANODESU",
+  "model": "8",
+  "source": "www.bowlingballs.com 官網",
+  "title": "Dexter Womens SST 8 Pro White Crackle Wide"
  }
 }
