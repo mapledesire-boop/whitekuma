@@ -75,5 +75,13 @@ git add scraper/bowling_db.json scraper/bowling_compare.html balls/index.html \
     scraper/bowling_balls.json scraper/bowlrevolution_balls.json \
     scraper/ball_images.json scraper/ball_images_local.json balls/ballimg
 git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github.com" commit -m "chore(balls): 每日自動更新保齡球資料庫與圖片 $(date +%Y-%m-%d)"
-git push "https://x-access-token:${GITHUB_TOKEN}@github.com/mapledesire-boop/whitekuma.git" HEAD:main
+
+# git push 帶 token 會回 HTTP 401「Invalid username or token」，改走 GitHub REST API
+if ! python3 scripts/push_gh.py main; then
+  echo "=== push_gh.py 推送失敗，改用 git push 嘗試 ==="
+  git push "https://x-access-token:${GITHUB_TOKEN}@github.com/mapledesire-boop/whitekuma.git" HEAD:main || {
+    echo "=== 推送失敗（兩種方式都不行） ==="
+    exit 1
+  }
+fi
 echo "=== 完成 ==="
