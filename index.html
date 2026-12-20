@@ -1151,6 +1151,17 @@
         .mb-name{font-weight:700;font-size:0.95rem;line-height:1.35}
         .mb-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
         .mb-spec{font-size:0.76rem;color:var(--text-sub);margin-top:2px;font-family:ui-monospace,monospace}
+        /* 磅數徽章（明顯） */
+        .mb-weight-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;
+            background:var(--surface-2);border:1px solid var(--border);color:var(--text);white-space:nowrap;vertical-align:middle}
+        /* 單手/雙手標記（明顯） */
+        .mb-hand-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;
+            border:1px solid transparent;white-space:nowrap;vertical-align:middle}
+        .mb-hand-unset{background:var(--surface-2);border-color:var(--border);color:var(--text-sub);font-weight:600}
+        @media (max-width:420px){
+            .mb-name{font-size:0.88rem}
+            .mb-weight-badge,.mb-hand-badge{font-size:0.68rem;padding:1px 6px}
+        }
         .mb-del{flex:none;min-height:38px;min-width:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:1rem;cursor:pointer}
         .bs-item{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--border)}
         .bs-item .bs-name{flex:1;min-width:0}
@@ -3123,6 +3134,51 @@
         </div>
     </div>
 
+    <!-- 球款型號編輯彈窗（點型號名稱開啟） -->
+    <div id="ballModelEditModal" class="modal-backdrop" style="display: none; z-index: 2260;">
+        <div class="modal-content" style="max-width: 620px;">
+            <div class="modal-header">
+                <h3 id="ballModelEditTitle">編輯球款型號</h3>
+                <button type="button" class="modal-close" onclick="closeBallModelEditModal()">✖</button>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;">
+                <div style="flex:none;width:110px;">
+                    <div id="ballModelEditThumbBox" style="width:110px;height:110px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">
+                        🖼️
+                    </div>
+                    <button type="button" class="btn btn-sm" id="ballModelEditImgBtn" style="width:100%;margin-top:8px;min-height:40px;">🖼️ 更換圖片</button>
+                    <div style="font-size:.72rem;color:var(--text-sub);margin-top:6px;line-height:1.5;">上傳的全站共用圖片優先於來源圖</div>
+                </div>
+                <div style="flex:1;min-width:0;">
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="ballModelEditBrand" placeholder="品牌"
+                            style="flex:1;min-width:0;font-size:0.95rem;min-height:44px;padding:8px 12px;">
+                        <input type="text" id="ballModelEditModel" placeholder="型號"
+                            style="flex:1;min-width:0;font-size:0.95rem;min-height:44px;padding:8px 12px;">
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                        <input type="text" id="ballModelEditRg" placeholder="RG"
+                            style="flex:1;min-width:90px;font-size:0.92rem;min-height:42px;padding:6px 10px;">
+                        <input type="text" id="ballModelEditDiff" placeholder="Diff"
+                            style="flex:1;min-width:90px;font-size:0.92rem;min-height:42px;padding:6px 10px;">
+                        <input type="text" id="ballModelEditCore" placeholder="核心"
+                            style="flex:1;min-width:110px;font-size:0.92rem;min-height:42px;padding:6px 10px;">
+                    </div>
+                    <input type="text" id="ballModelEditCover" placeholder="外層材質"
+                        style="width:100%;margin-top:8px;font-size:0.92rem;min-height:42px;padding:6px 10px;">
+                    <input type="text" id="ballModelEditSlug" placeholder="來源 slug（選填）"
+                        style="width:100%;margin-top:8px;font-size:0.85rem;min-height:40px;padding:6px 10px;">
+                </div>
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-sub);margin-bottom:8px;">各磅數規格（RG / Diff / MB Diff）</div>
+            <div id="ballModelEditWeights" style="max-height:30vh;overflow-y:auto;margin-bottom:14px;"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="btn" onclick="closeBallModelEditModal()">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveBallModelEdit()">💾 儲存變更</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 我的球庫彈窗（每位登入者都有自己的球庫） -->
     <div id="myBallsModal" class="modal-backdrop" style="display: none; z-index: 2150;">
         <div class="modal-content" style="max-width: 620px;">
@@ -3155,6 +3211,32 @@
     </div>
 
     <!-- 球圖片彈窗 -->
+    <!-- 加入球款對話框：選磅數 + 單手/雙手 -->
+    <div id="ballAddModal" class="modal-backdrop" style="display: none; z-index: 2250;">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3 id="ballAddTitle">加入我的球庫</h3>
+                <button type="button" class="modal-close" onclick="closeBallAddModal()">✖</button>
+            </div>
+            <div style="margin-bottom:16px;">
+                <div style="font-size:0.88rem;font-weight:600;margin-bottom:8px;">⚖️ 磅數 <span style="color:var(--danger);font-weight:400;font-size:.78rem;">（必選，不同磅數規格不同）</span></div>
+                <div id="ballAddWeightBox" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+                <div id="ballAddWeightHint" style="font-size:.76rem;color:var(--text-sub);margin-top:8px;line-height:1.5;"></div>
+            </div>
+            <div style="margin-bottom:18px;">
+                <div style="font-size:0.88rem;font-weight:600;margin-bottom:8px;">🖐️ 打法 <span style="color:var(--danger);font-weight:400;font-size:.78rem;">（必選）</span></div>
+                <div id="ballAddHandBox" style="display:flex;gap:10px;">
+                    <button type="button" class="btn" data-hand="one" onclick="pickBallAddHand('one')" style="flex:1;min-height:44px;">✋ 單手</button>
+                    <button type="button" class="btn" data-hand="two" onclick="pickBallAddHand('two')" style="flex:1;min-height:44px;">🖐️ 雙手</button>
+                </div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button type="button" class="btn" onclick="closeBallAddModal()">取消</button>
+                <button type="button" class="btn btn-primary" id="ballAddConfirmBtn" onclick="confirmAddMyBall()">加入球庫</button>
+            </div>
+        </div>
+    </div>
+
     <div id="ballImgOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:2300;padding:16px;"
          onclick="if(event.target===this)closeBallImageModal()">
         <div class="modal-content" style="max-width:560px;width:100%;position:relative;">
@@ -12328,6 +12410,69 @@
                 .replace(/[^a-z0-9一-鿿]+/g, '_')
                 .replace(/^_+|_+$/g, '') || 'ball';
         }
+
+        /* ==================== 我的球庫：磅數／單手雙手 ====================
+           需求（使用者）：
+           ① 加入球時必須選磅數 —— 不同磅數的 RG / Diff / MB Diff 不同，
+              不選就會帶到錯誤的參數。
+           ② 既有資料先補 15 磅，避免參數錯誤。
+           ③ 加入時要選「單手／雙手」，並給明顯標記，方便分辨與排序。
+           ④ 後台「球款型號管理」點型號可彈出編輯畫面（換圖／改內容）。
+
+           資料結構：
+             bowlingBalls/<uid>/<brand|model>@<weight> = {
+               brand, model, slug, weight, hand,
+               rg, df, mbDiff,          ← 取自該磅數的 weights[weight]
+               core, cover, rel, img, addedAt
+             }
+           ⚠️ key 帶上磅數 → 同一款球可有多個磅數各自一列。
+           ⚠️ 舊資料 key 沒有 @weight → 讀取時視為 15 磅（需求②），
+              並在背景升級成帶 @15 的 key。 */
+        const BALL_DEFAULT_WEIGHT = 15;
+        const BALL_WEIGHT_OPTIONS = [16, 15, 14, 13, 12, 11, 10, 8, 6];
+        const BALL_HAND_OPTIONS = [
+            { v: 'one', label: '單手', icon: '✋', color: 'var(--poke-blue)' },
+            { v: 'two', label: '雙手', icon: '🖐️', color: 'var(--poke-purple)' },
+        ];
+
+        /* 球的資料 key（含磅數） */
+        function myBallKeyOf(brand, model, weight) {
+            return ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
+        }
+        /* 單手/雙手的顯示資訊 */
+        function ballHandInfo(hand) {
+            if (hand === 'two') return BALL_HAND_OPTIONS[1];
+            if (hand === 'one') return BALL_HAND_OPTIONS[0];
+            return null;
+        }
+        /* 從型號目錄取某磅數的規格；沒有該磅數資料時回退到主規格 */
+        function ballSpecAtWeight(catalog, weight) {
+            const w = String(Number(weight) || BALL_DEFAULT_WEIGHT);
+            const ws = (catalog && catalog.weights) || null;
+            if (ws && ws[w]) {
+                return {
+                    rg: ws[w].rg || '', df: ws[w].diff || '', mbDiff: ws[w].mbDiff || ''
+                };
+            }
+            return { rg: (catalog && catalog.rg) || '', df: (catalog && catalog.df) || '', mbDiff: '' };
+        }
+        /* 這個型號有提供哪些磅數的規格 */
+        function ballAvailableWeights(catalog) {
+            const ws = (catalog && catalog.weights) || null;
+            if (ws && typeof ws === 'object') {
+                const ks = Object.keys(ws).map(Number).filter(n => n > 0).sort((a, b) => b - a);
+                if (ks.length) return ks;
+            }
+            return [BALL_DEFAULT_WEIGHT];
+        }
+        /* 掛到 window（module scope 內的函式在 console / 測試不可直接取用） */
+        window.myBallKeyOf = myBallKeyOf;
+        window.ballHandInfo = ballHandInfo;
+        window.ballSpecAtWeight = ballSpecAtWeight;
+        window.ballAvailableWeights = ballAvailableWeights;
+        window.BALL_DEFAULT_WEIGHT = BALL_DEFAULT_WEIGHT;
+        window.BALL_WEIGHT_OPTIONS = BALL_WEIGHT_OPTIONS;
+        window.BALL_HAND_OPTIONS = BALL_HAND_OPTIONS;
         /* 圖片路徑正規化：資料庫存的是絕對路徑 /whitekuma/balls/ballimg/xxx.webp，
            網站實際掛在 /whitekuma/ 子目錄，直接用會變成 /whitekuma/whitekuma/... 404。
            統一轉成相對於網站根的路徑，之後接上頁面自身的 base。 */
@@ -12430,8 +12575,20 @@
                     brand: b.brand, model: b.model, slug: b.slug,
                     rg: b.rg, df: b.differential, core: b.core,
                     cover: b.coverstock, rel: b.released,
-                    img: b.img || ''
+                    img: b.img || '',
+                    /* 每個磅數各自有 RG / Diff / MB Diff，加入球時要依磅數帶入 */
+                    weights: b.weights || {},
+                    intDiff: b.intDiff || '',
+                    coreType: b.coreType || '',
+                    coverType: b.coverType || '',
+                    finish: b.finish || '',
+                    massBias: b.massBias || '',
                 }));
+                /* 型號索引（加入時找規格用） */
+                state.ballCatalogByKey = {};
+                state.bowlingBallCatalog.forEach(b => {
+                    state.ballCatalogByKey[ballKeyOf(b.brand, b.model)] = b;
+                });
             } catch (e) {
                 console.warn('球庫名錄載入失敗', e);
                 state.bowlingBallCatalog = [];
@@ -12481,9 +12638,38 @@
             state.allBowlingBalls = val;
             state.myBowlingBalls = val[authState.user.uid] || {};
             renderMyBallList();
+            migrateLegacyMyBalls(val[authState.user.uid] || {});
             /* 後台球庫管理若開著，也要跟著更新 */
             const am = document.getElementById('ballAdminModal');
             if (am && am.style.display !== 'none') renderBallAdminList();
+        }
+        /* 舊格式相容：舊資料的 key 沒有 @磅數 → 升級成 @15（需求：已加入者預設 15 磅），
+           並補上 weight=15。舊的無 hand 欄位則標為「打法未設定」，不亂猜。 */
+        async function migrateLegacyMyBalls(mine) {
+            if (!authState.user || !mine) return;
+            const legacy = Object.entries(mine).filter(([k, v]) => k.indexOf('@') < 0);
+            if (!legacy.length) return;
+            for (const [oldKey, raw] of legacy) {
+                const v = raw || {};
+                const newKey = myBallKeyOf(v.brand || '', v.model || '', BALL_DEFAULT_WEIGHT);
+                const payload = {
+                    ...v,
+                    weight: BALL_DEFAULT_WEIGHT,
+                    hand: v.hand === 'one' || v.hand === 'two' ? v.hand : '',
+                    migratedAt: Date.now(),
+                };
+                try {
+                    await set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + newKey), payload);
+                    if (newKey !== oldKey) await remove(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + oldKey));
+                    /* 本地立即同步，不等 snapshot */
+                    if (!state.myBowlingBalls) state.myBowlingBalls = {};
+                    state.myBowlingBalls[newKey] = payload;
+                    if (newKey !== oldKey) delete state.myBowlingBalls[oldKey];
+                    renderMyBallList();
+                } catch (e) {
+                    console.warn('舊球庫資料升級失敗', oldKey, e);
+                }
+            }
         }
         function onBowlingBallImagesSnap(snap) {
             state.bowlingBallImages = snap.val() || {};
@@ -12492,10 +12678,24 @@
 
         function myBallEntries() {
             return Object.entries(state.myBowlingBalls || {})
-                .map(([key, v]) => ({ key, ...v }))
-                .sort((a, b) => (a.brand || '').localeCompare(b.brand || '') || (a.model || '').localeCompare(b.model || ''));
+                .map(([key, v]) => {
+                    const o = v || {};
+                    /* 舊資料沒有 weight → 視為 15 磅（需求：已加入者預設 15 磅） */
+                    const weight = Number(o.weight) || BALL_DEFAULT_WEIGHT;
+                    const hand = o.hand === 'two' ? 'two' : (o.hand === 'one' ? 'one' : '');
+                    return { key, ...o, weight, hand };
+                })
+                .sort((a, b) => {
+                    /* 排序：品牌 → 型號 → 磅數（大→小）→ 單手/雙手 */
+                    return (a.brand || '').localeCompare(b.brand || '')
+                        || (a.model || '').localeCompare(b.model || '')
+                        || (b.weight - a.weight)
+                        || String(a.hand).localeCompare(String(b.hand));
+                });
         }
 
+        window.myBallEntries = myBallEntries;
+        window.renderMyBallList = renderMyBallList;
         function renderMyBallList() {
             const box = document.getElementById('myBallList');
             if (!box) return;
@@ -12523,11 +12723,22 @@
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
                 if (b.df) extra.push('Diff ' + escapeHtml(b.df));
+                if (b.mbDiff) extra.push('MB Diff ' + escapeHtml(b.mbDiff));
                 if (b.core) extra.push(escapeHtml(b.core));
+                /* 明顯的磅數徽章 */
+                const wBadge = '<span class="mb-weight-badge">⚖️ ' + b.weight + ' 磅</span>';
+                /* 明顯的單手/雙手標記 */
+                const hInfo = ballHandInfo(b.hand);
+                const hBadge = hInfo
+                    ? '<span class="mb-hand-badge" style="background:' + hInfo.color + '22;color:' + hInfo.color + ';border-color:' + hInfo.color + '66;">'
+                      + hInfo.icon + ' ' + hInfo.label + '</span>'
+                    : '<span class="mb-hand-badge mb-hand-unset">打法未設定</span>';
                 return '<div class="mb-item" data-key="' + escapeHtml(b.key) + '">'
                     + thumb
                     + '<div class="mb-info">'
-                    + '<div class="mb-name"><a href="#" class="mb-link" data-slug="' + escapeHtml(b.slug || '') + '" data-brand="' + escapeHtml(b.brand || '') + '" data-model="' + escapeHtml(b.model || '') + '">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</a></div>'
+                    + '<div class="mb-name"><a href="#" class="mb-link" data-slug="' + escapeHtml(b.slug || '') + '" data-brand="' + escapeHtml(b.brand || '') + '" data-model="' + escapeHtml(b.model || '') + '">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</a>'
+                    + ' ' + wBadge + ' ' + hBadge
+                    + '</div>'
                     + (extra.length ? '<div class="mb-spec">' + extra.join(' · ') + '</div>' : '')
                     + '</div>'
                     + '<button type="button" class="mb-del" title="移除" onclick="removeMyBall(\'' + escapeHtml(b.key) + '\')">🗑️</button>'
@@ -12601,35 +12812,130 @@
             const mine = state.myBowlingBalls || {};
             box.innerHTML = hits.map(b => {
                 const key = ballKeyOf(b.brand, b.model);
-                const owned = !!mine[key];
+                /* 檢查是否已擁有（舊 key 或帶磅數的 key 都算） */
+                const ownedKeys = Object.keys(mine).filter(k => k === key || k.indexOf(key + '@') === 0);
+                const owned = ownedKeys.length > 0;
+                const ownedLabel = owned
+                    ? '✓ 已有' + (ownedKeys.length > 1 ? ' (' + ownedKeys.length + ' 磅數)' : '')
+                    : '＋ 加入我的球庫';
+                /* 顯示這個型號有幾種磅數規格 */
+                const ws = ballAvailableWeights(b);
+                const wHint = ws.length > 1 ? ws.join('/') + ' 磅' : (ws[0] + ' 磅');
                 return '<div class="bs-item">'
                     + '<div class="bs-name"><b>' + escapeHtml(b.brand) + '</b> ' + escapeHtml(b.model)
-                    + (b.rg ? ' <span class="bs-spec">RG ' + escapeHtml(b.rg) + '</span>' : '') + '</div>'
+                    + (b.rg ? ' <span class="bs-spec">RG ' + escapeHtml(b.rg) + '</span>' : '')
+                    + ' <span class="bs-spec">' + escapeHtml(wHint) + '</span></div>'
                     + '<button type="button" class="btn btn-sm" ' + (owned ? 'disabled' : '') + ' onclick="addMyBall(\'' + escapeHtml(key) + '\')">'
-                    + (owned ? '✓ 已有' : '＋ 加入我的球庫') + '</button>'
+                    + ownedLabel + '</button>'
                     + '</div>';
             }).join('');
         };
 
-        /* 新增到我的球庫 */
+        /* 新增到我的球庫（第一階段：開對話框選磅數 + 打法） */
         window.addMyBall = function(key) {
             if (!authState.user) { signInWithGoogle(); return; }
             const catalog = mergedBallCatalog().find(b => ballKeyOf(b.brand, b.model) === key);
             if (!catalog) { showToast('找不到這顆球，請重新搜尋'); return; }
+            const modal = document.getElementById('ballAddModal');
+            if (!modal) { showToast('介面載入失敗，請重新整理'); return; }
+            const title = document.getElementById('ballAddTitle');
+            if (title) title.textContent = '加入：' + catalog.brand + ' ' + catalog.model;
+            const wBox = document.getElementById('ballAddWeightBox');
+            const wHint = document.getElementById('ballAddWeightHint');
+            /* 可選磅數：優先用該型號實際有的規格，否則用預設清單 */
+            const avail = ballAvailableWeights(catalog);
+            const opts = avail.length > 1 ? avail : BALL_WEIGHT_OPTIONS;
+            window._ballAddDraft = { key: key, catalog: catalog, weight: 0, hand: '' };
+            if (wBox) {
+                wBox.innerHTML = opts.map(w => {
+                    const spec = ballSpecAtWeight(catalog, w);
+                    const label = w + ' 磅' + (spec.rg ? '（RG ' + spec.rg + '）' : '');
+                    return '<button type="button" class="btn btn-sm" data-weight="' + w + '" onclick="pickBallAddWeight(' + w + ')" style="min-height:40px;">'
+                        + escapeHtml(label) + '</button>';
+                }).join('');
+            }
+            if (wHint) {
+                wHint.textContent = avail.length > 1
+                    ? '這款球有 ' + avail.join('/') + ' 磅的不同規格，請選你實際使用的磅數。'
+                    : '這款球沒有分別的磅數規格資料，將以 15 磅登錄。';
+            }
+            /* 玩法按鈕清除選中狀態 */
+            (document.getElementById('ballAddHandBox') || { querySelectorAll: () => [] }).querySelectorAll('[data-hand]').forEach(btn => {
+                btn.style.borderColor = '';
+                btn.style.background = '';
+                btn.style.fontWeight = '';
+            });
+            const confirmBtn = document.getElementById('ballAddConfirmBtn');
+            if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.style.opacity = '.5'; }
+            modal.style.display = 'flex';
+        };
+        window.closeBallAddModal = function() {
+            const modal = document.getElementById('ballAddModal');
+            if (modal) modal.style.display = 'none';
+            window._ballAddDraft = null;
+        };
+        window.pickBallAddWeight = function(w) {
+            const d = window._ballAddDraft;
+            if (!d) return;
+            d.weight = Number(w) || BALL_DEFAULT_WEIGHT;
+            const wBox = document.getElementById('ballAddWeightBox');
+            if (wBox) wBox.querySelectorAll('[data-weight]').forEach(btn => {
+                const on = Number(btn.dataset.weight) === d.weight;
+                btn.style.background = on ? 'var(--poke-blue)' : '';
+                btn.style.color = on ? '#fff' : '';
+                btn.style.fontWeight = on ? '700' : '';
+                btn.style.borderColor = on ? 'var(--poke-blue)' : '';
+            });
+            window._syncBallAddConfirm();
+        };
+        window.pickBallAddHand = function(hand) {
+            const d = window._ballAddDraft;
+            if (!d) return;
+            d.hand = hand === 'two' ? 'two' : 'one';
+            const hBox = document.getElementById('ballAddHandBox');
+            if (hBox) hBox.querySelectorAll('[data-hand]').forEach(btn => {
+                const on = btn.dataset.hand === d.hand;
+                btn.style.background = on ? (on ? 'var(--poke-blue)' : '') : '';
+                btn.style.borderWidth = on ? '2px' : '';
+                btn.style.fontWeight = on ? '700' : '';
+            });
+            window._syncBallAddConfirm();
+        };
+        window._syncBallAddConfirm = function() {
+            const d = window._ballAddDraft;
+            const btn = document.getElementById('ballAddConfirmBtn');
+            if (!d || !btn) return;
+            const ok = !!d.weight && !!d.hand;
+            btn.disabled = !ok;
+            btn.style.opacity = ok ? '1' : '.5';
+        };
+        /* 第二階段：確認加入 */
+        window.confirmAddMyBall = function() {
+            if (!authState.user) { signInWithGoogle(); return; }
+            const d = window._ballAddDraft;
+            if (!d || !d.weight || !d.hand) { showToast('請先選磅數與打法'); return; }
+            const catalog = d.catalog;
+            const spec = ballSpecAtWeight(catalog, d.weight);
+            const key = myBallKeyOf(catalog.brand, catalog.model, d.weight);
+            const handInfo = ballHandInfo(d.hand);
             const payload = {
                 brand: catalog.brand, model: catalog.model, slug: catalog.slug || '',
-                rg: catalog.rg || '', df: catalog.df || '', core: catalog.core || '',
+                weight: d.weight, hand: d.hand,
+                rg: spec.rg || '', df: spec.df || '', mbDiff: spec.mbDiff || '',
+                core: catalog.core || '',
                 cover: catalog.cover || '', rel: catalog.rel || '',
                 img: catalog.img || '',
                 addedAt: Date.now()
             };
             set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + key), payload)
                 .then(() => {
-                    showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」');
+                    showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」' + d.weight + ' 磅 · ' + (handInfo ? handInfo.label : ''));
+                    closeBallAddModal();
                     /* 加入成功後清空搜尋，讓使用者可以繼續挑下一顆 */
                     const inp = document.getElementById('ballSearchInput');
                     if (inp) inp.value = '';
                     renderBallSearchResults();
+                    renderMyBallList();
                 })
                 .catch(err => showToast('加入失敗：' + (err && err.message || err)));
         };
@@ -12660,13 +12966,21 @@
             const base = (state.bowlingBallCatalog || []).filter(b => {
                 const k = ballKeyOf(b.brand, b.model);
                 const o = over[k];
-                return !(o && o.deleted === true);
+                /* 已刪除 → 排除 */
+                if (o && o.deleted === true) return false;
+                /* 有覆寫（後台改過內容）→ 由覆寫取代，避免重複出現 */
+                if (o && o.editedAt) return false;
+                return true;
             });
             return base.concat(added.map(m => ({
                 brand: m.brand, model: m.model, slug: m.slug || '',
                 rg: m.rg || '', df: m.df || '', core: m.core || '',
                 cover: m.cover || '', rel: m.rel || '', img: m.img || '',
-                custom: true
+                weights: m.weights || {},
+                intDiff: m.intDiff || '', coreType: m.coreType || '',
+                coverType: m.coverType || '', finish: m.finish || '',
+                massBias: m.massBias || '',
+                custom: true, edited: !!m.editedAt
             })));
         }
         function refreshBallCatalogMerged() {
@@ -12724,7 +13038,7 @@
                 return '<div class="mb-item" data-key="' + escapeHtml(key) + '">'
                     + thumb
                     + '<div class="mb-info">'
-                    + '<div class="mb-name">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</div>'
+                    + '<div class="mb-name"><a href="#" class="mb-link" onclick="openBallModelEditModal(\'' + escapeHtml(key) + '\');return false;">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</a></div>'
                     + (extra.length ? '<div class="mb-spec">' + extra.join(' · ') + '</div>' : '')
                     + '</div>'
                     + '<button type="button" class="mb-del" title="上傳圖片" onclick="openBallImageUpload(\'' + escapeHtml(key) + '\')">🖼️</button>'
@@ -12736,6 +13050,117 @@
                     '<div style="text-align:center;padding:10px;color:var(--text-sub);font-size:0.82rem;">只顯示前 400 筆，請用搜尋縮小範圍</div>');
             }
         }
+
+        /* ==================== 型號編輯彈窗 ====================
+           後台點型號名稱 → 彈出編輯視窗：可改品牌/型號/規格/外層，也可更換圖片。
+           覆寫層寫在 bowlingBallSettings/ballModels/<key>，與刪除旗標同一份資料。 */
+        window.openBallModelEditModal = function(key) {
+            if (!canManageBalls()) { showToast('沒有權限'); return; }
+            const b = mergedBallCatalog().find(x => ballKeyOf(x.brand, x.model) === key);
+            if (!b) { showToast('找不到這個型號'); return; }
+            window._ballModelEditKey = key;
+            const t = document.getElementById('ballModelEditTitle');
+            if (t) t.textContent = '編輯：' + b.brand + ' ' + b.model;
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+            set('ballModelEditBrand', b.brand);
+            set('ballModelEditModel', b.model);
+            set('ballModelEditRg', b.rg);
+            set('ballModelEditDiff', b.df);
+            set('ballModelEditCore', b.core);
+            set('ballModelEditCover', b.cover);
+            set('ballModelEditSlug', b.slug);
+            /* 縮圖預覽 */
+            const img = ballImageUrl(b);
+            const box = document.getElementById('ballModelEditThumbBox');
+            if (box) {
+                if (img) {
+                    box.innerHTML = '<img src="' + escapeHtml(ballImgSrc(img)) + '" alt="" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentNode.innerHTML=\'🖼️\'">';
+                } else { box.innerHTML = '🖼️'; }
+            }
+            /* 各磅數規格表 */
+            const ws = b.weights && typeof b.weights === 'object' ? b.weights : {};
+            const wBox = document.getElementById('ballModelEditWeights');
+            const wKeys = Object.keys(ws).map(Number).filter(n => n > 0).sort((x, y) => y - x);
+            const rows = wKeys.length ? wKeys : [15];
+            if (wBox) {
+                wBox.innerHTML = '<div style="font-size:.78rem;color:var(--text-sub);margin-bottom:6px;">磅數 · RG · Diff · MB Diff（留空表示不變更）</div>'
+                    + rows.map(w => {
+                        const s = ws[String(w)] || {};
+                        return '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">'
+                            + '<span style="flex:none;width:52px;font-size:.82rem;font-weight:700;">' + w + ' 磅</span>'
+                            + '<input type="text" data-w="' + w + '" data-f="rg" value="' + escapeHtml(s.rg || '') + '" placeholder="RG" style="flex:1;min-width:0;font-size:.85rem;min-height:38px;padding:4px 8px;">'
+                            + '<input type="text" data-w="' + w + '" data-f="diff" value="' + escapeHtml(s.diff || '') + '" placeholder="Diff" style="flex:1;min-width:0;font-size:.85rem;min-height:38px;padding:4px 8px;">'
+                            + '<input type="text" data-w="' + w + '" data-f="mbDiff" value="' + escapeHtml(s.mbDiff || '') + '" placeholder="MB Diff" style="flex:1;min-width:0;font-size:.85rem;min-height:38px;padding:4px 8px;">'
+                            + '</div>';
+                    }).join('');
+            }
+            const modal = document.getElementById('ballModelEditModal');
+            if (modal) modal.style.display = 'flex';
+            /* 圖片上傳按鈕綁定目前型號 */
+            const imgBtn = document.getElementById('ballModelEditImgBtn');
+            if (imgBtn) imgBtn.onclick = () => openBallImageUpload(key);
+        };
+        window.closeBallModelEditModal = function() {
+            const modal = document.getElementById('ballModelEditModal');
+            if (modal) modal.style.display = 'none';
+            window._ballModelEditKey = null;
+        };
+        window.saveBallModelEdit = async function() {
+            if (!canManageBalls()) { showToast('沒有權限'); return; }
+            const oldKey = window._ballModelEditKey;
+            if (!oldKey) { showToast('請重新選擇型號'); return; }
+            const brand = (document.getElementById('ballModelEditBrand').value || '').trim();
+            const model = (document.getElementById('ballModelEditModel').value || '').trim();
+            if (!brand || !model) { showToast('品牌與型號都要填'); return; }
+            const newKey = ballKeyOf(brand, model);
+            /* 讀出磅數規格（空字串 → 不變更） */
+            const wBox = document.getElementById('ballModelEditWeights');
+            const weights = {};
+            if (wBox) {
+                wBox.querySelectorAll('input[data-w]').forEach(inp => {
+                    const w = String(inp.dataset.w);
+                    const f = inp.dataset.f;
+                    const v = (inp.value || '').trim();
+                    if (!weights[w]) weights[w] = {};
+                    if (v) weights[w][f] = v;
+                });
+            }
+            /* 取得現有覆寫資料（可能是目錄項，需要先建一份） */
+            const over = ballModelOverrides();
+            const existing = over[oldKey] || {};
+            const src = mergedBallCatalog().find(x => ballKeyOf(x.brand, x.model) === oldKey) || {};
+            const payload = {
+                brand, model,
+                slug: (document.getElementById('ballModelEditSlug').value || '').trim() || (src.slug || existing.slug || ''),
+                rg: (document.getElementById('ballModelEditRg').value || '').trim(),
+                df: (document.getElementById('ballModelEditDiff').value || '').trim(),
+                core: (document.getElementById('ballModelEditCore').value || '').trim(),
+                cover: (document.getElementById('ballModelEditCover').value || '').trim(),
+                rel: existing.rel || src.rel || '',
+                img: existing.img || src.img || '',
+                weights: Object.keys(weights).length ? weights : (existing.weights || src.weights || {}),
+                addedAt: existing.addedAt || Date.now(),
+                editedAt: Date.now(),
+                deleted: false,
+            };
+            try {
+                await set(ref(db, 'bowlingBallSettings/ballModels/' + newKey), payload);
+                if (newKey !== oldKey) {
+                    await set(ref(db, 'bowlingBallSettings/ballModels/' + oldKey + '/deleted'), true);
+                    await set(ref(db, 'bowlingBallSettings/ballModels/' + oldKey + '/deletedAt'), Date.now());
+                }
+                if (!state.ballModelSettings) state.ballModelSettings = {};
+                if (!state.ballModelSettings.models) state.ballModelSettings.models = {};
+                state.ballModelSettings.models[newKey] = payload;
+                if (newKey !== oldKey) state.ballModelSettings.models[oldKey] = { ...(state.ballModelSettings.models[oldKey] || {}), deleted: true, deletedAt: Date.now() };
+                refreshBallCatalogMerged();
+                renderBallAdminList();
+                closeBallModelEditModal();
+                showToast('✅ 已儲存：' + brand + ' ' + model);
+            } catch (e) {
+                showToast('儲存失敗：' + (e && e.message || e));
+            }
+        };
 
         /* 新增型號表單 */
         window.openBallModelAddForm = function() {
