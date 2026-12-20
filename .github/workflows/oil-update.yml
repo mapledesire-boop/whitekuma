@@ -1,0 +1,51 @@
+name: 每週更新台中館油圖
+
+# 網站本身自主更新：抓取台中館最新油圖並保留歷史版本，不依賴 OpenClaw / AI 端。
+# 來源是 localgymsandfitness.com 的台中館鏡像頁（Facebook 未登入讀不到貼文）。
+on:
+  schedule:
+    # 每週三 20:20（台北時間）
+    - cron: '20 12 * * 3'
+  workflow_dispatch:
+
+concurrency:
+  group: oil-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: 抓台中館油圖
+        env:
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: node scripts/fetch_oil.mjs
+
+      - name: 有變更就 commit + push
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "whitekuma-bot"
+          git config user.email "whitekuma-bot@users.noreply.github.com"
+          git add oil/taichung
+          if git diff --cached --quiet; then
+            echo "::notice::油圖沒有變更，跳過 commit"
+            exit 0
+          fi
+          git commit -m "chore(oil): 更新台中館油圖 $(date +%Y-%m-%d)"
+          git push origin HEAD:${{ github.ref_name }}
