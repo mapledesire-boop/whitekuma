@@ -1,82 +1,3178 @@
 {
- "storm_marvel_u_nxt": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-u-nxt.png?itok=_s3Il27S",
+ "storm_q_tour_nano_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
   "brand": "Storm",
-  "model": "Marvel U Nxt",
-  "title": "marvelu-nxt",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/marvelu-nxt",
+  "model": "!Q Tour Nano Pearl",
+  "title": "q-tour-nano",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-nano",
   "source": "bowwwl.com",
-  "rule": "exact"
+  "rule": "variant"
  },
- "storm_ultra_son_q": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-ultra-soniq.png?itok=4Heo_GnO",
+ "storm_clear_storm_electric_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/clear-storm-electric-blue.png?itok=tGLSC7Eu",
   "brand": "Storm",
-  "model": "Ultra Son Q",
-  "title": "ultra-sonq",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/ultra-sonq",
+  "model": "Clear Storm Electric Blue",
+  "title": "clear-storm-electric-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/clear-storm-electric-blue",
   "source": "bowwwl.com",
   "rule": "exact"
  },
- "storm_son_q": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-soniq.png?itok=CiU0Zk2y",
+ "storm_ice_storm_blue_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ice-storm-blue-white.png?itok=QlBMvodj",
   "brand": "Storm",
-  "model": "Son Q",
-  "title": "sonq",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/sonq",
+  "model": "Ice Storm - Blue/White",
+  "title": "ice-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/ice-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_ice_storm_purple_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ice-storm-blue-white.png?itok=QlBMvodj",
+  "brand": "Storm",
+  "model": "Ice Storm - Purple/White",
+  "title": "ice-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/ice-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_surge_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-gold-bronze-medallion.png?itok=bz_My7a-",
+  "brand": "Storm",
+  "model": "Tropical Surge - Purple",
+  "title": "tropical-surge-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_surge_pink_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-gold-bronze-medallion.png?itok=bz_My7a-",
+  "brand": "Storm",
+  "model": "Tropical Surge - Pink/Black",
+  "title": "tropical-surge-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_surge_pink_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-gold-bronze-medallion.png?itok=bz_My7a-",
+  "brand": "Storm",
+  "model": "Tropical Surge - Pink/Purple",
+  "title": "tropical-surge-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_surge_yellow_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-gold-bronze-medallion.png?itok=bz_My7a-",
+  "brand": "Storm",
+  "model": "Tropical Surge - Yellow/Black",
+  "title": "tropical-surge-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "visionary_warlock_xv_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-warlock-xv-pearl_0.png?itok=i8NtlFaW",
+  "brand": "Visionary",
+  "model": "Warlock XV Pearl",
+  "title": "warlock-xv-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/warlock-xv-pearl",
   "source": "bowwwl.com",
   "rule": "exact"
  },
- "hammer_rip_d": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-ripd.png?itok=OEjIgbny",
-  "brand": "Hammer",
-  "model": "Rip D",
-  "title": "ripd",
-  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/ripd",
-  "source": "bowwwl.com",
-  "rule": "exact"
- },
- "columbia_300_n_s_ne_antics": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-nsane-antics.png?itok=qLP2UYW0",
+ "columbia_300_white_dot_black_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-blue-dot.png?itok=4flprfCy",
   "brand": "Columbia 300",
-  "model": "N S Ne Antics",
-  "title": "nsne-antics",
-  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/nsne-antics",
+  "model": "White Dot - Black/Blue",
+  "title": "blue-dot",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/blue-dot",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_white_dot_pink_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-blue-dot.png?itok=4flprfCy",
+  "brand": "Columbia 300",
+  "model": "White Dot - Pink/Black",
+  "title": "blue-dot",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/blue-dot",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_beast_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-blue-pearl.png?itok=bkUS4Vio",
+  "brand": "Columbia 300",
+  "model": "Beast Blue Pearl",
+  "title": "beast-blue-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-blue-pearl",
   "source": "bowwwl.com",
   "rule": "exact"
  },
- "storm_freak_n_frantic": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-freakn-frantic.png?itok=JLJAmOyi",
+ "columbia_300_beast_purple_sparkle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-purple-sparkle.png?itok=VsRCO8UD",
+  "brand": "Columbia 300",
+  "model": "Beast Purple Sparkle",
+  "title": "beast-purple-sparkle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-purple-sparkle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_black_pink_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-black-pink-purple.png?itok=TxA3aZwl",
+  "brand": "Columbia 300",
+  "model": "Beast Black Pink Purple",
+  "title": "beast-black-pink-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-black-pink-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_blue_red_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-blue-red-black.png?itok=_iu83IaW",
+  "brand": "Columbia 300",
+  "model": "Beast Blue Red Black",
+  "title": "beast-blue-red-black",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-blue-red-black",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_messenger_black_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-black-gold.png?itok=EAnjfCl4",
+  "brand": "Columbia 300",
+  "model": "Messenger - Black/Gold",
+  "title": "messenger-2019-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/messenger-2019-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_messenger_pink_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-black-gold.png?itok=EAnjfCl4",
+  "brand": "Columbia 300",
+  "model": "Messenger - Pink/Purple",
+  "title": "messenger-2019-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/messenger-2019-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_messenger_red_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-black-gold.png?itok=EAnjfCl4",
+  "brand": "Columbia 300",
+  "model": "Messenger - Red/Black",
+  "title": "messenger-2019-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/messenger-2019-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "ebonite_game_breaker_3_black_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-game-breaker-3-black-blue.png?itok=tuJ3evRj",
+  "brand": "Ebonite",
+  "model": "Game Breaker 3 Black/Blue",
+  "title": "game-breaker-3-blackblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/game-breaker-3-blackblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_stinger_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-stinger-pearl.png?itok=JOywzdEr",
+  "brand": "Ebonite",
+  "model": "Stinger Pearl",
+  "title": "stinger-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/stinger-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_stinger_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-stinger-hybrid.png?itok=VFD8Yk3Z",
+  "brand": "Ebonite",
+  "model": "Stinger Hybrid",
+  "title": "stinger-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/stinger-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_web_pearl_2019": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-web-pearl.png?itok=kNapQMe4",
+  "brand": "Hammer",
+  "model": "Web Pearl (2019)",
+  "title": "web-pearl-2019",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/web-pearl-2019",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-pink.png?itok=MmyrVCrs",
+  "brand": "Hammer",
+  "model": "Black Widow Pink",
+  "title": "black-widow-pink",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-pink",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_black_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-black-gold.png?itok=0ei_Yeyd",
+  "brand": "Hammer",
+  "model": "Black Widow Black/Gold",
+  "title": "black-widow-blackgold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-blackgold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_afterburner_blue_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-blue-black.png?itok=kvJx06I5",
+  "brand": "900 Global",
+  "model": "Afterburner - Blue/Black",
+  "title": "afterburner-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/afterburner-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "900_global_afterburner_purple_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-blue-black.png?itok=kvJx06I5",
+  "brand": "900 Global",
+  "model": "Afterburner - Purple/Black",
+  "title": "afterburner-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/afterburner-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "roto_grip_hustle_pbr_purple_black_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-pbr.png?itok=Pg5U9hqq",
+  "brand": "Roto Grip",
+  "model": "Hustle PBR (Purple/Black/Red)",
+  "title": "hustle-pbr-purpleblackred",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pbr-purpleblackred",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_rap_royal_aqua_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-rap.png?itok=0QWP8gwA",
+  "brand": "Roto Grip",
+  "model": "Hustle RAP (Royal/Aqua/Purple)",
+  "title": "hustle-rap-royalaquapurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-rap-royalaquapurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_au_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-au.png?itok=Ovma5b8_",
+  "brand": "Roto Grip",
+  "model": "Hustle Au (Gold)",
+  "title": "hustle-au-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-au-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_3tp_3_tone_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-3tp.png?itok=FFhKO_aL",
+  "brand": "Roto Grip",
+  "model": "Hustle 3TP (3 Tone Purple)",
+  "title": "hustle-3tp-3-tone-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-3tp-3-tone-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_hsb_hybrid_silver_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-hsb.png?itok=iY0tPlVF",
+  "brand": "Roto Grip",
+  "model": "Hustle HSB (Hybrid Silver/Black)",
+  "title": "hustle-hsb-hybrid-silverblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hsb-hybrid-silverblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_ink_ink_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-ink.png?itok=dryYUyRi",
+  "brand": "Roto Grip",
+  "model": "Hustle INK (Ink Blue)",
+  "title": "hustle-ink-ink-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-ink-ink-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "seismic_blackout_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/seismic-blackout-pearl.png?itok=KmXPkfj9",
+  "brand": "Seismic",
+  "model": "Blackout Pearl",
+  "title": "blackout-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/seismic/blackout-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_amb_centaur_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-centaur-amb-bronze-pearl.png?itok=xxM96KFD",
+  "brand": "Visionary",
+  "model": "AMB Centaur Pearl",
+  "title": "amb-centaur-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/amb-centaur-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_centaur_green_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-centaur-green-blue.png?itok=Dfjk6pCR",
+  "brand": "Visionary",
+  "model": "Centaur Green/Blue",
+  "title": "centaur-greenblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/centaur-greenblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_purple_ice_executioner": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-executioner-purple-ice.png?itok=J3cR2REg",
+  "brand": "Visionary",
+  "model": "Purple Ice Executioner",
+  "title": "purple-ice-executioner",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/purple-ice-executioner",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_green_gargoyle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gargoyle-green.png?itok=xPJdmpNW",
+  "brand": "Visionary",
+  "model": "Green Gargoyle",
+  "title": "green-gargoyle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/green-gargoyle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_slate_blue_gargoyle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gargoyle-slate-blue.png?itok=3NqxK9I3",
+  "brand": "Visionary",
+  "model": "Slate Blue Gargoyle",
+  "title": "slate-blue-gargoyle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/slate-blue-gargoyle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_violet_gargoyle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gargoyle-violet.png?itok=UT9c97ci",
+  "brand": "Visionary",
+  "model": "Violet Gargoyle",
+  "title": "violet-gargoyle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/violet-gargoyle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_gladiator_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gladiator-pearl.png?itok=P_vwEhra",
+  "brand": "Visionary",
+  "model": "Gladiator Pearl",
+  "title": "gladiator-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/gladiator-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_blue_sparkle_gryphon": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gryphon-blue-sparkle.png?itok=esjvMs3v",
+  "brand": "Visionary",
+  "model": "Blue Sparkle Gryphon",
+  "title": "blue-sparkle-gryphon",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/blue-sparkle-gryphon",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_immortal_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-immortal-pearl.png?itok=cYd7JApo",
+  "brand": "Visionary",
+  "model": "Immortal Pearl",
+  "title": "immortal-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/immortal-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_mixed_breed_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-mixed-breed-pearl.png?itok=B_B6KifI",
+  "brand": "Visionary",
+  "model": "Mixed Breed Pearl",
+  "title": "mixed-breed-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/mixed-breed-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_new_breed_particle_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-new-breed-particle-pearl.png?itok=T8ina5tY",
+  "brand": "Visionary",
+  "model": "New Breed Particle Pearl",
+  "title": "new-breed-particle-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/new-breed-particle-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_new_breed_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-new-breed-pearl.png?itok=sU_15FEC",
+  "brand": "Visionary",
+  "model": "New Breed Pearl",
+  "title": "new-breed-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/new-breed-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_ogre_ss_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-ogre-ss-pearl.png?itok=lJ4uxU0V",
+  "brand": "Visionary",
+  "model": "Ogre SS Pearl",
+  "title": "ogre-ss-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/ogre-ss-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_ogre_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-ogre-pearl.png?itok=g85-ZAGh",
+  "brand": "Visionary",
+  "model": "Ogre Pearl",
+  "title": "ogre-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/ogre-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_clear_gargoyle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-clear-gargoyle.png?itok=Prt_E-Rx",
+  "brand": "Visionary",
+  "model": "Clear Gargoyle",
+  "title": "clear-gargoyle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/clear-gargoyle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_blue_warlock": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-warlock-blue.png?itok=nDdHtd9F",
+  "brand": "Visionary",
+  "model": "Blue Warlock",
+  "title": "blue-warlock",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/blue-warlock",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_orange_warlock": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-warlock-orange.png?itok=qtpicUe-",
+  "brand": "Visionary",
+  "model": "Orange Warlock",
+  "title": "orange-warlock",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/orange-warlock",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_purple_warlock_dc": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-warlock-dc-purple.png?itok=rm8oG_KY",
+  "brand": "Visionary",
+  "model": "Purple Warlock DC",
+  "title": "purple-warlock-dc",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/purple-warlock-dc",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_gladiator_wrath_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gladiator-wrath-black-solid.jpg?itok=_oqKOgjG",
+  "brand": "Visionary",
+  "model": "Gladiator Wrath Black Solid",
+  "title": "gladiator-wrath-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/gladiator-wrath-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "visionary_gladiator_wrath_black_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/visionary-gladiator-black-pearl.jpg?itok=fKlTPvHS",
+  "brand": "Visionary",
+  "model": "Gladiator Wrath Black Pearl",
+  "title": "gladiator-wrath-black-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/visionary/gladiator-wrath-black-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_assault_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-assault-pearl.png?itok=DxCiyxGw",
+  "brand": "Roto Grip",
+  "model": "Assault Pearl",
+  "title": "assault-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/assault-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_crown_clear_polyester": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-crown-1.png?itok=HkqOUz74",
+  "brand": "Roto Grip",
+  "model": "Crown Clear Polyester",
+  "title": "crown-clear-polyester",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/crown-clear-polyester",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_golden_globe": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-golden-globe.png?itok=uo1kzw8F",
+  "brand": "Roto Grip",
+  "model": "Golden Globe",
+  "title": "golden-globe",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/golden-globe",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_pro_purple_raspberry_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-pro.png?itok=8otcV7_Q",
+  "brand": "Roto Grip",
+  "model": "Hustle PRO (Purple/Raspberry/Orange)",
+  "title": "hustle-pro-purpleraspberryorange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pro-purpleraspberryorange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_rig_red_indigo_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-rig.png?itok=GpDDR13s",
+  "brand": "Roto Grip",
+  "model": "Hustle RIG (Red/Indigo/Gold)",
+  "title": "hustle-rig-redindigogold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-rig-redindigogold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_pow_pink_onyx_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-pow.png?itok=iMBMeByf",
+  "brand": "Roto Grip",
+  "model": "Hustle POW (Pink/Onyx/White)",
+  "title": "hustle-pow-pinkonyxwhite",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pow-pinkonyxwhite",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_say_silver_aqua_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-say.png?itok=pfs_gXve",
+  "brand": "Roto Grip",
+  "model": "Hustle SAY (Silver/Aqua/Yellow)",
+  "title": "hustle-say-silveraquayellow",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-say-silveraquayellow",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_hyb_hybrid_black_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-hyb.png?itok=-76oRlmX",
+  "brand": "Roto Grip",
+  "model": "Hustle HYB (Hybrid Black/Blue)",
+  "title": "hustle-hyb-hybrid-blackblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hyb-hybrid-blackblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_loco_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-loco-pearl.png?itok=MhnXVlHX",
+  "brand": "Roto Grip",
+  "model": "Loco (Pearl)",
+  "title": "loco-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/loco-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "banger_hole_finder_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/banger-hole-finder-pearl.png?itok=RvBUpKq6",
+  "brand": "Banger",
+  "model": "Hole Finder Pearl",
+  "title": "hole-finder-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/banger/hole-finder-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_mutant_cell_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-mutant-cell-pearl.png?itok=9hNk7BNg",
+  "brand": "Roto Grip",
+  "model": "Mutant Cell Pearl",
+  "title": "mutant-cell-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/mutant-cell-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_nomad_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-nomad-pearl.png?itok=d5x-2jRE",
+  "brand": "Roto Grip",
+  "model": "Nomad Pearl",
+  "title": "nomad-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/nomad-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_retro_roto_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-retro-roto-blue.png?itok=sPzEg2sL",
+  "brand": "Roto Grip",
+  "model": "Retro Roto Blue",
+  "title": "retro-roto-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/retro-roto-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_retro_roto_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-retro-roto-red.png?itok=FDV-bs0U",
+  "brand": "Roto Grip",
+  "model": "Retro Roto Red",
+  "title": "retro-roto-red",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/retro-roto-red",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_rg_clear_poly": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-rg-clear-poly.png?itok=9u_d2MdI",
+  "brand": "Roto Grip",
+  "model": "RG Clear Poly",
+  "title": "rg-clear-poly",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/rg-clear-poly",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_sd_73_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-sd-73-pearl.png?itok=kv6_bfWV",
+  "brand": "Roto Grip",
+  "model": "SD-73 Pearl",
+  "title": "sd-73-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/sd-73-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_silver_streak_particle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-silver-streak-particle.png?itok=3vfl7CuE",
+  "brand": "Roto Grip",
+  "model": "Silver Streak Particle",
+  "title": "silver-streak-particle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak-particle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_silver_streak_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-silver-streak-pearl.png?itok=8qsCC6DK",
+  "brand": "Roto Grip",
+  "model": "Silver Streak Pearl",
+  "title": "silver-streak-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_silver_streak_se": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-silver-streak-se_0.png?itok=8n4Wl-BH",
+  "brand": "Roto Grip",
+  "model": "Silver Streak SE",
+  "title": "silver-streak-se",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak-se",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_silver_streak": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-silver-streak.png?itok=zB_FvPZh",
+  "brand": "Roto Grip",
+  "model": "Silver Streak",
+  "title": "silver-streak",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/silver-streak",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_slingshot_black_pink_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-slingshot-lavender-lime-pearl.png?itok=xAQKEXil",
+  "brand": "Brunswick",
+  "model": "Slingshot - Black/Pink Pearl",
+  "title": "slingshot-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/slingshot-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_slingshot_gold_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-slingshot-lavender-lime-pearl.png?itok=xAQKEXil",
+  "brand": "Brunswick",
+  "model": "Slingshot - Gold/Blue Pearl",
+  "title": "slingshot-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/slingshot-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_slingshot_purple_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-slingshot-lavender-lime-pearl.png?itok=xAQKEXil",
+  "brand": "Brunswick",
+  "model": "Slingshot - Purple Pearl",
+  "title": "slingshot-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/slingshot-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_slingshot_red_orange_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-slingshot-lavender-lime-pearl.png?itok=xAQKEXil",
+  "brand": "Brunswick",
+  "model": "Slingshot - Red/Orange Pearl",
+  "title": "slingshot-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/slingshot-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_karma_purple_pink_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-karma-purple-pink-pearl.png?itok=7V1L1yCx",
+  "brand": "Brunswick",
+  "model": "Karma Purple/Pink Pearl",
+  "title": "karma-purplepink-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/karma-purplepink-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_karma_black_blue_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-karma-black-blue-solid.png?itok=Ez5yEThG",
+  "brand": "Brunswick",
+  "model": "Karma Black/Blue Solid",
+  "title": "karma-blackblue-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/karma-blackblue-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_karma_blue_green_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-karma-blue-green-pearl.png?itok=iWDfJrh7",
+  "brand": "Brunswick",
+  "model": "Karma Blue/Green Pearl",
+  "title": "karma-bluegreen-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/karma-bluegreen-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_power_groove_reactive_blue_red_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-power-groove-reactive-blue-pearl-ivory.png?itok=iGth8i2e",
+  "brand": "Brunswick",
+  "model": "Power Groove Reactive - Blue / Red Pearl",
+  "title": "power-groove-reactive-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/power-groove-reactive-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_power_groove_reactive_pink_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-power-groove-reactive-blue-pearl-ivory.png?itok=iGth8i2e",
+  "brand": "Brunswick",
+  "model": "Power Groove Reactive - Pink / Blue Pearl",
+  "title": "power-groove-reactive-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/power-groove-reactive-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_power_groove_reactive_black_pink_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-power-groove-reactive-blue-pearl-ivory.png?itok=iGth8i2e",
+  "brand": "Brunswick",
+  "model": "Power Groove Reactive - Black / Pink Pearl",
+  "title": "power-groove-reactive-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/power-groove-reactive-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "brunswick_avalanche_black_electric_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/avalanche-black-electric-green.png?itok=b4pGQcJb",
+  "brand": "Brunswick",
+  "model": "Avalanche Black/Electric Green",
+  "title": "avalanche-blackelectric-green",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/avalanche-blackelectric-green",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "dv8_alley_cat_pink_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-alley-cat-pink-black.png?itok=D-lj8oyO",
+  "brand": "Dv8",
+  "model": "Alley Cat - - Pink / Black",
+  "title": "alley-cat-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/alley-cat-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "dv8_alley_cat_purple_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-alley-cat-pink-black.png?itok=D-lj8oyO",
+  "brand": "Dv8",
+  "model": "Alley Cat - - Purple / Green",
+  "title": "alley-cat-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/alley-cat-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "dv8_misfit_orange_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-misfit-magenta-yellow.png?itok=laWtx8Ue",
+  "brand": "Dv8",
+  "model": "Misfit - Orange/Blue",
+  "title": "misfit-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/misfit-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "dv8_misfit_green_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-misfit-magenta-yellow.png?itok=laWtx8Ue",
+  "brand": "Dv8",
+  "model": "Misfit - Green/White",
+  "title": "misfit-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/misfit-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "dv8_misfit_red_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-misfit-red-orange_0.png?itok=LoojXhZr",
+  "brand": "Dv8",
+  "model": "Misfit Red/Orange",
+  "title": "misfit-redorange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/misfit-redorange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "dv8_misfit_pearl_neon_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-misfit-pearl.png?itok=dqQydBpf",
+  "brand": "Dv8",
+  "model": "Misfit Pearl Neon Yellow",
+  "title": "misfit-pearl-neon-yellow",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/misfit-pearl-neon-yellow",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_q_tour_pearl_sle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-pearl-sle.png?itok=wK7nbqml",
   "brand": "Storm",
-  "model": "Freak N Frantic",
-  "title": "freakn-frantic",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/freakn-frantic",
+  "model": "!Q Tour Pearl SLE",
+  "title": "q-tour-pearl-sle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl-sle",
   "source": "bowwwl.com",
   "rule": "exact"
  },
- "track_706c_a": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-706ca.png?itok=AduksCgD",
-  "brand": "Track",
-  "model": "706c A",
-  "title": "706ca",
-  "page": "https://www.bowwwl.com/bowling-ball-database/track/706ca",
-  "source": "bowwwl.com",
-  "rule": "exact"
- },
- "track_811c_t": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-811ct.png?itok=w9Mh3D8i",
-  "brand": "Track",
-  "model": "811c T",
-  "title": "811ct",
-  "page": "https://www.bowwwl.com/bowling-ball-database/track/811ct",
-  "source": "bowwwl.com",
-  "rule": "exact"
- },
- "storm_thunder_struck": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-thunderstruck.png?itok=b_7sKTf6",
+ "storm_big_hit_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-big-hit.png?itok=tddDlski",
   "brand": "Storm",
-  "model": "Thunder Struck",
-  "title": "thunderstruck",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/thunderstruck",
+  "model": "Big Hit Pearl",
+  "title": "big-hit-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/big-hit-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_clear_storm_white_navy": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-clear-storm-white-navy.png?itok=nkIOSeUa",
+  "brand": "Storm",
+  "model": "Clear Storm White/Navy",
+  "title": "clear-storm-whitenavy",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/clear-storm-whitenavy",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_black_sp": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-black-sp.png?itok=MFOAJECu",
+  "brand": "Storm",
+  "model": "Code Black SP",
+  "title": "code-black-sp",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-black-sp",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-blue.png?itok=XhzpZ0fs",
+  "brand": "Storm",
+  "model": "Code Blue",
+  "title": "code-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_blue_sp": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-blue-sp.png?itok=PcgttfWj",
+  "brand": "Storm",
+  "model": "Code Blue SP",
+  "title": "code-blue-sp",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-blue-sp",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-gold.png?itok=mxnlsfxU",
+  "brand": "Storm",
+  "model": "Code Gold",
+  "title": "code-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-green.png?itok=0TKmFI7G",
+  "brand": "Storm",
+  "model": "Code Green",
+  "title": "code-green",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-green",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_red_limited": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-red-limited.png?itok=ZUdklzWf",
+  "brand": "Storm",
+  "model": "Code Red Limited",
+  "title": "code-red-limited",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-red-limited",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_code_red_sp": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-red-sp.png?itok=Z8P12ZxT",
+  "brand": "Storm",
+  "model": "Code Red SP",
+  "title": "code-red-sp",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/code-red-sp",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_confidence_red_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-confidence-red-purple.png?itok=izsv5lSS",
+  "brand": "Storm",
+  "model": "Confidence - Red/Purple",
+  "title": "confidence-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/confidence-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_deep_gravity_gold_v": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-deep-gravity-gold-v.png?itok=SGLYa04c",
+  "brand": "Storm",
+  "model": "Deep Gravity Gold / V",
+  "title": "deep-gravity-gold-v",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/deep-gravity-gold-v",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_eraser_pearl_particle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-eraser-pearl-particle.png?itok=yFtnCfU5",
+  "brand": "Storm",
+  "model": "Eraser Pearl Particle",
+  "title": "eraser-pearl-particle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/eraser-pearl-particle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_fired_up_ii": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-fired-up-ii.png?itok=ZBMuX2Lc",
+  "brand": "Storm",
+  "model": "Fired Up II",
+  "title": "fired-up-ii",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/fired-up-ii",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_flame_reactive_red_purple_sanded": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-flame-reactive.png?itok=50qiCiay",
+  "brand": "Storm",
+  "model": "Flame Reactive - Red/Purple Sanded",
+  "title": "flame-reactive-redpurple-sanded",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/flame-reactive-redpurple-sanded",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_frantic_black_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-frantic-black-red.png?itok=Awblw82t",
+  "brand": "Storm",
+  "model": "Frantic Black/Red",
+  "title": "frantic-blackred",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/frantic-blackred",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_glow_green_purple_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-glow-green-purple-orange.png?itok=16t3gvu1",
+  "brand": "Storm",
+  "model": "Glow - Green/Purple/Orange",
+  "title": "glow-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/glow-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_glow_red_orange_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-glow-green-purple-orange.png?itok=16t3gvu1",
+  "brand": "Storm",
+  "model": "Glow - Red/Orange/Gold",
+  "title": "glow-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/glow-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_golden_gate": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-golden-gate.png?itok=iz9MMPWA",
+  "brand": "Storm",
+  "model": "Golden Gate",
+  "title": "golden-gate",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/golden-gate",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_hit_pearl_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hit-pearl-blue.png?itok=g-t_0JY7",
+  "brand": "Storm",
+  "model": "Hit Pearl - Blue",
+  "title": "hit-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hit-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_hit_pearl_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hit-pearl-blue.png?itok=g-t_0JY7",
+  "brand": "Storm",
+  "model": "Hit Pearl - Purple",
+  "title": "hit-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hit-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_hit_pearl_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hit-pearl-blue.png?itok=g-t_0JY7",
+  "brand": "Storm",
+  "model": "Hit Pearl - Red",
+  "title": "hit-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hit-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_hot_rod_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hot-rod-hybrid.png?itok=yY9jua-P",
+  "brand": "Storm",
+  "model": "Hot Rod Hybrid",
+  "title": "hot-rod-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hot-rod-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_hot_rod_pro_stock_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hot-rod-pro-stock-pearl.png?itok=5TXjg4nB",
+  "brand": "Storm",
+  "model": "Hot Rod Pro Stock Pearl",
+  "title": "hot-rod-pro-stock-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hot-rod-pro-stock-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_hot_rod_super_sport_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hot-rod-super-sport-pearl.png?itok=r5fqe9kd",
+  "brand": "Storm",
+  "model": "Hot Rod Super Sport Pearl",
+  "title": "hot-rod-super-sport-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hot-rod-super-sport-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_hy_road_black_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hy-road-black-pearl.png?itok=Cr7b380n",
+  "brand": "Storm",
+  "model": "Hy-Road Black Pearl",
+  "title": "hy-road-black-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hy-road-black-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_hy_road_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hy-road-purple.png?itok=5BZOaGpS",
+  "brand": "Storm",
+  "model": "Hy-Road Purple",
+  "title": "hy-road-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/hy-road-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_invasion_nano_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-invasion-nano-pearl.png?itok=4cp1YGim",
+  "brand": "Storm",
+  "model": "Invasion Nano Pearl",
+  "title": "invasion-nano-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/invasion-nano-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_lights_out_te_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lights-out-te-blue.png?itok=bb8vsZq9",
+  "brand": "Storm",
+  "model": "Lights Out TE - Blue",
+  "title": "lights-out-te-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/lights-out-te-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_lights_out_te_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lights-out-te-blue.png?itok=bb8vsZq9",
+  "brand": "Storm",
+  "model": "Lights Out TE - Pink",
+  "title": "lights-out-te-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/lights-out-te-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_lights_out_te_black_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lights-out-te-blue.png?itok=bb8vsZq9",
+  "brand": "Storm",
+  "model": "Lights Out TE - Black/Red",
+  "title": "lights-out-te-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/lights-out-te-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_lights_out_te_purple_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lights-out-te-purple-orange.png?itok=097qwBE-",
+  "brand": "Storm",
+  "model": "Lights Out TE Purple/Orange",
+  "title": "lights-out-te-purpleorange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/lights-out-te-purpleorange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_locked_in_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-locked-in-gold.png?itok=USjyG0Dy",
+  "brand": "Storm",
+  "model": "Locked In Gold",
+  "title": "locked-in-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/locked-in-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_marvel_maxx_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-gold.png?itok=HUI-89oz",
+  "brand": "Storm",
+  "model": "Marvel Maxx Gold",
+  "title": "marvel-maxx-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/marvel-maxx-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_marvel_maxx_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-pearl.png?itok=MMYaHr_r",
+  "brand": "Storm",
+  "model": "Marvel Maxx Pearl",
+  "title": "marvel-maxx-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/marvel-maxx-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_match_up_hybrid_black_red_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-black-pearl.png?itok=RPE79vB5",
+  "brand": "Storm",
+  "model": "Match Up Hybrid - Black/Red/Blue",
+  "title": "match-up-black-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/match-up-black-pearl",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_match_up_pearl_black_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-black-pearl.png?itok=RPE79vB5",
+  "brand": "Storm",
+  "model": "Match Up Pearl - Black/Pink",
+  "title": "match-up-black-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/match-up-black-pearl",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_match_up_solid_black_aqua_lime": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-black-aqua-lime-solid.png?itok=RSnbW9CJ",
+  "brand": "Storm",
+  "model": "Match Up Solid Black/Aqua/Lime",
+  "title": "match-up-solid-blackaqualime",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/match-up-solid-blackaqualime",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_idol_lime_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-idol-lime-green.png?itok=IZuOHZKb",
+  "brand": "Roto Grip",
+  "model": "IDOL Lime Green",
+  "title": "idol-lime-green",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-lime-green",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_pink_clear_poly": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-pink-clear-poly.png?itok=9FDH0Qnj",
+  "brand": "Storm",
+  "model": "Pink Clear Poly",
+  "title": "pink-clear-poly",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/pink-clear-poly",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_pitch_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-pitch-red.png?itok=3gOQpnkL",
+  "brand": "Storm",
+  "model": "Pitch Red",
+  "title": "pitch-red",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/pitch-red",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_polar_ice_hybrid_black_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-polar-ice-hybrid-black-blue.png?itok=QgfmS4qv",
+  "brand": "Storm",
+  "model": "Polar Ice Hybrid Black/Blue",
+  "title": "polar-ice-hybrid-blackblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-hybrid-blackblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_polar_ice_solid_blue_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-polar-ice-solid-blue-green.png?itok=MKbkBJqv",
+  "brand": "Storm",
+  "model": "Polar Ice Solid - Blue/Green",
+  "title": "polar-ice-solid-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-solid-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_polar_ice_solid_red_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-polar-ice-solid-blue-green.png?itok=MKbkBJqv",
+  "brand": "Storm",
+  "model": "Polar Ice Solid - Red/Purple",
+  "title": "polar-ice-solid-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-solid-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_flame_urethane_purple_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-flame-purple-pearl.png?itok=zUUwmv7l",
+  "brand": "Storm",
+  "model": "Flame Urethane - Purple Pearl",
+  "title": "flame-urethane-purple-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-purple-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_super_power_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-super-power-pearl.png?itok=TSi23pQR",
+  "brand": "Storm",
+  "model": "Super Power Pearl",
+  "title": "super-power-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/super-power-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_teal_30": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-teal-30.png?itok=0QxtkaGQ",
+  "brand": "Storm",
+  "model": "Teal 30",
+  "title": "teal-30",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/teal-30",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_flame_urethane_teal_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-flame-teal-pearl.png?itok=NUjjib1l",
+  "brand": "Storm",
+  "model": "Flame Urethane - Teal Pearl",
+  "title": "flame-urethane-teal-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-teal-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_team_storm_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-white-belmo.png?itok=PYi1SyKq",
+  "brand": "Storm",
+  "model": "Team Storm - Blue",
+  "title": "team-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/team-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_team_storm_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-white-belmo.png?itok=PYi1SyKq",
+  "brand": "Storm",
+  "model": "Team Storm - Red",
+  "title": "team-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/team-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_thunderstruck_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-thunderstruck-pearl.png?itok=ldoemfMC",
+  "brand": "Storm",
+  "model": "ThunderStruck Pearl",
+  "title": "thunderstruck-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/thunderstruck-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_breeze_solid_black_teal": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-breeze-solid-black-teal.png?itok=rargz35B",
+  "brand": "Storm",
+  "model": "Tropical Breeze Solid Black / Teal",
+  "title": "tropical-breeze-solid-black-teal",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-solid-black-teal",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_breeze_pearl_blue_green_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-breeze-solid-black-teal.png?itok=rargz35B",
+  "brand": "Storm",
+  "model": "Tropical Breeze Pearl - Blue / Green / Yellow",
+  "title": "tropical-breeze-solid-black-teal",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-solid-black-teal",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_heat_hybrid_black_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-hybrid-black-purple.png?itok=7G2ilAbM",
+  "brand": "Storm",
+  "model": "Tropical Heat Hybrid Black / Purple",
+  "title": "tropical-heat-hybrid-black-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-black-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_heat_solid_indigo_violet": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-solid-indigo-violet.png?itok=yXGqu6Vt",
+  "brand": "Storm",
+  "model": "Tropical Heat Solid Indigo / Violet",
+  "title": "tropical-heat-solid-indigo-violet",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-solid-indigo-violet",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_heat_pearl_orange_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-hybrid-black-purple.png?itok=7G2ilAbM",
+  "brand": "Storm",
+  "model": "Tropical Heat Pearl - Orange / Purple",
+  "title": "tropical-heat-hybrid-black-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-black-purple",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_heat_pearl_red_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-hybrid-black-purple.png?itok=7G2ilAbM",
+  "brand": "Storm",
+  "model": "Tropical Heat Pearl - Red / Blue",
+  "title": "tropical-heat-hybrid-black-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-black-purple",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_blue_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Blue / Yellow",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_white_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - White / Blue",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_black_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Black / Pink",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_green_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Green / Yellow",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_red_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Red / Black",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_red_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Red / Purple",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_tropical_storm_yellow_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+  "brand": "Storm",
+  "model": "Tropical Storm - Yellow / Purple",
+  "title": "tropical-storm-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-storm-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "storm_zero_gravity_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-zero-gravity-gold.png?itok=W2KA_5CA",
+  "brand": "Storm",
+  "model": "Zero Gravity Gold",
+  "title": "zero-gravity-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/zero-gravity-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_backlash_blue_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-backlash-blue-silver.png?itok=uhurfgGB",
+  "brand": "Hammer",
+  "model": "Backlash Blue/Silver",
+  "title": "backlash-bluesilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/backlash-bluesilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_backlash_red_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-backlash-red-purple.png?itok=sR1YqN9w",
+  "brand": "Hammer",
+  "model": "Backlash Red/Purple",
+  "title": "backlash-redpurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/backlash-redpurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_big_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-big-blue-pearl.png?itok=TGlKWDQT",
+  "brand": "Hammer",
+  "model": "Big Blue Pearl",
+  "title": "big-blue-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/big-blue-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_big_blue_spare": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-big-blue-spare.png?itok=-V1Y_seL",
+  "brand": "Hammer",
+  "model": "Big Blue Spare",
+  "title": "big-blue-spare",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/big-blue-spare",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_clear": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-black-widow-clear.png?itok=TO-E5dwd",
+  "brand": "Hammer",
+  "model": "Black Widow Clear",
+  "title": "black-widow-clear",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-clear",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-black-widow-gold.png?itok=cu54CMhp",
+  "brand": "Hammer",
+  "model": "Black Widow Gold",
+  "title": "black-widow-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_blue_vibe_2017": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-blue-vibe.png?itok=g6DxJ3-D",
+  "brand": "Hammer",
+  "model": "Blue Vibe (2017)",
+  "title": "blue-vibe-2017",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/blue-vibe-2017",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_diesel_2017_black_red_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-diesel-2017.png?itok=eY7vFqjA",
+  "brand": "Hammer",
+  "model": "Diesel (2017, Black/Red/Orange)",
+  "title": "diesel-2017-blackredorange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/diesel-2017-blackredorange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_hot_sauce_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-hot-sauce-pearl.png?itok=lt3jGoNr",
+  "brand": "Hammer",
+  "model": "Hot Sauce Pearl",
+  "title": "hot-sauce-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/hot-sauce-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_razyr_black_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-razyr-black-red.png?itok=gpBRLr2b",
+  "brand": "Hammer",
+  "model": "Razyr Black/Red",
+  "title": "razyr-blackred",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/razyr-blackred",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_razyr_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-razyr-purple.png?itok=RDVcPMRE",
+  "brand": "Hammer",
+  "model": "Razyr Purple",
+  "title": "razyr-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/razyr-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_spike_orange_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-spike-orange-blue.png?itok=UChFLgn3",
+  "brand": "Hammer",
+  "model": "Spike Orange/Blue",
+  "title": "spike-orangeblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/spike-orangeblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_spike_black_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-spike-black-blue.png?itok=IUByQU13",
+  "brand": "Hammer",
+  "model": "Spike Black/Blue",
+  "title": "spike-blackblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/spike-blackblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_spike_black_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-spike-black-gold.png?itok=fu30Mpsx",
+  "brand": "Hammer",
+  "model": "Spike Black/Gold",
+  "title": "spike-blackgold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/spike-blackgold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_taboo_blue_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-taboo-blue-silver.png?itok=EL35xNmR",
+  "brand": "Hammer",
+  "model": "Taboo Blue/Silver",
+  "title": "taboo-bluesilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/taboo-bluesilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_taboo_deep_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-taboo-deep-purple.png?itok=MA-drlO_",
+  "brand": "Hammer",
+  "model": "Taboo Deep Purple",
+  "title": "taboo-deep-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/taboo-deep-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_taboo_jet_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-taboo-jet-black.png?itok=kEHTTirx",
+  "brand": "Hammer",
+  "model": "Taboo Jet Black",
+  "title": "taboo-jet-black",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/taboo-jet-black",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_blue_vibe_2006": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-blue-vibe-2006.png?itok=Tf1-b6MD",
+  "brand": "Hammer",
+  "model": "Blue Vibe (2006)",
+  "title": "blue-vibe-2006",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/blue-vibe-2006",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_purple_vibe": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-purple-vibe.png?itok=gorjA7_1",
+  "brand": "Hammer",
+  "model": "Purple Vibe",
+  "title": "purple-vibe",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/purple-vibe",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "motiv_recon_rx1_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-recon-rx1-orange.png?itok=Wd-fM_cv",
+  "brand": "Motiv",
+  "model": "Recon RX1 Orange",
+  "title": "recon-rx1-orange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/recon-rx1-orange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "motiv_ascent_pearl_green_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-ascent-pearl-green-purple-front.png?itok=Q3lGnOye",
+  "brand": "Motiv",
+  "model": "Ascent Pearl Green/Purple",
+  "title": "ascent-pearl-greenpurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/ascent-pearl-greenpurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "motiv_freestyle_black_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
+  "brand": "Motiv",
+  "model": "Freestyle - Black/Blue Pearl",
+  "title": "freestyle-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/freestyle-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "motiv_freestyle_pink_black_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
+  "brand": "Motiv",
+  "model": "Freestyle - Pink/Black Pearl",
+  "title": "freestyle-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/freestyle-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "hammer_big_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-big-blue.png?itok=437LadHv",
+  "brand": "Hammer",
+  "model": "Big Blue",
+  "title": "big-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/big-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "dyno_thane_vendetta_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dyno-thane-vendetta-purple.png?itok=8AT0lTBK",
+  "brand": "Dyno Thane",
+  "model": "Vendetta Purple",
+  "title": "vendetta-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dyno-thane/vendetta-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_blue_black_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-blue-black-white.png?itok=wFjvvQKS",
+  "brand": "Columbia 300",
+  "model": "Beast Blue/Black/White",
+  "title": "beast-blueblackwhite",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-blueblackwhite",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_cherry_gold_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-cherry-gold-white.png?itok=d_k1G08_",
+  "brand": "Columbia 300",
+  "model": "Beast Cherry/Gold/White",
+  "title": "beast-cherrygoldwhite",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-cherrygoldwhite",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_purple_lime_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-purple-lime-silver.png?itok=bP3q7pBG",
+  "brand": "Columbia 300",
+  "model": "Beast Purple/Lime/Silver",
+  "title": "beast-purplelimesilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-purplelimesilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_deep_freeze_pink_frost": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-deep-freeze-pink-frost.png?itok=_pZZEaTV",
+  "brand": "Columbia 300",
+  "model": "Deep Freeze Pink Frost",
+  "title": "deep-freeze-pink-frost",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/deep-freeze-pink-frost",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_jazz_red_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-jazz-red-blue.png?itok=tcNA9gj2",
+  "brand": "Columbia 300",
+  "model": "Jazz - Red/Blue",
+  "title": "jazz-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/jazz-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_jazz_orange_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-jazz-red-blue.png?itok=tcNA9gj2",
+  "brand": "Columbia 300",
+  "model": "Jazz - Orange/Yellow",
+  "title": "jazz-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/jazz-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_jazz_purple_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-jazz-red-blue.png?itok=tcNA9gj2",
+  "brand": "Columbia 300",
+  "model": "Jazz - Purple/Pink",
+  "title": "jazz-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/jazz-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_nitrous_purple_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-nitrous-black-cherry-yellow.png?itok=Cr4dPwFk",
+  "brand": "Columbia 300",
+  "model": "Nitrous - Purple/Pink",
+  "title": "nitrous-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/nitrous-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "columbia_300_nitrous_red_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-nitrous-black-cherry-yellow.png?itok=Cr4dPwFk",
+  "brand": "Columbia 300",
+  "model": "Nitrous - Red/Gold",
+  "title": "nitrous-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/nitrous-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "roto_grip_black_grenade": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-black-grenade.png?itok=ClShj7Nh",
+  "brand": "Roto Grip",
+  "model": "Black Grenade",
+  "title": "black-grenade",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/black-grenade",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_scout_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-scout-black.png?itok=UtawfYfz",
+  "brand": "Columbia 300",
+  "model": "Scout Black",
+  "title": "scout-black",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/scout-black",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_purple_pink_silver_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-purple-pink-silver-pearl.png?itok=y4jJjjeD",
+  "brand": "Hammer",
+  "model": "Raw Hammer Purple/Pink/Silver Pearl",
+  "title": "raw-hammer-purplepinksilver-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-purplepinksilver-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_blue_silver_white_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-blue-silver-white-pearl.png?itok=dVOVzbtY",
+  "brand": "Hammer",
+  "model": "Raw Hammer Blue/Silver/White Pearl",
+  "title": "raw-hammer-bluesilverwhite-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-bluesilverwhite-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_orange_black_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-orange-black-hybrid.png?itok=pGob56nN",
+  "brand": "Hammer",
+  "model": "Raw Hammer Orange/Black Hybrid",
+  "title": "raw-hammer-orangeblack-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-orangeblack-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-black-solid.png?itok=kqMSmHdB",
+  "brand": "Hammer",
+  "model": "Raw Hammer Black Solid",
+  "title": "raw-hammer-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_beast_lime_sky_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-lime-sky-black.png?itok=7ysGv__1",
+  "brand": "Columbia 300",
+  "model": "Beast Lime/Sky/Black",
+  "title": "beast-limeskyblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/beast-limeskyblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_strata_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-strata-hybrid.png?itok=CeWbq820",
+  "brand": "Track",
+  "model": "Strata Hybrid",
+  "title": "strata-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/strata-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_cyclone_green_yellow_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-cyclone-green-yellow-pearl.png?itok=1Kme6sQs",
+  "brand": "Ebonite",
+  "model": "Cyclone - Green/Yellow Pearl",
+  "title": "cyclone-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/cyclone-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "ebonite_cyclone_red_white_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-cyclone-green-yellow-pearl.png?itok=1Kme6sQs",
+  "brand": "Ebonite",
+  "model": "Cyclone - Red/White/Blue",
+  "title": "cyclone-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/cyclone-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "hammer_web_pearl_2021_jade_smoke": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-web-pearl_0.png?itok=5faq8aV9",
+  "brand": "Hammer",
+  "model": "Web Pearl (2021, Jade/Smoke)",
+  "title": "web-pearl-2021-jadesmoke",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/web-pearl-2021-jadesmoke",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "legends_black_pearl_atlantis": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/legends-black-pearl-atlantis.png?itok=6AOWp60H",
+  "brand": "Legends",
+  "model": "Black Pearl Atlantis",
+  "title": "black-pearl-atlantis",
+  "page": "https://www.bowwwl.com/bowling-ball-database/legends/black-pearl-atlantis",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_black_pearl_bloody_ocean": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/legends-black-pearl-bloody-ocean.png?itok=irTtq7zx",
+  "brand": "Swag",
+  "model": "Black Pearl Bloody Ocean",
+  "title": "black-pearl-bloody-ocean",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/black-pearl-bloody-ocean",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "legends_blue_diamond_limited": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/legends-blue-diamond-limited.png?itok=X3uNVxT-",
+  "brand": "Legends",
+  "model": "Blue Diamond Limited",
+  "title": "blue-diamond-limited",
+  "page": "https://www.bowwwl.com/bowling-ball-database/legends/blue-diamond-limited",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_red_pearl_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-red-pearl-urethane.png?itok=jKuraowM",
+  "brand": "Hammer",
+  "model": "Red Pearl Urethane",
+  "title": "red-pearl-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/red-pearl-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_purple_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-purple-solid-urethane.png?itok=EXA7VZwA",
+  "brand": "Hammer",
+  "model": "Purple Solid Urethane",
+  "title": "purple-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/purple-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-solid-urethane.png?itok=EWpHj940",
+  "brand": "Hammer",
+  "model": "Black Solid Urethane",
+  "title": "black-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_blue_moon": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-blue-moon.png?itok=xgiZPilj",
+  "brand": "Pyramid",
+  "model": "Blue Moon",
+  "title": "blue-moon",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/blue-moon",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_knock_out_black_and_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-knock-out-black-blue_0.png?itok=R1iPoDvc",
+  "brand": "Brunswick",
+  "model": "Knock Out Black and Blue",
+  "title": "knock-out-black-and-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/knock-out-black-and-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_urethane_pink_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-pink-urethane.png?itok=gaK6QHcx",
+  "brand": "Hammer",
+  "model": "Black Widow Urethane Pink Pearl",
+  "title": "black-widow-urethane-pink-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-urethane-pink-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_black_beauty": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-black-beauty.png?itok=EslNzD-R",
+  "brand": "Brunswick",
+  "model": "Black Beauty",
+  "title": "black-beauty",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/black-beauty",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_mission_complete_black_pink_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-complete-usbc.png?itok=cDWIW-q1",
+  "brand": "Ebonite",
+  "model": "Mission Complete Black/Pink/Purple",
+  "title": "mission-complete-blackpinkpurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/mission-complete-blackpinkpurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_usa_ultra_red_snow_azure": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-usa_0.png?itok=f6rQ-LTN",
+  "brand": "Roto Grip",
+  "model": "Hustle USA (Ultra-Red/Snow/Azure)",
+  "title": "hustle-usa-ultra-redsnowazure",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-usa-ultra-redsnowazure",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_btp_black_tealpurple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-btp.png?itok=vNXKSDkF",
+  "brand": "Roto Grip",
+  "model": "Hustle BTP (Black/TealPurple)",
+  "title": "hustle-btp-blacktealpurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-btp-blacktealpurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_rn_royal_navy": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-royal-navy-usbc.png?itok=cR6YwKAl",
+  "brand": "Roto Grip",
+  "model": "Hustle RN (Royal/Navy)",
+  "title": "hustle-rn-royalnavy",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-rn-royalnavy",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_messenger_powercor_pearl_blue_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-powercor-pearl.png?itok=zg67wS7k",
+  "brand": "Columbia 300",
+  "model": "Messenger PowerCOR Pearl (Blue/Red)",
+  "title": "messenger-powercor-pearl-bluered",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/messenger-powercor-pearl-bluered",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "amf_omg_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/amf-omg-pearl.png?itok=RHLCjo6N",
+  "brand": "Amf",
+  "model": "OMG Pearl",
+  "title": "omg-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/amf/omg-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_black_pearl_treasure": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-black-pearl-treasure.png?itok=t_FVE2w_",
+  "brand": "Swag",
+  "model": "Black Pearl Treasure",
+  "title": "black-pearl-treasure",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/black-pearl-treasure",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_honey_badger_teal": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-honey-badger-teal.png?itok=jcoZN5qe",
+  "brand": "900 Global",
+  "model": "Honey Badger Teal",
+  "title": "honey-badger-teal",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger-teal",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_honey_badger_black_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-honey-badger-silver.png?itok=AazTlWhG",
+  "brand": "900 Global",
+  "model": "Honey Badger Black/Silver",
+  "title": "honey-badger-blacksilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger-blacksilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_honey_badger_extreme_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-honey-badger-extreme-pearl.png?itok=82-_-6So",
+  "brand": "900 Global",
+  "model": "Honey Badger Extreme Pearl",
+  "title": "honey-badger-extreme-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger-extreme-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_the_break_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-the-break-pearl.png?itok=qWrDoe-T",
+  "brand": "900 Global",
+  "model": "The Break Pearl",
+  "title": "the-break-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/the-break-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_3_d_offset_purple_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-3d-offset-purple-silver.png?itok=MJ3LvHiz",
+  "brand": "Hammer",
+  "model": "3-D Offset Purple/Silver",
+  "title": "3-d-offset-purplesilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/3-d-offset-purplesilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_3_d_offset_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-3d-offset-black.png?itok=c-EpEwRn",
+  "brand": "Hammer",
+  "model": "3-D Offset Black Solid",
+  "title": "3-d-offset-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/3-d-offset-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_red_scorpion": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-red-scorpion.png?itok=-nq4F_M2",
+  "brand": "Hammer",
+  "model": "Red Scorpion",
+  "title": "red-scorpion",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/red-scorpion",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_clear_storm_gold_belmo": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-clear-gold-belmo.png?itok=CeLkuaxD",
+  "brand": "Storm",
+  "model": "Clear Storm Gold Belmo",
+  "title": "clear-storm-gold-belmo",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/clear-storm-gold-belmo",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_red_smoke_black_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-red-black-smoke.png?itok=vowaSZrb",
+  "brand": "Hammer",
+  "model": "Raw Hammer Red/Smoke/Black Hybrid",
+  "title": "raw-hammer-redsmokeblack-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-redsmokeblack-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_axe_purple_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-axe.png?itok=QofiJFA-",
+  "brand": "Hammer",
+  "model": "Axe - Purple/Pink",
+  "title": "axe",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/axe",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "roto_grip_hustle_m_m_magenta_midnight": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-m-m.png?itok=92DaDJJ8",
+  "brand": "Roto Grip",
+  "model": "Hustle M-M (Magenta/Midnight)",
+  "title": "hustle-m-m-magentamidnight",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-m-m-magentamidnight",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_rip_royal_imperial_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-rip.png?itok=K_7BdToG",
+  "brand": "Roto Grip",
+  "model": "Hustle RIP (Royal/Imperial/Purple)",
+  "title": "hustle-rip-royalimperialpurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-rip-royalimperialpurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_q_tour_dark_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-dark-green.png?itok=RFK5rTZ6",
+  "brand": "Storm",
+  "model": "!Q Tour Dark Green",
+  "title": "q-tour-dark-green",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-dark-green",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_shield_pink_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-shield-pearl.png?itok=Ib-6ipD1",
+  "brand": "Swag",
+  "model": "Shield Pink Pearl",
+  "title": "shield-pink-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/shield-pink-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_shield_black_pink_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-shield-solid.png?itok=BXRXkaH2",
+  "brand": "Swag",
+  "model": "Shield Black/Pink Solid",
+  "title": "shield-blackpink-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/shield-blackpink-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_shield_purple_lime_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-shield-hybrid.png?itok=Z8AL__Bb",
+  "brand": "Swag",
+  "model": "Shield Purple/Lime Hybrid",
+  "title": "shield-purplelime-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/shield-purplelime-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_jerk_pink_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-jerk-hybrid.png?itok=O9Lu755V",
+  "brand": "Swag",
+  "model": "Jerk Pink Hybrid",
+  "title": "jerk-pink-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/jerk-pink-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_jerk_orange_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-jerk-pearl.png?itok=Ebu0qC55",
+  "brand": "Swag",
+  "model": "Jerk Orange Pearl",
+  "title": "jerk-orange-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/jerk-orange-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_jerk_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-jerk-solid.png?itok=I5ORB_No",
+  "brand": "Swag",
+  "model": "Jerk Black Solid",
+  "title": "jerk-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/jerk-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_black_pearl_anchor": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-black-pearl-anchor.png?itok=eiwhbsxu",
+  "brand": "Swag",
+  "model": "Black Pearl Anchor",
+  "title": "black-pearl-anchor",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/black-pearl-anchor",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_antidote_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-antidote-pearl.png?itok=WWHkiSwF",
+  "brand": "Pyramid",
+  "model": "Antidote Pearl",
+  "title": "antidote-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/antidote-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_fortress_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-fortress-hybrid.png?itok=8AGcRekL",
+  "brand": "Pyramid",
+  "model": "Fortress Hybrid",
+  "title": "fortress-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/fortress-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_blood_moon_rising_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-blood-moon-rising-pearl.png?itok=tg2YWKDN",
+  "brand": "Pyramid",
+  "model": "Blood Moon Rising Pearl",
+  "title": "blood-moon-rising-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/blood-moon-rising-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_pathogen_plague_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-pathogen-plague-pearl.png?itok=ySzTf5qi",
+  "brand": "Pyramid",
+  "model": "Pathogen Plague Pearl",
+  "title": "pathogen-plague-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/pathogen-plague-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_force_pink_label": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-force-pink-label.png?itok=cVcjq6KF",
+  "brand": "Pyramid",
+  "model": "Force Pink Label",
+  "title": "force-pink-label",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/force-pink-label",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_pink_moon": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-pink-moon.png?itok=FDX-NSuO",
+  "brand": "Pyramid",
+  "model": "Pink Moon",
+  "title": "pink-moon",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/pink-moon",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_path_orange_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-hot-pink-lime-green.png?itok=RDa1mbH2",
+  "brand": "Pyramid",
+  "model": "Path - Orange/Black",
+  "title": "path-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/path-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "pyramid_path_pink_yellow_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-hot-pink-lime-green.png?itok=RDa1mbH2",
+  "brand": "Pyramid",
+  "model": "Path - Pink/Yellow/Black",
+  "title": "path-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/path-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "hammer_black_widow_caramel_urethane_bgd": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-caramel-urethane.png?itok=vMkmxB7G",
+  "brand": "Hammer",
+  "model": "Black Widow Caramel Urethane BGD",
+  "title": "black-widow-caramel-urethane-bgd",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-caramel-urethane-bgd",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_x_calibur_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-x-calibur-purple.png?itok=YI3hUTo9",
+  "brand": "Nu Line",
+  "model": "X-Calibur Purple",
+  "title": "x-calibur-purple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-purple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_x_calibur_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-x-calibur-blue.png?itok=1lROAJhP",
+  "brand": "Nu Line",
+  "model": "X-Calibur Blue",
+  "title": "x-calibur-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_x_calibur_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-x-calibur-black.png?itok=3oBkzzfR",
+  "brand": "Nu Line",
+  "model": "X-Calibur Black",
+  "title": "x-calibur-black",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-black",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_genesis_honey_pearl_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-genesis-honey-pearl-urethane.png?itok=RQUJPs9o",
+  "brand": "Nu Line",
+  "model": "Genesis Honey Pearl Urethane",
+  "title": "genesis-honey-pearl-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/genesis-honey-pearl-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_x_calibur_green": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-x-calibur-green.png?itok=2RHXnn1x",
+  "brand": "Nu Line",
+  "model": "X-Calibur Green",
+  "title": "x-calibur-green",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-green",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "nu_line_x_calibur_burgundy_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/nu-line-x-calibur-burgundy-pearl.png?itok=MKb9qzXf",
+  "brand": "Nu Line",
+  "model": "X-Calibur Burgundy Pearl",
+  "title": "x-calibur-burgundy-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/nu-line/x-calibur-burgundy-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_zone_pro_deep_violet": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-zone-pro-deep-violet.png?itok=AEeMRRnn",
+  "brand": "Brunswick",
+  "model": "Zone Pro - Deep Violet",
+  "title": "zone-pro-deep-violet",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/zone-pro-deep-violet",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_boost_emerald_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-boost-emerald-gold.png?itok=C4ujx4i5",
+  "brand": "900 Global",
+  "model": "Boost Emerald/Gold",
+  "title": "boost-emeraldgold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/boost-emeraldgold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_gold_pearl_quake": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-gold-quake.png?itok=bwM9Kb1p",
+  "brand": "Columbia 300",
+  "model": "Gold Pearl Quake",
+  "title": "gold-pearl-quake",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/gold-pearl-quake",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_momentum_black_silver_navy": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-black-silver-navy.png?itok=3e558Obn",
+  "brand": "Columbia 300",
+  "model": "Momentum Black/Silver/Navy",
+  "title": "momentum-blacksilvernavy",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/momentum-blacksilvernavy",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "elite_blue_alien": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/elite-blue-alien.png?itok=ckMtcM9K",
+  "brand": "Elite",
+  "model": "Blue Alien",
+  "title": "blue-alien",
+  "page": "https://www.bowwwl.com/bowling-ball-database/elite/blue-alien",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_blueprint_project_1_618": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-blueprint-project-1-618.png?itok=ocEp5Q43",
+  "brand": "Pyramid",
+  "model": "Blueprint Project 1.618",
+  "title": "blueprint-project-1618",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/blueprint-project-1618",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_blueprint_pearl_project_1_618": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-blueprint-pearl-project-1-618.png?itok=bSNMCS19",
+  "brand": "Pyramid",
+  "model": "Blueprint Pearl Project 1.618",
+  "title": "blueprint-pearl-project-1618",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/blueprint-pearl-project-1618",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_3_d_offset_red_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-3d-offset-red-solid.png?itok=Gvjd-myb",
+  "brand": "Hammer",
+  "model": "3-D Offset Red Solid",
+  "title": "3-d-offset-red-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/3-d-offset-red-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_bry_burgundy_red_yale_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bry.png?itok=THEZx0O_",
+  "brand": "Roto Grip",
+  "model": "Hustle BRY (Burgundy/Red/Yale Blue)",
+  "title": "hustle-bry-burgundyredyale-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bry-burgundyredyale-blue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "faball_blue_hammer": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/faball-blue-hammer.png?itok=FdIp1ID6",
+  "brand": "Faball",
+  "model": "Blue Hammer",
+  "title": "blue-hammer",
+  "page": "https://www.bowwwl.com/bowling-ball-database/faball/blue-hammer",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_pearlized_red_wolf": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-pearlized-red-wolf.png?itok=dQ490mfc",
+  "brand": "Ebonite",
+  "model": "Pearlized Red Wolf",
+  "title": "pearlized-red-wolf",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/pearlized-red-wolf",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_bms_blue_magenta_snow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bms.png?itok=x5GV5EiV",
+  "brand": "Roto Grip",
+  "model": "Hustle BMS (Blue/Magenta/Snow)",
+  "title": "hustle-bms-bluemagentasnow",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bms-bluemagentasnow",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_xr_gold_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-xr-gold-pearl.png?itok=eVZr_nNw",
+  "brand": "Hammer",
+  "model": "Black Widow XR Gold Pearl",
+  "title": "black-widow-xr-gold-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-xr-gold-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "amf_ninja_se_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/amf-ninja-se-pearl.png?itok=8CbrlYs2",
+  "brand": "Amf",
+  "model": "Ninja SE Pearl",
+  "title": "ninja-se-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/amf/ninja-se-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_lt_48_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-lt-48-gold.png?itok=R95HCd5i",
+  "brand": "Brunswick",
+  "model": "LT-48 Gold",
+  "title": "lt-48-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/lt-48-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_groove_dynamic_reactive_blackberry_sparkle": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-groove-dynamic-reactive.png?itok=d4UtUncm",
+  "brand": "Brunswick",
+  "model": "Groove Dynamic Reactive Blackberry Sparkle",
+  "title": "groove-dynamic-reactive-blackberry-sparkle",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/groove-dynamic-reactive-blackberry-sparkle",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_2_0_ghost_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-2-0-ghost.png?itok=Pd8eddlZ",
+  "brand": "Hammer",
+  "model": "Black Widow 2.0 Ghost Pearl",
+  "title": "black-widow-20-ghost-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-20-ghost-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_surge_purple_navy_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-purple-navy.png?itok=hMaazM_V",
+  "brand": "Storm",
+  "model": "Tropical Surge Purple/Navy Solid",
+  "title": "tropical-surge-purplenavy-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-purplenavy-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_tropical_surge_black_cherry_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-black-cherry-hybrid.png?itok=zjmvUK24",
+  "brand": "Storm",
+  "model": "Tropical Surge Black/Cherry Hybrid",
+  "title": "tropical-surge-blackcherry-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-blackcherry-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_fireball_purple_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-fireball-purple-gold.png?itok=cYDXHcgj",
+  "brand": "Ebonite",
+  "model": "Fireball Purple/Gold",
+  "title": "fireball-purplegold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/fireball-purplegold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_black_purple_teal": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/raw-hammer-black-purple-teal.png?itok=Cf3YWF8l",
+  "brand": "Hammer",
+  "model": "Raw Hammer Black/Purple/Teal",
+  "title": "raw-hammer-blackpurpleteal",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-blackpurpleteal",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_blue_black_orange": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/raw-hammer-blue-black-orange.png?itok=uEsZV69b",
+  "brand": "Hammer",
+  "model": "Raw Hammer Blue/Black/Orange",
+  "title": "raw-hammer-blueblackorange",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-blueblackorange",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "amf_black_mamba": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/amf-black-mamba.png?itok=1_kmmowH",
+  "brand": "Amf",
+  "model": "Black Mamba",
+  "title": "black-mamba",
+  "page": "https://www.bowwwl.com/bowling-ball-database/amf/black-mamba",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_purple_rhino_pro_1992": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-rhino-pro-purple.png?itok=Qo_5CCI4",
+  "brand": "Brunswick",
+  "model": "Purple Rhino Pro (1992)",
+  "title": "purple-rhino-pro-1992",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/purple-rhino-pro-1992",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_black_rhino_pro": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-black-rhino-pro.png?itok=aIZDu0Wx",
+  "brand": "Brunswick",
+  "model": "Black Rhino Pro",
+  "title": "black-rhino-pro",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/black-rhino-pro",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "amf_sumo_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/amf-sumo-black.png?itok=XdfCyqUI",
+  "brand": "Amf",
+  "model": "Sumo Black",
+  "title": "sumo-black",
+  "page": "https://www.bowwwl.com/bowling-ball-database/amf/sumo-black",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_purple_pearl_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-purple-urethane.png?itok=uCuLNRzL",
+  "brand": "Hammer",
+  "model": "Black Widow Purple Pearl Urethane",
+  "title": "black-widow-purple-pearl-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-purple-pearl-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_q_tour_nano_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
+  "brand": "Storm",
+  "model": "!Q Tour Nano Purple",
+  "title": "q-tour-nano",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-nano",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "elite_predator_xmax": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/elite-xmax-predator.png?itok=iE5507Yx",
+  "brand": "Elite",
+  "model": "Predator Xmax",
+  "title": "predator-xmax",
+  "page": "https://www.bowwwl.com/bowling-ball-database/elite/predator-xmax",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustler_red_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustler-red-pearl.jpg?itok=D4nDjeKW",
+  "brand": "Roto Grip",
+  "model": "Hustler Red Pearl",
+  "title": "hustler-red-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustler-red-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_bgb_burgundy_gold_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bgb.jpg?itok=77TK3Gju",
+  "brand": "Roto Grip",
+  "model": "Hustle BGB (Burgundy/Gold/Black)",
+  "title": "hustle-bgb-burgundygoldblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bgb-burgundygoldblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_q_tour_teal": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-teal.jpg?itok=r17dYIa0",
+  "brand": "Storm",
+  "model": "!Q Tour Teal",
+  "title": "q-tour-teal",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "motiv_aspire_black_yellow_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-aspire-navy-red-blue.png?itok=wHmqfBXS",
+  "brand": "Motiv",
+  "model": "Aspire - Black/Yellow/Pink",
+  "title": "aspire-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/aspire-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "motiv_aspire_black_green_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-aspire-navy-red-blue.png?itok=wHmqfBXS",
+  "brand": "Motiv",
+  "model": "Aspire - Black/Green/Pink",
+  "title": "aspire-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/aspire-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "motiv_aspire_red_gold_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-aspire-navy-red-blue.png?itok=wHmqfBXS",
+  "brand": "Motiv",
+  "model": "Aspire - Red/Gold/Black",
+  "title": "aspire-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/aspire-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "probowl_challenger_pearl_various_colors": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/probowl-challenger-black-silver.jpg?itok=JICLFWZg",
+  "brand": "Probowl",
+  "model": "Challenger Pearl (various colors)",
+  "title": "challenger-pearl-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/probowl/challenger-pearl-various-colors",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_bnb_blue_navy_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bnb.png?itok=i--P8btq",
+  "brand": "Roto Grip",
+  "model": "Hustle BNB (Blue/Navy/Black)",
+  "title": "hustle-bnb-bluenavyblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bnb-bluenavyblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_urethane_blue_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-blue-urethane-pearl.png?itok=ymz4vBl4",
+  "brand": "Hammer",
+  "model": "Black Widow Urethane Blue Pearl",
+  "title": "black-widow-urethane-blue-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-urethane-blue-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_purple_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-purple-solid-urethane.png?itok=1GLBXiN_",
+  "brand": "Hammer",
+  "model": "Black Widow Purple Solid Urethane",
+  "title": "black-widow-purple-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-purple-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_grey_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-grey-solid-urethane.png?itok=Cn01e2uM",
+  "brand": "Hammer",
+  "model": "Black Widow Grey Solid Urethane",
+  "title": "black-widow-grey-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-grey-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_3_0_poison_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-30-poison-black-solid.png?itok=LfEzLo6H",
+  "brand": "Hammer",
+  "model": "Black Widow 3.0 Poison Black Solid",
+  "title": "black-widow-30-poison-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-30-poison-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_magenta_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-magenta-solid-urethane.png?itok=NNBqjOGt",
+  "brand": "Hammer",
+  "model": "Magenta Solid Urethane",
+  "title": "magenta-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/magenta-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_3_d_offset_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-3d-offset-hybrid.png?itok=AcQADNAr",
+  "brand": "Hammer",
+  "model": "3-D Offset Hybrid",
+  "title": "3-d-offset-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/3-d-offset-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_2_0_hybrid_black_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-20-hybrid-black-gold.png?itok=jMjJfbAG",
+  "brand": "Hammer",
+  "model": "Black Widow 2.0 Hybrid Black/Gold",
+  "title": "black-widow-20-hybrid-blackgold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-20-hybrid-blackgold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_vibe_purple_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-vibe-purple-gold.png?itok=7MQ8TX_E",
+  "brand": "Hammer",
+  "model": "Vibe Purple/Gold",
+  "title": "vibe-purplegold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/vibe-purplegold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_urethane_pearl_crush_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-urethane-pearl-crush.png?itok=KRtKmiXj",
+  "brand": "Ebonite",
+  "model": "Urethane Pearl Crush Red",
+  "title": "urethane-pearl-crush-red",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/urethane-pearl-crush-red",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_theorem_purple_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-theorem-purple-black.png?itok=1oNxGXyd",
+  "brand": "Track",
+  "model": "Theorem Purple/Black",
+  "title": "theorem-purpleblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/theorem-purpleblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_archetype_red_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-archetype-red-blue.png?itok=HuvU0BpR",
+  "brand": "Track",
+  "model": "Archetype Red/Blue",
+  "title": "archetype-redblue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/archetype-redblue",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "track_t_shark_black_purple_mint": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-tshark-black-purple-mint.png?itok=J10GoB6i",
+  "brand": "Track",
+  "model": "T-Shark Black/Purple/Mint",
+  "title": "t-shark-blackpurplemint",
+  "page": "https://www.bowwwl.com/bowling-ball-database/track/t-shark-blackpurplemint",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_3_0_poison_black_burgundy_cherry": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-30-poison-black-burgundy-cherry.png?itok=egVQWq8p",
+  "brand": "Hammer",
+  "model": "Black Widow 3.0 Poison Black/Burgundy/Cherry",
+  "title": "black-widow-30-poison-blackburgundycherry",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-30-poison-blackburgundycherry",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_clash_blue_yellow": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-clash-blue-yellow.png?itok=20IJT3MC",
+  "brand": "Ebonite",
+  "model": "Clash Blue/Yellow",
+  "title": "clash-blueyellow",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/clash-blueyellow",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_clash_turquoise_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-clash-turquoise-purple_0.png?itok=F4IQ8c9x",
+  "brand": "Ebonite",
+  "model": "Clash Turquoise/Purple",
+  "title": "clash-turquoisepurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/clash-turquoisepurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_eagle_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-eagle-pearl.png?itok=Qo7OvIVR",
+  "brand": "900 Global",
+  "model": "Eagle Pearl",
+  "title": "eagle-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/eagle-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_wm_white_magenta": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-wm.png?itok=R_AjI_QR",
+  "brand": "Roto Grip",
+  "model": "Hustle WM (White/Magenta)",
+  "title": "hustle-wm-whitemagenta",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-wm-whitemagenta",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_purple_pearl_urethane_kr_limited": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-purple-pearl-urethane-kr-limited.png?itok=rzq3DFIv",
+  "brand": "Hammer",
+  "model": "Purple Pearl Urethane KR Limited",
+  "title": "purple-pearl-urethane-kr-limited",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/purple-pearl-urethane-kr-limited",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_black_rhino_pro_vintage": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-black-rhino-pro-vintage.png?itok=bNhlw74n",
+  "brand": "Brunswick",
+  "model": "Black Rhino Pro Vintage",
+  "title": "black-rhino-pro-vintage",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/black-rhino-pro-vintage",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_raging_red_fuze": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-raging-red-fuze.png?itok=YC7v9VjL",
+  "brand": "Brunswick",
+  "model": "Raging Red Fuze",
+  "title": "raging-red-fuze",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/raging-red-fuze",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "motiv_propel_yellow_pink_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-propel-green-silver-white.png?itok=meH3b5Qi",
+  "brand": "Motiv",
+  "model": "Propel - Yellow/Pink/Blue",
+  "title": "propel-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/motiv/propel-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "hammer_black_widow_black_pearl_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-black-pearl-urethane.png?itok=wc5tH0Co",
+  "brand": "Hammer",
+  "model": "Black Widow Black Pearl Urethane",
+  "title": "black-widow-black-pearl-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-black-pearl-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_par_purple_azure_ruby": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-par.png?itok=MMARsVkO",
+  "brand": "Roto Grip",
+  "model": "Hustle PAR (Purple/Azure/Ruby)",
+  "title": "hustle-par-purpleazureruby",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-par-purpleazureruby",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "amf_rpm_ultra_c_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/amf-rpm-ultra-c-pearl.png?itok=aTkRqPlJ",
+  "brand": "Amf",
+  "model": "RPM Ultra/C Pearl",
+  "title": "rpm-ultrac-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/amf/rpm-ultrac-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_striking_out_breast_cancer_clear_poly": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-strike-out-breast-cancer.png?itok=_MsA9_VL",
+  "brand": "Storm",
+  "model": "Striking Out Breast Cancer Clear Poly",
+  "title": "striking-out-breast-cancer-clear-poly",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/striking-out-breast-cancer-clear-poly",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "columbia_300_speed_deep_bruise_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-speed-deep-bruise-pearl.png?itok=LzMQrz2E",
+  "brand": "Columbia 300",
+  "model": "Speed Deep Bruise Pearl",
+  "title": "speed-deep-bruise-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/columbia-300/speed-deep-bruise-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "dyno_thane_crisis_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dynothane-crisis-pearl.png?itok=osMxb-t9",
+  "brand": "Dyno Thane",
+  "model": "Crisis Pearl",
+  "title": "crisis-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dyno-thane/crisis-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_vintage_danger_zone_black_ice_se_limited_edition": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-vintage-danger-zone-black-ice-se-limited-edition.png?itok=Adx2GrTe",
+  "brand": "Brunswick",
+  "model": "Vintage Danger Zone Black Ice SE Limited Edition",
+  "title": "vintage-danger-zone-black-ice-se-limited-edition",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/vintage-danger-zone-black-ice-se-limited-edition",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_red_pearl_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-red-urethane.png?itok=1eUvup6t",
+  "brand": "Hammer",
+  "model": "Black Widow Red Pearl Urethane",
+  "title": "black-widow-red-pearl-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-red-pearl-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_smoke_blue_gold": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-smoke-blue-gold.png?itok=NP6XCU0e",
+  "brand": "Hammer",
+  "model": "Raw Hammer Smoke/Blue/Gold",
+  "title": "raw-hammer-smoke-blue-gold",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-smoke-blue-gold",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "morich_colossus_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/morich-colossus-pearl.png?itok=E1SWGy08",
+  "brand": "Morich",
+  "model": "Colossus Pearl",
+  "title": "colossus-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/morich/colossus-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_after_dark_pearl_blue_silver": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-after-dark-pearl-silver-blue.png?itok=4xjbfjxX",
+  "brand": "900 Global",
+  "model": "After Dark Pearl Blue/Silver",
+  "title": "after-dark-pearl-bluesilver",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/after-dark-pearl-bluesilver",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_blue_ice": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-blue-ice.png?itok=sbYTU5Nf",
+  "brand": "Ebonite",
+  "model": "Blue Ice",
+  "title": "blue-ice",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/blue-ice",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_black_solid_urethane": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-black-solid-urethane.png?itok=TrljHXH-",
+  "brand": "Hammer",
+  "model": "Black Widow Black Solid Urethane",
+  "title": "black-widow-black-solid-urethane",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-black-solid-urethane",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_black_widow_3_0_hybrid_black_sapphire": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-30-black-sapphire.png?itok=a9gAYO66",
+  "brand": "Hammer",
+  "model": "Black Widow 3.0 Hybrid Black/Sapphire",
+  "title": "black-widow-30-hybrid-blacksapphire",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-30-hybrid-blacksapphire",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustler_black_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustler-black-solid.png?itok=qZF_oJTP",
+  "brand": "Roto Grip",
+  "model": "Hustler Black Solid",
+  "title": "hustler-black-solid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustler-black-solid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_spot_on_blue_black_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-spot-on.png?itok=DTyap-DP",
+  "brand": "Storm",
+  "model": "Spot On - Blue/Black/White",
+  "title": "spot-on-various-colors",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/spot-on-various-colors",
+  "source": "bowwwl.com",
+  "rule": "variant"
+ },
+ "swag_craze_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-craze-hybrid.png?itok=g6RfLT1C",
+  "brand": "Swag",
+  "model": "Craze Hybrid",
+  "title": "craze-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/craze-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "lane_masters_terminator_red_eye": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/lane-masters-terminator-red-eye.png?itok=UBcOv1mr",
+  "brand": "Lane Masters",
+  "model": "Terminator Red Eye",
+  "title": "terminator-red-eye",
+  "page": "https://www.bowwwl.com/bowling-ball-database/lane-masters/terminator-red-eye",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "kr_strikeforce_rise_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/kr-strikeforce-rise-blue-teal-pearl.png?itok=2SZBV37A",
+  "brand": "Kr Strikeforce",
+  "model": "Rise Pearl",
+  "title": "rise-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/kr-strikeforce/rise-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_honey_badger_black_edition": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-honey-badger-black-edition.png?itok=KKNoAJcf",
+  "brand": "900 Global",
+  "model": "Honey Badger Black Edition",
+  "title": "honey-badger-black-edition",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger-black-edition",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_teal_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-teal-black.png?itok=SOy86P2d",
+  "brand": "Roto Grip",
+  "model": "Hustle Teal/Black",
+  "title": "hustle-tealblack",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-tealblack",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_etf_electric_blue_teal_fuchsia": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-etf.png?itok=UJI45N-J",
+  "brand": "Roto Grip",
+  "model": "Hustle ETF (Electric Blue Teal Fuchsia)",
+  "title": "hustle-etf-electric-blue-teal-fuchsia",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-etf-electric-blue-teal-fuchsia",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_blue_nitro": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-blue-nitro.png?itok=lZCRCDdE",
+  "brand": "Ebonite",
+  "model": "Blue Nitro",
+  "title": "blue-nitro",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/blue-nitro",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "ebonite_mission_reload_red_black_white": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-reload.png?itok=A7lWlfJz",
+  "brand": "Ebonite",
+  "model": "Mission Reload Red/Black/White",
+  "title": "mission-reload-redblackwhite",
+  "page": "https://www.bowwwl.com/bowling-ball-database/ebonite/mission-reload-redblackwhite",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "lane_1_black_cherry_bomb": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/lane-1-black-cherry-bomb.png?itok=SbJ6CHlo",
+  "brand": "Lane 1",
+  "model": "Black Cherry Bomb",
+  "title": "black-cherry-bomb",
+  "page": "https://www.bowwwl.com/bowling-ball-database/lane-1/black-cherry-bomb",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "swag_assassin_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-assassin-pearl.png?itok=IzfnSAx_",
+  "brand": "Swag",
+  "model": "Assassin Pearl",
+  "title": "assassin-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/swag/assassin-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_bp_black_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bp.png?itok=52PJqCBX",
+  "brand": "Roto Grip",
+  "model": "Hustle BP (Black/Pink)",
+  "title": "hustle-bp-blackpink",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bp-blackpink",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "pyramid_prime_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-prime-pearl.png?itok=e8tdno5y",
+  "brand": "Pyramid",
+  "model": "Prime Pearl",
+  "title": "prime-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/pyramid/prime-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "roto_grip_hustle_black_sky": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-black-sky.png?itok=GN6fNFs7",
+  "brand": "Roto Grip",
+  "model": "Hustle Black/Sky",
+  "title": "hustle-blacksky",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-blacksky",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_red_white_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-red-white-purple.png?itok=KNNECVTx",
+  "brand": "Hammer",
+  "model": "Raw Hammer Red/White/Purple",
+  "title": "raw-hammer-redwhitepurple",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-redwhitepurple",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_raw_hammer_black_grey": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-black-grey.png?itok=dbBDqx7A",
+  "brand": "Hammer",
+  "model": "Raw Hammer Black/Grey",
+  "title": "raw-hammer-blackgrey",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/raw-hammer-blackgrey",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "hammer_x_twelve_black_p": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-x-twelve-black-p.png?itok=ubDILbwi",
+  "brand": "Hammer",
+  "model": "X Twelve Black P",
+  "title": "x-twelve-black-p",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/x-twelve-black-p",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_honey_badger_wine_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-honey-badger-wine-pearl.png?itok=N0Rpvymk",
+  "brand": "900 Global",
+  "model": "Honey Badger Wine Pearl",
+  "title": "honey-badger-wine-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger-wine-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_fury_pink_ice_silver_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-fury-pink-ice-silver.png?itok=M2gBLOpm",
+  "brand": "Brunswick",
+  "model": "Fury Pink/Ice/Silver Pearl",
+  "title": "fury-pinkicesilver-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/fury-pinkicesilver-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_fury_orange_red_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-fury-orange-red.png?itok=FTNVl94R",
+  "brand": "Brunswick",
+  "model": "Fury Orange/Red Pearl",
+  "title": "fury-orangered-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/fury-orangered-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_fury_red_blue_black_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-fury-red-blue-black.png?itok=tJzO0Q6O",
+  "brand": "Brunswick",
+  "model": "Fury Red/Blue/Black Hybrid",
+  "title": "fury-redblueblack-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/fury-redblueblack-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_fury_purple_blue_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-fury-purple-blue.png?itok=YvA9helG",
+  "brand": "Brunswick",
+  "model": "Fury Purple/Blue Hybrid",
+  "title": "fury-purpleblue-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/fury-purpleblue-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "brunswick_fury_emerald_black_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-fury-emerald-black.png?itok=TwlcNr7l",
+  "brand": "Brunswick",
+  "model": "Fury Emerald/Black Hybrid",
+  "title": "fury-emeraldblack-hybrid",
+  "page": "https://www.bowwwl.com/bowling-ball-database/brunswick/fury-emeraldblack-hybrid",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_pitch_black_78_u_blue_label": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-pitch-black-78u.png?itok=fhG8-s5n",
+  "brand": "Storm",
+  "model": "Pitch Black 78/U Blue Label",
+  "title": "pitch-black-78u-blue-label",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/pitch-black-78u-blue-label",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_origin_black_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-origin-black-pearl.png?itok=hhOJ_8Qu",
+  "brand": "900 Global",
+  "model": "Origin Black Pearl",
+  "title": "origin-black-pearl",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/origin-black-pearl",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_ion_pro_pearl_paint_the_lanes_pink": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ion-pro-pearl-ptlp.png?itok=7PinC4I6",
+  "brand": "Storm",
+  "model": "Ion Pro Pearl Paint the Lanes Pink",
+  "title": "ion-pro-pearl-paint-the-lanes-pink",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/ion-pro-pearl-paint-the-lanes-pink",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "900_global_reality_magenta": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-reality-magenta.png?itok=oC8Mi9zX",
+  "brand": "900 Global",
+  "model": "Reality Magenta",
+  "title": "reality-magenta",
+  "page": "https://www.bowwwl.com/bowling-ball-database/900-global/reality-magenta",
+  "source": "bowwwl.com",
+  "rule": "exact"
+ },
+ "storm_clear_storm_pink_pwba": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/clear-storm-pink-pwba.png?itok=y_G_-pz7",
+  "brand": "Storm",
+  "model": "Clear Storm Pink PWBA",
+  "title": "clear-storm-pink-pwba",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/clear-storm-pink-pwba",
   "source": "bowwwl.com",
   "rule": "exact"
  }
