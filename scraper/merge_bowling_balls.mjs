@@ -113,7 +113,13 @@ merged.sort((x, y) => {
   return (y.releaseTs || 0) - (x.releaseTs || 0);
 });
 
-fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(merged, null, 2), 'utf8');
+/* 原子寫入：先寫暫存檔再 rename，避免中途被 kill 掉時留下半截的 JSON */
+{
+  const out = path.join(DIR, 'bowling_db.json');
+  const tmp = out + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(merged, null, 2), 'utf8');
+  fs.renameSync(tmp, out);
+}
 
 const brands = {};
 for (const m of merged) brands[m.brand] = (brands[m.brand] || 0) + 1;

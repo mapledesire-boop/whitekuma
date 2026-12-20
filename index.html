@@ -793,8 +793,9 @@
         .oil-zoom-stage { position: relative; overflow: hidden; background: var(--surface-3); border-radius: 10px; touch-action: none; display: flex; align-items: center; justify-content: center; cursor: grab; }
         .oil-zoom-stage.dragging { cursor: grabbing; }
         .oil-zoom-stage img { display: block; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; }
-        #oilPatternModal .oil-zoom-stage { max-height: 78vh; }
-        #oilPatternModal .oil-zoom-stage img { width: 100%; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
+        /* 桌機：油圖長條，讓容器跟著圖寬度，不要一大片空白 */
+        #oilPatternModal .oil-zoom-stage { max-height: 78vh; width: fit-content; max-width: 100%; margin: 0 auto; }
+        #oilPatternModal .oil-zoom-stage img { width: auto; max-width: 1100px; height: auto; max-height: 78vh; min-height: 180px; object-fit: contain; }
         /* 手機：油圖全螢幕最大顯示，不用拖曳；可雙指縮放 */
         @media (max-width: 560px) {
             #oilPatternModal { padding: 0; align-items: stretch; }
@@ -12210,9 +12211,17 @@
         }
         function ballImgSrc(src) {
             if (!src) return '';
-            if (/^https?:|^\/\//.test(src)) return src;
-            const s = normalizeBallImg(src);
-            return siteBase() + s.replace(/^\//, '');
+            const s = String(src);
+            /* 絕對網址、protocol-relative、data:（使用者上傳的 base64）、blob: 都原樣使用。
+               特別注意 data: — 使用者在「我的球庫」上傳的圖存成 data URL，
+               之前被當成路徑處理而整個壞掉，球庫的圖就都看不見了。 */
+            if (/^https?:|^\/\//i.test(s)) return s;
+            if (/^(data|blob):/i.test(s)) return s;
+            /* 資料庫存的是部署根目錄的絕對路徑 /whitekuma/balls/ballimg/xxx.webp。
+               去掉 /whitekuma 前綴後接上頁面自己的 base，
+               網站掛在 /whitekuma/ 或預覽的 /_debug/3001/whitekuma/ 都能指到正確位置，
+               也不會變成 /whitekuma/whitekuma/... 404。 */
+            return siteBase() + normalizeBallImg(s);
         }
         function normalizeBallImg(src) {
             if (!src) return '';
@@ -12221,27 +12230,59 @@
             if (s.startsWith('/')) s = s.slice(1);
             return s;
         }
-        function ballImageUrl(ball) {
+        /* 圖片優先序（依需求）：
+           1. RTDB 使用者上傳的圖  2. 本機 420px WebP 縮圖
+           3. 來源真實球照 URL      4. ReRack OG 規格卡   5. 找不到圖片
+           回傳完整候選清單，讓 <img> 失敗時可以依序往下一個試。 */
+        function ballImageCandidates(ball) {
+            const out = [];
+            const push = (u) => { if (u && out.indexOf(u) < 0) out.push(u); };
+            if (!ball) return out;
+            /* 1. 使用者上傳 */
             const custom = state.bowlingBallImages && state.bowlingBallImages[ballKeyOf(ball.brand, ball.model)];
-            if (custom && custom.url) return custom.url;
-            if (ball.img) return ballImgSrc(ball.img);
-            /* 舊資料可能沒有 img 欄位 → 從完整名錄補抓（名錄含本機縮圖路徑） */
+            if (custom && custom.url) push(custom.url);
+            /* 2./3. 本機縮圖 / 來源真實球照（ball.img 兩種都可能） */
             const cat = (state.bowlingBallCatalog || []).find(b =>
                 (ball.slug && b.slug === ball.slug) ||
                 (b.brand === ball.brand && b.model === ball.model));
-            if (cat && cat.img) return ballImgSrc(cat.img);
-            if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
-            return '';
+            const own = ball.img || '';
+            const catImg = (cat && cat.img) || '';
+            const localFirst = (u) => (u && u.indexOf('/ballimg/') >= 0);
+            const local = [own, catImg].filter(localFirst);
+            const remote = [own, catImg].filter(u => u && u.indexOf('/ballimg/') < 0);
+            local.forEach(u => push(ballImgSrc(u)));
+            remote.forEach(u => push(u));
+            /* 4. ReRack OG 規格卡 */
+            const slug = (ball.slug || (cat && cat.slug) || '');
+            if (slug) push(BALL_OG_BASE + encodeURIComponent(slug));
+            return out;
         }
-        /* 本地縮圖壞掉時的退回來源（供 <img onerror> 使用） */
+        function ballImageUrl(ball) {
+            const list = ballImageCandidates(ball);
+            return list.length ? list[0] : '';
+        }
+        /* 本地縮圖壞掉時的退回來源（第一順位的下一個候選） */
         function ballImageFallback(ball) {
-            const cat = (state.bowlingBallCatalog || []).find(b =>
-                (ball.slug && b.slug === ball.slug) ||
-                (b.brand === ball.brand && b.model === ball.model));
-            if (cat && cat.img && cat.img.indexOf('/ballimg/') < 0) return cat.img;
-            if (ball.slug) return BALL_OG_BASE + encodeURIComponent(ball.slug);
-            return '';
+            const list = ballImageCandidates(ball);
+            return list.length > 1 ? list[1] : '';
         }
+        /* 縮圖載入失敗時的退回：原本 inline onerror 直接呼叫 ballImageFallback(b)，
+           但 b 只存在於 render 的 closure 裡，在 inline handler 全域作用域會 ReferenceError，
+           導致圖片壞掉後完全沒有 fallback（一直顯示破圖）。
+           改成把候選清單放進 data-fb，handler 依序往下一個試。 */
+        window.onBallThumbError = function (el) {
+            if (!el) return;
+            var list = (el.getAttribute('data-fb') || '').split('|').filter(Boolean);
+            var used = Number(el.getAttribute('data-fb-used') || 0);
+            for (var i = used; i < list.length; i++) {
+                var cand = list[i];
+                if (!cand || el.src === cand) continue;
+                el.setAttribute('data-fb-used', String(i + 1));
+                el.src = cand;
+                return;
+            }
+            el.style.display = 'none';
+        };
         function canManageBalls() {
             return !!(authState.isAdmin || (authState.perms && authState.perms.bowladmin));
         }
@@ -12309,7 +12350,7 @@
             box.innerHTML = entries.map(b => {
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" onerror="this.onerror=null;var fb=ballImageFallback(b);if(fb){this.src=fb;}else{this.style.display=\'none\';}">'
+                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" data-fb="' + escapeHtml(ballImageCandidates(b).slice(1).join('|')) + '" onerror="onBallThumbError(this)">'
                     : '<div class="mb-thumb mb-nophoto">🖼️</div>';
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
@@ -12343,24 +12384,24 @@
             if (!state.bowlingBallCatalog.length) {
                 loadBallCatalog().then(() => window.openBallImageModal(brand, model, slug, customUrl));
             }
-            /* 優先序：上傳圖 → 資料庫真實球照 → OG 規格卡 */
-            let src = customUrl || '';
-            if (!src) {
-                const c = (state.bowlingBallCatalog || []).find(b => b.brand === brand && b.model === model);
-                if (c && c.img) src = c.img;
-            }
-            src = ballImgSrc(src);
-            const ogUrl = slug ? BALL_OG_BASE + encodeURIComponent(slug) : '';
+            /* 優先序：上傳圖 → 本機縮圖 → 來源真實球照 → OG 規格卡 → 找不到圖片 */
+            const c = (state.bowlingBallCatalog || []).find(b =>
+                (b.brand === brand && b.model === model) ||
+                (slug && b.slug === slug));
+            const list = ballImageCandidates({ brand: brand, model: model, slug: slug || (c && c.slug) || '', img: (c && c.img) || '' });
+            if (customUrl) list.unshift(customUrl);
             nf.style.display = 'none';
             img.style.display = 'block';
             img.onload = function() { nf.style.display = 'none'; img.style.display = 'block'; };
+            let idx = 0;
             img.onerror = function() {
-                /* 本機縮圖壞掉 → 退回 OG 規格卡 */
-                if (ogUrl && img.src !== ogUrl) { img.src = ogUrl; return; }
+                /* 依序試下一個候選，全部失敗才顯示「找不到圖片」 */
+                idx++;
+                if (idx < list.length) { img.src = list[idx]; return; }
                 img.style.display = 'none'; nf.style.display = 'block';
             };
-            if (!src) { img.style.display = 'none'; nf.style.display = 'block'; }
-            else img.src = src;
+            if (!list.length) { img.style.display = 'none'; nf.style.display = 'block'; }
+            else { idx = 0; img.src = list[0]; }
             ov.style.display = 'flex';
         };
         window.closeBallImageModal = function() {
@@ -12494,7 +12535,7 @@
             box.innerHTML = entries.map(b => {
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" onerror="this.onerror=null;var fb=ballImageFallback(b);if(fb){this.src=fb;}else{this.style.display=\'none\';}">'
+                    ? '<img class="mb-thumb" src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" data-fb="' + escapeHtml(ballImageCandidates(b).slice(1).join('|')) + '" onerror="onBallThumbError(this)">'
                     : '<div class="mb-thumb mb-nophoto">🖼️</div>';
                 const extra = [];
                 if (b.rg) extra.push('RG ' + escapeHtml(b.rg));
@@ -12545,7 +12586,7 @@
                 const key = ballKeyOf(b.brand, b.model);
                 const img = ballImageUrl(b);
                 const thumb = img
-                    ? '<img src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.visibility=\'hidden\'">'
+                    ? '<img src="' + escapeHtml(ballImgSrc(img)) + '" alt="" loading="lazy" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#f6f6f6;flex:none" onerror="this.style.display=\'none\'">'
                     : '<div style="width:44px;height:44px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;flex:none;font-size:1.1rem">🖼️</div>';
                 return '<div class="bs-item">'
                     + thumb

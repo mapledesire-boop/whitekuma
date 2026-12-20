@@ -139,7 +139,13 @@ if (added.length) {
     if (x.isNew !== y.isNew) return x.isNew ? -1 : 1;
     return (y.releaseTs || 0) - (x.releaseTs || 0);
   });
-  fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(out, null, 2), 'utf8');
+  /* 原子寫入（避免中斷留下半截 JSON） */
+{
+  const outFile = path.join(DIR, 'bowling_db.json');
+  const tmp = outFile + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(out, null, 2), 'utf8');
+  fs.renameSync(tmp, outFile);
+}
   const brands = {};
   for (const m of out) brands[m.brand] = (brands[m.brand] || 0) + 1;
   console.log(`\n合併後總數: ${out.length} 顆`);
