@@ -249,15 +249,24 @@ function writeHistoryIndex() {
   }
   const periodByFile = readPeriods();
   for (const a of archive) if (a.file && a.period) periodByFile[a.file] = a.period;
-  const historyIndex = fs.readdirSync(HISTORY)
+  /* 同一期間可能有多個檔案（鏡像站版本 + 下載當時的快照），
+     索引只留每個期間最新的一個，網站版本列才不會出現重複項目。 */
+  const byPeriod = new Map();
+  const files = fs.readdirSync(HISTORY)
     .filter(name => name.endsWith('.webp'))
-    .sort().reverse()
-    .map(name => ({
-      file: 'history/' + name,
-      photoId: '',
-      period: periodByFile['history/' + name] || '',
-      fetchedAt: fs.statSync(path.join(HISTORY, name)).mtime.toISOString()
-    }));
+    .sort().reverse();
+  for (const name of files) {
+    const key = 'history/' + name;
+    const period = periodByFile[key] || '';
+    const fetchedAt = fs.statSync(path.join(HISTORY, name)).mtime.toISOString();
+    if (!period) { byPeriod.set(key, { file: key, photoId: '', period: '', fetchedAt }); continue; }
+    const prev = byPeriod.get(period);
+    if (!prev || prev.fetchedAt < fetchedAt) {
+      byPeriod.set(period, { file: key, photoId: '', period, fetchedAt });
+    }
+  }
+  const historyIndex = [...byPeriod.values()]
+    .sort((a, b) => (b.fetchedAt || '').localeCompare(a.fetchedAt || ''));
   fs.writeFileSync(path.join(OUT, 'history.json'), JSON.stringify(historyIndex, null, 2));
   return historyIndex;
 }

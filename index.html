@@ -10701,8 +10701,11 @@
             const usedPeriods = new Set(list.map(v => v.periodText || v.label));
             (history || []).slice().forEach(h => {
                 const t = h.fetchedAt ? (Date.parse(h.fetchedAt) || 0) : 0;
-                /* 與目前版相同的期間就不重複列出 */
-                if (h.period && usedPeriods.has('油圖 ' + h.period)) return;
+                /* 與目前版或先前列出者相同的期間就不重複列出
+                   （同一張油圖可能被存成多個檔案，例如鏡像站版本 + 下載當時的快照） */
+                const periodLabel = h.period ? ('油圖 ' + h.period) : '';
+                if (periodLabel && usedPeriods.has(periodLabel)) return;
+                if (periodLabel) usedPeriods.add(periodLabel);
                 const label = h.period ? ('油圖 ' + h.period) : '油圖歷史';
                 list.push({
                     src: oilHistoryFileUrl(h.file) + '?v=' + encodeURIComponent(h.fetchedAt || ''),
