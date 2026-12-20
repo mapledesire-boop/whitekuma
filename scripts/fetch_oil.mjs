@@ -303,6 +303,17 @@ function writeHistoryIndex() {
   }
   const periodByFile = readPeriods();
   for (const a of archive) if (a.file && a.period) periodByFile[a.file] = a.period;
+  /* 保留上一次索引裡的 fetchedAt。
+     原畫質重出會把所有歷史檔案的 mtime 刷成同一個時間，
+     若直接用 mtime，每次執行都會產生無意義的 diff（而且排序會亂掉）。
+     所以先讀舊索引沿用 fetchedAt，只有真正的新檔案才用 mtime。 */
+  let prevIndex = [];
+  const prevIndexFile = path.join(OUT, 'history.json');
+  if (fs.existsSync(prevIndexFile)) {
+    try { prevIndex = JSON.parse(fs.readFileSync(prevIndexFile, 'utf8')) || []; } catch { prevIndex = []; }
+  }
+  const prevFetchedAt = new Map();
+  for (const p of prevIndex) if (p && p.file && p.fetchedAt) prevFetchedAt.set(p.file, p.fetchedAt);
   /* 同一期間可能有多個檔案（鏡像站版本 + 下載當時的快照），
      索引只留每個期間最新的一個，網站版本列才不會出現重複項目。 */
   const byPeriod = new Map();
@@ -312,7 +323,8 @@ function writeHistoryIndex() {
   for (const name of files) {
     const key = 'history/' + name;
     const period = periodByFile[key] || '';
-    const fetchedAt = fs.statSync(path.join(HISTORY, name)).mtime.toISOString();
+    /* 沿用舊的 fetchedAt；新檔案才用 mtime */
+    const fetchedAt = prevFetchedAt.get(key) || fs.statSync(path.join(HISTORY, name)).mtime.toISOString();
     if (!period) { byPeriod.set(key, { file: key, photoId: '', period: '', fetchedAt }); continue; }
     const prev = byPeriod.get(period);
     if (!prev || prev.fetchedAt < fetchedAt) {
@@ -320,9 +332,39 @@ function writeHistoryIndex() {
     }
   }
   const historyIndex = [...byPeriod.values()]
-    .sort((a, b) => (b.fetchedAt || '').localeCompare(a.fetchedAt || ''));
+    .sort(historyIndexCompare);
   fs.writeFileSync(path.join(OUT, 'history.json'), JSON.stringify(historyIndex, null, 2));
   return historyIndex;
+}
+
+/* 把期間標籤（例 "12/8 - 12/22"、"10/14 - 10/27"）轉成可比較的時間值。
+ * 與前端 index.html 的 oilPeriodKey() 一致：以「結束日」為準，
+ * 結束月份 < 起始月份 → 視為跨年（結束日在次年）。
+ * 回傳 null 代表標籤無法解析（排序時會 fallback 到 fetchedAt）。 */
+function periodEndValue(period) {
+  const m = String(period || '').match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*[-–—~至]\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
+  if (!m) return null;
+  const sm = Number(m[1]);
+  const em = Number(m[3]);
+  const ed = Number(m[4]);
+  /* 沒有年份，用「距 1/1 的天數」當排序鍵即可（只需相對順序） */
+  const dayOfYear = (mm, dd) => Math.round(mm * 30.4 + dd);
+  let key = dayOfYear(em, ed);
+  if (em < sm) key += 365;   // 跨年：結束日屬於次年
+  return key;
+}
+
+/* 版本排序：新的在上面。
+ * 主要依「期間結束時間」倒序；期間解析不出來才用 fetchedAt。
+ * 註：原畫質重出會把所有歷史檔案的 mtime 刷成同一個時間，
+ *     只靠 fetchedAt 排序會變成亂序，所以期間標籤才是可靠依據。 */
+function historyIndexCompare(a, b) {
+  const pa = periodEndValue(a.period);
+  const pb = periodEndValue(b.period);
+  if (pa !== null && pb !== null && pa !== pb) return pb - pa;
+  if (pa !== null && pb === null) return -1;
+  if (pa === null && pb !== null) return 1;
+  return (b.fetchedAt || '').localeCompare(a.fetchedAt || '');
 }
 
 try {
