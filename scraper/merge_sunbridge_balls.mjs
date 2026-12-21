@@ -27,6 +27,13 @@ const OG = read('ball_images.json', {});
 console.log(`SUNBRIDGE 球款: ${balls.length} 顆`);
 console.log(`既有資料庫: ${db.length} 顆`);
 
+/* ⚠️ 安全閘：來源為空時中止合併，不得讓既有 SUNBRIDGE 球從資料庫消失。
+ * （需求：掃描只新增／更新，不要刪除既有的球。） */
+if (!balls.length) {
+  console.error('⚠️ sunbridge_balls.json 沒有資料 → 中止合併，資料庫裡的 SUNBRIDGE 球不會被刪除');
+  process.exit(1);
+}
+
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 const MAX_EDGE = 420;
 const MIN_BYTES = 1200;

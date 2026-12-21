@@ -289,4 +289,4 @@ for (const [slug, v] of Object.entries(MANUAL)) {
 
 fs.writeFileSync(file, JSON.stringify(merged, null, 2), 'utf8');
 console.log(`→ ${file}`);
-console.log(`  人工查證值：${Object.keys(MANUAL).length} 筆新增／���寫，合計 ${Object.keys(merged).length} 筆（原 ${before} 筆）`);
+console.log(`  人工查證值：${Object.keys(MANUAL).length} 筆新增／補寫，合計 ${Object.keys(merged).length} 筆（原 ${before} 筆）`);

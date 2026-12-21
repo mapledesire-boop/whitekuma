@@ -96,6 +96,20 @@ node $NODE_MEM scraper/build_compare_html.mjs
 # 同步短網址版本
 cp scraper/bowling_compare.html balls/index.html
 
+# ═══════════════════════════════════════════════════════════════════
+# 安全網：球數異常下滑 → 自動還原
+#
+# 需求（使用者）：以後掃描只新增新球並更新，不要刪掉既有的球。
+# 個別腳本已經加了保護，但整條流程仍可能因任一步驟異常而少球。
+# 這裡做最後一道防線：與更新前的版本比對，掉的球超過門檻就整包還原。
+# ═══════════════════════════════════════════════════════════════════
+node $NODE_MEM scraper/guard_ball_count.mjs || {
+  echo "=== 球數異常下滑 → 還原 bowling_db.json ==="
+  git checkout -- scraper/bowling_db.json 2>/dev/null || true
+  node $NODE_MEM scraper/build_compare_html.mjs
+  cp scraper/bowling_compare.html balls/index.html
+}
+
 # 有沒有變更
 if git diff --quiet -- scraper/ balls/index.html balls/ballimg; then
   echo "=== 沒有變更，跳過 commit/push ==="

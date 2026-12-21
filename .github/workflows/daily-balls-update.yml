@@ -73,6 +73,22 @@ jobs:
           '
           cp scraper/bowling_compare.html balls/index.html
 
+      # ═══════════════════════════════════════════════════════════════
+      # 安全網：球數異常下滑 → 自動還原
+      # 需求：每日掃描只新增新球並更新，不要刪掉既有的球。
+      # 個別合併腳本已加保護，這裡是最後一道防線。
+      # ═══════════════════════════════════════════════════════════════
+      - name: 球庫數量安全檢查（異常下滑則還原）
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          if ! node scraper/guard_ball_count.mjs; then
+            echo "::error::球庫數量異常下滑 → 還原 bowling_db.json 與比較頁"
+            git checkout -- scraper/bowling_db.json
+            node scraper/build_compare_html.mjs
+            cp scraper/bowling_compare.html balls/index.html
+          fi
+
       - name: 有變更就 commit + push
         run: |
           set -euo pipefail

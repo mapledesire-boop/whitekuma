@@ -108,9 +108,97 @@ for (const ball of a) {
   });
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+ * 保留「其他來源」加入的條目（日本品牌、SUNBRIDGE、色款…）
+ *
+ * 歷史問題：這個腳本原本是「從零重建」整個 bowling_db.json，
+ * 只用 ReRack + Bowl Revolution 兩個來源，所以每次跑完都會把
+ * merge_japan_balls / merge_sunbridge_balls / merge_colourways
+ * 加進來的球（尤其日本品牌球）全部洗掉。
+ * 只要後面其中一個合併步驟失敗（抓不到、逾時、記憶體不足…），
+ * 日本球就會從網站上消失。
+ *
+ * 需求（使用者）：以後掃描只新增新球並更新，不要刪掉既有的球。
+ *
+ * 修法（欄位級合併 + 保持既有順序）：
+ *   - 以「既有 bowling_db.json 的順序」為主幹，只更新變了的欄位
+ *   - 本次來源沒有的球 → 原樣保留（不刪）
+ *   - 本次來源新增的球 → 插到「isNew 最前」的那一區
+ *   - 既有條目上由其他腳本補的欄位（weights / origin / coreImg /
+ *     hardness / color / condition / coreImg…）必須保留，
+ *     否則每天重建都會把它們洗掉，造成巨大且錯誤的 diff。
+ * ───────────────────────────────────────────────────────────────────── */
+const prevDb = read('bowling_db.json');
+/* 欄位級更新時，「空值不覆蓋既有值」——避免來源某天缺欄位就把資料清空 */
+const MERGE_FIELDS = [
+  'slug', 'img', 'rg', 'differential', 'intDiff', 'core',
+  'coverstock', 'finish', 'massBias', 'usbcApproved',
+  'released', 'releaseTs', 'status', 'isNew',
+  'weights', 'coreImg', 'origin', 'sourceUrl', 'hardness', 'color',
+  'condition', 'weight', 'baseModel', 'cover', 'diff',
+];
+/* 這些欄位若本次來源沒給值，就沿用既有的 */
+function mergeEntry(prev, next) {
+  const out = { ...prev };
+  for (const f of MERGE_FIELDS) {
+    const v = next[f];
+    if (v === undefined || v === null || v === '') continue;
+    if (f === 'weights' && (!v || typeof v !== 'object' || !Object.keys(v).length)) continue;
+    out[f] = v;
+  }
+  /* 材質類型 / 核心對稱性：既有值優先（空值才補）。
+   * 這兩個欄位是我們花很多人工查證 + 多個官方來源補到 100% 的，
+   * ReRack 的原始欄位語意不同（它是廠商行銷描述），直接覆蓋會讓
+   * 人工查證結果被洗掉。每日流程最後的 enrich_cover_core_types
+   * 仍會再做一次權威判斷。 */
+  for (const f of ['coreType', 'coverType']) {
+    if (!out[f] && next[f]) out[f] = next[f];
+  }
+  return out;
+}
+
+{
+  const nextByKey = new Map(merged.map(x => [keyOf(x.brand, x.model), x]));
+  const seen = new Set();
+  let kept = 0, updated = 0, added = 0;
+
+  /* 主幹：依既有順序走，把有變更的欄位更新上去 */
+  const result = [];
+  for (const b of prevDb) {
+    if (!b.brand && !b.model) continue;      /* 垃圾資料 */
+    const k = keyOf(b.brand, b.model);
+    if (seen.has(k)) continue;              /* 既有資料本身重複 → 只留第一筆 */
+    seen.add(k);
+    const nx = nextByKey.get(k);
+    if (nx) {
+      result.push(mergeEntry(b, nx));
+      updated++;
+    } else {
+      result.push(b);                       /* 本次來源沒這顆 → 原樣保留 */
+      kept++;
+    }
+  }
+  /* 本次來源新增的球 → 接在後面 */
+  for (const x of merged) {
+    const k = keyOf(x.brand, x.model);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    result.push(x);
+    added++;
+  }
+  merged.length = 0;
+  merged.push(...result);
+  console.log(`既有資料合併: 更新 ${updated} 顆、保留 ${kept} 顆（來源未提供）、新增 ${added} 顆`);
+}
+
+/* 排序：穩定排序（Array.sort 在 V8 是穩定的），
+ * 只讓「新品」與「日期變了」的條目換位，既有順序盡量不動，
+ * 避免每天產生巨大的無意義 diff。 */
 merged.sort((x, y) => {
   if (x.isNew !== y.isNew) return x.isNew ? -1 : 1;
-  return (y.releaseTs || 0) - (x.releaseTs || 0);
+  const rx = y.releaseTs || 0, ry = x.releaseTs || 0;
+  if (rx !== ry) return rx - ry;
+  return 0;
 });
 
 /* 原子寫入：先寫暫存檔再 rename，避免中途被 kill 掉時留下半截的 JSON */

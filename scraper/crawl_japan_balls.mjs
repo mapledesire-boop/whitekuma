@@ -350,8 +350,32 @@ async function main() {
     out[`${b.brand}|${b.model}`] = b;
     saved++;
   }
-  fs.writeFileSync(path.join(DIR, 'japan_balls.json'), JSON.stringify(Object.values(out), null, 1));
-  console.log(`完成：${saved} 顆日本品牌球款（本次新抓 ${fetched} 頁）`);
+  const outFile = path.join(DIR, 'japan_balls.json');
+  const list = Object.values(out);
+  /* ⚠️ 安全閘：抓不到東西時絕不覆寫既有檔案。
+   * 舊版會把空結果寫進 japan_balls.json，導致 merge_japan_balls
+   * 讀到 0 顆後把資料庫裡的日本球全部刪掉（當時日本球就這樣消失的）。
+   * 現在：抓不到 → 保留舊檔、保留舊資料，只報警。 */
+  if (!list.length) {
+    const prev = (() => { try { return JSON.parse(fs.readFileSync(outFile, 'utf8')); } catch { return []; } })();
+    console.error(`⚠️ 本次抓不到任何日本球款（${fetched} 頁），保留既有 japan_balls.json（${prev.length} 顆）不覆寫`);
+    console.error('⚠️ 資料庫裡的日本球不會被刪除');
+    process.exitCode = 1;
+    return;
+  }
+  /* 抓到的比既有的少很多 → 可能是來源站改版或限流，同樣不覆寫 */
+  const prevCount = (() => { try { return JSON.parse(fs.readFileSync(outFile, 'utf8')).length; } catch { return 0; } })();
+  if (prevCount > 0 && list.length < prevCount * 0.5) {
+    console.error(`⚠️ 本次只抓到 ${list.length} 顆（既有 ${prevCount} 顆，少於一半）→ 可能是來源站異常，保留既有檔案不覆寫`);
+    console.error('⚠️ 資料庫裡的日本球不會被刪除');
+    process.exitCode = 1;
+    return;
+  }
+  /* 原子寫入 */
+  const tmp = outFile + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(list, null, 1), 'utf8');
+  fs.renameSync(tmp, outFile);
+  console.log(`完成：${list.length} 顆日本品牌球款（本次新抓 ${fetched} 頁）`);
   console.log('→ scraper/japan_balls.json');
 }
 

@@ -23,6 +23,15 @@ const imgLocal = read('ball_images_local.json', {});
 console.log(`日本來源: ${japan.length} 顆`);
 console.log(`既有資料庫: ${db.length} 顆`);
 
+/* ⚠️ 安全閘：日本來源為空時直接中止，不得讓任何日本球從資料庫消失。
+ * （需求：掃描只新增／更新，不要刪除既有的球。）
+ * 舊版會把「本次來源抓到的日本球」當成全集，
+ * 來源失敗時資料庫裡的日本球會被清空——這就是日本球消失的原因。 */
+if (!japan.length) {
+  console.error('⚠️ japan_balls.json 沒有資料 → 中止合併，資料庫裡的日本球不會被刪除');
+  process.exit(1);
+}
+
 const slugify = s => String(s || '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 

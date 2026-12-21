@@ -280,6 +280,13 @@ async function main() {
 
   const outFile = path.join(DIR, 'sunbridge_balls.json');
   const tmp = outFile + '.tmp';
+  /* ⚠️ 安全閘：抓不到東西時不覆寫既有檔案（否則 merge 會把 SUNBRIDGE 球刪掉） */
+  if (!out.length) {
+    const prev = (() => { try { return JSON.parse(fs.readFileSync(outFile, 'utf8')); } catch { return []; } })();
+    console.error(`⚠️ 本次抓不到任何 SUNBRIDGE 球款，保留既有 sunbridge_balls.json（${prev.length} 顆）不覆寫`);
+    process.exitCode = 1;
+    return;
+  }
   fs.writeFileSync(tmp, JSON.stringify(out, null, 2), 'utf8');
   fs.renameSync(tmp, outFile);
   console.log(`\n→ ${outFile}（${out.length} 顆）`);
