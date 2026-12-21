@@ -23,6 +23,13 @@ const balls = read('sunbridge_balls.json', []);
 const db = read('bowling_db.json', []);
 const imgLocal = read('ball_images_local.json', {});
 const OG = read('ball_images.json', {});
+/* ⚠️ 使用者手動指定／上傳的球照（不覆蓋機制）
+ *
+ * 需求：某些球款官網只有預設配色，但使用者手上的是別的色款。
+ * 這些圖片是使用者指定的權威版本，每日掃描絕對不能改掉。
+ * 這份清單裡的球款：縮圖一律沿用本機檔案，不重新下載、不覆蓋。 */
+const IMG_OVERRIDES = read('ball_image_overrides.json', {});
+const overriddenKeys = new Set(Object.keys(IMG_OVERRIDES));
 
 console.log(`SUNBRIDGE 球款: ${balls.length} 顆`);
 console.log(`既有資料庫: ${db.length} 顆`);
@@ -54,6 +61,15 @@ async function ensureThumb(key, url) {
   const file = key + '.webp';
   const fp = path.join(IMG_DIR, file);
   fs.mkdirSync(IMG_DIR, { recursive: true });
+  /* 使用者指定版本 → 絕不覆蓋 */
+  if (overriddenKeys.has(key)) {
+    if (fs.existsSync(fp) && fs.statSync(fp).size >= MIN_BYTES) {
+      imgLocal[key] = { file, bytes: fs.statSync(fp).size, source: 'user_upload' };
+      return file;
+    }
+    console.log(`  ⚠️ ${key} 有使用者指定圖片但本機檔案遺失 → 保留來源 URL 不覆寫`);
+    return '';
+  }
   if (fs.existsSync(fp) && fs.statSync(fp).size >= MIN_BYTES) {
     imgLocal[key] = { file, bytes: fs.statSync(fp).size };
     return file;

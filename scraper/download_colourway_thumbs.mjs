@@ -23,6 +23,11 @@ const frontKey = (brand, model) =>
     .replace(/[^a-z0-9一-鿿]+/g, '_')
     .replace(/^_+|_+$/g, '') || 'ball';
 
+/* ⚠️ 使用者手動指定／上傳的球照 → 每日掃描絕不覆蓋 */
+let IMG_OVERRIDES = {};
+try { IMG_OVERRIDES = JSON.parse(fs.readFileSync(path.join(DIR, 'ball_image_overrides.json'), 'utf8')); } catch { }
+const overriddenKeys = new Set(Object.keys(IMG_OVERRIDES));
+
 function writeAtomic(file, data) {
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, data, 'utf8');
@@ -51,6 +56,16 @@ async function processOne(x) {
   const key = frontKey(x.b.brand, x.b.model);
   const file = key + '.webp';
   const outPath = path.join(IMG_DIR, file);
+  /* 使用者指定版本 → 絕不覆蓋 */
+  if (overriddenKeys.has(key)) {
+    if (fs.existsSync(outPath) && fs.statSync(outPath).size >= MIN_BYTES) {
+      x.b.img = '/whitekuma/balls/ballimg/' + file;
+      skip++;
+    } else {
+      console.error(`  ⚠️ ${key} 有使用者指定圖片但本機檔案遺失 → 不覆寫`);
+    }
+    return;
+  }
   if (fs.existsSync(outPath) && fs.statSync(outPath).size >= MIN_BYTES) {
     x.b.img = '/whitekuma/balls/ballimg/' + file;
     skip++;

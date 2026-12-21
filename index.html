@@ -1144,13 +1144,30 @@
         }
     
         /* ==================== 保齡球個人球庫 ==================== */
-        .mb-item{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--border);border-radius:12px;margin-bottom:7px;background:var(--surface-1)}
-        .mb-thumb{width:52px;height:52px;flex:none;border-radius:9px;object-fit:cover;background:var(--surface-2);border:1px solid var(--border)}
-        .mb-nophoto{display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+        /* 我的球庫彈窗：直向 flex，列表可捲動，底部不留空白 */
+        #myBallsModal .modal-content{display:flex;flex-direction:column;max-height:92dvh;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+        #myBallsModal .mb-searchrow{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex:none}
+        #myBallsModal .mb-searchrow input{flex:1;min-width:0}
+        #myBallsModal .mb-clear{flex:none;min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-sub);font-size:0.95rem;cursor:pointer}
+        #myBallsModal .mb-results{flex:0 0 auto;max-height:34vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:12px}
+        #myBallsModal .mb-results[hidden]{display:none}
+        #myBallsModal .mb-listhead{margin-bottom:8px;flex:none}
+        /* 列表高度隨內容，不要撐滿後在底下留一大塊空白。
+           整個彈窗就是唯一的捲動容器（.modal-content 本身 overflow-y:auto，
+           標題列 position:sticky 會固定住）→ 不會有「小框 + 外面空白」的怪狀。 */
+        #myBallsModal .mb-list{flex:0 0 auto;overflow:visible;margin:0 -4px;padding:0 4px}
+        #myBallsModal .modal-content{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+        .mb-item{display:flex;align-items:flex-start;gap:11px;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--surface-1)}
+        .mb-thumb{width:56px;height:56px;flex:none;border-radius:10px;object-fit:cover;background:var(--surface-2);border:1px solid var(--border);min-width:56px}
+        .mb-nophoto{display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:var(--surface-2);border:1px solid var(--border)}
         .mb-info{flex:1;min-width:0}
-        .mb-name{font-weight:700;font-size:0.95rem;line-height:1.35}
-        .mb-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-        .mb-spec{font-size:0.76rem;color:var(--text-sub);margin-top:2px;font-family:ui-monospace,monospace}
+        .mb-name{font-weight:700;font-size:0.95rem;line-height:1.3;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+        .mb-brand{display:block;font-size:0.72rem;color:var(--text-sub);font-weight:700;letter-spacing:.03em;margin-top:2px}
+        .mb-link{color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px;cursor:pointer}
+        .mb-edit-hint{font-size:0.68rem;color:var(--text-sub);font-weight:600;white-space:nowrap}
+        .mb-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+        .mb-spec{font-size:0.74rem;color:var(--text-sub);margin-top:4px;font-family:ui-monospace,monospace;line-height:1.45;word-break:break-word}
         /* 磅數徽章（明顯） */
         .mb-weight-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:800;
             background:var(--surface-2);border:1px solid var(--border);color:var(--text);white-space:nowrap;vertical-align:middle}
@@ -1159,15 +1176,28 @@
             border:1px solid transparent;white-space:nowrap;vertical-align:middle}
         .mb-hand-unset{background:var(--surface-2);border-color:var(--border);color:var(--text-sub);font-weight:600}
         @media (max-width:420px){
+            .mb-item{padding:9px;gap:9px}
+            .mb-thumb{width:50px;height:50px}
             .mb-name{font-size:0.88rem}
             .mb-weight-badge,.mb-hand-badge{font-size:0.68rem;padding:1px 6px}
+            .mb-spec{font-size:0.7rem}
         }
-        .mb-del{flex:none;min-height:38px;min-width:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:1rem;cursor:pointer}
-        .bs-item{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid var(--border)}
+        .mb-del{flex:none;min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:1rem;cursor:pointer}
+        .mb-results .empty-text{padding:20px}
+        .bs-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px solid var(--border)}
         .bs-item .bs-name{flex:1;min-width:0}
         .bs-item:last-child{border-bottom:none}
         .bs-name{flex:1;min-width:0;font-size:0.88rem;line-height:1.4}
         .bs-spec{font-size:0.74rem;color:var(--text-sub);font-family:ui-monospace,monospace}
+        /* 手機：搜尋結果的「加入」鈕要夠大、貼齊右側 */
+        #myBallsModal .bs-item{gap:8px}
+        #myBallsModal .bs-item .bs-name{flex:1 1 auto;min-width:0}
+        #myBallsModal .bs-item .btn{flex:none;min-height:40px;padding:0 11px;font-size:0.78rem;font-weight:700;white-space:nowrap;align-self:center}
+        #myBallsModal .bs-item .bs-name b{font-weight:800}
+        @media (max-width:420px){
+            #myBallsModal .bs-item{padding:9px 6px;gap:6px}
+            #myBallsModal .bs-item .btn{min-height:38px;padding:0 9px;font-size:0.74rem}
+        }
         .mb-results .empty-text{padding:20px}
 
         /* ============================================================
@@ -3186,25 +3216,22 @@
                 <h3>🎳 我的球庫</h3>
                 <button type="button" class="modal-close" onclick="closeMyBallsModal()">✖</button>
             </div>
-            <p style="font-size:0.82rem;color:var(--text-sub);margin:0 0 12px 0;line-height:1.6;">
-                記錄你自己擁有的保齡球。點球名可以編輯磅數與打法；點縮圖看圖片（沒有圖片會顯示「找不到圖片」）。
-            </p>
 
-            <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <div class="mb-searchrow">
                 <input type="text" id="ballSearchInput" placeholder="搜尋品牌或型號（例：Storm、Hammer）"
-                    style="flex:1;font-size:0.95rem;min-height:44px;padding:8px 12px;"
-                    oninput="renderBallSearchResults()">
+                    style="font-size:0.95rem;min-height:44px;padding:8px 12px;"
+                    oninput="renderBallSearchResults()" autocomplete="off">
+                <button type="button" class="mb-clear" id="ballSearchClear" title="清除搜尋" onclick="clearBallSearch()" hidden>✕</button>
             </div>
 
-            <div id="ballSearchResults" class="mb-results"
-                 style="max-height:36vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:14px;">
+            <div id="ballSearchResults" class="mb-results" hidden>
                 <div class="empty-text">輸入品牌或型號開始搜尋</div>
             </div>
 
-            <div class="section-header" style="margin-bottom:8px;">
+            <div class="section-header mb-listhead">
                 <h3 style="font-size:0.95rem;">📦 我的球（<span id="myBallCount">0</span>）</h3>
             </div>
-            <div id="myBallList" style="max-height:38vh;overflow-y:auto;">
+            <div id="myBallList" class="mb-list">
                 <div class="empty-text">還沒有記錄任何球</div>
             </div>
         </div>
@@ -12585,7 +12612,18 @@
                 el.src = cand;
                 return;
             }
+            /* 全部候選都失敗 → 換成「沒有圖片」佔位，不要把縮圖欄位縮成 0
+             * （那會讓整張卡片左邊留一個空洞，看起來很怪） */
             el.style.display = 'none';
+            if (el.parentNode && !el.parentNode.querySelector('.mb-nophoto')) {
+                var ph = document.createElement('div');
+                ph.className = 'mb-thumb mb-nophoto';
+                ph.textContent = '🖼️';
+                ph.title = '找不到圖片';
+                ph.style.cursor = 'pointer';
+                if (el.__ballOpenImage) ph.onclick = el.__ballOpenImage;
+                el.parentNode.insertBefore(ph, el);
+            }
         };
         function canManageBalls() {
             return !!(authState.isAdmin || (authState.perms && authState.perms.bowladmin));
@@ -12725,6 +12763,8 @@
 
         window.myBallEntries = myBallEntries;
         window.renderMyBallList = renderMyBallList;
+        /* 測試用：讓外部（瀏覽器測試 / 自動化）能塞測試資料到球庫 */
+        window.__wkState = state;
         function renderMyBallList() {
             const box = document.getElementById('myBallList');
             if (!box) return;
@@ -12762,12 +12802,17 @@
                     ? '<span class="mb-hand-badge" style="background:' + hInfo.color + '22;color:' + hInfo.color + ';border-color:' + hInfo.color + '66;">'
                       + hInfo.icon + ' ' + hInfo.label + '</span>'
                     : '<span class="mb-hand-badge mb-hand-unset">打法未設定</span>';
+                /* 品牌 / 型號分兩行：型號大字、品牌小字 → 手機上比較好讀 */
+                const brandLine = b.brand ? '<span class="mb-brand">' + escapeHtml(b.brand) + '</span>' : '';
                 return '<div class="mb-item" data-key="' + escapeHtml(b.key) + '">'
                     + thumb
                     + '<div class="mb-info">'
-                    + '<div class="mb-name"><a href="#" class="mb-link" data-slug="' + escapeHtml(b.slug || '') + '" data-brand="' + escapeHtml(b.brand || '') + '" data-model="' + escapeHtml(b.model || '') + '">' + escapeHtml(b.brand || '') + ' ' + escapeHtml(b.model || '') + '</a>'
-                    + ' ' + wBadge + ' ' + hBadge
+                    + '<div class="mb-name">'
+                    + '<a href="#" class="mb-link" data-slug="' + escapeHtml(b.slug || '') + '" data-brand="' + escapeHtml(b.brand || '') + '" data-model="' + escapeHtml(b.model || '') + '">' + escapeHtml(b.model || b.brand || '') + '</a>'
+                    + '<span class="mb-edit-hint">編輯</span>'
                     + '</div>'
+                    + brandLine
+                    + '<div class="mb-badges">' + wBadge + hBadge + '</div>'
                     + (extra.length ? '<div class="mb-spec">' + extra.join(' · ') + '</div>' : '')
                     + '</div>'
                     + '<button type="button" class="mb-del" title="移除" onclick="removeMyBall(\'' + escapeHtml(b.key) + '\')">🗑️</button>'
@@ -12776,21 +12821,34 @@
             box.querySelectorAll('.mb-link').forEach(a => {
                 a.onclick = (ev) => {
                     ev.preventDefault();
+                    ev.stopPropagation();
                     const entry = entries.find(e => e.key === a.closest('.mb-item').dataset.key);
                     /* 點型號名稱 → 編輯（磅數 / 單手雙手） */
                     if (entry) openBallEditModal(entry.key);
                     else openBallImageModal(a.dataset.brand, a.dataset.model, a.dataset.slug, '');
                 };
             });
+            /* 整張卡片（除了縮圖與垃圾桶）都能點 → 手機上比較直覺 */
+            box.querySelectorAll('.mb-item').forEach(it => {
+                it.style.cursor = 'pointer';
+                it.onclick = (ev) => {
+                    if (ev.target.closest('.mb-del') || ev.target.closest('.mb-thumb') || ev.target.closest('.mb-link')) return;
+                    const entry = entries.find(e => e.key === it.dataset.key);
+                    if (entry) openBallEditModal(entry.key);
+                };
+            });
             /* 縮圖仍可直接點看圖片 */
             box.querySelectorAll('.mb-thumb').forEach(t => {
                 t.style.cursor = 'pointer';
-                t.onclick = (ev) => {
-                    ev.stopPropagation();
+                const openImg = (ev) => {
+                    if (ev) ev.stopPropagation();
                     const item = t.closest('.mb-item');
                     const entry = entries.find(e => e.key === item.dataset.key);
                     if (entry) openBallImageModal(entry.brand, entry.model, entry.slug, ballImageUrl(entry));
                 };
+                t.onclick = openImg;
+                /* 圖片失敗時產生的「沒有圖片」佔位也要能點 */
+                t.__ballOpenImage = openImg;
             });
         }
 
@@ -12989,13 +13047,26 @@
         window.closeMyBallsModal = function() {
             document.getElementById('myBallsModal').style.display = 'none';
         };
+        /* 清除搜尋（回到只看我的球） */
+        window.clearBallSearch = function() {
+            const inp = document.getElementById('ballSearchInput');
+            if (inp) inp.value = '';
+            const box = document.getElementById('ballSearchResults');
+            if (box) { box.hidden = true; box.innerHTML = ''; }
+            const clearBtn = document.getElementById('ballSearchClear');
+            if (clearBtn) clearBtn.hidden = true;
+        };
 
         /* 搜尋球庫名錄 */
         window.renderBallSearchResults = function() {
             const box = document.getElementById('ballSearchResults');
             const q = (document.getElementById('ballSearchInput').value || '').trim().toLowerCase();
             if (!box) return;
-            if (!q) { box.innerHTML = '<div class="empty-text">輸入品牌或型號開始搜尋</div>'; return; }
+            /* 搜尋框沒內容 → 隱藏整個結果區（不要留一大塊空白） */
+            const clearBtn = document.getElementById('ballSearchClear');
+            if (clearBtn) clearBtn.hidden = !q;
+            if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+            box.hidden = false;
             const hits = mergedBallCatalog().filter(b =>
                 (b.brand || '').toLowerCase().includes(q) || (b.model || '').toLowerCase().includes(q)
             ).slice(0, 60);
@@ -13008,14 +13079,15 @@
                 const owned = ownedKeys.length > 0;
                 const ownedLabel = owned
                     ? '✓ 已有' + (ownedKeys.length > 1 ? ' (' + ownedKeys.length + ' 磅數)' : '')
-                    : '＋ 加入我的球庫';
+                    : '＋ 加入';
                 /* 顯示這個型號有幾種磅數規格 */
                 const ws = ballAvailableWeights(b);
                 const wHint = ws.length > 1 ? ws.join('/') + ' 磅' : (ws[0] + ' 磅');
                 return '<div class="bs-item">'
                     + '<div class="bs-name"><b>' + escapeHtml(b.brand) + '</b> ' + escapeHtml(b.model)
+                    + '<span class="bs-spec">' + escapeHtml(wHint) + '</span>'
                     + (b.rg ? ' <span class="bs-spec">RG ' + escapeHtml(b.rg) + '</span>' : '')
-                    + ' <span class="bs-spec">' + escapeHtml(wHint) + '</span></div>'
+                    + '</div>'
                     + '<button type="button" class="btn btn-sm" ' + (owned ? 'disabled' : '') + ' onclick="addMyBall(\'' + escapeHtml(key) + '\')">'
                     + ownedLabel + '</button>'
                     + '</div>';

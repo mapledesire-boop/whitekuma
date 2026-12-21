@@ -21,6 +21,10 @@ const MIN_BYTES = 1200;
 const japan = JSON.parse(fs.readFileSync(path.join(DIR, 'japan_balls.json'), 'utf8'));
 let local = {};
 try { local = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { }
+/* ⚠️ 使用者手動指定／上傳的球照 → 每日掃描絕不覆蓋 */
+let IMG_OVERRIDES = {};
+try { IMG_OVERRIDES = JSON.parse(fs.readFileSync(path.join(DIR, 'ball_image_overrides.json'), 'utf8')); } catch { }
+const overriddenKeys = new Set(Object.keys(IMG_OVERRIDES));
 fs.mkdirSync(IMG_DIR, { recursive: true });
 
 const frontKey = (brand, model) =>
@@ -38,6 +42,16 @@ for (const b of todo) {
   const k = frontKey(b.brand, b.model);
   const file = k + '.webp';
   const fp = path.join(IMG_DIR, file);
+  /* 使用者指定版本 → 絕不覆蓋 */
+  if (overriddenKeys.has(k)) {
+    if (fs.existsSync(fp) && fs.statSync(fp).size >= MIN_BYTES) {
+      local[k] = { file, bytes: fs.statSync(fp).size, source: 'user_upload' };
+      skip++;
+    } else {
+      console.log(`  ⚠️ ${b.brand} ${b.model} 有使用者指定圖片但本機檔案遺失 → 不覆寫`);
+    }
+    continue;
+  }
   if (fs.existsSync(fp)) {
     const st = fs.statSync(fp);
     if (st.size >= MIN_BYTES) { local[k] = { file, bytes: st.size }; skip++; continue; }
