@@ -9,15 +9,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, p), 'utf8')); } catch { return d; } };
 const nb = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /* 前端 ballKeyOf() 規則（必須與 merge_bowling_balls.mjs 一致） */
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const STOP = new Set(['bowling', 'ball', 'balls', 'hybrid', 'solid', 'pearl', 'tour', 'pro', 'mix',
   'edition', 'black', 'blue', 'red', 'green', 'gold', 'pink', 'purple', 'white', 'gray', 'grey',

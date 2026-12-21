@@ -1149,6 +1149,26 @@
         #myBallsModal .mb-searchrow{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex:none}
         #myBallsModal .mb-searchrow input{flex:1;min-width:0}
         #myBallsModal .mb-clear{flex:none;min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-sub);font-size:0.95rem;cursor:pointer}
+        #myBallsModal .mb-filterbtn{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:0.88rem;font-weight:700;cursor:pointer;white-space:nowrap}
+        #myBallsModal .mb-filterbtn.active{background:var(--poke-blue);border-color:var(--poke-blue);color:#fff}
+        /* 篩選摘要列：顯示目前生效的條件 + 清除 */
+        #myBallsModal .mb-filterbar{flex:none;margin:-4px 0 10px;padding:8px 10px;border:1px solid var(--poke-blue-border);background:var(--poke-blue-light);border-radius:10px;
+            display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+        #myBallsModal .mb-filterbar[hidden]{display:none}
+        #myBallsModal .mb-filterbar .mbf-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+            background:var(--surface-1);border:1px solid var(--border);font-size:0.76rem;font-weight:700;color:var(--text)}
+        #myBallsModal .mb-filterbar .mbf-clear{margin-left:auto;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);
+            background:var(--surface-2);color:var(--text-sub);font-size:0.76rem;font-weight:700;cursor:pointer}
+        /* 篩選選項視窗 */
+        #ballFilterModal .modal-content{max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+        #ballFilterModal .mbf-group{margin-bottom:16px}
+        #ballFilterModal .mbf-group h4{margin:0 0 8px;font-size:0.88rem;font-weight:800}
+        #ballFilterModal .mbf-brands{display:flex;flex-wrap:wrap;gap:7px;max-height:26vh;overflow-y:auto;padding:2px}
+        #ballFilterModal .mbf-chipbtn{padding:6px 12px;min-height:38px;border-radius:999px;border:1px solid var(--border);
+            background:var(--surface-2);color:var(--text);font-size:0.84rem;font-weight:600;cursor:pointer}
+        #ballFilterModal .mbf-chipbtn.on{background:var(--poke-blue);border-color:var(--poke-blue);color:#fff;font-weight:800}
+        #ballFilterModal .mbf-row{display:flex;flex-wrap:wrap;gap:7px}
+        #myBallsModal .mb-filterbar + .mb-results{margin-top:0}
         #myBallsModal .mb-results{flex:0 0 auto;max-height:34vh;overflow-y:auto;border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:12px}
         #myBallsModal .mb-results[hidden]{display:none}
         #myBallsModal .mb-listhead{margin-bottom:8px;flex:none}
@@ -3222,7 +3242,11 @@
                     style="font-size:0.95rem;min-height:44px;padding:8px 12px;"
                     oninput="renderBallSearchResults()" autocomplete="off">
                 <button type="button" class="mb-clear" id="ballSearchClear" title="清除搜尋" onclick="clearBallSearch()" hidden>✕</button>
+                <button type="button" class="mb-filterbtn" id="ballFilterBtn" title="篩選廠牌／球路／磅數"
+                    onclick="toggleMyBallFilter()">🔍 篩選</button>
             </div>
+
+            <div class="mb-filterbar" id="ballFilterBar" hidden></div>
 
             <div id="ballSearchResults" class="mb-results" hidden>
                 <div class="empty-text">輸入品牌或型號開始搜尋</div>
@@ -3238,6 +3262,39 @@
     </div>
 
     <!-- 球圖片彈窗 -->
+    <!-- 我的球庫篩選：廠牌 / 球路 / 磅數 -->
+    <div id="ballFilterModal" class="modal-backdrop" style="display: none; z-index: 2270;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>🔍 篩選我的球庫</h3>
+                <button type="button" class="modal-close" onclick="closeMyBallFilter()">✖</button>
+            </div>
+
+            <div class="mbf-group">
+                <h4>🏭 廠牌<span style="color:var(--text-sub);font-weight:400;font-size:.78rem;">（資料庫有的品牌）</span></h4>
+                <div class="mbf-brands" id="ballFilterBrands"></div>
+            </div>
+
+            <div class="mbf-group">
+                <h4>🎯 球路</h4>
+                <div class="mbf-row" id="ballFilterHands"></div>
+            </div>
+
+            <div class="mbf-group">
+                <h4>⚖️ 磅數</h4>
+                <div class="mbf-row" id="ballFilterWeights"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
+                <button type="button" class="btn" onclick="resetMyBallFilter()">全部清除</button>
+                <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn" onclick="closeMyBallFilter()">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="applyMyBallFilter()">套用</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 加入球款對話框：選磅數 + 單手/雙手 -->
     <div id="ballAddModal" class="modal-backdrop" style="display: none; z-index: 2250;">
         <div class="modal-content" style="max-width: 520px;">
@@ -3255,6 +3312,7 @@
                 <div id="ballAddHandBox" style="display:flex;gap:10px;">
                     <button type="button" class="btn" data-hand="one" onclick="pickBallAddHand('one')" style="flex:1;min-height:44px;">✋ 單手</button>
                     <button type="button" class="btn" data-hand="two" onclick="pickBallAddHand('two')" style="flex:1;min-height:44px;">🖐️ 雙手</button>
+                    <button type="button" class="btn" data-hand="fly" onclick="pickBallAddHand('fly')" style="flex:1;min-height:44px;">🥏 飛碟</button>
                 </div>
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -3282,6 +3340,7 @@
                 <div id="ballEditHandBox" style="display:flex;gap:10px;">
                     <button type="button" class="btn" data-hand="one" onclick="pickBallEditHand('one')" style="flex:1;min-height:44px;">✋ 單手</button>
                     <button type="button" class="btn" data-hand="two" onclick="pickBallEditHand('two')" style="flex:1;min-height:44px;">🖐️ 雙手</button>
+                    <button type="button" class="btn" data-hand="fly" onclick="pickBallEditHand('fly')" style="flex:1;min-height:44px;">🥏 飛碟</button>
                     <button type="button" class="btn" data-hand="" onclick="pickBallEditHand('')" style="flex:1;min-height:44px;">－ 未設定</button>
                 </div>
             </div>
@@ -3881,6 +3940,8 @@
             myBowlingBalls: {},
             allBowlingBalls: {},
             bowlingBallImages: {},
+            /* 我的球庫篩選條件：{ brands:[], hands:[], weights:[] }（空陣列 = 不限） */
+            myBallFilter: { brands: [], hands: [], weights: [] },
             /* 油圖（管理員上傳；單一場館＝台中館） */
             oilPatternMeta: null,
             oilPatternImages: {},
@@ -12463,6 +12524,9 @@
         function ballKeyOf(brand, model) {
             return String(brand + '|' + model)
                 .toLowerCase()
+                /* Storm 的 "!Q Tour …" 與 "IQ Tour …" 是同一個系列的不同寫法，
+                   正規化成同一個 key → 使用者已經加入的球不會因為改名而走失。 */
+                .replace(/!q/g, 'iq')
                 .replace(/[^a-z0-9一-鿿]+/g, '_')
                 .replace(/^_+|_+$/g, '') || 'ball';
         }
@@ -12489,6 +12553,7 @@
         const BALL_HAND_OPTIONS = [
             { v: 'one', label: '單手', icon: '✋', color: 'var(--poke-blue)' },
             { v: 'two', label: '雙手', icon: '🖐️', color: 'var(--poke-purple)' },
+            { v: 'fly', label: '飛碟', icon: '🥏', color: 'var(--poke-green)' },
         ];
 
         /* 球的資料 key（含磅數） */
@@ -12499,6 +12564,7 @@
         function ballHandInfo(hand) {
             if (hand === 'two') return BALL_HAND_OPTIONS[1];
             if (hand === 'one') return BALL_HAND_OPTIONS[0];
+            if (hand === 'fly') return BALL_HAND_OPTIONS[2];
             return null;
         }
         /* 從型號目錄取某磅數的規格；沒有該磅數資料時回退到主規格 */
@@ -12722,7 +12788,7 @@
                 const payload = {
                     ...v,
                     weight: BALL_DEFAULT_WEIGHT,
-                    hand: v.hand === 'one' || v.hand === 'two' ? v.hand : '',
+                    hand: (v.hand === 'one' || v.hand === 'two' || v.hand === 'fly') ? v.hand : '',
                     migratedAt: Date.now(),
                 };
                 try {
@@ -12749,7 +12815,7 @@
                     const o = v || {};
                     /* 舊資料沒有 weight → 視為 15 磅（需求：已加入者預設 15 磅） */
                     const weight = Number(o.weight) || BALL_DEFAULT_WEIGHT;
-                    const hand = o.hand === 'two' ? 'two' : (o.hand === 'one' ? 'one' : '');
+                    const hand = (o.hand === 'two' || o.hand === 'one' || o.hand === 'fly') ? o.hand : '';
                     return { key, ...o, weight, hand };
                 })
                 .sort((a, b) => {
@@ -12763,6 +12829,160 @@
 
         window.myBallEntries = myBallEntries;
         window.renderMyBallList = renderMyBallList;
+
+        /* ==================== 我的球庫篩選 ====================
+           需求（使用者）：篩選按鈕 → 廠牌（資料庫有的）／球路（單手 雙手 飛碟）／磅數
+           - 按了按鈕跳出一個選項視窗（可多選）
+           - 套用後按鈕變成「取消篩選」，再按一次就清除全部篩選
+           篩選只影響「我的球」列表（自己的收藏），不影響上方搜尋名錄。 */
+        const BALL_FILTER_HANDS = ['one', 'two', 'fly'];
+        function myBallFilter() {
+            const f = state.myBallFilter || {};
+            return {
+                brands: Array.isArray(f.brands) ? f.brands : [],
+                hands: Array.isArray(f.hands) ? f.hands : [],
+                weights: Array.isArray(f.weights) ? f.weights.map(Number) : [],
+            };
+        }
+        function myBallFilterActive() {
+            const f = myBallFilter();
+            return !!(f.brands.length || f.hands.length || f.weights.length);
+        }
+        /* 可選廠牌：資料庫名錄有的 + 自己球庫裡出現過的 */
+        function myBallFilterBrandOptions() {
+            const set = new Set();
+            for (const b of mergedBallCatalog()) {
+                if (b.brand) set.add(b.brand);
+            }
+            for (const e of myBallEntries()) {
+                if (e.brand) set.add(e.brand);
+            }
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }
+        /* 編輯中的草稿（取消時可丟棄） */
+        window.__myBallFilterDraft = null;
+        window.toggleMyBallFilter = function() {
+            /* 按鈕文字是「取消篩選」時 → 按一次直接清除全部篩選；
+               沒有篩選時（「🔍 篩選」）→ 跳出選項視窗。 */
+            if (myBallFilterActive()) { clearMyBallFilter(); return; }
+            const m = document.getElementById('ballFilterModal');
+            if (!m) return;
+            if (m.style.display === 'flex') { closeMyBallFilter(); return; }
+            const f = myBallFilter();
+            window.__myBallFilterDraft = {
+                brands: f.brands.slice(),
+                hands: f.hands.slice(),
+                weights: f.weights.slice(),
+            };
+            renderMyBallFilterOptions();
+            m.style.display = 'flex';
+        };
+        window.closeMyBallFilter = function() {
+            const m = document.getElementById('ballFilterModal');
+            if (m) m.style.display = 'none';
+            window.__myBallFilterDraft = null;
+        };
+        window.resetMyBallFilter = function() {
+            window.__myBallFilterDraft = { brands: [], hands: [], weights: [] };
+            renderMyBallFilterOptions();
+        };
+        window.toggleMyBallFilterBrand = function(brand) {
+            const d = window.__myBallFilterDraft;
+            if (!d) return;
+            const i = d.brands.indexOf(brand);
+            if (i >= 0) d.brands.splice(i, 1); else d.brands.push(brand);
+            renderMyBallFilterOptions();
+        };
+        window.toggleMyBallFilterHand = function(hand) {
+            const d = window.__myBallFilterDraft;
+            if (!d) return;
+            const i = d.hands.indexOf(hand);
+            if (i >= 0) d.hands.splice(i, 1); else d.hands.push(hand);
+            renderMyBallFilterOptions();
+        };
+        window.toggleMyBallFilterWeight = function(w) {
+            const d = window.__myBallFilterDraft;
+            if (!d) return;
+            const n = Number(w);
+            const i = d.weights.indexOf(n);
+            if (i >= 0) d.weights.splice(i, 1); else d.weights.push(n);
+            renderMyBallFilterOptions();
+        };
+        window.renderMyBallFilterOptions = function() {
+            const d = window.__myBallFilterDraft;
+            if (!d) return;
+            const bBox = document.getElementById('ballFilterBrands');
+            if (bBox) {
+                bBox.innerHTML = myBallFilterBrandOptions().map(b =>
+                    '<button type="button" class="mbf-chipbtn' + (d.brands.indexOf(b) >= 0 ? ' on' : '') + '" '
+                    + 'onclick="toggleMyBallFilterBrand(\'' + escapeHtml(b) + '\')">' + escapeHtml(b) + '</button>').join('');
+            }
+            const hBox = document.getElementById('ballFilterHands');
+            if (hBox) {
+                hBox.innerHTML = BALL_HAND_OPTIONS.map(o =>
+                    '<button type="button" class="mbf-chipbtn' + (d.hands.indexOf(o.v) >= 0 ? ' on' : '') + '" '
+                    + 'onclick="toggleMyBallFilterHand(\'' + o.v + '\')">' + o.icon + ' ' + escapeHtml(o.label) + '</button>').join('');
+            }
+            const wBox = document.getElementById('ballFilterWeights');
+            if (wBox) {
+                wBox.innerHTML = BALL_WEIGHT_OPTIONS.map(w =>
+                    '<button type="button" class="mbf-chipbtn' + (d.weights.indexOf(Number(w)) >= 0 ? ' on' : '') + '" '
+                    + 'onclick="toggleMyBallFilterWeight(' + w + ')">' + w + ' 磅</button>').join('');
+            }
+        };
+        window.applyMyBallFilter = function() {
+            const d = window.__myBallFilterDraft;
+            if (!d) return;
+            state.myBallFilter = {
+                brands: d.brands.slice(),
+                hands: d.hands.slice(),
+                weights: d.weights.slice(),
+            };
+            closeMyBallFilter();
+            renderMyBallFilterBar();
+            renderMyBallList();
+        };
+        /* 篩選摘要列 + 按鈕文字（「🔍 篩選」⇄「✖ 取消篩選」） */
+        window.renderMyBallFilterBar = function() {
+            const btn = document.getElementById('ballFilterBtn');
+            const bar = document.getElementById('ballFilterBar');
+            const f = myBallFilter();
+            const active = myBallFilterActive();
+            if (btn) {
+                btn.textContent = active ? '✖ 取消篩選' : '🔍 篩選';
+                if (active) btn.classList.add('active'); else btn.classList.remove('active');
+            }
+            if (!bar) return;
+            if (!active) { bar.hidden = true; bar.innerHTML = ''; return; }
+            const chips = [];
+            for (const b of f.brands) chips.push('<span class="mbf-chip">🏭 ' + escapeHtml(b) + '</span>');
+            for (const h of f.hands) {
+                const o = BALL_HAND_OPTIONS.find(x => x.v === h);
+                chips.push('<span class="mbf-chip">' + (o ? o.icon : '') + ' ' + escapeHtml(o ? o.label : h) + '</span>');
+            }
+            for (const w of f.weights) chips.push('<span class="mbf-chip">⚖️ ' + w + ' 磅</span>');
+            bar.hidden = false;
+            bar.innerHTML = chips.join('') + '<button type="button" class="mbf-clear" onclick="clearMyBallFilter()">✕ 清除篩選</button>';
+        };
+        window.clearMyBallFilter = function() {
+            state.myBallFilter = { brands: [], hands: [], weights: [] };
+            renderMyBallFilterBar();
+            renderMyBallList();
+        };
+        /* 依篩選條件過濾我的球 */
+        function filteredMyBallEntries() {
+            const f = myBallFilter();
+            if (!f.brands.length && !f.hands.length && !f.weights.length) return myBallEntries();
+            return myBallEntries().filter(e => {
+                if (f.brands.length && f.brands.indexOf(e.brand || '') < 0) return false;
+                if (f.hands.length) {
+                    /* 「打法未設定」的球不會誤植成任何一種球路 → 篩選時被排除 */
+                    if (f.hands.indexOf(e.hand || '') < 0) return false;
+                }
+                if (f.weights.length && f.weights.indexOf(Number(e.weight)) < 0) return false;
+                return true;
+            });
+        }
         /* 測試用：讓外部（瀏覽器測試 / 自動化）能塞測試資料到球庫 */
         window.__wkState = state;
         function renderMyBallList() {
@@ -12776,11 +12996,24 @@
                     renderMyBallList();
                 }).catch(() => { state.bowlingBallCatalogLoading = false; });
             }
-            const entries = myBallEntries();
+            const allEntries = myBallEntries();
+            /* 測試環境只抽出部分函式 → 沒有篩選函式時退回全部 */
+            const entries = (typeof filteredMyBallEntries === 'function')
+                ? filteredMyBallEntries()
+                : allEntries;
+            /* 篩選摘要列（按鈕文字也會跟著變） */
+            try { renderMyBallFilterBar(); } catch (e) { /* 測試環境可能沒有這些元素 */ }
             const cnt = document.getElementById('myBallCount');
-            if (cnt) cnt.textContent = String(entries.length);
+            const filterActive = (typeof myBallFilterActive === 'function') ? myBallFilterActive() : false;
+            if (cnt) {
+                cnt.textContent = filterActive
+                    ? String(entries.length) + ' / ' + String(allEntries.length)
+                    : String(entries.length);
+            }
             if (!entries.length) {
-                box.innerHTML = '<div class="empty-text">還沒有記錄任何球，用上面的搜尋新增吧 🎳</div>';
+                box.innerHTML = filterActive
+                    ? '<div class="empty-text">沒有符合篩選條件的球，換個條件或按「取消篩選」试试 🔍</div>'
+                    : '<div class="empty-text">還沒有記錄任何球，用上面的搜尋新增吧 🎳</div>';
                 return;
             }
             const manage = canManageBalls();
@@ -12866,7 +13099,7 @@
                 brand: entry.brand || '', model: entry.model || '',
                 slug: entry.slug || '',
                 weight: Number(entry.weight) || BALL_DEFAULT_WEIGHT,
-                hand: entry.hand === 'one' ? 'one' : (entry.hand === 'two' ? 'two' : ''),
+                hand: (entry.hand === 'one' || entry.hand === 'two' || entry.hand === 'fly') ? entry.hand : '',
                 catalog: catalog || null,
             };
             const t = document.getElementById('ballEditTitle');
@@ -12926,7 +13159,7 @@
         window.pickBallEditHand = function(hand) {
             const d = window._ballEditDraft;
             if (!d) return;
-            d.hand = hand === 'one' ? 'one' : (hand === 'two' ? 'two' : '');
+            d.hand = (hand === 'one' || hand === 'two' || hand === 'fly') ? hand : '';
             const hBox = document.getElementById('ballEditHandBox');
             if (hBox) hBox.querySelectorAll('[data-hand]').forEach(btn => {
                 const on = (btn.dataset.hand || '') === d.hand;
@@ -13043,6 +13276,7 @@
             document.getElementById('myBallsModal').style.display = 'flex';
             loadBallCatalog().then(renderBallSearchResults);
             renderMyBallList();
+            renderMyBallFilterBar();
         };
         window.closeMyBallsModal = function() {
             document.getElementById('myBallsModal').style.display = 'none';
@@ -13154,7 +13388,7 @@
         window.pickBallAddHand = function(hand) {
             const d = window._ballAddDraft;
             if (!d) return;
-            d.hand = hand === 'two' ? 'two' : 'one';
+            d.hand = (hand === 'two' || hand === 'fly') ? hand : 'one';
             const hBox = document.getElementById('ballAddHandBox');
             if (hBox) hBox.querySelectorAll('[data-hand]').forEach(btn => {
                 const on = btn.dataset.hand === d.hand;

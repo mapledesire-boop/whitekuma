@@ -37,9 +37,9 @@
     "released": "Oct 2020",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_nano_pearl": {
+  "storm_iq_tour_nano_pearl": {
     "brand": "Storm",
-    "model": "!Q Tour Nano Pearl",
+    "model": "IQ Tour Nano Pearl",
     "baseModel": "!Q Tour Nano Pearl",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
@@ -8505,9 +8505,9 @@
     "released": "Feb 2019",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_red": {
+  "storm_iq_tour_red": {
     "brand": "Storm",
-    "model": "!Q Tour Red",
+    "model": "IQ Tour Red",
     "baseModel": "!Q Tour Red",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-red",
@@ -8543,9 +8543,9 @@
     "released": "Nov 2018",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_black": {
+  "storm_iq_tour_black": {
     "brand": "Storm",
-    "model": "!Q Tour Black",
+    "model": "IQ Tour Black",
     "baseModel": "!Q Tour Black",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-black",
@@ -8581,9 +8581,9 @@
     "released": "Oct 2019",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_pearl_sle": {
+  "storm_iq_tour_pearl_sle": {
     "brand": "Storm",
-    "model": "!Q Tour Pearl SLE",
+    "model": "IQ Tour Pearl SLE",
     "baseModel": "!Q Tour Pearl SLE",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl-sle",
@@ -12455,9 +12455,9 @@
     "released": "Dec 2020",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_pink": {
+  "storm_iq_tour_pink": {
     "brand": "Storm",
-    "model": "!Q Tour Pink",
+    "model": "IQ Tour Pink",
     "baseModel": "!Q Tour Pink",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-pink",
@@ -17603,9 +17603,9 @@
     "released": "Apr 2022",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_blue": {
+  "storm_iq_tour_blue": {
     "brand": "Storm",
-    "model": "!Q Tour Blue",
+    "model": "IQ Tour Blue",
     "baseModel": "!Q Tour Blue",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
@@ -18363,9 +18363,9 @@
     "released": "Dec 2022",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_pearl": {
+  "storm_iq_tour_pearl": {
     "brand": "Storm",
-    "model": "!Q Tour Pearl",
+    "model": "IQ Tour Pearl",
     "baseModel": "!Q Tour Pearl",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl",
@@ -19995,9 +19995,9 @@
     "released": "Sep 2023",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_dark_green": {
+  "storm_iq_tour_dark_green": {
     "brand": "Storm",
-    "model": "!Q Tour Dark Green",
+    "model": "IQ Tour Dark Green",
     "baseModel": "!Q Tour Dark Green",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-dark-green",
@@ -22617,9 +22617,9 @@
     "released": "Sep 2023",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_purple": {
+  "storm_iq_tour_purple": {
     "brand": "Storm",
-    "model": "!Q Tour Purple",
+    "model": "IQ Tour Purple",
     "baseModel": "!Q Tour Purple",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-purple",
@@ -23307,9 +23307,9 @@
     "released": "Jul 2019",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_nano_purple": {
+  "storm_iq_tour_nano_purple": {
     "brand": "Storm",
-    "model": "!Q Tour Nano Purple",
+    "model": "IQ Tour Nano Purple",
     "baseModel": "!Q Tour Nano Purple",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-purple",
@@ -23477,9 +23477,9 @@
     "released": "Oct 2023",
     "discontinued": "Discontinued"
   },
-  "storm_q_tour_teal": {
+  "storm_iq_tour_teal": {
     "brand": "Storm",
-    "model": "!Q Tour Teal",
+    "model": "IQ Tour Teal",
     "baseModel": "!Q Tour Teal",
     "colour": "",
     "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
@@ -28596,7 +28596,7 @@
     "released": "Sep 2018",
     "discontinued": "Discontinued"
   },
-  "storm_blue_q": {
+  "storm_blue_iq": {
     "brand": "Storm",
     "model": "Blue !Q",
     "baseModel": "Blue !Q",

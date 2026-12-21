@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -32,10 +33,7 @@ const coreLocal = read('ball_core_local.json', {});
 
 console.log(`資料庫 ${db.length} 顆、色款來源 ${Object.keys(cols).length} 筆`);
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 /* slug 產生器：跟 merge_bowling_balls 的規則一致 */
 const slugify = (s) => String(s || '')

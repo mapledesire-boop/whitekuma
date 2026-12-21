@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { frontKeyOf } from './ball_key.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -49,10 +50,7 @@ const slugify = s => String(s || '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const keyOf = (brand, model) => norm(brand) + '|' + norm(model);
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const existing = new Map(db.map(b => [keyOf(b.brand, b.model), b]));
 

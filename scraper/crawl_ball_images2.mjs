@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { frontKeyOf } from './ball_key.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -26,9 +27,7 @@ const OUT_LOCAL = path.join(DIR, 'ball_images_local.json');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 const WANT_DOWNLOAD = process.argv.includes('--download');
 
-const ballKeyOf = (brand, model) =>
-  String(brand + '|' + model).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_').replace(/^_+|_+$/g, '') || 'ball';
+const ballKeyOf = frontKeyOf;
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 

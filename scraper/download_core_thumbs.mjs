@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { frontKeyOf } from './ball_key.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -26,10 +27,7 @@ let local = {};
 try { local = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { }
 fs.mkdirSync(IMG_DIR, { recursive: true });
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const todo = db.filter(b => b.coreImg && !local[frontKey(b.brand, b.model)]);
 console.log(`有核心圖的球 ${db.filter(b => b.coreImg).length} 顆，需下載 ${todo.length} 張`);

@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(DIR, 'ball_images_bowwwl.json');
@@ -28,10 +29,9 @@ const readD = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR,
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 /* 前端 ballKeyOf() 規則 */
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+/* 前端 ballKeyOf() 規則（含 '!q'→'iq' 正規化，與 index.html 一致）
+   放在共用模組，避免各腳本各寫一份而產生不同 key。 */
+const frontKey = frontKeyOf;
 
 /* ─────────────────────────────────────────────────────────────────────
  * 型號／頁面 slug 的正規化與比對

@@ -7,15 +7,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const CACHE_DIR = path.join(DIR, '.japan_cache');
 const OUT = path.join(DIR, 'japan_core_imgs.json');
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const out = {};
 let pages = 0;

@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(DIR, 'ball_weights.json');
@@ -27,10 +28,7 @@ const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, 
 const nb = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 /* 前端 ballKeyOf() 規則 */
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

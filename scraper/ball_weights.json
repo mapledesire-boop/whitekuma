@@ -111,9 +111,9 @@
    }
   }
  },
- "storm_q_tour_nano_pearl": {
+ "storm_iq_tour_nano_pearl": {
   "brand": "Storm",
-  "model": "!Q Tour Nano Pearl",
+  "model": "IQ Tour Nano Pearl",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -391,9 +391,9 @@
    }
   }
  },
- "storm_q_tour_emerald": {
+ "storm_iq_tour_emerald": {
   "brand": "Storm",
-  "model": "!Q Tour Emerald",
+  "model": "IQ Tour Emerald",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-emerald",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -587,9 +587,9 @@
    }
   }
  },
- "storm_q_tour_edition": {
+ "storm_iq_tour_edition": {
   "brand": "Storm",
-  "model": "!Q Tour Edition",
+  "model": "IQ Tour Edition",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-edition",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16290,9 +16290,9 @@
    }
   }
  },
- "storm_q_tour_red": {
+ "storm_iq_tour_red": {
   "brand": "Storm",
-  "model": "!Q Tour Red",
+  "model": "IQ Tour Red",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-red",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16402,9 +16402,9 @@
    }
   }
  },
- "storm_q_tour_30": {
+ "storm_iq_tour_30": {
   "brand": "Storm",
-  "model": "!Q Tour 30",
+  "model": "IQ Tour 30",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-30",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16430,9 +16430,9 @@
    }
   }
  },
- "storm_q_tour_black": {
+ "storm_iq_tour_black": {
   "brand": "Storm",
-  "model": "!Q Tour Black",
+  "model": "IQ Tour Black",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-black",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16458,9 +16458,9 @@
    }
   }
  },
- "storm_q_tour_edition_ii": {
+ "storm_iq_tour_edition_ii": {
   "brand": "Storm",
-  "model": "!Q Tour Edition II",
+  "model": "IQ Tour Edition II",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-edition-ii",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16486,9 +16486,9 @@
    }
   }
  },
- "storm_q_tour_fusion": {
+ "storm_iq_tour_fusion": {
   "brand": "Storm",
-  "model": "!Q Tour Fusion",
+  "model": "IQ Tour Fusion",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-fusion",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16514,9 +16514,9 @@
    }
   }
  },
- "storm_q_tour_gt": {
+ "storm_iq_tour_gt": {
   "brand": "Storm",
-  "model": "!Q Tour GT",
+  "model": "IQ Tour GT",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-gt",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16542,9 +16542,9 @@
    }
   }
  },
- "storm_q_tour_nano": {
+ "storm_iq_tour_nano": {
   "brand": "Storm",
-  "model": "!Q Tour Nano",
+  "model": "IQ Tour Nano",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-nano",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16570,9 +16570,9 @@
    }
   }
  },
- "storm_q_tour_nano_limited": {
+ "storm_iq_tour_nano_limited": {
   "brand": "Storm",
-  "model": "!Q Tour Nano Limited",
+  "model": "IQ Tour Nano Limited",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-limited",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16598,9 +16598,9 @@
    }
   }
  },
- "storm_q_tour_pearl_sle": {
+ "storm_iq_tour_pearl_sle": {
   "brand": "Storm",
-  "model": "!Q Tour Pearl SLE",
+  "model": "IQ Tour Pearl SLE",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl-sle",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -16626,9 +16626,9 @@
    }
   }
  },
- "storm_q_tour_supreme": {
+ "storm_iq_tour_supreme": {
   "brand": "Storm",
-  "model": "!Q Tour Supreme",
+  "model": "IQ Tour Supreme",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-supreme",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -25471,9 +25471,9 @@
    }
   }
  },
- "storm_q_tour_pink": {
+ "storm_iq_tour_pink": {
   "brand": "Storm",
-  "model": "!Q Tour Pink",
+  "model": "IQ Tour Pink",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-pink",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -25499,9 +25499,9 @@
    }
   }
  },
- "storm_q_tour_sapphire_overseas": {
+ "storm_iq_tour_sapphire_overseas": {
   "brand": "Storm",
-  "model": "!Q Tour Sapphire (Overseas)",
+  "model": "IQ Tour Sapphire (Overseas)",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-sapphire-overseas",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -39469,9 +39469,9 @@
    }
   }
  },
- "storm_q_tour_blue": {
+ "storm_iq_tour_blue": {
   "brand": "Storm",
-  "model": "!Q Tour Blue",
+  "model": "IQ Tour Blue",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -42132,9 +42132,9 @@
    }
   }
  },
- "storm_q_tour_pearl": {
+ "storm_iq_tour_pearl": {
   "brand": "Storm",
-  "model": "!Q Tour Pearl",
+  "model": "IQ Tour Pearl",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -44077,9 +44077,9 @@
    }
   }
  },
- "storm_q_tour_ruby": {
+ "storm_iq_tour_ruby": {
   "brand": "Storm",
-  "model": "!Q Tour Ruby",
+  "model": "IQ Tour Ruby",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-ruby",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -45608,9 +45608,9 @@
    }
   }
  },
- "storm_q_tour_dark_green": {
+ "storm_iq_tour_dark_green": {
   "brand": "Storm",
-  "model": "!Q Tour Dark Green",
+  "model": "IQ Tour Dark Green",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-dark-green",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -46028,9 +46028,9 @@
    }
   }
  },
- "storm_q_tour_78_u": {
+ "storm_iq_tour_78_u": {
   "brand": "Storm",
-  "model": "!Q Tour 78/U",
+  "model": "IQ Tour 78/U",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-78u",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -48398,9 +48398,9 @@
    }
   }
  },
- "storm_q_tour_u": {
+ "storm_iq_tour_u": {
   "brand": "Storm",
-  "model": "!Q Tour/U",
+  "model": "IQ Tour/U",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-u",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -51079,9 +51079,9 @@
    }
   }
  },
- "storm_q_tour_purple": {
+ "storm_iq_tour_purple": {
   "brand": "Storm",
-  "model": "!Q Tour Purple",
+  "model": "IQ Tour Purple",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-purple",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -52589,9 +52589,9 @@
    }
   }
  },
- "storm_q_tour_nano_purple": {
+ "storm_iq_tour_nano_purple": {
   "brand": "Storm",
-  "model": "!Q Tour Nano Purple",
+  "model": "IQ Tour Nano Purple",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-purple",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -52811,9 +52811,9 @@
    }
   }
  },
- "storm_q_tour_winner": {
+ "storm_iq_tour_winner": {
   "brand": "Storm",
-  "model": "!Q Tour Winner",
+  "model": "IQ Tour Winner",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-winner",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -52923,9 +52923,9 @@
    }
   }
  },
- "storm_q_tour_teal": {
+ "storm_iq_tour_teal": {
   "brand": "Storm",
-  "model": "!Q Tour Teal",
+  "model": "IQ Tour Teal",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -53119,9 +53119,9 @@
    }
   }
  },
- "storm_q_tour_galaxy": {
+ "storm_iq_tour_galaxy": {
   "brand": "Storm",
-  "model": "!Q Tour Galaxy",
+  "model": "IQ Tour Galaxy",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-galaxy",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -59845,9 +59845,9 @@
    }
   }
  },
- "storm_q_tour_a_i": {
+ "storm_iq_tour_a_i": {
   "brand": "Storm",
-  "model": "!Q Tour A.I.",
+  "model": "IQ Tour A.I.",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-ai",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP",
   "weights": {
@@ -62289,7 +62289,7 @@
    }
   }
  },
- "storm_q_spear": {
+ "storm_iq_spear": {
   "brand": "Storm",
   "model": "!Q Spear",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-spear",
@@ -62988,7 +62988,7 @@
    }
   }
  },
- "storm_blue_q": {
+ "storm_blue_iq": {
   "brand": "Storm",
   "model": "Blue !Q",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/blue-iq",
@@ -66607,9 +66607,9 @@
    }
   }
  },
- "storm_q_tour_abt_25th_anniversary": {
+ "storm_iq_tour_abt_25th_anniversary": {
   "brand": "Storm",
-  "model": "!Q Tour (ABT 25th Anniversary)",
+  "model": "IQ Tour (ABT 25th Anniversary)",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/storm-q-tour-abt-25th-anniversary",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {
@@ -68670,9 +68670,9 @@
    }
   }
  },
- "storm_q_tour_sapphire": {
+ "storm_iq_tour_sapphire": {
   "brand": "Storm",
-  "model": "!Q Tour Sapphire",
+  "model": "IQ Tour Sapphire",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-sapphire",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
   "weights": {

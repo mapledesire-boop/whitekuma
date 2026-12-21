@@ -1164,7 +1164,7 @@
  "storm_iq_tour_78_u": {
   "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/U_Bowling_Ball_-_BowlersParadise.com-2017806.png?v=1722506540",
   "brand": "Storm",
-  "model": "Iq Tour 78 U",
+  "model": "IQ Tour 78 U",
   "source": "bowlingballs.com",
   "title": "Storm IQ Tour 78/U Bowling Ball"
  },
@@ -1374,7 +1374,7 @@
  "storm_iq_tour_sapphire": {
   "url": "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMVQH/IQ_Sapphire_Small.png?v=b7051d5c",
   "brand": "Storm",
-  "model": "Iq Tour Sapphire",
+  "model": "IQ Tour Sapphire",
   "source": "stormbowling.com",
   "title": "Iq Tour Sapphire"
  },
@@ -1668,7 +1668,7 @@
  "storm_iq_tour_edition": {
   "url": "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMTQT/BBMTQT.png",
   "brand": "Storm",
-  "model": "Iq Tour Edition",
+  "model": "IQ Tour Edition",
   "source": "stormbowling.com",
   "title": "Iq Tour Edition"
  },
@@ -5980,12 +5980,12 @@
   "tier": 3
  },
  "storm_blue_iq": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
   "brand": "Storm",
-  "model": "Blue Iq",
+  "model": "Blue !Q",
   "source": "bowwwl.com",
-  "title": "blue-iq",
-  "tier": 3
+  "title": "q-tour-blue",
+  "tier": 1
  },
  "storm_code_impact": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-impact.png?itok=Y5hmC3KC",
@@ -6086,7 +6086,7 @@
  "storm_iq_tour_a_i": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ai.png?itok=BPBtkdlq",
   "brand": "Storm",
-  "model": "Iq Tour A I",
+  "model": "IQ Tour A I",
   "source": "bowwwl.com",
   "title": "iq-tour-ai",
   "tier": 3
@@ -7086,7 +7086,7 @@
  "storm_iq_tour_winner": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-winner.jpg?itok=15no2tA9",
   "brand": "Storm",
-  "model": "Iq Tour Winner",
+  "model": "IQ Tour Winner",
   "source": "bowwwl.com",
   "title": "iq-tour-winner",
   "tier": 3
@@ -7982,7 +7982,7 @@
  "storm_iq_tour_ruby": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ruby.png?itok=dih7FekJ",
   "brand": "Storm",
-  "model": "Iq Tour Ruby",
+  "model": "IQ Tour Ruby",
   "source": "bowwwl.com",
   "title": "iq-tour-ruby",
   "tier": 3
@@ -8086,7 +8086,7 @@
  "storm_iq_tour_galaxy": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-galaxy.jpg?itok=tu7DRB99",
   "brand": "Storm",
-  "model": "Iq Tour Galaxy",
+  "model": "IQ Tour Galaxy",
   "source": "bowwwl.com",
   "title": "iq-tour-galaxy",
   "tier": 3
@@ -8662,7 +8662,7 @@
  "storm_iq_tour_blue": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
   "brand": "Storm",
-  "model": "Iq Tour Blue",
+  "model": "IQ Tour Blue",
   "source": "bowwwl.com",
   "title": "blue-iq",
   "tier": 1
@@ -8974,7 +8974,7 @@
  "storm_iq_tour_u": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-u.png?itok=Tk43CYyl",
   "brand": "Storm",
-  "model": "Iq Tour U",
+  "model": "IQ Tour U",
   "source": "bowwwl.com",
   "title": "iq-tour-u",
   "tier": 3
@@ -9030,7 +9030,7 @@
  "storm_iq_tour_nano_purple": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano-purple.png?itok=bp5Qrw_l",
   "brand": "Storm",
-  "model": "Iq Tour Nano Purple",
+  "model": "IQ Tour Nano Purple",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-purple",
   "tier": 3
@@ -9797,7 +9797,7 @@
  "storm_iq_tour_nano_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "Iq Tour Nano Pearl",
+  "model": "IQ Tour Nano Pearl",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-pearl",
   "tier": 3
@@ -9861,7 +9861,7 @@
  "storm_iq_tour_pink": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-iq-tour-pink.png?itok=Lk8FbkDH",
   "brand": "Storm",
-  "model": "Iq Tour Pink",
+  "model": "IQ Tour Pink",
   "source": "bowwwl.com",
   "title": "iq-tour-pink",
   "tier": 3
@@ -10501,7 +10501,7 @@
  "storm_iq_tour_emerald": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-emerald.png?itok=ueMLUu06",
   "brand": "Storm",
-  "model": "Iq Tour Emerald",
+  "model": "IQ Tour Emerald",
   "source": "bowwwl.com",
   "title": "iq-tour-emerald",
   "tier": 3
@@ -12155,7 +12155,7 @@
  "storm_iq_tour_30": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-30.png?itok=H8aNwWt_",
   "brand": "Storm",
-  "model": "Iq Tour 30",
+  "model": "IQ Tour 30",
   "source": "bowwwl.com",
   "title": "iq-tour-30",
   "tier": 3
@@ -12522,7 +12522,7 @@
  "storm_iq_tour_nano": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "Iq Tour Nano",
+  "model": "IQ Tour Nano",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-pearl",
   "tier": 1
@@ -13138,7 +13138,7 @@
  "storm_iq_tour_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-edition.png?itok=UsjUcyM_",
   "brand": "Storm",
-  "model": "Iq Tour Pearl",
+  "model": "IQ Tour Pearl",
   "source": "bowwwl.com",
   "title": "iq-tour-edition"
  },
@@ -15497,307 +15497,6 @@
   "source": "bowwwl.com",
   "title": "heat"
  },
- "roto grip hustle bp": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bp.png?itok=52PJqCBX",
-  "brand": "Roto Grip",
-  "model": "Hustle Bp",
-  "source": "bowwwl.com",
-  "title": "hustle-bp-blackpink"
- },
- "ebonite mission reload": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-reload.png?itok=A7lWlfJz",
-  "brand": "Ebonite",
-  "model": "Mission Reload",
-  "source": "bowwwl.com",
-  "title": "mission-reload-redblackwhite"
- },
- "hammer black widow 3 0 platinum": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-platinum.png?itok=6Tjcz7al",
-  "brand": "Hammer",
-  "model": "Black Widow 3 0 Platinum",
-  "source": "bowwwl.com",
-  "title": "black-widow-platinum-silver"
- },
- "swag geek meme": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-geek-meme.png?itok=JH4rja3f",
-  "brand": "Swag",
-  "model": "Geek Meme",
-  "source": "bowwwl.com",
-  "title": "geek-meme-jade"
- },
- "roto grip hustle bnb": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bnb.png?itok=i--P8btq",
-  "brand": "Roto Grip",
-  "model": "Hustle Bnb",
-  "source": "bowwwl.com",
-  "title": "hustle-bnb-bluenavyblack"
- },
- "roto grip hustle bgb": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bgb.jpg?itok=77TK3Gju",
-  "brand": "Roto Grip",
-  "model": "Hustle Bgb",
-  "source": "bowwwl.com",
-  "title": "hustle-bgb-burgundygoldblack"
- },
- "roto grip hustle rip": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-rip.png?itok=K_7BdToG",
-  "brand": "Roto Grip",
-  "model": "Hustle Rip",
-  "source": "bowwwl.com",
-  "title": "hustle-rip-royalimperialpurple"
- },
- "track t shark": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-tshark-black-purple-mint.png?itok=J10GoB6i",
-  "brand": "Track",
-  "model": "T Shark",
-  "source": "bowwwl.com",
-  "title": "t-shark-blackpurplemint"
- },
- "roto grip hustle usa": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-usa_0.png?itok=f6rQ-LTN",
-  "brand": "Roto Grip",
-  "model": "Hustle Usa",
-  "source": "bowwwl.com",
-  "title": "hustle-usa-ultra-redsnowazure"
- },
- "ebonite mission complete": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-complete-usbc.png?itok=cDWIW-q1",
-  "brand": "Ebonite",
-  "model": "Mission Complete",
-  "source": "bowwwl.com",
-  "title": "mission-complete-blackpinkpurple"
- },
- "hammer black widow 2 0 alpha": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-2.0-alpha.png?itok=T2J_O_iV",
-  "brand": "Hammer",
-  "model": "Black Widow 2 0 Alpha",
-  "source": "bowwwl.com",
-  "title": "black-widow-20-alpha"
- },
- "motiv vip exj": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-vip-exj-limited-edition.png?itok=IfDL4VhH",
-  "brand": "Motiv",
-  "model": "Vip Exj",
-  "source": "bowwwl.com",
-  "title": "vip-exj-limited-edition"
- },
- "900 global afterburner": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-blue-black.png?itok=kvJx06I5",
-  "brand": "900 Global",
-  "model": "Afterburner",
-  "source": "bowwwl.com",
-  "title": "afterburner-various-colors"
- },
- "motiv thrill": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-thrill-pink-yellow.png?itok=p-VYnUvz",
-  "brand": "Motiv",
-  "model": "Thrill",
-  "source": "bowwwl.com",
-  "title": "thrill-various-colors"
- },
- "900 global boost": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-boost-emerald-gold.png?itok=C4ujx4i5",
-  "brand": "900 Global",
-  "model": "Boost",
-  "source": "bowwwl.com",
-  "title": "boost-emeraldgold"
- },
- "motiv freestyle": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
-  "brand": "Motiv",
-  "model": "Freestyle",
-  "source": "bowwwl.com",
-  "title": "freestyle-various-colors"
- },
- "columbia 300 nitrous": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-nitrous-black-cherry-yellow.png?itok=Cr4dPwFk",
-  "brand": "Columbia 300",
-  "model": "Nitrous",
-  "source": "bowwwl.com",
-  "title": "nitrous-various-colors"
- },
- "hammer widow spare": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-widow-spare.png?itok=4EI_pgcV",
-  "brand": "Hammer",
-  "model": "Widow Spare",
-  "source": "bowwwl.com",
-  "title": "widow-spare-2018"
- },
- "roto grip scream": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-scream-2012.png?itok=nH5edtRG",
-  "brand": "Roto Grip",
-  "model": "Scream",
-  "source": "bowwwl.com",
-  "title": "scream-2012"
- },
- "roto grip shout": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-shout-2012.png?itok=-V-DZRVM",
-  "brand": "Roto Grip",
-  "model": "Shout",
-  "source": "bowwwl.com",
-  "title": "shout-2012"
- },
- "ebonite honor": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-code-of-honor.png?itok=Hbqu3cHe",
-  "brand": "Ebonite",
-  "model": "Honor",
-  "source": "bowwwl.com",
-  "title": "code-of-honor"
- },
- "storm mix red silver": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
-  "brand": "Storm",
-  "model": "Mix Red Silver",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver"
- },
- "ebonite mission 250k": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-250k.png?itok=wrsjvEt6",
-  "brand": "Ebonite",
-  "model": "Mission 250k",
-  "source": "bowwwl.com",
-  "title": "mission-250k-domination"
- },
- "ebonite cyclone": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-cyclone-green-yellow-pearl.png?itok=1Kme6sQs",
-  "brand": "Ebonite",
-  "model": "Cyclone",
-  "source": "bowwwl.com",
-  "title": "cyclone-various-colors"
- },
- "motiv qz2 black blue pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-qz2-black-blue-pearl-front.png?itok=6fLTynb1",
-  "brand": "Motiv",
-  "model": "Qz2 Black Blue Pearl",
-  "source": "bowwwl.com",
-  "title": "qz2-blackblue-pearl"
- },
- "columbia 300 jazz": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-jazz-red-blue.png?itok=tcNA9gj2",
-  "brand": "Columbia 300",
-  "model": "Jazz",
-  "source": "bowwwl.com",
-  "title": "jazz-various-colors"
- },
- "track kinetic pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/track-kinetic-obsidian.png?itok=qcSDng7p",
-  "brand": "Track",
-  "model": "Kinetic Pearl",
-  "source": "bowwwl.com",
-  "title": "kinetic-obsidian"
- },
- "columbia 300 rival": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-arch-rival.png?itok=TmaWz4TP",
-  "brand": "Columbia 300",
-  "model": "Rival",
-  "source": "bowwwl.com",
-  "title": "arch-rival"
- },
- "storm tropical storm": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
-  "brand": "Storm",
-  "model": "Tropical Storm",
-  "source": "bowwwl.com",
-  "title": "tropical-storm-various-colors"
- },
- "columbia 300 drive": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-power-drive.png?itok=zpVUXsxn",
-  "brand": "Columbia 300",
-  "model": "Drive",
-  "source": "bowwwl.com",
-  "title": "power-drive"
- },
- "storm team storm": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-white-belmo.png?itok=PYi1SyKq",
-  "brand": "Storm",
-  "model": "Team Storm",
-  "source": "bowwwl.com",
-  "title": "team-storm-various-colors"
- },
- "columbia 300 jekyll": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-dr-jekyll.png?itok=E9-_XS0D",
-  "brand": "Columbia 300",
-  "model": "Jekyll",
-  "source": "bowwwl.com",
-  "title": "dr-jekyll"
- },
- "hammer nail": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-nail-titanium.png?itok=VYESeV7z",
-  "brand": "Hammer",
-  "model": "Nail",
-  "source": "bowwwl.com",
-  "title": "nail-titanium"
- },
- "storm tour power": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-power-lock.png?itok=P3EF4-Fy",
-  "brand": "Storm",
-  "model": "Tour Power",
-  "source": "bowwwl.com",
-  "title": "power-lock"
- },
- "ebonite matrix tps 3": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-matrix-tps-3.png?itok=V_U4GwGP",
-  "brand": "Ebonite",
-  "model": "Matrix Tps 3",
-  "source": "bowwwl.com",
-  "title": "matrix-tps-iii"
- },
- "ebonite crush r": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-urethane-pearl-crush.png?itok=KRtKmiXj",
-  "brand": "Ebonite",
-  "model": "Crush R",
-  "source": "bowwwl.com",
-  "title": "urethane-pearl-crush-red"
- },
- "columbia 300 ego": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-alter-ego.png?itok=9066L7sQ",
-  "brand": "Columbia 300",
-  "model": "Ego",
-  "source": "bowwwl.com",
-  "title": "alter-ego"
- },
- "motiv freestyle pink black": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
-  "brand": "Motiv",
-  "model": "Freestyle Pink Black",
-  "source": "bowwwl.com",
-  "title": "freestyle-various-colors"
- },
- "motiv rx1 orange": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-recon-rx1-orange.png?itok=Wd-fM_cv",
-  "brand": "Motiv",
-  "model": "Rx1 Orange",
-  "source": "bowwwl.com",
-  "title": "recon-rx1-orange"
- },
- "motiv thrill blue purple pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-thrill-pink-yellow.png?itok=p-VYnUvz",
-  "brand": "Motiv",
-  "model": "Thrill Blue Purple Pearl",
-  "source": "bowwwl.com",
-  "title": "thrill-various-colors"
- },
- "motiv thrill pink yellow pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-thrill-pink-yellow.png?itok=p-VYnUvz",
-  "brand": "Motiv",
-  "model": "Thrill Pink Yellow Pearl",
-  "source": "bowwwl.com",
-  "title": "thrill-various-colors"
- },
- "storm team storm white": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-white-belmo.png?itok=PYi1SyKq",
-  "brand": "Storm",
-  "model": "Team Storm White",
-  "source": "bowwwl.com",
-  "title": "team-storm-various-colors"
- },
- "storm team storm black": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-white-belmo.png?itok=PYi1SyKq",
-  "brand": "Storm",
-  "model": "Team Storm Black",
-  "source": "bowwwl.com",
-  "title": "team-storm-various-colors"
- },
  "roto_grip_hustle_bp": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bp.png?itok=52PJqCBX",
   "brand": "Roto Grip",
@@ -16178,7 +15877,7 @@
  "storm_iq_tour_fusion": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-edition.png?itok=UsjUcyM_",
   "brand": "Storm",
-  "model": "Iq Tour Fusion",
+  "model": "IQ Tour Fusion",
   "source": "bowwwl.com",
   "title": "iq-tour-edition"
  },
@@ -16955,14 +16654,6 @@
   "source": "Swag 官網",
   "title": "SWAG Craze Hybrid Bowling Ball"
  },
- "storm_q_tour_nano_pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
-  "brand": "Storm",
-  "model": "!Q Tour Nano Pearl",
-  "source": "bowwwl.com",
-  "title": "q-tour-nano",
-  "tier": 1
- },
  "storm_clear_storm_electric_blue": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/clear-storm-electric-blue.png?itok=tGLSC7Eu",
   "brand": "Storm",
@@ -17363,10 +17054,10 @@
   "title": "misfit-pearl-neon-yellow",
   "tier": 3
  },
- "storm_q_tour_pearl_sle": {
+ "storm_iq_tour_pearl_sle": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-pearl-sle.png?itok=wK7nbqml",
   "brand": "Storm",
-  "model": "!Q Tour Pearl SLE",
+  "model": "IQ Tour Pearl SLE",
   "source": "bowwwl.com",
   "title": "q-tour-pearl-sle",
   "tier": 3
@@ -18014,10 +17705,10 @@
   "title": "axe",
   "tier": 0
  },
- "storm_q_tour_dark_green": {
+ "storm_iq_tour_dark_green": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-dark-green.png?itok=RFK5rTZ6",
   "brand": "Storm",
-  "model": "!Q Tour Dark Green",
+  "model": "IQ Tour Dark Green",
   "source": "bowwwl.com",
   "title": "q-tour-dark-green",
   "tier": 3
@@ -18310,14 +18001,6 @@
   "title": "black-widow-purple-pearl-urethane",
   "tier": 3
  },
- "storm_q_tour_nano_purple": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
-  "brand": "Storm",
-  "model": "!Q Tour Nano Purple",
-  "source": "bowwwl.com",
-  "title": "q-tour-nano",
-  "tier": 0
- },
  "elite_predator_xmax": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/elite-xmax-predator.png?itok=iE5507Yx",
   "brand": "Elite",
@@ -18334,10 +18017,10 @@
   "title": "hustler-red-pearl",
   "tier": 3
  },
- "storm_q_tour_teal": {
+ "storm_iq_tour_teal": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-teal.jpg?itok=r17dYIa0",
   "brand": "Storm",
-  "model": "!Q Tour Teal",
+  "model": "IQ Tour Teal",
   "source": "bowwwl.com",
   "title": "q-tour-teal",
   "tier": 3
@@ -19674,44 +19357,20 @@
   "title": "tour-x",
   "tier": 3
  },
- "storm_q_tour_black": {
+ "storm_iq_tour_black": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-black.png?itok=fdXE08v9",
   "brand": "Storm",
-  "model": "!Q Tour Black",
+  "model": "IQ Tour Black",
   "source": "bowwwl.com",
   "title": "q-tour-black",
   "tier": 3
  },
- "storm_q_tour_blue": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
-  "brand": "Storm",
-  "model": "!Q Tour Blue",
-  "source": "bowwwl.com",
-  "title": "q-tour-blue",
-  "tier": 3
- },
- "storm_q_tour_pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-gold-pearl.png?itok=O0ra7Nag",
-  "brand": "Storm",
-  "model": "!Q Tour Pearl",
-  "source": "bowwwl.com",
-  "title": "q-tour-pearl",
-  "tier": 3
- },
- "storm_q_tour_purple": {
+ "storm_iq_tour_purple": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-purple.png?itok=kEMPAL5j",
   "brand": "Storm",
-  "model": "!Q Tour Purple",
+  "model": "IQ Tour Purple",
   "source": "bowwwl.com",
   "title": "q-tour-purple",
   "tier": 3
- },
- "storm_blue_q": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
-  "brand": "Storm",
-  "model": "Blue !Q",
-  "source": "bowwwl.com",
-  "title": "q-tour-blue",
-  "tier": 1
  }
 }

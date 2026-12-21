@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const NEW_DAYS = Number(process.argv[2] || 120);
@@ -42,10 +43,7 @@ const keyOf = (brand, model) => norm(brand) + '|' + norm(model);
 /* ball_images.json 的鍵是前端 ballKeyOf() 規則（不是 keyOf），所以另建一張對照表 */
 const imgIndex = new Map();
 for (const ball of a) {
-  const frontKey = String((ball.brand || '') + '|' + (ball.model || ''))
-    .toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+  const frontKey = frontKeyOf(ball.brand, ball.model);
   const img = imgMap[frontKey];
   if (img && img.url) imgIndex.set(frontKey, img.url);
   const loc = imgLocal[frontKey];
@@ -83,10 +81,7 @@ for (const ball of a) {
   merged.push({
     slug: ball.slug,
     img: imgIndex.get(
-      String((ball.brand || '') + '|' + (ball.model || ''))
-        .toLowerCase()
-        .replace(/[^a-z0-9一-鿿]+/g, '_')
-        .replace(/^_+|_+$/g, '') || 'ball'
+      frontKeyOf(ball.brand, ball.model)
     ) || '',
     brand: ball.brand || '',
     model: ball.model || '',

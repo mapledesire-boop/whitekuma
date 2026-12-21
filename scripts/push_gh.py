@@ -110,7 +110,9 @@ def main():
         entries.append(entry)
         time.sleep(0.01)  # 避免打太快觸發 rate limit
     for p in deleted:
-        entries.append({"path": p, "mode": "100644", "type": "blob", "sha": "0000000000000000000000000000000000000000"})
+        # 刪除檔案：GitHub 的 tree API 要用 sha=null（不是全 0 的 sha），
+        # 否則會回 422 "tree.sha 000...0 is not a valid blob"
+        entries.append({"path": p, "mode": "100644", "type": "blob", "sha": None})
 
     print(f"tree entries: {len(entries)}（inline {inline_count}）", flush=True)
     tree = api("POST", "/git/trees", {"base_tree": base_tree_sha, "tree": entries})

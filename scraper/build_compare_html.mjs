@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const db = JSON.parse(fs.readFileSync(path.join(DIR, 'bowling_db.json'), 'utf8'));
@@ -25,10 +26,7 @@ const coreLocal = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(DIR, 'ball_core_local.json'), 'utf8')); }
   catch { return {}; }
 })();
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 /* 外殼／核心類型中文化
  * 對應：Solid→霧面、Pearl→珍珠、Hybrid→混合、Urethane→優利膠
@@ -418,6 +416,7 @@ let customImgs={};  // 上傳的球圖（公開可讀）
 /* 與主站 ballKeyOf() 相同規則 */
 function ballKeyOf(brand, model){
   return String(brand+'|'+model).toLowerCase()
+    .replace(/!q/g,'iq')
     .replace(/[^a-z0-9一-鿿]+/g,'_')
     .replace(/^_+|_+$/g,'') || 'ball';
 }

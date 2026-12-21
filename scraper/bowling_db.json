@@ -1638,7 +1638,7 @@
     "slug": "storm-iq-tour-sapphire",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_sapphire.webp",
     "brand": "Storm",
-    "model": "Iq Tour Sapphire",
+    "model": "IQ Tour Sapphire",
     "rg": "2.49",
     "differential": "0.035",
     "intDiff": "",
@@ -1652,7 +1652,31 @@
     "released": "Aug 2026",
     "releaseTs": 1785542400000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "swag-black-dragon-hybrid",
@@ -9952,7 +9976,7 @@
     "slug": "storm-iq-spear",
     "img": "/whitekuma/balls/ballimg/storm_iq_spear.webp",
     "brand": "Storm",
-    "model": "Iq Spear",
+    "model": "IQ Spear",
     "rg": "2.48",
     "differential": "0.031",
     "intDiff": "",
@@ -9966,7 +9990,31 @@
     "released": "Jun 2025",
     "releaseTs": 1748736000000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.580",
+        "diff": "0.047",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.036",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.480",
+        "diff": "0.031",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.037",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
   },
   {
     "slug": "storm-hy-road-40",
@@ -10825,7 +10873,7 @@
     "slug": "storm-blue-iq",
     "img": "/whitekuma/balls/ballimg/storm_blue_iq.webp",
     "brand": "Storm",
-    "model": "Blue Iq",
+    "model": "Blue IQ",
     "rg": "2.48",
     "differential": "0.031",
     "intDiff": "",
@@ -10839,7 +10887,31 @@
     "released": "May 2025",
     "releaseTs": 1746057600000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.580",
+        "diff": "0.047",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.036",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.480",
+        "diff": "0.031",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.037",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
   },
   {
     "slug": "storm-code-impact",
@@ -11765,7 +11837,7 @@
     "slug": "storm-iq-tour-a-i",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_a_i.webp",
     "brand": "Storm",
-    "model": "Iq Tour A I",
+    "model": "IQ Tour A.I.",
     "rg": "2.48",
     "differential": "0.037",
     "intDiff": "",
@@ -11779,7 +11851,31 @@
     "released": "Mar 2025",
     "releaseTs": 1740787200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.580",
+        "diff": "0.047",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.530",
+        "diff": "0.036",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.480",
+        "diff": "0.031",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.037",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
   },
   {
     "slug": "900-global-duty-majesty",
@@ -19210,7 +19306,7 @@
     "slug": "storm-iq-tour-winner",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_winner.webp",
     "brand": "Storm",
-    "model": "Iq Tour Winner",
+    "model": "IQ Tour Winner",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -19224,7 +19320,31 @@
     "released": "Mar 2024",
     "releaseTs": 1709251200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-dna-coil",
@@ -20894,7 +21014,7 @@
     "slug": "storm-iq-tour-78-u",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_78_u.webp",
     "brand": "Storm",
-    "model": "Iq Tour 78 U",
+    "model": "IQ Tour 78/U",
     "rg": "2.65",
     "differential": "0.035",
     "intDiff": "",
@@ -20908,7 +21028,31 @@
     "released": "Dec 2023",
     "releaseTs": 1701388800000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-hy-road-pink-pearl",
@@ -21950,23 +22094,47 @@
     "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_magic_gem.webp"
   },
   {
-    "slug": "storm-iq-tour-teal",
-    "img": "",
     "brand": "Storm",
-    "model": "Iq Tour Teal",
+    "model": "IQ Tour Teal",
+    "slug": "storm-iq-tour-teal",
+    "colourway": "",
+    "baseModel": "!Q Tour Teal",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3 Centripetal Control",
-    "coreType": "Symmetric",
     "coverstock": "NRG Pearl",
-    "coverType": "Pearl",
     "finish": "1500 Polished",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Oct 2023",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_teal.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Pearl",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1696118400000,
-    "status": null,
     "isNew": false
   },
   {
@@ -25775,7 +25943,7 @@
     "slug": "storm-iq-tour-ruby",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_ruby.webp",
     "brand": "Storm",
-    "model": "Iq Tour Ruby",
+    "model": "IQ Tour Ruby",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -25789,7 +25957,31 @@
     "released": "Mar 2023",
     "releaseTs": 1677628800000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-dna",
@@ -26613,7 +26805,7 @@
     "slug": "storm-iq-tour-galaxy",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_galaxy.webp",
     "brand": "Storm",
-    "model": "Iq Tour Galaxy",
+    "model": "IQ Tour Galaxy",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -26627,7 +26819,31 @@
     "released": "Jan 2023",
     "releaseTs": 1672531200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-absolute",
@@ -29799,7 +30015,7 @@
     "condition": "ドライ",
     "origin": "Japan",
     "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/dio/",
-    "coreImg": "https://www.sunbridge-group.com/kanri/wp-content/uploads/2022/06/core_large.png",
+    "coreImg": "/whitekuma/balls/ballimg/core_sunbridge_dio.webp",
     "weights": {
       "8": {
         "rg": "2.914",
@@ -30937,23 +31153,47 @@
     "coreImg": "/whitekuma/balls/ballimg/core_ebonite_envision.webp"
   },
   {
-    "slug": "storm-iq-tour-blue",
-    "img": "/whitekuma/balls/ballimg/storm_iq_tour_blue.webp",
     "brand": "Storm",
-    "model": "Iq Tour Blue",
+    "model": "IQ Tour Blue",
+    "slug": "storm-iq-tour-blue",
+    "colourway": "",
+    "baseModel": "!Q Tour Blue",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3 Centripetal Control",
-    "coreType": "Symmetric",
     "coverstock": "R2X Solid",
-    "coverType": "Solid",
     "finish": "1500 Polished",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Apr 2022",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_blue.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Solid",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1648771200000,
-    "status": null,
     "isNew": false
   },
   {
@@ -33234,7 +33474,7 @@
     "slug": "storm-iq-tour-u",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_u.webp",
     "brand": "Storm",
-    "model": "Iq Tour U",
+    "model": "IQ Tour/U",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -33248,7 +33488,31 @@
     "released": "Nov 2021",
     "releaseTs": 1635724800000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-total-solution",
@@ -33640,23 +33904,47 @@
     "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_attention_grip.webp"
   },
   {
-    "slug": "storm-iq-tour-nano-purple",
-    "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_purple.webp",
     "brand": "Storm",
-    "model": "Iq Tour Nano Purple",
+    "model": "IQ Tour Nano Purple",
+    "slug": "storm-iq-tour-nano-purple",
+    "colourway": "",
+    "baseModel": "!Q Tour Nano Purple",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-purple",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3 Centripetal Control",
-    "coreType": "Symmetric",
     "coverstock": "Nano Solid",
-    "coverType": "Solid",
     "finish": "3000 Abralon",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Oct 2021",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_purple.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Solid",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1633046400000,
-    "status": null,
     "isNew": false
   },
   {
@@ -39102,23 +39390,47 @@
     }
   },
   {
-    "slug": "storm-iq-tour-nano-pearl",
-    "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_pearl.webp",
     "brand": "Storm",
-    "model": "Iq Tour Nano Pearl",
+    "model": "IQ Tour Nano Pearl",
+    "slug": "storm-iq-tour-nano-pearl",
+    "colourway": "",
+    "baseModel": "!Q Tour Nano Pearl",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3 Centripetal Control",
-    "coreType": "Symmetric",
     "coverstock": "Nano Pearl",
-    "coverType": "Pearl",
     "finish": "3000 Abralon",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Aug 2020",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_pearl.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Pearl",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1596240000000,
-    "status": null,
     "isNew": false
   },
   {
@@ -39519,23 +39831,47 @@
     "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_attention.webp"
   },
   {
-    "slug": "storm-iq-tour-pink",
-    "img": "/whitekuma/balls/ballimg/storm_iq_tour_pink.webp",
     "brand": "Storm",
-    "model": "Iq Tour Pink",
+    "model": "IQ Tour Pink",
+    "slug": "storm-iq-tour-pink",
+    "colourway": "",
+    "baseModel": "!Q Tour Pink",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-pink",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3 Centripetal Control",
-    "coreType": "Symmetric",
     "coverstock": "R2S Hybrid",
-    "coverType": "Hybrid",
     "finish": "1500 Polished",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Jun 2020",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_pink.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Hybrid",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1590969600000,
-    "status": null,
     "isNew": false
   },
   {
@@ -43794,7 +44130,7 @@
     "slug": "storm-iq-tour-emerald",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_emerald.webp",
     "brand": "Storm",
-    "model": "Iq Tour Emerald",
+    "model": "IQ Tour Emerald",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -43808,7 +44144,31 @@
     "released": "Jun 2019",
     "releaseTs": 1559347200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-code-extreme",
@@ -57519,7 +57879,7 @@
     "slug": "storm-iq-tour-30",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_30.webp",
     "brand": "Storm",
-    "model": "Iq Tour 30",
+    "model": "IQ Tour 30",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -57533,7 +57893,31 @@
     "released": "Nov 2015",
     "releaseTs": 1446336000000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "motiv-revolt-havoc",
@@ -60728,7 +61112,7 @@
     "slug": "storm-iq-tour-nano",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano.webp",
     "brand": "Storm",
-    "model": "Iq Tour Nano",
+    "model": "IQ Tour Nano",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -60742,7 +61126,31 @@
     "released": "Dec 2014",
     "releaseTs": 1417392000000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "roto-grip-fortune-maker",
@@ -61917,7 +62325,7 @@
     "slug": "storm-iq-tour-fusion",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_fusion.webp",
     "brand": "Storm",
-    "model": "Iq Tour Fusion",
+    "model": "IQ Tour Fusion",
     "rg": "2.49",
     "differential": "0.029",
     "intDiff": "",
@@ -61931,7 +62339,31 @@
     "released": "Feb 2014",
     "releaseTs": 1391212800000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "brunswick-vintage-lt-48",
@@ -63704,7 +64136,7 @@
   },
   {
     "slug": "track-tour-x",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/track_tour_x.webp",
     "brand": "Track",
     "model": "Tour X",
     "rg": "2.58",
@@ -66744,23 +67176,47 @@
     "coreImg": "/whitekuma/balls/ballimg/core_track_910a.webp"
   },
   {
-    "slug": "storm-iq-tour-pearl",
-    "img": "/whitekuma/balls/ballimg/storm_iq_tour_pearl.webp",
     "brand": "Storm",
-    "model": "Iq Tour Pearl",
+    "model": "IQ Tour Pearl",
+    "slug": "storm-iq-tour-pearl",
+    "colourway": "",
+    "baseModel": "!Q Tour Pearl",
+    "source": "bowwwl",
+    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl",
     "rg": "2.49",
     "differential": "0.029",
-    "intDiff": "",
     "core": "C3™ Centripetal Control Core",
-    "coreType": "Symmetric",
     "coverstock": "R2S™ Pearl Reactive",
-    "coverType": "Pearl",
     "finish": "1500 Polished",
-    "massBias": "",
-    "usbcApproved": "",
     "released": "Dec 2012",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_pearl.webp",
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coverType": "Pearl",
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21",
     "releaseTs": 1354320000000,
-    "status": null,
     "isNew": false
   },
   {
@@ -67284,7 +67740,7 @@
     "slug": "storm-iq-tour-edition",
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_edition.webp",
     "brand": "Storm",
-    "model": "Iq Tour Edition",
+    "model": "IQ Tour Edition",
     "rg": "2.49",
     "differential": "0.035",
     "intDiff": "",
@@ -67298,7 +67754,31 @@
     "released": "Jul 2012",
     "releaseTs": 1341100800000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21",
+    "weights": {
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": ""
+      },
+      "14": {
+        "rg": "2.540",
+        "diff": "0.034",
+        "mbDiff": ""
+      },
+      "15": {
+        "rg": "2.490",
+        "diff": "0.029",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.490",
+        "diff": "0.035",
+        "mbDiff": ""
+      }
+    },
+    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
   },
   {
     "slug": "storm-fire-road",
@@ -85557,47 +86037,6 @@
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Nano Pearl",
-    "slug": "storm-q-tour-nano-pearl",
-    "colourway": "",
-    "baseModel": "!Q Tour Nano Pearl",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Pearl Reactive",
-    "finish": "3000 Abralon",
-    "released": "Aug 2020",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_nano_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
-    "coverType": "Pearl",
-    "coreType": "Symmetric"
-  },
-  {
-    "brand": "Storm",
     "model": "Clear Storm Electric Blue",
     "slug": "storm-clear-storm-electric-blue",
     "colourway": "",
@@ -90816,7 +91255,7 @@
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Red",
+    "model": "IQ Tour Red",
     "slug": "storm-q-tour-red",
     "colourway": "",
     "baseModel": "!Q Tour Red",
@@ -90850,14 +91289,15 @@
         "mbDiff": ""
       }
     },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_red.webp",
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_red.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Urethane",
-    "coreType": "Symmetric"
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Black",
+    "model": "IQ Tour Black",
     "slug": "storm-q-tour-black",
     "colourway": "",
     "baseModel": "!Q Tour Black",
@@ -90891,14 +91331,15 @@
         "mbDiff": ""
       }
     },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_black.webp",
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_black.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Hybrid",
-    "coreType": "Symmetric"
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Pearl SLE",
+    "model": "IQ Tour Pearl SLE",
     "slug": "storm-q-tour-pearl-sle",
     "colourway": "",
     "baseModel": "!Q Tour Pearl SLE",
@@ -90932,10 +91373,11 @@
         "mbDiff": ""
       }
     },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_pearl_sle.webp",
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_pearl_sle.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Pearl",
-    "coreType": "Symmetric"
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "brand": "Storm",
@@ -94286,47 +94728,6 @@
     "coreType": "Asymmetric"
   },
   {
-    "brand": "Storm",
-    "model": "!Q Tour Pink",
-    "slug": "storm-q-tour-pink",
-    "colourway": "",
-    "baseModel": "!Q Tour Pink",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-pink",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Hybrid Reactive",
-    "finish": "1500 Polished",
-    "released": "Jun 2020",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
-    "coverType": "Hybrid",
-    "coreType": "Symmetric"
-  },
-  {
     "brand": "Hammer",
     "model": "Backlash Blue/Silver",
     "slug": "hammer-backlash-blue-silver",
@@ -97226,47 +97627,6 @@
     "coreType": "Symmetric"
   },
   {
-    "brand": "Storm",
-    "model": "!Q Tour Blue",
-    "slug": "storm-q-tour-blue",
-    "colourway": "",
-    "baseModel": "!Q Tour Blue",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Solid Reactive",
-    "finish": "1500 Polished",
-    "released": "Apr 2022",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
-    "coverType": "Solid",
-    "coreType": "Symmetric"
-  },
-  {
     "brand": "Ebonite",
     "model": "Mission Complete Black/Pink/Purple",
     "slug": "ebonite-mission-complete-black-pink-purple",
@@ -97507,47 +97867,6 @@
     },
     "img": "/whitekuma/balls/ballimg/amf_omg_pearl.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/amf-omg-core.png?itok=uPwb2feC",
-    "coverType": "Pearl",
-    "coreType": "Symmetric"
-  },
-  {
-    "brand": "Storm",
-    "model": "!Q Tour Pearl",
-    "slug": "storm-q-tour-pearl",
-    "colourway": "",
-    "baseModel": "!Q Tour Pearl",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Pearl Reactive",
-    "finish": "1500 Polished",
-    "released": "Dec 2012",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -98103,7 +98422,7 @@
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Dark Green",
+    "model": "IQ Tour Dark Green",
     "slug": "storm-q-tour-dark-green",
     "colourway": "",
     "baseModel": "!Q Tour Dark Green",
@@ -98137,10 +98456,11 @@
         "mbDiff": ""
       }
     },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_dark_green.webp",
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_dark_green.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Pearl",
-    "coreType": "Symmetric"
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "brand": "Swag",
@@ -99717,7 +100037,7 @@
   },
   {
     "brand": "Storm",
-    "model": "!Q Tour Purple",
+    "model": "IQ Tour Purple",
     "slug": "storm-q-tour-purple",
     "colourway": "",
     "baseModel": "!Q Tour Purple",
@@ -99751,10 +100071,11 @@
         "mbDiff": ""
       }
     },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_purple.webp",
+    "img": "/whitekuma/balls/ballimg/storm_iq_tour_purple.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Pearl",
-    "coreType": "Symmetric"
+    "coreType": "Symmetric",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "brand": "Hammer",
@@ -100149,47 +100470,6 @@
     "coreType": "Asymmetric"
   },
   {
-    "brand": "Storm",
-    "model": "!Q Tour Nano Purple",
-    "slug": "storm-q-tour-nano-purple",
-    "colourway": "",
-    "baseModel": "!Q Tour Nano Purple",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-purple",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Solid Reactive",
-    "finish": "3000 Abralon",
-    "released": "Oct 2021",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_nano_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
-    "coverType": "Solid",
-    "coreType": "Symmetric"
-  },
-  {
     "brand": "Elite",
     "model": "Predator Xmax",
     "slug": "elite-predator-xmax",
@@ -100293,47 +100573,6 @@
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bgb_burgundy_gold_black.webp",
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
-    "coverType": "Pearl",
-    "coreType": "Symmetric"
-  },
-  {
-    "brand": "Storm",
-    "model": "!Q Tour Teal",
-    "slug": "storm-q-tour-teal",
-    "colourway": "",
-    "baseModel": "!Q Tour Teal",
-    "source": "bowwwl",
-    "sourcePage": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
-    "rg": "2.490",
-    "differential": "0.035",
-    "core": "Symmetric",
-    "coverstock": "Pearl Reactive",
-    "finish": "1500 Polished",
-    "released": "Oct 2023",
-    "weights": {
-      "13": {
-        "rg": "2.590",
-        "diff": "0.045",
-        "mbDiff": ""
-      },
-      "14": {
-        "rg": "2.540",
-        "diff": "0.034",
-        "mbDiff": ""
-      },
-      "15": {
-        "rg": "2.490",
-        "diff": "0.029",
-        "mbDiff": ""
-      },
-      "16": {
-        "rg": "2.490",
-        "diff": "0.035",
-        "mbDiff": ""
-      }
-    },
-    "img": "/whitekuma/balls/ballimg/storm_q_tour_teal.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },

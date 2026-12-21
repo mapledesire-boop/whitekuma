@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -32,10 +33,7 @@ console.log(`資料庫 ${db.length} 顆`);
 console.log(`分磅數來源 ${Object.keys(weights).length} 筆、日本核心圖 ${Object.keys(japanCore).length} 筆`);
 console.log(`本機核心圖縮圖 ${Object.keys(coreLocal).length} 張`);
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 let wCount = 0, cCount = 0, localCount = 0;
 for (const b of db) {

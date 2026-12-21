@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -138,8 +139,7 @@ for (const b of deduped) {
   existing.add(k);
 
   /* 圖片優先用本機縮圖（420px webp），沒有才用原始 URL */
-  const fk = String(b.brand + '|' + model).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_').replace(/^_+|_+$/g, '') || 'ball';
+  const fk = frontKeyOf(b.brand, model);
   const localImg = imgLocal[fk] && imgLocal[fk].file
     ? '/whitekuma/balls/ballimg/' + imgLocal[fk].file
     : '';

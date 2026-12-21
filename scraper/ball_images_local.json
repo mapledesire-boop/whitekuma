@@ -8160,10 +8160,6 @@
   "file": "swag_craze_hybrid.webp",
   "bytes": 8592
  },
- "storm_q_tour_nano_pearl": {
-  "file": "storm_q_tour_nano_pearl.webp",
-  "bytes": 10592
- },
  "storm_clear_storm_electric_blue": {
   "file": "storm_clear_storm_electric_blue.webp",
   "bytes": 12088
@@ -8312,8 +8308,8 @@
   "file": "dv8_misfit_pearl_neon_yellow.webp",
   "bytes": 16124
  },
- "storm_q_tour_pearl_sle": {
-  "file": "storm_q_tour_pearl_sle.webp",
+ "storm_iq_tour_pearl_sle": {
+  "file": "storm_iq_tour_pearl_sle.webp",
   "bytes": 19824
  },
  "storm_big_hit_pearl": {
@@ -8496,8 +8492,8 @@
   "file": "hammer_axe_purple_pink.webp",
   "bytes": 22624
  },
- "storm_q_tour_dark_green": {
-  "file": "storm_q_tour_dark_green.webp",
+ "storm_iq_tour_dark_green": {
+  "file": "storm_iq_tour_dark_green.webp",
   "bytes": 20320
  },
  "swag_shield_pink_pearl": {
@@ -8592,8 +8588,8 @@
   "file": "amf_sumo_black.webp",
   "bytes": 9850
  },
- "storm_q_tour_nano_purple": {
-  "file": "storm_q_tour_nano_purple.webp",
+ "storm_iq_tour_nano_purple": {
+  "file": "storm_iq_tour_nano_purple.webp",
   "bytes": 8250
  },
  "elite_predator_xmax": {
@@ -8604,8 +8600,8 @@
   "file": "roto_grip_hustler_red_pearl.webp",
   "bytes": 9370
  },
- "storm_q_tour_teal": {
-  "file": "storm_q_tour_teal.webp",
+ "storm_iq_tour_teal": {
+  "file": "storm_iq_tour_teal.webp",
   "bytes": 15146
  },
  "probowl_challenger_pearl_various_colors": {
@@ -9197,20 +9193,16 @@
   "file": "sunbridge_dio.webp",
   "bytes": 21934
  },
- "storm_q_tour_black": {
-  "file": "storm_q_tour_black.webp",
+ "storm_iq_tour_black": {
+  "file": "storm_iq_tour_black.webp",
   "bytes": 12370
  },
- "storm_q_tour_blue": {
-  "file": "storm_q_tour_blue.webp",
+ "storm_iq_tour_blue": {
+  "file": "storm_iq_tour_blue.webp",
   "bytes": 9178
  },
- "storm_q_tour_pearl": {
-  "file": "storm_q_tour_pearl.webp",
-  "bytes": 16076
- },
- "storm_q_tour_purple": {
-  "file": "storm_q_tour_purple.webp",
+ "storm_iq_tour_purple": {
+  "file": "storm_iq_tour_purple.webp",
   "bytes": 13868
  },
  "storm_blue_q": {
@@ -9597,10 +9589,6 @@
   "file": "hammer_black_widow_real_monster_solid.webp",
   "bytes": 11428
  },
- "storm_iq_tour_blue": {
-  "file": "storm_iq_tour_blue.webp",
-  "bytes": 11092
- },
  "storm_marvel_maxx_tour": {
   "file": "storm_marvel_maxx_tour.webp",
   "bytes": 18060
@@ -9628,10 +9616,6 @@
  "storm_iq_tour_u": {
   "file": "storm_iq_tour_u.webp",
   "bytes": 11266
- },
- "storm_iq_tour_nano_purple": {
-  "file": "storm_iq_tour_nano_purple.webp",
-  "bytes": 7466
  },
  "storm_x_gate": {
   "file": "storm_x_gate.webp",

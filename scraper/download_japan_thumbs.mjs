@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { frontKeyOf } from './ball_key.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -27,10 +28,7 @@ try { IMG_OVERRIDES = JSON.parse(fs.readFileSync(path.join(DIR, 'ball_image_over
 const overriddenKeys = new Set(Object.keys(IMG_OVERRIDES));
 fs.mkdirSync(IMG_DIR, { recursive: true });
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 /* 只下載還沒本機縮圖的日本球 */
 const todo = japan.filter(b => b.image && !local[frontKey(b.brand, b.model)]);

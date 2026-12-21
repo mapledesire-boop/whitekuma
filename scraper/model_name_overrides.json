@@ -1,0 +1,23 @@
+{
+  "_comment": "人工校正的官方顯示名稱（slug → 顯示名稱）。爬蟲只能從 slug 推導名稱，會把 Storm IQ 系列弄成 'Iq Tour A I'、'!Q Tour …' 等各種寫法，這裡是唯一依據。每次 crawl / merge 都會套用，避免名稱被每日掃描洗回錯誤版本。注意：顯示名稱不得含會改變前端 key 的符號（前端 key = 小寫 + 只留英數字與底線），因此 Storm IQ 系列一律用 'IQ …' 而不是 '!Q …'，以確保使用者的球庫與球照索引不會失聯。",
+  "storm-iq-tour-a-i": "IQ Tour A.I.",
+  "storm-iq-spear": "IQ Spear",
+  "storm-iq-tour-sapphire": "IQ Tour Sapphire",
+  "storm-iq-tour-winner": "IQ Tour Winner",
+  "storm-iq-tour-78-u": "IQ Tour 78/U",
+  "storm-iq-tour-teal": "IQ Tour Teal",
+  "storm-iq-tour-ruby": "IQ Tour Ruby",
+  "storm-iq-tour-galaxy": "IQ Tour Galaxy",
+  "storm-iq-tour-blue": "IQ Tour Blue",
+  "storm-iq-tour-u": "IQ Tour/U",
+  "storm-iq-tour-nano-purple": "IQ Tour Nano Purple",
+  "storm-iq-tour-nano-pearl": "IQ Tour Nano Pearl",
+  "storm-iq-tour-pink": "IQ Tour Pink",
+  "storm-iq-tour-emerald": "IQ Tour Emerald",
+  "storm-iq-tour-30": "IQ Tour 30",
+  "storm-iq-tour-nano": "IQ Tour Nano",
+  "storm-iq-tour-fusion": "IQ Tour Fusion",
+  "storm-iq-tour-pearl": "IQ Tour Pearl",
+  "storm-iq-tour-edition": "IQ Tour Edition",
+  "storm-blue-iq": "Blue IQ"
+}

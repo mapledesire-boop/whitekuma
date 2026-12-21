@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, p), 'utf8')); } catch { return d; } };
@@ -22,10 +23,7 @@ const tok = s => (s || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.lengt
 /* 變體詞：顏色/材質/年份/版本 → 同型號的不同變體，可接受 */
 const VARIANT = /^(various|colors?|colours?|ruby|sapphire|emerald|amethyst|obsidian|platinum|gold|silver|bronze|black|blue|red|green|pink|purple|orange|yellow|white|gray|grey|navy|teal|cyan|magenta|marble|cobalt|burgundy|azure|goldstone|pearl|solid|hybrid|shiny|sparkle|ice|storm|ice?)$|^(19|20)\d{2}$/;
 
-const frontKey = (brand, model) =>
-  String((brand || '') + '|' + (model || '')).toLowerCase()
-    .replace(/[^a-z0-9一-鿿]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'ball';
+const frontKey = frontKeyOf;
 
 const db = read('bowling_db.json', []);
 const local = read('ball_images_local.json', {});

@@ -15,6 +15,18 @@ const BASE = 'https://rerackbowling.com';
 const OUT = path.join(process.cwd(), 'scraper', 'bowling_balls.json');
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
+/* 人工校正的官方顯示名稱（slug → 名稱）。
+   爬蟲只能從 slug 推導名稱，會把 'Phaze A.I.' 推成 'Phaze A I'、
+   把 Storm IQ 家族推成 'Iq Tour …'。這個對照表是唯一依據。
+   ⚠️ 名稱不得含會改變前端 key 的符號（前端 key = 小寫 + 只留英數字與底線），
+      所以 Storm IQ 系列一律用 'IQ …' 而不是 '!Q …'。 */
+let MODEL_NAME_OVERRIDES = {};
+try {
+  MODEL_NAME_OVERRIDES = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), 'scraper', 'model_name_overrides.json'), 'utf8'),
+  );
+} catch { /* 沒有對照表就用 slug 推導的名稱 */ }
+
 /* 把 RSC payload 從 HTML 抽出來。
    注意：不能用單一 regex 抓整段（巢狀引號會讓 regex 失敗），
    要用 indexOf 逐段切出 [1,"..."] 的內容再串起來。 */
@@ -213,6 +225,14 @@ async function fetchBall(slug) {
       layout: pickSpecValue(payload, 'Symmetry') || pickSpecValue(payload, 'Layout'),
       weight: pickSpecValue(payload, 'Weight'),
     };
+    /* 人工校正的官方名稱（scraper/model_name_overrides.json）
+       爬蟲只能從 slug 推導名稱，會把 'Phaze A.I.' 推成 'Phaze A I'、
+       把 Storm 的 IQ 家族推成 'Iq Tour …'。這個對照表是唯一依據。 */
+    const fixed = MODEL_NAME_OVERRIDES[slug];
+    if (fixed && fixed !== ball.model) {
+      ball.model = fixed;
+      ball.modelFixedAt = new Date().toISOString().slice(0, 10);
+    }
     /* 上市日期在 header 的第一個 div：
        有日期時是 "children":"Aug 2020" 或 "children":"2005"；
        沒日期時該位置是 null（例如 ReRack 本身沒記錄的舊球）。
