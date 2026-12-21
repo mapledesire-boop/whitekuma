@@ -2952,7 +2952,7 @@
     "slug": "ebonite-turbo-x-nu",
     "img": "/whitekuma/balls/ballimg/ebonite_turbo_x_nu.webp",
     "brand": "Ebonite",
-    "model": "Turbo X Nu",
+    "model": "Turbo X NU",
     "rg": "2.52",
     "differential": "0.040",
     "intDiff": "",
@@ -2989,7 +2989,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_ebonite_turbo_x_nu.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_ebonite_turbo_x_nu.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "hammer-black-widow-toxin-pearl",
@@ -3315,7 +3316,7 @@
     "slug": "storm-rocket-a-i",
     "img": "/whitekuma/balls/ballimg/storm_rocket_a_i.webp",
     "brand": "Storm",
-    "model": "Rocket A I",
+    "model": "Rocket A.I.",
     "rg": "2.52",
     "differential": "0.046",
     "intDiff": "",
@@ -3351,7 +3352,8 @@
         "diff": "0.046",
         "mbDiff": ""
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "swag-archive-2-0",
@@ -4194,7 +4196,7 @@
     "slug": "roto-grip-gremlin-tour-x",
     "img": "/whitekuma/balls/ballimg/roto_grip_gremlin_tour_x.webp",
     "brand": "Roto Grip",
-    "model": "Gremlin Tour X",
+    "model": "Gremlin Tour-X",
     "rg": "2.48",
     "differential": "0.032",
     "intDiff": "0.010",
@@ -4230,7 +4232,8 @@
         "diff": "0.032",
         "mbDiff": "0.010"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-ion-max-pearl",
@@ -6536,7 +6539,7 @@
     "slug": "storm-phaze-ii-pearl",
     "img": "/whitekuma/balls/ballimg/storm_phaze_ii_pearl.webp",
     "brand": "Storm",
-    "model": "Phaze Ii Pearl",
+    "model": "Phaze II Pearl",
     "rg": "2.48",
     "differential": "0.051",
     "intDiff": "",
@@ -6573,7 +6576,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ii_pearl.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ii_pearl.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-physix-grandeur",
@@ -8697,7 +8701,7 @@
     "slug": "roto-grip-hyped-super-pearl-ii",
     "img": "/whitekuma/balls/ballimg/roto_grip_hyped_super_pearl_ii.webp",
     "brand": "Roto Grip",
-    "model": "Hyped Super Pearl Ii",
+    "model": "Hyped Super Pearl II",
     "rg": "2.52",
     "differential": "0.036",
     "intDiff": "",
@@ -8734,7 +8738,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hyped_super_pearl_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hyped_super_pearl_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-lock-on",
@@ -10289,7 +10294,7 @@
     "slug": "900-global-origin-ex",
     "img": "/whitekuma/balls/ballimg/900_global_origin_ex.webp",
     "brand": "900 Global",
-    "model": "Origin Ex",
+    "model": "Origin EX",
     "rg": "2.47",
     "differential": "0.050",
     "intDiff": "0.020",
@@ -10326,7 +10331,8 @@
         "mbDiff": "0.020"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_900_global_origin_ex.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_origin_ex.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "brunswick-vaporize-s-e",
@@ -11138,7 +11144,7 @@
     "slug": "roto-grip-x-cell-master",
     "img": "/whitekuma/balls/ballimg/roto_grip_x_cell_master.webp",
     "brand": "Roto Grip",
-    "model": "X Cell Master",
+    "model": "X-Cell Master",
     "rg": "2.50",
     "differential": "0.056",
     "intDiff": "0.019",
@@ -11174,7 +11180,8 @@
         "diff": "0.050",
         "mbDiff": "0.018"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-blaze-dna",
@@ -13465,7 +13472,7 @@
     "slug": "storm-ghost-lock-ii",
     "img": "/whitekuma/balls/ballimg/storm_ghost_lock_ii.webp",
     "brand": "Storm",
-    "model": "Ghost Lock Ii",
+    "model": "Ghost Lock II",
     "rg": "2.48",
     "differential": "0.054",
     "intDiff": "0.018",
@@ -13502,7 +13509,8 @@
         "mbDiff": "0.019"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_ghost_lock_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ghost_lock_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-physix-blackout",
@@ -13551,7 +13559,7 @@
     "slug": "storm-the-code-ii",
     "img": "/whitekuma/balls/ballimg/storm_the_code_ii.webp",
     "brand": "Storm",
-    "model": "The Code Ii",
+    "model": "The Code II",
     "rg": "2.50",
     "differential": "0.058",
     "intDiff": "0.020",
@@ -13588,7 +13596,8 @@
         "mbDiff": "0.022"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_the_code_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_the_code_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "900-global-origin",
@@ -14043,7 +14052,7 @@
     "slug": "storm-marvel-pearl-a-i",
     "img": "/whitekuma/balls/ballimg/storm_marvel_pearl_a_i.webp",
     "brand": "Storm",
-    "model": "Marvel Pearl A I",
+    "model": "Marvel Pearl A.I.",
     "rg": "2.47",
     "differential": "0.053",
     "intDiff": "",
@@ -14080,13 +14089,14 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_marvel_pearl_a_i.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_marvel_pearl_a_i.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-physix-power-elite-iv",
     "img": "/whitekuma/balls/ballimg/storm_physix_power_elite_iv.webp",
     "brand": "Storm",
-    "model": "Physix Power Elite Iv",
+    "model": "PhysiX Power Elite IV",
     "rg": "2.48",
     "differential": "0.053",
     "intDiff": "0.017",
@@ -14123,7 +14133,8 @@
         "mbDiff": "0.017"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_physix_power_elite_iv.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_physix_power_elite_iv.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-road-warrior",
@@ -14540,7 +14551,7 @@
     "slug": "roto-grip-x-cell-tour",
     "img": "/whitekuma/balls/ballimg/roto_grip_x_cell_tour.webp",
     "brand": "Roto Grip",
-    "model": "X Cell Tour",
+    "model": "X-Cell Tour",
     "rg": "2.50",
     "differential": "0.056",
     "intDiff": "0.019",
@@ -14576,7 +14587,8 @@
         "diff": "0.050",
         "mbDiff": "0.018"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-clear-storm-black-gold-belmo",
@@ -14620,7 +14632,7 @@
     "slug": "storm-phaze-a-i",
     "img": "/whitekuma/balls/ballimg/storm_phaze_a_i.webp",
     "brand": "Storm",
-    "model": "Phaze A I",
+    "model": "Phaze A.I.",
     "rg": "2.47",
     "differential": "0.053",
     "intDiff": "",
@@ -14657,7 +14669,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_a_i.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_a_i.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-physix-solid",
@@ -17431,7 +17444,7 @@
     "slug": "roto-grip-x-cell",
     "img": "/whitekuma/balls/ballimg/roto_grip_x_cell.webp",
     "brand": "Roto Grip",
-    "model": "X Cell",
+    "model": "X-Cell",
     "rg": "2.50",
     "differential": "0.050",
     "intDiff": "0.018",
@@ -17467,7 +17480,8 @@
         "diff": "0.050",
         "mbDiff": "0.018"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-ion-pro",
@@ -18363,7 +18377,7 @@
     "slug": "roto-grip-hustle-x-ray",
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_x_ray.webp",
     "brand": "Roto Grip",
-    "model": "Hustle X Ray",
+    "model": "Hustle X-RAY",
     "rg": "2.53",
     "differential": "0.030",
     "intDiff": "",
@@ -18400,13 +18414,14 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_x_ray.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_x_ray.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-dna-coil-ii",
     "img": "/whitekuma/balls/ballimg/storm_dna_coil_ii.webp",
     "brand": "Storm",
-    "model": "Dna Coil Ii",
+    "model": "DNA Coil II",
     "rg": "2.47",
     "differential": "0.053",
     "intDiff": "0.023",
@@ -18443,7 +18458,8 @@
         "mbDiff": "0.021"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_dna_coil_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_dna_coil_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-gate-way",
@@ -20312,7 +20328,7 @@
     "slug": "roto-grip-rst-x-4-s",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_4_s.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 4 S",
+    "model": "RST X-4 S",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -20349,13 +20365,14 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4_s.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4_s.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "roto-grip-rst-x-4-squad",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_4_squad.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 4 Squad",
+    "model": "RST X-4 Squad",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -20392,7 +20409,8 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4_squad.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4_squad.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-absolute-power",
@@ -20832,7 +20850,7 @@
     "slug": "roto-grip-rst-x-4",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_4.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 4",
+    "model": "RST X-4",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -20869,7 +20887,8 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_4.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-iq-tour-78-u",
@@ -23626,7 +23645,7 @@
     "slug": "roto-grip-tour-dynam-x",
     "img": "/whitekuma/balls/ballimg/roto_grip_tour_dynam_x.webp",
     "brand": "Roto Grip",
-    "model": "Tour Dynam X",
+    "model": "Tour Dynam-X",
     "rg": "2.47",
     "differential": "0.026",
     "intDiff": "0.010",
@@ -23662,7 +23681,8 @@
         "diff": "0.026",
         "mbDiff": "0.008"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-mix",
@@ -25711,7 +25731,7 @@
     "slug": "roto-grip-rst-x-3-pro",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_3_pro.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 3 Pro",
+    "model": "RST X-3 Pro",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -25748,7 +25768,8 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_3_pro.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_3_pro.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-iq-tour-ruby",
@@ -29048,7 +29069,7 @@
     "slug": "roto-grip-rst-x-3",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_3.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 3",
+    "model": "RST X-3",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -29085,7 +29106,8 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_3.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_3.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-marvel-zero",
@@ -30097,7 +30119,7 @@
     "slug": "storm-phaze-ex",
     "img": "/whitekuma/balls/ballimg/storm_phaze_ex.webp",
     "brand": "Storm",
-    "model": "Phaze Ex",
+    "model": "Phaze EX",
     "rg": "2.48",
     "differential": "0.051",
     "intDiff": "",
@@ -30134,7 +30156,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ex.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ex.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-spectre-sapphire",
@@ -33317,7 +33340,7 @@
     "slug": "track-kinetic-ex",
     "img": "/whitekuma/balls/ballimg/track_kinetic_ex.webp",
     "brand": "Track",
-    "model": "Kinetic Ex",
+    "model": "Kinetic EX",
     "rg": "2.48",
     "differential": "0.040",
     "intDiff": "0.005",
@@ -33354,7 +33377,8 @@
         "mbDiff": "0.005"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_track_kinetic_ex.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_track_kinetic_ex.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "pro-am-prime",
@@ -35616,7 +35640,7 @@
     "slug": "roto-grip-rst-x-1-squad",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_1_squad.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 1 Squad",
+    "model": "RST X-1 Squad",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -35653,13 +35677,14 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_1_squad.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_1_squad.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "roto-grip-ufo-ii",
     "img": "/whitekuma/balls/ballimg/roto_grip_ufo_ii.webp",
     "brand": "Roto Grip",
-    "model": "Ufo Ii",
+    "model": "UFO II",
     "rg": "2.52",
     "differential": "0.054",
     "intDiff": "0.016",
@@ -35696,7 +35721,8 @@
         "mbDiff": "0.016"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_ufo_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_ufo_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-mega-lock",
@@ -37932,7 +37958,7 @@
     "slug": "roto-grip-rst-x-1",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_1.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 1",
+    "model": "RST X-1",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -37969,13 +37995,14 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_1.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_1.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "roto-grip-rst-x-2",
     "img": "/whitekuma/balls/ballimg/roto_grip_rst_x_2.webp",
     "brand": "Roto Grip",
-    "model": "Rst X 2",
+    "model": "RST X-2",
     "rg": "2.53",
     "differential": "0.053",
     "intDiff": "0.016",
@@ -38012,7 +38039,8 @@
         "mbDiff": "0.015"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_2.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rst_x_2.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-solar-parallax",
@@ -38864,7 +38892,7 @@
     "slug": "swag-graffiti-i-con",
     "img": "/whitekuma/balls/ballimg/swag_graffiti_i_con.webp",
     "brand": "Swag",
-    "model": "Graffiti I Con",
+    "model": "Graffiti I-Con",
     "rg": "2.49",
     "differential": "0.053",
     "intDiff": "0.033",
@@ -38896,7 +38924,8 @@
         "mbDiff": "0.030"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_swag_graffiti_i_con.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_graffiti_i_con.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "900-global-afterburner",
@@ -42228,7 +42257,7 @@
     "slug": "storm-phaze-iii",
     "img": "/whitekuma/balls/ballimg/storm_phaze_iii.webp",
     "brand": "Storm",
-    "model": "Phaze Iii",
+    "model": "Phaze III",
     "rg": "2.48",
     "differential": "0.051",
     "intDiff": "",
@@ -42265,7 +42294,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_iii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_iii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-sure-domination",
@@ -46957,7 +46987,7 @@
     "slug": "storm-hy-road-x",
     "img": "/whitekuma/balls/ballimg/storm_hy_road_x.webp",
     "brand": "Storm",
-    "model": "Hy Road X",
+    "model": "Hy-Road X",
     "rg": "2.57",
     "differential": "0.046",
     "intDiff": "",
@@ -46994,7 +47024,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_hy_road_x.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_hy_road_x.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-phaze-pink",
@@ -54002,7 +54033,7 @@
     "slug": "storm-phaze-ii",
     "img": "/whitekuma/balls/ballimg/storm_phaze_ii.webp",
     "brand": "Storm",
-    "model": "Phaze Ii",
+    "model": "Phaze II",
     "rg": "2.48",
     "differential": "0.051",
     "intDiff": "",
@@ -54039,7 +54070,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ii.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_phaze_ii.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-street-fight",
@@ -56974,7 +57006,7 @@
     "slug": "track-heat-x-treme",
     "img": "/whitekuma/balls/ballimg/track_heat_x_treme.webp",
     "brand": "Track",
-    "model": "Heat X Treme",
+    "model": "Heat X-Treme",
     "rg": "2.50",
     "differential": "0.038",
     "intDiff": "",
@@ -57011,7 +57043,8 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_track_heat_x_treme.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_track_heat_x_treme.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "track-kinetic-emerald",
@@ -78579,7 +78612,7 @@
     "slug": "track-solution-power-plus-ex",
     "img": "/whitekuma/balls/ballimg/track_solution_power_plus_ex.webp",
     "brand": "Track",
-    "model": "Solution Power Plus Ex",
+    "model": "Solution Power Plus EX",
     "rg": "2.50",
     "differential": "0.040",
     "intDiff": "",
@@ -78593,7 +78626,8 @@
     "released": "2005",
     "releaseTs": 1104537600000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "track-xception-5-0",
@@ -79542,7 +79576,7 @@
     "slug": "columbia-300-spirit-ii",
     "img": "/whitekuma/balls/ballimg/columbia_300_spirit_ii.webp",
     "brand": "Columbia 300",
-    "model": "Spirit Ii",
+    "model": "Spirit II",
     "rg": "2.51",
     "differential": "0.043",
     "intDiff": "",
@@ -79568,7 +79602,8 @@
         "diff": "0.041",
         "mbDiff": ""
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "brunswick-monster-bruiser",
@@ -79660,7 +79695,7 @@
     "slug": "storm-x-factor-re-loaded",
     "img": "/whitekuma/balls/ballimg/storm_x_factor_re_loaded.webp",
     "brand": "Storm",
-    "model": "X Factor Re Loaded",
+    "model": "X Factor Re-Loaded",
     "rg": "2.53",
     "differential": "0.058",
     "intDiff": "0.013",
@@ -79681,7 +79716,8 @@
         "diff": "0.058",
         "mbDiff": "0.013"
       }
-    }
+    },
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-x-factor-deuce",
@@ -84890,7 +84926,7 @@
     "slug": "roto-grip-rubicon-ex",
     "img": "/whitekuma/balls/ballimg/roto_grip_rubicon_ex.webp",
     "brand": "Roto Grip",
-    "model": "Rubicon Ex",
+    "model": "Rubicon EX",
     "rg": "2.49",
     "differential": "0.052",
     "intDiff": "0.011",
@@ -84927,7 +84963,8 @@
         "mbDiff": "0.012"
       }
     },
-    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rubicon_ex.webp"
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rubicon_ex.webp",
+    "modelFixedAt": "2026-12-21"
   },
   {
     "slug": "storm-el-nino-gold",

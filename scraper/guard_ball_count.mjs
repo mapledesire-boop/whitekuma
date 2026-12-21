@@ -51,8 +51,16 @@ if (!Array.isArray(prev)) {
   process.exit(0);
 }
 
+/* 正規化鍵：用來識別「只是名稱被修正」的球（例如 'Phaze A I' → 'Phaze A.I.'）
+ * 去除所有非英數字元後視為同一顆球，不算真的消失。 */
+const normKey = b => `${(b.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '')}|${(b.model || '').toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+
 const curKeys = new Set(cur.map(b => `${b.brand}|${b.model}`));
+const curNorm = new Set(cur.map(normKey));
 const missing = prev.filter(b => !curKeys.has(`${b.brand}|${b.model}`));
+/* 名稱修正造成的「消失」不算真的少球 */
+const renamed = missing.filter(b => curNorm.has(normKey(b)));
+const trulyMissing = missing.filter(b => !curNorm.has(normKey(b)));
 
 const allowed = Math.min(
   Math.max(1, Math.floor(prev.length * MAX_DROP_RATIO)),
@@ -60,17 +68,18 @@ const allowed = Math.min(
 );
 
 console.log(`球庫數量檢查：更新前 ${prev.length} 顆 → 更新後 ${cur.length} 顆`);
-console.log(`消失 ${missing.length} 顆（門檻 ${allowed} 顆）`);
+console.log(`消失 ${trulyMissing.length} 顆（門檻 ${allowed} 顆）`);
+if (renamed.length) console.log(`（另有 ${renamed.length} 顆只是名稱被修正，不計入消失）`);
 
-if (missing.length > allowed) {
+if (trulyMissing.length > allowed) {
   console.error(`❌ 消失的球超過門檻 → 判定為異常，呼叫端應還原 bowling_db.json`);
   const byBrand = {};
-  for (const b of missing) byBrand[b.brand] = (byBrand[b.brand] || 0) + 1;
+  for (const b of trulyMissing) byBrand[b.brand] = (byBrand[b.brand] || 0) + 1;
   const top = Object.entries(byBrand).sort((a, b) => b[1] - a[1]).slice(0, 15);
   console.error('消失最多的品牌：');
   for (const [k, v] of top) console.error(`  ${String(k).padEnd(18)} ${v}`);
   console.error('消失的前 15 筆：');
-  for (const b of missing.slice(0, 15)) console.error(`  ${b.brand} ${b.model}`);
+  for (const b of trulyMissing.slice(0, 15)) console.error(`  ${b.brand} ${b.model}`);
   process.exit(1);
 }
 
