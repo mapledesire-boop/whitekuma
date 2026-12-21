@@ -185,6 +185,19 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .mystar.on{background:#f3e7ff;border-color:var(--accent2);color:var(--accent2)}
 .loginbtn{width:100%;min-height:42px}
 .btn-mine{min-height:32px;padding:4px 10px;font-size:.78rem}
+/* 加入我的球庫：選磅數 + 球路（單手／雙手／飛碟），與主站「我的球庫」一致 */
+.add-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:2300;padding:14px}
+.add-modal.open{display:flex}
+.add-dialog{background:var(--bg);border-radius:18px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.add-body{padding:14px 16px}
+.add-sec{font-size:.88rem;font-weight:800;margin:0 0 8px}
+.add-hint{font-size:.76rem;color:var(--soft);margin-top:8px;line-height:1.5}
+.add-opts{display:flex;flex-wrap:wrap;gap:8px}
+.add-hands{display:flex;gap:10px}
+.add-hands .btn{flex:1;min-height:44px}
+.add-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.mychip .meta{font-weight:600;opacity:.8;font-size:.74rem}
+.mychip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 /* 手機版：表格改成卡片式，不用橫向捲動 */
 .ball-section{margin:10px 0}
 .ball-section-title{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:850;margin:10px 2px 7px;color:var(--ink)}
@@ -247,6 +260,33 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
         <button type="button" class="my-dialog-close" id="closemine" aria-label="關閉我的球庫">✕</button>
       </div>
       <div class="mychips" id="mychips"><div class="myempty">登入後，這裡會顯示你擁有的球；下方表格也能直接加入或移除。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 加入我的球庫：選磅數 + 球路（與主站「我的球庫」一致） -->
+<div class="add-modal" id="addModal" onclick="if(event.target===this)closeAddModal()">
+  <div class="add-dialog" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="mybox">
+      <div class="myhead">
+        <h2 id="addTitle">加入我的球庫</h2>
+        <button type="button" class="my-dialog-close" onclick="closeAddModal()" aria-label="關閉">✕</button>
+      </div>
+      <div class="add-body">
+        <div class="add-sec">⚖️ 磅數 <span style="color:var(--soft);font-weight:400;font-size:.78rem;">（必選，不同磅數規格不同）</span></div>
+        <div class="add-opts" id="addWeightBox"></div>
+        <div class="add-hint" id="addWeightHint"></div>
+        <div class="add-sec" style="margin-top:16px;">🖐️ 球路 <span style="color:var(--soft);font-weight:400;font-size:.78rem;">（必選）</span></div>
+        <div class="add-hands" id="addHandBox">
+          <button type="button" class="btn" data-hand="one" onclick="pickAddHand('one')">✋ 單手</button>
+          <button type="button" class="btn" data-hand="two" onclick="pickAddHand('two')">🖐️ 雙手</button>
+          <button type="button" class="btn" data-hand="fly" onclick="pickAddHand('fly')">🥏 飛碟</button>
+        </div>
+        <div class="add-foot">
+          <button type="button" class="btn" onclick="closeAddModal()">取消</button>
+          <button type="button" class="btn btn-primary" id="addConfirmBtn" onclick="confirmAddBall()" disabled>請先選磅數與球路</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -501,8 +541,11 @@ function renderMyBalls(){
     const b = v.brand || (c?c.b:'?');
     const m = v.model || (c?c.m:'?');
     const sl = v.slug || (c?c.sl:'');
+    const w = Number(v.weight) || BALL_DEFAULT_WEIGHT;
+    const meta = w + ' 磅 · ' + handLabel(v.hand);
     return '<span class="mychip" data-k="'+esc(k)+'" data-slug="'+esc(sl)+'" data-brand="'+esc(b)+'" data-model="'+esc(m)+'">'
       + '<span>'+esc(b)+' '+esc(m)+'</span>'
+      + '<span class="meta">'+esc(meta)+'</span>'
       + '<span class="x" data-remove="'+esc(k)+'" title="移除">✕</span></span>';
   }).join('');
   box.querySelectorAll('.mychip').forEach(ch=>{
@@ -514,18 +557,137 @@ function renderMyBalls(){
   });
 }
 
+/* ===== 我的球庫：磅數 / 球路（與主站 index.html 同一套規則）=====
+   - key 帶磅數：ballKey@weight（同一款球可有多個磅數各自一列）
+   - 球路：one（單手）/ two（雙手）/ fly（飛碟）
+   - 加入時必須選磅數 + 球路，參數取自該磅數規格 */
+const BALL_DEFAULT_WEIGHT = 15;
+const BALL_WEIGHT_OPTIONS = [16,15,14,13,12,11,10,8,6];
+const BALL_HAND_OPTIONS = [
+  {v:'one', label:'單手', icon:'✋'},
+  {v:'two', label:'雙手', icon:'🖐️'},
+  {v:'fly', label:'飛碟', icon:'🥏'},
+];
+function myBallKeyOf(brand, model, weight){
+  return ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
+}
+function ballAvailableWeights(x){
+  const w = (x && x.w) || null;
+  if(w && typeof w === 'object'){
+    const ks = Object.keys(w).map(Number).filter(n=>n>0).sort((a,b)=>b-a);
+    if(ks.length) return ks;
+  }
+  return [BALL_DEFAULT_WEIGHT];
+}
+function ballSpecAtWeight(x, weight){
+  const w = String(Number(weight) || BALL_DEFAULT_WEIGHT);
+  if(x && x.w && x.w[w]) return x.w[w];
+  return {rg:(x&&x.rg)||'', diff:(x&&x.df)||'', mbDiff:''};
+}
+function handLabel(h){
+  const o = BALL_HAND_OPTIONS.find(o=>o.v===h);
+  return o ? (o.icon+' '+o.label) : '打法未設定';
+}
+/* 這個型號我是否已經有（同型號任一磅數都算） */
+function ownedWeightKeys(bkey){
+  return Object.keys(myBalls||{}).filter(k => k === bkey || k.indexOf(bkey+'@') === 0);
+}
+
 async function addMyBall(key){
   if(!me){ $('mylogin').click(); return; }
   if(!fbDb) return;
   const map = CATALOG || (CATALOG = catalogByKey());
   const x = map.get(key);
   if(!x) return;
+  /* 第一階段：選磅數 + 球路 */
+  const draft = { x:x, key:key, weight:0, hand:'' };
+  window._addDraft = draft;
+  const t = $('addTitle');
+  if(t) t.textContent = '加入：' + x.b + ' ' + x.m;
+  const avail = ballAvailableWeights(x);
+  const opts = avail.length > 1 ? avail : BALL_WEIGHT_OPTIONS;
+  const wBox = $('addWeightBox');
+  if(wBox){
+    wBox.innerHTML = opts.map(w=>{
+      const spec = ballSpecAtWeight(x, w);
+      const label = w + ' 磅' + (spec && spec.rg ? '（RG ' + spec.rg + '）' : '');
+      return '<button type="button" class="btn" data-weight="'+w+'" onclick="pickAddWeight('+w+')">'+esc(label)+'</button>';
+    }).join('');
+  }
+  const wHint = $('addWeightHint');
+  if(wHint){
+    wHint.textContent = avail.length > 1
+      ? '這款球有 ' + avail.join('/') + ' 磅的不同規格，請選你實際使用的磅數。'
+      : '這款球沒有分別的磅數規格資料，將以 15 磅登錄。';
+  }
+  (document.querySelectorAll('#addHandBox [data-hand]')||[]).forEach(b=>{
+    b.style.background=''; b.style.color=''; b.style.fontWeight=''; b.style.borderWidth='';
+  });
+  const cb = $('addConfirmBtn');
+  if(cb){ cb.disabled=true; cb.style.opacity='.5'; cb.textContent='請先選磅數與球路'; }
+  $('addModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAddModal(){
+  const m = $('addModal');
+  if(m) m.classList.remove('open');
+  document.body.style.overflow='';
+  window._addDraft = null;
+}
+function pickAddWeight(w){
+  const d = window._addDraft;
+  if(!d) return;
+  d.weight = Number(w) || BALL_DEFAULT_WEIGHT;
+  document.querySelectorAll('#addWeightBox [data-weight]').forEach(b=>{
+    const on = Number(b.dataset.weight) === d.weight;
+    b.style.background = on ? 'var(--accent)' : '';
+    b.style.color = on ? '#fff' : '';
+    b.style.fontWeight = on ? '800' : '';
+    b.style.borderColor = on ? 'var(--accent)' : '';
+  });
+  syncAddConfirm();
+}
+function pickAddHand(hand){
+  const d = window._addDraft;
+  if(!d) return;
+  d.hand = (hand==='two'||hand==='fly') ? hand : 'one';
+  document.querySelectorAll('#addHandBox [data-hand]').forEach(b=>{
+    const on = b.dataset.hand === d.hand;
+    b.style.background = on ? 'var(--accent)' : '';
+    b.style.color = on ? '#fff' : '';
+    b.style.fontWeight = on ? '800' : '';
+    b.style.borderWidth = on ? '2px' : '';
+  });
+  syncAddConfirm();
+}
+function syncAddConfirm(){
+  const d = window._addDraft;
+  const cb = $('addConfirmBtn');
+  if(!d || !cb) return;
+  const ok = !!d.weight && !!d.hand;
+  cb.disabled = !ok;
+  cb.style.opacity = ok ? '1' : '.5';
+  cb.textContent = ok ? '加入球庫' : '請先選磅數與球路';
+}
+/* 第二階段：確認加入 */
+async function confirmAddBall(){
+  if(!me){ $('mylogin').click(); return; }
+  const d = window._addDraft;
+  if(!d || !d.weight || !d.hand){ alert('請先選磅數與球路'); return; }
+  const x = d.x;
+  const spec = ballSpecAtWeight(x, d.weight);
+  const key = myBallKeyOf(x.b, x.m, d.weight);
   const { ref, set } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
   try{
     await set(ref(fbDb,'bowlingBalls/'+me+'/'+key), {
-      brand:x.b, model:x.m, slug:x.sl||'', rg:x.rg||'', df:x.df||'',
-      core:x.core||'', cover:x.cs||'', rel:x.rel||'', addedAt:Date.now()
+      brand:x.b, model:x.m, slug:x.sl||'',
+      weight:d.weight, hand:d.hand,
+      rg:spec.rg||'', df:spec.diff||'', mbDiff:spec.mbDiff||'',
+      core:x.core||'', cover:x.cs||'', rel:x.rel||'', img:x.im||'',
+      addedAt:Date.now()
     });
+    closeAddModal();
+    render();
   }catch(e){ alert('加入失敗：' + (e && e.message || e)); }
 }
 async function removeMyBall(key){
@@ -555,7 +717,7 @@ function filtered(){
     if(!isNaN(rgmax) && !(num(x.rg)<=rgmax)) return false;
     if(!isNaN(dfmax) && !(num(x.df)<=dfmax)) return false;
     if(newonly && !x.nw) return false;
-    if(mineonly && me && !myBalls[ballKeyOf(x.b,x.m)]) return false;
+    if(mineonly && me && ownedWeightKeys(ballKeyOf(x.b,x.m)).length===0) return false;
     return true;
   });
   const s = $('sort').value;
@@ -666,7 +828,9 @@ function render(){
     for(const x of items){
       const key = x.b+'|'+x.m;
       const bkey = ballKeyOf(x.b, x.m);
-      const owned = !!(me && myBalls[bkey]);
+      const ownedKeys = me ? ownedWeightKeys(bkey) : [];
+      const owned = ownedKeys.length > 0;
+      const ownedLabel = owned ? '✓ 移除' : '＋ 加入';
       h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
         + '<td data-l=""><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
         + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
@@ -679,7 +843,8 @@ function render(){
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
         + '<td data-l="分磅數">'+weightCell(x.w)+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
-        + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+(owned?'✓ 移除':'＋ 加入')+'</button></td>'
+        + 'title="'+(owned?'已加入（移除此型號的所有磅數）':'加入我的球庫（選擇磅數與球路）')+'" '
+        + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+ownedLabel+'</button></td>'
         + '</tr>';
     }
     return h+'</tbody></table>';
@@ -743,7 +908,12 @@ function bindTableControls(){
   document.querySelectorAll('#tblwrap [data-mine]').forEach(btn=>{
     btn.onclick = ()=>{
       const k = btn.dataset.mine;
-      if(btn.dataset.owned==='1') removeMyBall(k);
+      if(btn.dataset.owned==='1'){
+        /* 移除這個型號的所有磅數（key 帶 @磅數） */
+        const keys = ownedWeightKeys(k);
+        if(keys.length) removeMyBall(keys[0]);
+        for(const kk of keys.slice(1)) removeMyBall(kk);
+      }
       else addMyBall(k);
     };
   });
