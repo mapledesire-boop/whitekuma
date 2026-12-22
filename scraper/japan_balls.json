@@ -3274,6 +3274,47 @@
   "listText": "NANODESU"
  },
  {
+  "brand": "NANODESU",
+  "model": "Accu Rise Ⅲ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-rise-%e2%85%b2/",
+  "title": "NANODESU Accu Rise Ⅲ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/accu_rise3.png",
+  "rg": "2.508",
+  "differential": "0.050",
+  "intDiff": "0.019",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Thane 4.0 Pearl (LEVEL4)",
+  "core": "Modified DMI 2 disc Double Weight Block Core",
+  "finish": "1000 Diamond Polish",
+  "hardness": "74～76°",
+  "color": "3 Tone Pink Purple Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2018-08",
+  "weights": {
+   "15": {
+    "rg": "2.508",
+    "diff": "0.050",
+    "mbDiff": "0.019"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Thane 4.0 Pearl (LEVEL4)",
+   "core": "Modified DMI 2 disc Double Weight Block Core",
+   "rg": "15P 2.508",
+   "deltaRg": "15P 0.050",
+   "interDiff": "15P 0.019",
+   "finish": "1000 Diamond Polish",
+   "hardness": "74～76°",
+   "color": "3 Tone Pink Purple Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-rise-%e2%85%b2/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
   "brand": "PRO-am",
   "model": "ELITE PERFORMER SOLID",
   "url": "https://www.absbowling.co.jp/product/elite-performer-solid/",
@@ -5019,6 +5060,108 @@
    "condition": "ミディアム～ミディアムライト"
   },
   "page": "https://www.absbowling.co.jp/product/race-p1000/",
+  "source": "absbowling.co.jp",
+  "listText": "PRO-am"
+ },
+ {
+  "brand": "PRO-am",
+  "model": "LASTINVADER",
+  "url": "https://www.absbowling.co.jp/product/lastinvader/",
+  "title": "LASTINVADER",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/last_invader.png",
+  "rg": "2.500",
+  "differential": "0.049",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "MO5.5P α",
+  "core": "∞(インフィニティー)2.50",
+  "finish": "1500 Grit Polished",
+  "hardness": "74～76°",
+  "color": "Black/Platinum/Purple",
+  "weight": "12～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "",
+  "weights": {
+   "12": {
+    "rg": "2.650",
+    "diff": "0.035",
+    "mbDiff": "0.000"
+   },
+   "13": {
+    "rg": "2.590",
+    "diff": "0.045",
+    "mbDiff": "0.000"
+   },
+   "14": {
+    "rg": "2.560",
+    "diff": "0.046",
+    "mbDiff": "0.000"
+   },
+   "15": {
+    "rg": "2.500",
+    "diff": "0.049",
+    "mbDiff": "0.000"
+   },
+   "16": {
+    "rg": "2.480",
+    "diff": "0.051",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "MO5.5P α",
+   "core": "∞(インフィニティー)2.50",
+   "rg": "12P 2.650 / 13P 2.590 / 14P 2.560 / 15P 2.500 / 16P 2.480",
+   "deltaRg": "12P 0.035 / 13P 0.045 / 14P 0.046 / 15P 0.049 / 16P 0.051",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1500 Grit Polished",
+   "hardness": "74～76°",
+   "color": "Black/Platinum/Purple",
+   "weight": "12～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/lastinvader/",
+  "source": "absbowling.co.jp",
+  "listText": "PRO-am"
+ },
+ {
+  "brand": "PRO-am",
+  "model": "PURPLE RANGER",
+  "url": "https://www.absbowling.co.jp/product/purpleranger/",
+  "title": "PURPLE RANGER",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/purple_ranger.png",
+  "rg": "2.550",
+  "differential": "0.038",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "HYPER X SG PEARL REACTIVE",
+  "core": "EVER-TRUE SYMMETRICAL CORE",
+  "finish": "1500 Grit Polished",
+  "hardness": "74～76°",
+  "color": "2 Tone Purple Pearl",
+  "weight": "10～16lbs",
+  "condition": "ライト～ミディアム",
+  "released": "",
+  "weights": {
+   "15": {
+    "rg": "2.550",
+    "diff": "0.038",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "HYPER X SG PEARL REACTIVE",
+   "core": "EVER-TRUE SYMMETRICAL CORE",
+   "rg": "15P 2.550",
+   "deltaRg": "15P 0.038",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1500 Grit Polished",
+   "hardness": "74～76°",
+   "color": "2 Tone Purple Pearl",
+   "weight": "10～16lbs",
+   "condition": "ライト～ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/purpleranger/",
   "source": "absbowling.co.jp",
   "listText": "PRO-am"
  }

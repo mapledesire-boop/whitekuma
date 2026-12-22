@@ -29499,7 +29499,7 @@
     "model": "Accu Rise Ⅹ",
     "rg": "2.464",
     "differential": "0.050",
-    "intDiff": "0.021",
+    "intDiff": "0.019",
     "weights": {
       "11": {
         "rg": "2.715",
@@ -40131,8 +40131,8 @@
     "brand": "NANODESU",
     "model": "Accu Road Ⅲ",
     "rg": "2.574",
-    "differential": "0.028",
-    "intDiff": "0.000",
+    "differential": "0.045",
+    "intDiff": "0.017",
     "weights": {
       "11": {
         "rg": "2.679",
@@ -63840,7 +63840,7 @@
   },
   {
     "slug": "track-hx05",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/track_hx05.webp",
     "brand": "Track",
     "model": "Hx05",
     "rg": "2.49",
@@ -85219,7 +85219,8 @@
     "released": "",
     "releaseTs": null,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_vip_affliction.png"
   },
   {
     "slug": "motiv-vip-exj-limited-edition",
@@ -104111,5 +104112,93 @@
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
     "coverType": "Polyester",
     "coreType": "Symmetric"
+  },
+  {
+    "slug": "pro-am-lastinvader",
+    "img": "/whitekuma/balls/ballimg/pro_am_lastinvader.webp",
+    "brand": "PRO-am",
+    "model": "LASTINVADER",
+    "rg": "2.500",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "∞(インフィニティー)2.50",
+    "coreType": "Symmetric",
+    "coverstock": "MO5.5P α",
+    "coverType": "",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Black/Platinum/Purple",
+    "weight": "12～16lbs",
+    "condition": "ミディアム～ミディアムヘビー",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/lastinvader/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/core_inv.png"
+  },
+  {
+    "slug": "pro-am-purple-ranger",
+    "img": "/whitekuma/balls/ballimg/pro_am_purple_ranger.webp",
+    "brand": "PRO-am",
+    "model": "PURPLE RANGER",
+    "rg": "2.550",
+    "differential": "0.038",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.550",
+        "diff": "0.038",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "EVER-TRUE SYMMETRICAL CORE",
+    "coreType": "Symmetric",
+    "coverstock": "HYPER X SG PEARL REACTIVE",
+    "coverType": "Pearl",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "2 Tone Purple Pearl",
+    "weight": "10～16lbs",
+    "condition": "ライト～ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/purpleranger/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_ranger.png"
   }
 ]
