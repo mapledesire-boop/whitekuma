@@ -208,7 +208,15 @@ function toWebp(input, output) {
   const r = spawnSync('ffmpeg', [
     '-y', '-i', input, '-c:v', 'libwebp', '-lossless', '1', '-compression_level', '6', output
   ], { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`WebP 轉檔失敗: ${(r.stderr || '').slice(-400)}`);
+  if (r.status !== 0) {
+    /* ffmpeg 不可用或轉檔失敗 → 退回「原樣複製」。
+       正常情況不會走到這裡（來源是 animated WebP，extractFirstFrame 已抽出
+       單張 WebP，toWebp 會直接複製）。這裡只是避免沒有 ffmpeg 的環境整個失敗。
+       複製原始位元組 = 不縮圖、不重編碼，符合「保留原畫質」要求。 */
+    console.warn('   ffmpeg 轉檔失敗，改用原檔複製（不縮圖、不重編碼）：' +
+      ((r.stderr || r.error?.message || '').slice(-200)));
+    fs.copyFileSync(input, output);
+  }
 }
 
 /* 把鏡像站上所有歷史油圖版本抓下來存檔（網站可切換版本瀏覽）。

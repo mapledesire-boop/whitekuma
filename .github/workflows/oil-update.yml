@@ -40,8 +40,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # ⚠️ 不裝 ffmpeg。
+      # 來源圖本來就是 animated WebP，scripts/fetch_oil.mjs 會自己從 RIFF 取出
+      # 第一格的 VP8 chunk 重組成單張 WebP（不縮圖、不重編碼），
+      # 完全不需要 ffmpeg。
+      # 之前這裡 apt-get install ffmpeg 會在 runner 上卡住好幾十分鐘
+      # （apt 套件索引更新慢／被限流），導致整條油圖更新停擺。
+      # 腳本裡已加 ffmpeg 失敗時的退路（原樣複製），所以不裝也能正常運作。
 
       - name: 抓台中館油圖
         env:
