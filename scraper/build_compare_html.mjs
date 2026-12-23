@@ -903,7 +903,7 @@ function render(){
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
         + '<td data-l="分磅數">'+weightCell(x.w)+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
-        + 'title="'+(owned?'已加入（移除此型號的所有磅數）':'加入我的球庫（選擇磅數與球路）')+'" '
+        + 'title="'+(owned?'已擁有，可再加入第 '+(ownedKeys.length+1)+' 顆（自訂參數與備註）':'加入我的球庫（選擇磅數與球路）')+'" '
         + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+ownedLabel+'</button></td>'
         + '</tr>';
     }
