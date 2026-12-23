@@ -40,6 +40,14 @@ const ROOT = path.resolve(process.cwd());
 const OUT = path.join(ROOT, 'oil', 'taichung');
 const HISTORY = path.join(OUT, 'history');
 const MIRROR_URL = 'https://www.localgymsandfitness.com/TW/Taichung/206052282785980/Tiger%E7%90%83%E3%81%AE%E9%81%8B%E5%8B%95%E9%A4%A8';
+/* 多來源嘗試：主來源鏡像頁若改版或暫時讀不到，退回其他鏡像頁形式。
+   每一個都會依序嘗試，第一個讀到油圖貼文的即採用。 */
+const MIRROR_URLS = [
+  MIRROR_URL,
+  MIRROR_URL + '?tab=posts',
+  MIRROR_URL + '?sort=latest',
+  'https://www.localgymsandfitness.com/TW/Taichung/206052282785980/Tiger%E7%90%83%E3%81%AE%E9%81%8B%E5%8B%95%E9%A4%A8/'
+];
 const PAGE_LABEL = 'Tiger 球の運動館（台中館）';
 const PAGE_URL = 'https://www.facebook.com/tigerbowlingsports/';
 const JINA_KEY = process.env.JINA_API_KEY || '';
@@ -367,27 +375,69 @@ function historyIndexCompare(a, b) {
   return (b.fetchedAt || '').localeCompare(a.fetchedAt || '');
 }
 
+/* 每次執行都寫一份狀態記錄到 oil/taichung/status.json，
+   讓網站可以顯示「上次自動檢查時間 / 有沒有成功」，
+   證明網站是自己在跑的，而不是靠人工。 */
+function writeStatus(fields) {
+  const statusFile = path.join(OUT, 'status.json');
+  let prev = {};
+  try {
+    if (fs.existsSync(statusFile)) prev = JSON.parse(fs.readFileSync(statusFile, 'utf8')) || {};
+  } catch (_) { prev = {}; }
+  const next = Object.assign({}, prev, fields, { checkedAt: new Date().toISOString() });
+  fs.writeFileSync(statusFile, JSON.stringify(next, null, 2));
+  return next;
+}
+
 try {
-  console.log(`讀取 ${MIRROR_URL} …`);
+  writeStatus({ lastCheckStartedAt: new Date().toISOString(), lastResult: 'running' });
   let md = '';
   let lastErr = null;
-  for (let i = 0; i < 3; i++) {
-    try {
-      md = await fetchText(`https://r.jina.ai/${MIRROR_URL}`);
-      if (md && md.length > 2000) break;
-      lastErr = new Error('回傳內容過短');
-    } catch (e) {
-      lastErr = e;
+  let usedUrl = '';
+  let posts = [];
+  /* 依序嘗試多個來源；每個來源最多重試 3 次 */
+  for (const mirror of MIRROR_URLS) {
+    console.log(`讀取 ${mirror} …`);
+    let attemptMd = '';
+    let attemptErr = null;
+    for (let i = 0; i < 3; i++) {
+      try {
+        attemptMd = await fetchText(`https://r.jina.ai/${mirror}`);
+        if (attemptMd && attemptMd.length > 2000) break;
+        attemptErr = new Error('回傳內容過短');
+      } catch (e) {
+        attemptErr = e;
+      }
+      await sleep(3000 * (i + 1));
     }
-    await sleep(3000 * (i + 1));
+    if (!attemptMd || attemptMd.length <= 2000) {
+      lastErr = attemptErr || new Error('內容過短');
+      console.warn(`   讀取失敗：${lastErr.message}`);
+      continue;
+    }
+    const attemptPosts = collectOilPosts(attemptMd);
+    if (!attemptPosts.length) {
+      console.warn('   此來源找不到油圖貼文，換下一個來源。');
+      lastErr = new Error('來源頁沒有油圖貼文');
+      continue;
+    }
+    md = attemptMd;
+    posts = attemptPosts;
+    usedUrl = mirror;
+    break;
   }
-  if (!md || md.length <= 2000) throw new Error(`無法讀取鏡像頁面：${lastErr ? lastErr.message : '內容過短'}`);
-
-  const posts = collectOilPosts(md);
   if (!posts.length) {
-    console.log('頁面中找不到油圖貼文，保留目前油圖。');
+    console.log('所有來源都找不到油圖貼文，保留目前油圖。');
+    writeStatus({
+      lastResult: 'no-oil-post',
+      lastError: lastErr ? String(lastErr.message || lastErr) : '找不到油圖貼文',
+      lastSuccessAt: (fs.existsSync(path.join(OUT, 'current.json'))
+        ? (JSON.parse(fs.readFileSync(path.join(OUT, 'current.json'), 'utf8')).fetchedAt || null)
+        : null)
+    });
     process.exit(3);
   }
+  console.log(`   使用來源：${usedUrl}`);
   /* 頁面由新到舊 → 第一筆是最新 */
   const post = posts[0];
   const period = pickPeriod(md, post.alt);
@@ -415,6 +465,15 @@ try {
     }
     writeHistoryIndex();
     for (const f of [rawFile]) { try { fs.unlinkSync(f); } catch {} }
+    writeStatus({
+      lastResult: 'unchanged',
+      lastError: null,
+      lastSuccessAt: (fs.existsSync(path.join(OUT, 'current.json'))
+        ? (JSON.parse(fs.readFileSync(path.join(OUT, 'current.json'), 'utf8')).fetchedAt || null)
+        : null),
+      currentPeriod: period || '',
+      currentPostedOn: post.postedOn || ''
+    });
     process.exit(0);
   }
 
@@ -442,8 +501,8 @@ try {
     photoId: '',
     createdTime: post.postedOn ? `${post.postedOn}T00:00:00+08:00` : '',
     fetchedAt: new Date().toISOString(),
-    sourceUrl: MIRROR_URL,
-    sourcePage: MIRROR_URL,
+    sourceUrl: usedUrl || MIRROR_URL,
+    sourcePage: usedUrl || MIRROR_URL,
     imageUrl: post.url,
     sha256: digest,
     file: 'current.webp',
@@ -456,8 +515,26 @@ try {
   await archiveHistoryVersions(md, posts, rawFile, frameFile);
 
   writeHistoryIndex();
+
+  writeStatus({
+    lastResult: 'updated',
+    lastError: null,
+    lastSuccessAt: new Date().toISOString(),
+    currentPeriod: period || '',
+    currentPostedOn: post.postedOn || '',
+    currentSha256: digest
+  });
 } catch (err) {
   console.error('❌ 台中館油圖擷取失敗：' + (err?.message || err));
+  try {
+    writeStatus({
+      lastResult: 'error',
+      lastError: String(err?.message || err),
+      lastSuccessAt: (fs.existsSync(path.join(OUT, 'current.json'))
+        ? (JSON.parse(fs.readFileSync(path.join(OUT, 'current.json'), 'utf8')).fetchedAt || null)
+        : null)
+    });
+  } catch (_) {}
   if (err?.stack) console.error(err.stack.split('\n').slice(0, 12).join('\n'));
   for (const f of [path.join(OUT, '.download.tmp'), path.join(OUT, '.download.frame.webp')]) {
     try { fs.unlinkSync(f); } catch {}

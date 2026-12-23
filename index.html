@@ -10968,6 +10968,7 @@
             metaUrl: 'oil/taichung/current.json',
             imageUrl: 'oil/taichung/current.webp',
             historyUrl: 'oil/taichung/history.json',
+            statusUrl: 'oil/taichung/status.json',
             pageUrl: 'https://www.facebook.com/tigerbowlingsports/'
         };
         /* 油圖版本清單（含目前版與歷史版） */
@@ -10988,9 +10989,10 @@
         }
         async function loadOilPatternData() {
             const v = OIL_VENUE;
-            const [metaRes, historyRes] = await Promise.all([
+            const [metaRes, historyRes, statusRes] = await Promise.all([
                 fetch(v.metaUrl + '?v=' + Date.now(), { cache: 'no-store' }),
-                fetch(v.historyUrl + '?v=' + Date.now(), { cache: 'no-store' }).catch(() => null)
+                fetch(v.historyUrl + '?v=' + Date.now(), { cache: 'no-store' }).catch(() => null),
+                fetch(v.statusUrl + '?v=' + Date.now(), { cache: 'no-store' }).catch(() => null)
             ]);
             if (!metaRes.ok) throw new Error('油圖資料載入失敗');
             const meta = await metaRes.json();
@@ -10998,7 +11000,11 @@
             if (historyRes && historyRes.ok) {
                 try { history = await historyRes.json(); } catch (_) { history = []; }
             }
-            return { meta, history: Array.isArray(history) ? history : [] };
+            let status = null;
+            if (statusRes && statusRes.ok) {
+                try { status = await statusRes.json(); } catch (_) { status = null; }
+            }
+            return { meta, history: Array.isArray(history) ? history : [], status };
         }
         /* 從「11/25 - 12/8」這類文字取出油圖期間的結束日期（排序用） */
         function oilPeriodKey(text) {
@@ -11263,17 +11269,36 @@
             document.getElementById('oilAdminModal').style.display = 'flex';
             const el = document.getElementById('oilAdminStatus');
             if (el) el.textContent = '讀取中…';
-            loadOilPatternData().then(({ meta, history }) => {
+            loadOilPatternData().then(({ meta, history, status }) => {
                 state.oilPatternCachedMeta = meta;
                 state.oilPatternCachedHistory = history;
                 if (!el) return;
-                if (!meta) {
-                    el.textContent = '目前沒有管理者上傳的版本（網站顯示的是排程自動抓的油圖）';
-                    return;
+                const lines = [];
+                if (meta) {
+                    const t = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('zh-TW') : '未知時間';
+                    const n = (history && history.length) ? ('，歷史版本 ' + history.length + ' 個') : '';
+                    lines.push('有管理者上傳的版本（' + t + '）' + n);
+                } else {
+                    lines.push('目前沒有管理者上傳的版本（網站顯示的是排程自動抓的油圖）');
                 }
-                const t = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('zh-TW') : '未知時間';
-                const n = (history && history.length) ? ('，歷史版本 ' + history.length + ' 個') : '';
-                el.textContent = '有管理者上傳的版本（' + t + '）' + n;
+                /* 自動更新狀態：證明網站自己在跑 */
+                if (status) {
+                    const checked = status.checkedAt ? new Date(status.checkedAt).toLocaleString('zh-TW') : '未知';
+                    const okMap = {
+                        updated: '成功（已更新）',
+                        unchanged: '成功（來源無新油圖，保留現有）',
+                        'no-oil-post': '來源頁目前沒有油圖貼文（保留現有油圖）',
+                        error: '抓取失敗',
+                        running: '執行中'
+                    };
+                    lines.push('自動更新：' + (okMap[status.lastResult] || status.lastResult || '未知') +
+                        '，上次檢查 ' + checked);
+                    if (status.lastError) lines.push('錯誤訊息：' + status.lastError);
+                    if (status.currentPeriod) lines.push('目前油圖期間：' + status.currentPeriod);
+                } else {
+                    lines.push('自動更新：狀態記錄讀不到（可能尚未執行過）');
+                }
+                el.innerHTML = lines.map(escapeHtml).join('<br>');
             }).catch(e => { if (el) el.textContent = '讀取失敗：' + (e && e.message || e); });
         };
         window.closeOilAdminModal = function() {

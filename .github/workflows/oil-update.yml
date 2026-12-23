@@ -1,11 +1,21 @@
-name: 每週更新台中館油圖
+name: 每日更新台中館油圖
 
 # 網站本身自主更新：抓取台中館最新油圖並保留歷史版本，不依賴 OpenClaw / AI 端。
 # 來源是 localgymsandfitness.com 的台中館鏡像頁（Facebook 未登入讀不到貼文）。
 on:
   schedule:
-    # 每週三 20:20（台北時間）
-    - cron: '20 12 * * 3'
+    # 主排程：每天 20:00（台北時間）= 12:00 UTC
+    - cron: '0 12 * * *'
+    # ── 保險排程 ─────────────────────────────────────────────
+    # 為什麼要加保險時段：GitHub Actions 的 cron 排程器不保證準時，
+    # 實測這個 repo 的排程會延後 3～5 小時，甚至整次被略過
+    # （油圖 workflow 加進 main 的當天，預定的排程就完全沒跑）。
+    # 所以除了 20:00 主排程，再排幾個時段重試。
+    # 抓取腳本是 idempotent 的：油圖沒變就不會 commit / push，
+    # 多跑幾次不會產生多餘變更，也不會刪掉既有油圖。
+    - cron: '0 1 * * *'   # 09:00 台北
+    - cron: '0 7 * * *'   # 15:00 台北
+    - cron: '0 16 * * *'  # 00:00 台北（隔天）
   workflow_dispatch:
 
 concurrency:
@@ -22,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -34,18 +46,82 @@ jobs:
       - name: 抓台中館油圖
         env:
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
-        run: node scripts/fetch_oil.mjs
+        run: |
+          set -uo pipefail
+          node scripts/fetch_oil.mjs
+          code=$?
+          # 0 = 成功（含「未變更」）
+          # 3 = 來源頁暫時沒有油圖 → 保留現有油圖，不視為失敗
+          # 其他 = 真的抓取失敗 → 讓這一步失敗，方便從 Actions 頁面看到原因
+          if [ "$code" -eq 3 ]; then
+            echo "::notice::來源頁目前沒有油圖貼文，保留現有油圖（不視為失敗）"
+            exit 0
+          fi
+          exit "$code"
 
-      - name: 有變更就 commit + push
+      - name: 檢查：既有油圖不可被刪除
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
+          # 需求：存在的油圖不刪除。
+          # 若這次抓取／commit 造成任何 oil/ 底下的既有檔案被刪除，
+          # 一律還原回上一版，只允許新增與更新。
+          deleted=$(git status --porcelain -- oil/ | awk '$1=="D" || $1 ~ /^D/ {print $2}')
+          if [ -n "$deleted" ]; then
+            echo "::warning::偵測到油圖檔案被刪除，全部還原："
+            echo "$deleted"
+            # git status porcelain 的刪除檔名格式是 " D path" / "D  path"
+            git status --porcelain -- oil/ | awk '$1 ~ /D/ {print $2}' | while read -r f; do
+              [ -n "$f" ] && git checkout HEAD -- "$f" || true
+            done
+          fi
+          # 保險：current.webp 與 current.json 一定要存在
+          test -f oil/taichung/current.webp || { echo "::error::current.webp 不存在"; exit 1; }
+          test -f oil/taichung/current.json || { echo "::error::current.json 不存在"; exit 1; }
+
+      - name: 有變更就 commit + push
+        run: |
+          set -uo pipefail
+          cd "$GITHUB_WORKSPACE"
           git config user.name "whitekuma-bot"
           git config user.email "whitekuma-bot@users.noreply.github.com"
-          git add oil/taichung
+          git add -A oil/taichung
+          # status.json 是「網站自己在跑」的證據（每次檢查都會更新時間），
+          # 所以即使油圖本身沒變，也要把它送上去，
+          # 讓網站可以顯示「上次自動檢查時間」。
+          git add -f oil/taichung/status.json 2>/dev/null || true
+          # .github/workflows/ 若在索引裡，push 會被 GitHub 拒絕
+          #（需要 PAT 的 workflow scope），所以先移出索引。
+          git restore --staged .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "::notice::油圖沒有變更，跳過 commit"
             exit 0
           fi
-          git commit -m "chore(oil): 更新台中館油圖 $(date +%Y-%m-%d)"
-          git push origin HEAD:${{ github.ref_name }}
+          # 再確認一次：索引裡不允許有任何刪除
+          staged_deleted=$(git diff --cached --name-only --diff-filter=D -- oil/)
+          if [ -n "$staged_deleted" ]; then
+            echo "::warning::索引含刪除項目，取消這些刪除："
+            echo "$staged_deleted"
+            git diff --cached --name-only --diff-filter=D -- oil/ | while read -r f; do
+              [ -n "$f" ] && git checkout HEAD -- "$f" || true
+            done
+            git restore --staged oil/ || true
+            git add -A oil/taichung
+            if git diff --cached --quiet; then
+              echo "::notice::取消刪除後沒有變更，跳過 commit"
+              exit 0
+            fi
+          fi
+          git commit -m "chore(oil): 更新台中館油圖與自動檢查記錄 $(date +%Y-%m-%d)"
+          # push 衝突時（例如同時段球庫 workflow 也推了）→ rebase 後重試
+          for i in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then
+              echo "push 成功"
+              exit 0
+            fi
+            echo "::warning::push 失敗，重試第 $i 次"
+            git pull --rebase origin ${{ github.ref_name }} || git pull --rebase origin main || true
+            sleep 10
+          done
+          echo "::error::push 最終失敗"
+          exit 1
