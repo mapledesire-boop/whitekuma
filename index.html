@@ -12591,23 +12591,25 @@
         ];
 
         /* 球的資料 key（含磅數）
-         * 同一型號可以有多顆實例 → 第 2 顆用 #2、第 3 顆用 #3：
+         * 同一型號可以有多顆實例 → 第 2 顆用 ~2、第 3 顆用 ~3：
          *   storm_phaze@15      第 1 顆（舊資料相容）
-         *   storm_phaze@15#2    第 2 顆
-         *   storm_phaze@16#3    第 3 顆（不同磅數也能再加入）
+         *   storm_phaze@15~2    第 2 顆
+         *   storm_phaze@16~3    第 3 顆（不同磅數也能再加入）
+         * ⚠️ 分隔符必須是 Firebase RTDB 合法字元（不能有 . # $ [ ] /），
+         *    所以用 ~ 而不是 #。
          * instance 省略時＝1，所以舊的 myBallKeyOf(b,m,w) 行為不變。 */
         function myBallKeyOf(brand, model, weight, instance) {
             const base = ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
             const n = Number(instance) || 1;
-            return n > 1 ? base + '#' + n : base;
+            return n > 1 ? base + '~' + n : base;
         }
         /* 反向解析：取回 base key（型號+磅數） */
         function myBallBaseKeyOf(key) {
-            return String(key || '').replace(/#\d+$/, '');
+            return String(key || '').replace(/~\d+$/, '');
         }
         /* 反向解析：取回是第幾顆實例 */
         function myBallInstanceOf(key) {
-            const m = String(key || '').match(/#(\d+)$/);
+            const m = String(key || '').match(/~(\d+)$/);
             return m ? Number(m[1]) : 1;
         }
         /* 找出下一個可用的實例序號（同型號＋同磅數 已有的最大序號 +1） */
@@ -12651,6 +12653,15 @@
             return [BALL_DEFAULT_WEIGHT];
         }
         /* 掛到 window（module scope 內的函式在 console / 測試不可直接取用） */
+        /* Firebase RTDB 的 key 不能含 . # $ [ ] / → 寫入前保險處理
+         * （分隔符已用 ~，這裡只是雙重保險，避免任何來源產生非法 key） */
+        function safeRtdbKey(key) {
+            /* Firebase RTDB 非法字元：. # $ [ ] / */
+            return ['.', '#', '$', '[', ']', '/'].reduce(function (acc, c) {
+                return acc.split(c).join('_');
+            }, String(key || ''));
+        }
+        window.safeRtdbKey = safeRtdbKey;
         window.myBallKeyOf = myBallKeyOf;
         window.myBallBaseKeyOf = myBallBaseKeyOf;
         window.myBallInstanceOf = myBallInstanceOf;
@@ -12859,8 +12870,8 @@
                     migratedAt: Date.now(),
                 };
                 try {
-                    await set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + newKey), payload);
-                    if (newKey !== oldKey) await remove(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + oldKey));
+                    await set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + safeRtdbKey(newKey)), payload);
+                    if (newKey !== oldKey) await remove(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + safeRtdbKey(oldKey)));
                     /* 本地立即同步，不等 snapshot */
                     if (!state.myBowlingBalls) state.myBowlingBalls = {};
                     state.myBowlingBalls[newKey] = payload;
@@ -13319,10 +13330,10 @@
             try {
                 if (newKey !== d.oldKey) {
                     /* 換磅數 = 換 key：先寫新的，成功後才刪舊的，避免中途失敗資料不見 */
-                    await set(ref(db, base + newKey), payload);
-                    await remove(ref(db, base + d.oldKey));
+                    await set(ref(db, base + safeRtdbKey(newKey)), payload);
+                    await remove(ref(db, base + safeRtdbKey(d.oldKey)));
                 } else {
-                    await set(ref(db, base + newKey), payload);
+                    await set(ref(db, base + safeRtdbKey(newKey)), payload);
                 }
                 if (!state.myBowlingBalls) state.myBowlingBalls = {};
                 state.myBowlingBalls[newKey] = payload;
@@ -13569,7 +13580,7 @@
                 note: noteIn,
                 addedAt: Date.now()
             };
-            set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + key), payload)
+            set(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + safeRtdbKey(key)), payload)
                 .then(() => {
                     const nLabel = instance > 1 ? '（第 ' + instance + ' 顆）' : '';
                     showToast('🎳 已加入「' + catalog.brand + ' ' + catalog.model + '」' + d.weight + ' 磅 · ' + (handInfo ? handInfo.label : '') + nLabel);
@@ -13591,7 +13602,7 @@
         /* 從我的球庫移除 */
         window.removeMyBall = function(key) {
             if (!authState.user) return;
-            remove(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + key))
+            remove(ref(db, 'bowlingBalls/' + authState.user.uid + '/' + safeRtdbKey(key)))
                 .then(() => showToast('已移除'))
                 .catch(err => showToast('移除失敗：' + (err && err.message || err)));
         };

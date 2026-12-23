@@ -34,7 +34,7 @@ ok(js.includes("classList.add('open')"), '加入時會開啟彈窗');
 
 console.log('\n【資料格式與主站一致】');
 ok(/function myBallKeyOf\(brand, model, weight, instance\)\{[\s\S]{0,260}@/.test(js), 'myBallKeyOf 會把磅數接在 key 後面（@weight）');
-ok(js.includes("base + '#' + n"), 'myBallKeyOf 支援同型號多顆（#N 序號）');
+ok(js.includes("base + '~' + n"), 'myBallKeyOf 支援同型號多顆（~N 序號，Firebase 合法字元）');
 ok(js.includes('function myBallNextInstance('), '有 myBallNextInstance（計算下一顆序號）');
 ok(js.includes("weight:d.weight") && js.includes("hand:d.hand"), '寫入時帶 weight 與 hand');
 ok(js.includes('rg:rgIn||spec.rg') && js.includes('df:dfIn||spec.diff') && js.includes('mbDiff:mbIn||spec.mbDiff'),
@@ -48,8 +48,8 @@ console.log('\n【主站相容性】');
 const mainHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const mainKey = mainHtml.match(/function myBallKeyOf\(brand, model, weight, instance\)/);
 ok(!!mainKey, '主站 index.html 的 myBallKeyOf 也是 @weight 格式（兩邊 key 一致）');
-ok(mainHtml.includes('function myBallNextInstance(') && mainHtml.includes("base + '#' + n"),
-  '主站也支援同型號多顆（#N 序號）');
+ok(mainHtml.includes('function myBallNextInstance(') && mainHtml.includes("base + '~' + n"),
+  '主站也支援同型號多顆（~N 序號）');
 ok(mainHtml.includes('id="ballAddRgInput"') && mainHtml.includes('id="ballEditRgInput"'),
   '主站加入／編輯都有自訂參數欄位');
 ok(mainHtml.includes('id="ballAddNoteInput"') && mainHtml.includes('id="ballEditNoteInput"'),

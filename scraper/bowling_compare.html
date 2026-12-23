@@ -510,11 +510,14 @@ const BALL_HAND_OPTIONS = [
 function myBallKeyOf(brand, model, weight, instance){
   const base = ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
   const n = Number(instance) || 1;
-  return n > 1 ? base + '#' + n : base;
+  /* ⚠️ 分隔符必須是 Firebase RTDB 合法字元（不能有 . # $ [ ] /），用 ~ */
+  return n > 1 ? base + '~' + n : base;
 }
-function myBallBaseKeyOf(key){ return String(key || '').replace(/#\d+$/, ''); }
+function myBallBaseKeyOf(key){ return String(key || '').replace(/~\d+$/, ''); }
+/* Firebase RTDB 的 key 不能含 . # $ [ ] / → 寫入前保險處理 */
+function safeRtdbKey(key){ return ['.', '#', '$', '[', ']', '/'].reduce(function(acc,c){ return acc.split(c).join('_'); }, String(key || '')); }
 function myBallInstanceOf(key){
-  const m = String(key || '').match(/#(\d+)$/);
+  const m = String(key || '').match(/~(\d+)$/);
   return m ? Number(m[1]) : 1;
 }
 /* 同一型號可重複加入 → 下一個可用序號 */
@@ -666,7 +669,7 @@ async function confirmAddBall(){
   const ntIn = (($('addNoteInput')||{}).value||'').trim();
   const { ref, set } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
   try{
-    await set(ref(fbDb,'bowlingBalls/'+me+'/'+key), {
+    await set(ref(fbDb,'bowlingBalls/'+me+'/'+safeRtdbKey(key)), {
       brand:x.b, model:x.m, slug:x.sl||'',
       weight:d.weight, hand:d.hand,
       rg:rgIn||spec.rg||'', df:dfIn||spec.diff||'', mbDiff:mbIn||spec.mbDiff||'',
@@ -682,7 +685,7 @@ async function removeMyBall(key){
   if(!me || !fbDb) return;
   const { ref, remove } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
   try{
-    await remove(ref(fbDb,'bowlingBalls/'+me+'/'+key));
+    await remove(ref(fbDb,'bowlingBalls/'+me+'/'+safeRtdbKey(key)));
   }catch(e){ alert('移除失敗：' + (e && e.message || e)); }
 }
 

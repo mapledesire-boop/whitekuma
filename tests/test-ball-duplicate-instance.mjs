@@ -1,5 +1,6 @@
 /* 測試：我的球庫「同一型號可加入多顆」機制
- * - key 加 #N 序號（storm_phaze@15 / storm_phaze@15#2 / storm_phaze@16#3）
+ * - key 加 ~N 序號（storm_phaze@15 / storm_phaze@15~2 / storm_phaze@16~3）
+ *   ⚠️ 分隔符必須是 Firebase RTDB 合法字元（. # $ [ ] / 都不行）
  * - 每顆可存自己的參數（RG/Diff/MB Diff）與備註
  * - 編輯時保留第幾顆，不會覆蓋別顆
  */
@@ -34,16 +35,23 @@ const api = new Function(src + '\nreturn {ballKeyOf,myBallKeyOf,myBallBaseKeyOf,
 
 console.log('\n【key 機制】');
 ok(api.myBallKeyOf('Storm', 'Phaze', 15) === 'storm_phaze@15', '第 1 顆：storm_phaze@15');
-ok(api.myBallKeyOf('Storm', 'Phaze', 15, 2) === 'storm_phaze@15#2', '第 2 顆：storm_phaze@15#2');
-ok(api.myBallKeyOf('Storm', 'Phaze', 16, 3) === 'storm_phaze@16#3', '第 3 顆：storm_phaze@16#3（不同磅數也可）');
+ok(api.myBallKeyOf('Storm', 'Phaze', 15, 2) === 'storm_phaze@15~2', '第 2 顆：storm_phaze@15~2');
+ok(api.myBallKeyOf('Storm', 'Phaze', 16, 3) === 'storm_phaze@16~3', '第 3 顆：storm_phaze@16~3（不同磅數也可）');
 ok(api.myBallKeyOf('Storm', 'Phaze', 15) !== api.myBallKeyOf('Storm', 'Phaze', 15, 2), '第 1、2 顆 key 不同');
-ok(api.myBallBaseKeyOf('storm_phaze@15#2') === 'storm_phaze@15', 'base key 解析正確');
-ok(api.myBallInstanceOf('storm_phaze@15') === 1, '無 # → 第 1 顆');
-ok(api.myBallInstanceOf('storm_phaze@15#2') === 2, '#2 → 第 2 顆');
+ok(api.myBallBaseKeyOf('storm_phaze@15~2') === 'storm_phaze@15', 'base key 解析正確');
+ok(api.myBallInstanceOf('storm_phaze@15') === 1, '無序號 → 第 1 顆');
+ok(api.myBallInstanceOf('storm_phaze@15~2') === 2, '~2 → 第 2 顆');
+
+console.log('\n【Firebase RTDB key 合法性】');
+const ILLEGAL = ['.', '#', '$', '[', ']', '/'];
+for (const k of ['storm_phaze@15', 'storm_phaze@15~2', 'storm_phaze@16~3']) {
+  const bad = ILLEGAL.filter(c => k.includes(c));
+  ok(bad.length === 0, 'key「' + k + '」不含 Firebase 非法字元');
+}
 
 console.log('\n【下一顆序號計算】');
 const existing = {
-  'storm_phaze@15': {}, 'storm_phaze@15#2': {}, 'storm_phaze@16': {},
+  'storm_phaze@15': {}, 'storm_phaze@15~2': {}, 'storm_phaze@16': {},
 };
 ok(api.myBallNextInstance('Storm', 'Phaze', 15, existing) === 3, '同型號同磅數已有 2 顆 → 下一顆是第 3 顆');
 ok(api.myBallNextInstance('Storm', 'Phaze', 14, existing) === 1, '不同磅數沒有 → 第 1 顆');
