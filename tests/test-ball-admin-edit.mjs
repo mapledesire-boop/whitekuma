@@ -77,7 +77,7 @@ const parts=[
  'const BALL_DEFAULT_WEIGHT = 15;',
  'const BALL_WEIGHT_OPTIONS = [16,15,14,13,12,11,10,8,6];',
  "const BALL_HAND_OPTIONS = [{v:'one',label:'單手',icon:'X',color:'blue'},{v:'two',label:'雙手',icon:'Y',color:'purple'}];",
- grab('ballKeyOf'), grab('myBallKeyOf'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
+ grab('ballKeyOf'), grab('myBallKeyOf'), grab('myBallBaseKeyOf'), grab('myBallInstanceOf'), grab('myBallNextInstance'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
  grab('ballAvailableWeights'), grab('ballModelOverrides'), grab('mergedBallCatalog'),
  grabArrow('openBallModelEditModal'), grabArrow('closeBallModelEditModal'), grabArrow('saveBallModelEdit'),
 ].join('\n');

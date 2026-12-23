@@ -282,6 +282,15 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
           <button type="button" class="btn" data-hand="two" onclick="pickAddHand('two')">🖐️ 雙手</button>
           <button type="button" class="btn" data-hand="fly" onclick="pickAddHand('fly')">🥏 飛碟</button>
         </div>
+        <div class="add-sec" style="margin-top:16px;">📐 自訂參數 <span style="color:var(--soft);font-weight:400;font-size:.78rem;">（選填，留空用官方規格）</span></div>
+        <div class="add-opts">
+          <input type="text" id="addRgInput" inputmode="decimal" placeholder="RG" style="flex:1;min-width:80px;min-height:42px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem;">
+          <input type="text" id="addDiffInput" inputmode="decimal" placeholder="Diff" style="flex:1;min-width:80px;min-height:42px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem;">
+          <input type="text" id="addMbDiffInput" inputmode="decimal" placeholder="MB Diff" style="flex:1;min-width:80px;min-height:42px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem;">
+        </div>
+        <div class="add-sec" style="margin-top:14px;">🏷️ 備註 <span style="color:var(--soft);font-weight:400;font-size:.78rem;">（選填）</span></div>
+        <input type="text" id="addNoteInput" placeholder="例：左手用／換過底板" style="width:100%;min-height:42px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem;">
+        <div class="add-hint" id="addDuplicateHint" style="color:#b35c00;display:none;margin-top:10px;"></div>
         <div class="add-foot">
           <button type="button" class="btn" onclick="closeAddModal()">取消</button>
           <button type="button" class="btn btn-primary" id="addConfirmBtn" onclick="confirmAddBall()" disabled>請先選磅數與球路</button>
@@ -542,10 +551,12 @@ function renderMyBalls(){
     const m = v.model || (c?c.m:'?');
     const sl = v.slug || (c?c.sl:'');
     const w = Number(v.weight) || BALL_DEFAULT_WEIGHT;
-    const meta = w + ' 磅 · ' + handLabel(v.hand);
+    const inst = myBallInstanceOf(k);
+    const meta = w + ' 磅 · ' + handLabel(v.hand) + (inst>1 ? ' · 第 '+inst+' 顆' : '');
+    const note = v.note ? ' · '+v.note : '';
     return '<span class="mychip" data-k="'+esc(k)+'" data-slug="'+esc(sl)+'" data-brand="'+esc(b)+'" data-model="'+esc(m)+'">'
       + '<span>'+esc(b)+' '+esc(m)+'</span>'
-      + '<span class="meta">'+esc(meta)+'</span>'
+      + '<span class="meta">'+esc(meta+note)+'</span>'
       + '<span class="x" data-remove="'+esc(k)+'" title="移除">✕</span></span>';
   }).join('');
   box.querySelectorAll('.mychip').forEach(ch=>{
@@ -568,8 +579,27 @@ const BALL_HAND_OPTIONS = [
   {v:'two', label:'雙手', icon:'🖐️'},
   {v:'fly', label:'飛碟', icon:'🥏'},
 ];
-function myBallKeyOf(brand, model, weight){
-  return ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
+function myBallKeyOf(brand, model, weight, instance){
+  const base = ballKeyOf(brand, model) + '@' + (Number(weight) || BALL_DEFAULT_WEIGHT);
+  const n = Number(instance) || 1;
+  return n > 1 ? base + '#' + n : base;
+}
+function myBallBaseKeyOf(key){ return String(key || '').replace(/#\\d+$/, ''); }
+function myBallInstanceOf(key){
+  const m = String(key || '').match(/#(\\d+)$/);
+  return m ? Number(m[1]) : 1;
+}
+/* 同一型號可重複加入 → 下一個可用序號 */
+function myBallNextInstance(brand, model, weight, existing){
+  const all = existing || myBalls || {};
+  const base = myBallKeyOf(brand, model, weight);
+  let max = 0;
+  Object.keys(all).forEach(k=>{
+    if(myBallBaseKeyOf(k) !== base) return;
+    const n = myBallInstanceOf(k);
+    if(n > max) max = n;
+  });
+  return max + 1;
 }
 function ballAvailableWeights(x){
   const w = (x && x.w) || null;
@@ -592,6 +622,10 @@ function handLabel(h){
 function ownedWeightKeys(bkey){
   return Object.keys(myBalls||{}).filter(k => k === bkey || k.indexOf(bkey+'@') === 0);
 }
+/* 同型號總顆數（用來提示「你已經有 N 顆」） */
+function ownedModelCount(bkey){
+  return Object.keys(myBalls||{}).filter(k => String(k).split('@')[0] === bkey).length;
+}
 
 async function addMyBall(key){
   if(!me){ $('mylogin').click(); return; }
@@ -602,6 +636,11 @@ async function addMyBall(key){
   /* 第一階段：選磅數 + 球路 */
   const draft = { x:x, key:key, weight:0, hand:'' };
   window._addDraft = draft;
+  /* 自訂參數 / 備註清空 */
+  ['addRgInput','addDiffInput','addMbDiffInput','addNoteInput'].forEach(id=>{
+    const el = $(id); if(el) el.value='';
+  });
+  syncAddDuplicateHint();
   const t = $('addTitle');
   if(t) t.textContent = '加入：' + x.b + ' ' + x.m;
   const avail = ballAvailableWeights(x);
@@ -628,6 +667,19 @@ async function addMyBall(key){
   $('addModal').classList.add('open');
   document.body.style.overflow='hidden';
 }
+function syncAddDuplicateHint(){
+  const d = window._addDraft;
+  const box = $('addDuplicateHint');
+  if(!box) return;
+  if(!d){ box.style.display='none'; box.textContent=''; return; }
+  const n = ownedModelCount(d.key);
+  if(n>0){
+    box.style.display='block';
+    box.textContent = '🔁 你已經有 '+n+' 顆「'+d.x.b+' '+d.x.m+'」，這次會再加入第 '+(n+1)+' 顆（可設不同參數與備註）。';
+  }else{
+    box.style.display='none'; box.textContent='';
+  }
+}
 function closeAddModal(){
   const m = $('addModal');
   if(m) m.classList.remove('open');
@@ -645,6 +697,7 @@ function pickAddWeight(w){
     b.style.fontWeight = on ? '800' : '';
     b.style.borderColor = on ? 'var(--accent)' : '';
   });
+  syncAddDuplicateHint();
   syncAddConfirm();
 }
 function pickAddHand(hand){
@@ -676,14 +729,21 @@ async function confirmAddBall(){
   if(!d || !d.weight || !d.hand){ alert('請先選磅數與球路'); return; }
   const x = d.x;
   const spec = ballSpecAtWeight(x, d.weight);
-  const key = myBallKeyOf(x.b, x.m, d.weight);
+  /* 同一型號可重複加入 → key 加 #N 序號 */
+  const instance = myBallNextInstance(x.b, x.m, d.weight, myBalls||{});
+  const key = myBallKeyOf(x.b, x.m, d.weight, instance);
+  const rgIn = (($('addRgInput')||{}).value||'').trim();
+  const dfIn = (($('addDiffInput')||{}).value||'').trim();
+  const mbIn = (($('addMbDiffInput')||{}).value||'').trim();
+  const ntIn = (($('addNoteInput')||{}).value||'').trim();
   const { ref, set } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
   try{
     await set(ref(fbDb,'bowlingBalls/'+me+'/'+key), {
       brand:x.b, model:x.m, slug:x.sl||'',
       weight:d.weight, hand:d.hand,
-      rg:spec.rg||'', df:spec.diff||'', mbDiff:spec.mbDiff||'',
+      rg:rgIn||spec.rg||'', df:dfIn||spec.diff||'', mbDiff:mbIn||spec.mbDiff||'',
       core:x.core||'', cover:x.cs||'', rel:x.rel||'', img:x.im||'',
+      instance:instance, note:ntIn,
       addedAt:Date.now()
     });
     closeAddModal();
@@ -830,7 +890,7 @@ function render(){
       const bkey = ballKeyOf(x.b, x.m);
       const ownedKeys = me ? ownedWeightKeys(bkey) : [];
       const owned = ownedKeys.length > 0;
-      const ownedLabel = owned ? '✓ 移除' : '＋ 加入';
+      const ownedLabel = owned ? '＋ 再加入 ('+ownedKeys.length+')' : '＋ 加入';
       h += '<tr class="'+(x.nw?'new ':'')+(picked.has(key)?'sel':'')+'">'
         + '<td data-l=""><input type="checkbox" class="pick" data-k="'+esc(key)+'"'+(picked.has(key)?' checked':'')+'></td>'
         + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
@@ -908,13 +968,8 @@ function bindTableControls(){
   document.querySelectorAll('#tblwrap [data-mine]').forEach(btn=>{
     btn.onclick = ()=>{
       const k = btn.dataset.mine;
-      if(btn.dataset.owned==='1'){
-        /* 移除這個型號的所有磅數（key 帶 @磅數） */
-        const keys = ownedWeightKeys(k);
-        if(keys.length) removeMyBall(keys[0]);
-        for(const kk of keys.slice(1)) removeMyBall(kk);
-      }
-      else addMyBall(k);
+      /* 不論是否已擁有，都走加入流程（可再加入第 2、3 顆） */
+      addMyBall(k);
     };
   });
   document.querySelectorAll('#tblwrap .pick').forEach(cb=>cb.onchange=()=>{

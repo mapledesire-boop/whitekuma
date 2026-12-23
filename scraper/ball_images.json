@@ -5878,7 +5878,7 @@
  "storm_iq_spear": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-spear.png?itok=nPZ5WC_U",
   "brand": "Storm",
-  "model": "IQ Spear",
+  "model": "Iq Spear",
   "source": "bowwwl.com",
   "title": "iq-spear",
   "tier": 3
@@ -6086,7 +6086,7 @@
  "storm_iq_tour_a_i": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ai.png?itok=BPBtkdlq",
   "brand": "Storm",
-  "model": "IQ Tour A.I.",
+  "model": "IQ Tour A I",
   "source": "bowwwl.com",
   "title": "iq-tour-ai",
   "tier": 3
@@ -8974,7 +8974,7 @@
  "storm_iq_tour_u": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-u.png?itok=Tk43CYyl",
   "brand": "Storm",
-  "model": "IQ Tour/U",
+  "model": "IQ Tour U",
   "source": "bowwwl.com",
   "title": "iq-tour-u",
   "tier": 3
@@ -19371,21 +19371,6 @@
   "model": "IQ Tour Purple",
   "source": "bowwwl.com",
   "title": "q-tour-purple",
-  "tier": 3
- },
- "track_hx05": {
-  "url": "https://trackbowling.com/cdn/shop/products/HX05_1600x1600_4da3b489-c6ed-4f83-9613-8b3e6307adb8.png?v=1658854407",
-  "brand": "Track",
-  "model": "Hx05",
-  "source": "Track 官網",
-  "title": "Hx05"
- },
- "storm_iq_tour_red": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-red.png?itok=Q0P89QU1",
-  "brand": "Storm",
-  "model": "IQ Tour Red",
-  "source": "bowwwl.com",
-  "title": "iq-tour-red",
   "tier": 3
  }
 }

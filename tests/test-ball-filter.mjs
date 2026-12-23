@@ -70,7 +70,7 @@ const PRELUDE = [
   'const BALL_DEFAULT_WEIGHT = 15;',
   'const BALL_WEIGHT_OPTIONS = [16,15,14,13,12,11,10,8,6];',
   "const BALL_HAND_OPTIONS = [{v:'one',label:'單手',icon:'✋',color:'blue'},{v:'two',label:'雙手',icon:'🖐️',color:'purple'},{v:'fly',label:'飛碟',icon:'🥏',color:'green'}];",
-  grab('ballKeyOf'), grab('myBallKeyOf'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
+  grab('ballKeyOf'), grab('myBallKeyOf'), grab('myBallBaseKeyOf'), grab('myBallInstanceOf'), grab('myBallNextInstance'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
   grab('ballAvailableWeights'), grab('myBallEntries'),
   grab('myBallFilter'), grab('myBallFilterActive'), grab('myBallFilterBrandOptions'),
   grab('filteredMyBallEntries'),

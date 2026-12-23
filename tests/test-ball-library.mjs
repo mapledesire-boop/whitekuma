@@ -15,7 +15,7 @@ function grab(name, kind='function') {
   throw new Error('unbalanced '+name);
 }
 const src = [
-  grab('ballKeyOf'), grab('myBallKeyOf'), grab('ballHandInfo'),
+  grab('ballKeyOf'), grab('myBallKeyOf'), grab('myBallBaseKeyOf'), grab('myBallInstanceOf'), grab('myBallNextInstance'), grab('ballHandInfo'),
   grab('ballSpecAtWeight'), grab('ballAvailableWeights'),
 ].join('\n');
 const consts = `
