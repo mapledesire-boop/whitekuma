@@ -7062,5 +7062,9 @@
  "pro_am_purple_ranger": {
   "file": "core_pro_am_purple_ranger.webp",
   "bytes": 14006
+ },
+ "abs_absolution_beam": {
+  "file": "core_abs_absolution_beam.webp",
+  "bytes": 11804
  }
 }

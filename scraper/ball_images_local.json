@@ -10560,5 +10560,9 @@
  "track_hx05": {
   "file": "track_hx05.webp",
   "bytes": 29826
+ },
+ "abs_absolution_beam": {
+  "file": "abs_absolution_beam.webp",
+  "bytes": 20232
  }
 }
