@@ -57,6 +57,21 @@ const SITEMAP_ROOTS = {
   'On The Ball Bowling': ['https://ontheballbowling.com/sitemap.xml'],
 };
 
+/* 非球商品：衣服、帽子、油、配件、文件…
+ * 品牌官網的 sitemap 會把這些跟球混在一起（Swag 尤其嚴重），
+ * 索引裡若混進這些 → 自動修復時會把衣服的圖配給球。 */
+const NON_BALL_PRODUCT = /\b(shirt|tshirt|tee|polo|hoodie|sweater|sweatshirt|jersey|jerzee|pullover|beanie|cap|hat|trucker|snapback|visors?|sock|shoe|sneaker|towel|shammy|blanket|sherpa|oil|kit|holder|hand|grip|pointer|tote|backpack|bag|case|gift|deal|sale|shop|store|support|history|about|contact|faq|guide|news|blog|event|career|privacy|terms|shipping|warranty|apparel|merch|staff|team|membership|league|tournament|scarf|vest|jacket|shorts|pants|rings|bracelet|necklace|wallet|sleeve|cleaner|tape|zip|ball\s*bag|bowling\s*bag)\b/i;
+
+/* 明顯不是球的型號名（行銷用語、球隊、大學…）
+ * 注意：不能要求「型號名必須含 ball/pearl 之類的詞」——
+ * Columbia 300 的正式球名（SAVAGE、CHAOS、Wrath、Wow…）本來就沒有那些詞。 */
+const NOT_A_BALL = /\b(university|college|team|championship|champion|merch|apparel|performance\s*line|technology|adhesion|resurfacing)\b/i;
+
+/* 判斷某筆索引條目是不是明顯的非球商品 */
+function isNonBall(model) {
+  return NON_BALL_PRODUCT.test(model) || NOT_A_BALL.test(model);
+}
+
 const dayKey = new Date().toISOString().slice(0, 10);
 let cache = {};
 try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch {}
@@ -72,21 +87,23 @@ const doneBrands = new Set(cache.day === dayKey ? (cache.done || []) : []);
 /* 全部品牌都做完了 → 快取命中，直接結束 */
 const allBrands = Object.keys(SITEMAP_ROOTS);
 if (doneBrands.size && allBrands.every(b => doneBrands.has(b))) {
-  console.log(`快取命中：${Object.keys(cache.index || {}).length} 筆（${cache.day}，全部品牌已完成）`);
+  /* 快取命中也照樣清理舊條目：
+   * 續跑跳過的品牌是用「舊版寬鬆規則」建的，不清的話
+   * T-shirt / hoodie / 大學聯名球衣會留在索引裡當成比對來源。 */
+  let hitRemoved = 0;
+  const hitIndex = { ...(cache.index || {}) };
+  for (const [k, v] of Object.entries(hitIndex)) {
+    if (isNonBall(v.model)) { delete hitIndex[k]; hitRemoved++; }
+  }
+  if (hitRemoved) {
+    console.log(`🧹 快取命中：清掉 ${hitRemoved} 筆不符合規則的舊條目`);
+    fs.writeFileSync(CACHE, JSON.stringify({ ...cache, index: hitIndex }, null, 1));
+  }
+  console.log(`快取命中：${Object.keys(hitIndex).length} 筆（${cache.day}，全部品牌已完成）`);
   process.exit(0);
 }
 
 const index = cache.day === dayKey && cache.index ? { ...cache.index } : {};
-
-/* 非球商品：衣服、帽子、油、配件、文件…
- * 品牌官網的 sitemap 會把這些跟球混在一起（Swag 尤其嚴重），
- * 索引裡若混進這些 → 自動修復時會把衣服的圖配給球。 */
-const NON_BALL_PRODUCT = /\b(shirt|tshirt|tee|polo|hoodie|sweater|sweatshirt|jersey|jerzee|pullover|beanie|cap|hat|trucker|snapback|visors?|sock|shoe|sneaker|towel|shammy|blanket|sherpa|oil|kit|holder|hand|grip|pointer|tote|backpack|bag|case|gift|deal|sale|shop|store|support|history|about|contact|faq|guide|news|blog|event|career|privacy|terms|shipping|warranty|apparel|merch|staff|team|membership|league|tournament|scarf|vest|jacket|shorts|pants|rings|bracelet|necklace|wallet|sleeve|cleaner|tape|zip|ball\s*bag|bowling\s*bag)\b/i;
-
-/* 明顯不是球的型號名（行銷用語、球隊、大學…）
- * 注意：不能要求「型號名必須含 ball/pearl 之類的詞」——
- * Columbia 300 的正式球名（SAVAGE、CHAOS、Wrath、Wow…）本來就沒有那些詞。 */
-const NOT_A_BALL = /\b(university|college|college|team|championship|champion|merch|apparel|performance\s*line|technology|adhesion|resurfacing)\b/i;
 
 /* checkpoint：每抓完一個品牌就寫一次快取。
  * 為什麼需要：Storm 官網有 621 個產品頁要抓，整輪要跑很久，
@@ -262,7 +279,7 @@ for (const [brand, roots] of Object.entries(SITEMAP_ROOTS)) {
 const beforeClean = Object.keys(index).length;
 let removed = 0;
 for (const [k, v] of Object.entries(index)) {
-  if (NON_BALL_PRODUCT.test(v.model) || NOT_A_BALL.test(v.model)) {
+  if (isNonBall(v.model)) {
     delete index[k];
     removed++;
   }
