@@ -60,16 +60,45 @@ const SITEMAP_ROOTS = {
 /* 非球商品：衣服、帽子、油、配件、文件…
  * 品牌官網的 sitemap 會把這些跟球混在一起（Swag 尤其嚴重），
  * 索引裡若混進這些 → 自動修復時會把衣服的圖配給球。 */
-const NON_BALL_PRODUCT = /\b(shirt|tshirt|tee|polo|hoodie|sweater|sweatshirt|jersey|jerzee|pullover|beanie|cap|hat|trucker|snapback|visors?|sock|shoe|sneaker|towel|shammy|blanket|sherpa|oil|kit|holder|hand|grip|pointer|tote|backpack|bag|case|gift|deal|sale|shop|store|support|history|about|contact|faq|guide|news|blog|event|career|privacy|terms|shipping|warranty|apparel|merch|staff|team|membership|league|tournament|scarf|vest|jacket|shorts|pants|rings|bracelet|necklace|wallet|sleeve|cleaner|tape|zip|ball\s*bag|bowling\s*bag)\b/i;
+/* 明顯不是球的商品（衣服、配件、周邊…）
+ *
+ * 重要：這裡的每個詞都跟**真球名**交叉測試過。
+ * 下列詞一開始是單字比對，但會誤傷真球：
+ *   team  → Storm | Team Storm（6 色款）、Brunswick | Team Brunswick White Viz-A-Ball
+ *   grip  → Roto Grip | Attention Grip
+ *   ring  → OnTheBallBowling | Let Freedom Ring
+ *   tape  → OnTheBallBowling | Police Dept Yellow Tape
+ *   support → OnTheBallBowling | Pabst Support Your Local Bartender Ball
+ * → 這些改成「片語」比對，只打那個明確是配件的組合。 */
+const NON_BALL_PRODUCT = /\b(shirt|tshirt|tee|polo|hoodie|sweater|sweatshirt|jersey|jerzee|pullover|beanie|cap|hat|trucker|snapback|visors?|sock|shoe|sneaker|towel|shammy|blanket|sherpa|oil|kit|holder|hand|pointer|tote|backpack|bags?|cases?|gifts?|deals?|sales?|shop|store|history|about|contact|faq|guide|news|blog|event|career|privacy|terms|shipping|warranty|apparel|merch|staff|membership|league|tournament|scarf|vest|jacket|shorts|pants|bracelet|necklace|wallet|sleeve|cleaner|zip|ball\s*bag|bowling\s*bag)\b/i;
+
+/* 需要用片語才不會誤傷真球的配件詞 */
+const NON_BALL_ACCESSORY = /\b(bowling|pro|pro\s*b|tournament)\s+grip\b|\bgrip\s*(bag|bottle|wax|roller|holder|pack|tube)\b|\btech(nical)?\s*support\b|\bsupport\s*(bag|kit|page|phone)\b|\bjewel(ry|lry)\b|\b(cleaning|replacement|measuring)\s*tape\b/i;
+
+/* 特別容易誤傷的兩個詞，要用「片語」而不是單字：
+ * - pin：保齡球「插針」是配件（Marble Pin / Graffiti Pin / On Fire Pin），
+ *   但 Ebonite | Pin Slasher、Exclusive | Pin Punisher 是**真的球** → 不能用 \bpin\b。
+ * - golf：Teed Off Golf 是高爾夫球，不是保齡球。
+ * - roller：Single/Double/Triple Roller 是「球滾輪架」配件，不是球。 */
+const NON_BALL_PHRASE = /\b(marble|graffiti|on\s*fire|engraved|helmet|swirl)\s+pins?\b|\bteed\s*off\s*golf\b|\b\d*\s*-?\s*ball\s+roller\b|\b(single|double|triple|four\s*ball|4x4)\s+roller\b/i;
 
 /* 明顯不是球的型號名（行銷用語、球隊、大學…）
  * 注意：不能要求「型號名必須含 ball/pearl 之類的詞」——
- * Columbia 300 的正式球名（SAVAGE、CHAOS、Wrath、Wow…）本來就沒有那些詞。 */
-const NOT_A_BALL = /\b(university|college|team|championship|champion|merch|apparel|performance\s*line|technology|adhesion|resurfacing)\b/i;
+ * Columbia 300 的正式球名（SAVAGE、CHAOS、Wrath、Wow…）本來就沒有那些詞。
+ *
+ * 也不能用單字比對（\bteam\b / \bchampion\b / \buniversity\b），
+ * 因為這些是**真的球名**：
+ *   Storm | Team Storm（6 個色款）、Brunswick | Team Brunswick White Viz-A-Ball、
+ *   Ebonite | Champion、KR Strikeforce | NCAA Paint Splash University of Alabama…
+ * → 一律改用「片語」比對，只打那些明顯是行銷用語的組合。 */
+const NOT_A_BALL = /\b(performance\s*line|adhesion\s*(promotion\s*)?technology|resurfacing\s*technology|apparel\s*line|merch\s*line)\b/i;
 
 /* 判斷某筆索引條目是不是明顯的非球商品 */
 function isNonBall(model) {
-  return NON_BALL_PRODUCT.test(model) || NOT_A_BALL.test(model);
+  return NON_BALL_PRODUCT.test(model)
+    || NOT_A_BALL.test(model)
+    || NON_BALL_PHRASE.test(model)
+    || NON_BALL_ACCESSORY.test(model);
 }
 
 const dayKey = new Date().toISOString().slice(0, 10);
@@ -129,6 +158,10 @@ function addRecord(brand, title, url, page) {
   if (NON_BALL_PRODUCT.test(title)) return;
   /* 明顯不是球的名稱（球隊、大學、行銷用語…） */
   if (NOT_A_BALL.test(title)) return;
+  /* 配件片語（pin / golf ball / roller） */
+  if (NON_BALL_PHRASE.test(title)) return;
+  /* 配件片語（grip / support / ring / tape…） */
+  if (NON_BALL_ACCESSORY.test(title)) return;
   if (!index[key]) index[key] = { brand, model: title, url, page };
 }
 
