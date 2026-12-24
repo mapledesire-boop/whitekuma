@@ -81,8 +81,32 @@ def main():
         modes[path] = mode
 
     changed = [p for p in local_map if remote_map.get(p) != local_map[p]]
-    deleted = [p for p in remote_map if p not in local_map]
-    print(f"changed: {len(changed)}, deleted: {len(deleted)}", flush=True)
+
+    # 遠端有、本地 HEAD 沒有的路徑 → 理論上是「刪除」，但不能無腦照做。
+    #
+    # 為什麼：本地 clone 不等於遠端的完整內容。GitHub Actions 在雲端下載的
+    # 圖檔（本 repo 有 5000+ 張 balls/ballimg/*.webp 是在 CI runner 上產生的）
+    # 只存在於遠端，本地永遠沒有。若把這些路徑全部當成刪除送出去，
+    # 遠端會被刪掉幾百張圖，網站上就出現破圖。
+    #
+    # 2026-12-24 實測：91d8ec3 就因此刪掉 368 張圖。
+    #
+    # 修法：預設「不刪除」。要真的刪檔必須明確列出路徑：
+    #   DELETE_PATHS="balls/ballimg/old.webp,docs/x.md" python3 scripts/push_gh.py main
+    # 未列出的遠端獨有檔案一律保留（只是留在遠端，本地看不到）。
+    delete_paths = set()
+    for spec in os.environ.get("DELETE_PATHS", "").split(","):
+        spec = spec.strip()
+        if spec:
+            delete_paths.add(spec)
+    remote_only = [p for p in remote_map if p not in local_map]
+    deleted = [p for p in remote_only if p in delete_paths]
+    kept = [p for p in remote_only if p not in delete_paths]
+    print(f"changed: {len(changed)}, deleted: {len(deleted)}, "
+          f"remote-only(kept): {len(kept)}", flush=True)
+    if kept:
+        print(f"  註：遠端獨有 {len(kept)} 個路徑未刪除（預設保留；"
+              f"要刪請用 DELETE_PATHS 明確指定）", flush=True)
 
     # 檔案內容完全相同 → 不用建 tree（GitHub 會回 422 Invalid tree info）
     if not changed and not deleted:
@@ -113,6 +137,35 @@ def main():
         # 刪除檔案：GitHub 的 tree API 要用 sha=null（不是全 0 的 sha），
         # 否則會回 422 "tree.sha 000...0 is not a valid blob"
         entries.append({"path": p, "mode": "100644", "type": "blob", "sha": None})
+
+    # ── 安全網：推上去之前先檢查球圖完整性 ──
+    # 如果 DB 裡某顆球指向的 /whitekuma/balls/ballimg/xxx.webp 在樹中不存在，
+    # 網站就會顯示破圖。這通常是「圖被誤刪」或「合併腳本寫了路徑但圖沒下載到」。
+    # 在這裡擋下來，比推上去之後再發現好。
+    missing_imgs = []
+    db_path = os.path.join(LOCAL, "scraper", "bowling_db.json")
+    try:
+        db = json.load(open(db_path, encoding="utf-8"))
+        balls = db if isinstance(db, list) else (db.get("balls") or [])
+        for b in balls:
+            for field in ("img", "coreImg"):
+                v = b.get(field)
+                if not isinstance(v, str):
+                    continue
+                for one in ([v] if isinstance(v, str) else v):
+                    if not one.startswith("/whitekuma/balls/ballimg/"):
+                        continue
+                    rel = "balls/ballimg/" + one.split("/")[-1]
+                    if rel not in local_map and rel not in remote_map:
+                        missing_imgs.append(f"{b.get('brand')} | {b.get('model')} → {one}")
+    except Exception as e:  # 檢查本身不該擋住 push
+        print(f"（球圖完整性檢查略過：{e}）", file=sys.stderr, flush=True)
+    if missing_imgs:
+        print(f"❌ 有 {len(missing_imgs)} 顆球指向不存在的圖檔，拒絕 push：",
+              file=sys.stderr, flush=True)
+        for line in missing_imgs[:20]:
+            print("  " + line, file=sys.stderr, flush=True)
+        sys.exit(1)
 
     print(f"tree entries: {len(entries)}（inline {inline_count}）", flush=True)
     tree = api("POST", "/git/trees", {"base_tree": base_tree_sha, "tree": entries})
