@@ -29498,8 +29498,8 @@
     "brand": "NANODESU",
     "model": "Accu Rise Ⅹ",
     "rg": "2.464",
-    "differential": "0.050",
-    "intDiff": "0.021",
+    "differential": "0.056",
+    "intDiff": "0.017",
     "weights": {
       "11": {
         "rg": "2.715",
@@ -40131,7 +40131,7 @@
     "brand": "NANODESU",
     "model": "Accu Road Ⅲ",
     "rg": "2.574",
-    "differential": "0.028",
+    "differential": "0.034",
     "intDiff": "0.000",
     "weights": {
       "11": {
@@ -85219,7 +85219,8 @@
     "released": "",
     "releaseTs": null,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_vip_affliction.png"
   },
   {
     "slug": "motiv-vip-exj-limited-edition",
@@ -104111,5 +104112,161 @@
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
     "coverType": "Polyester",
     "coreType": "Symmetric"
+  },
+  {
+    "slug": "abs-absolution-beam",
+    "img": "/whitekuma/balls/ballimg/abs_absolution_beam.webp",
+    "brand": "ABS",
+    "model": "ABSolution BEAM",
+    "rg": "2.638",
+    "differential": "0.012",
+    "intDiff": "0.003",
+    "weights": {
+      "15": {
+        "rg": "2.638",
+        "diff": "0.012",
+        "mbDiff": "0.003"
+      }
+    },
+    "core": "Modified MAX BIG SHUTTLE",
+    "coreType": "Asymmetric",
+    "coverstock": "BEAM Hybrid REACTIVE",
+    "coverType": "Hybrid",
+    "finish": "#1000/Diamond POLISH",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2018-06",
+    "releaseTs": 1529020800000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Mos Green Pearl / Light Green Pearl / Dark Green Solid",
+    "weight": "11～16lbs",
+    "condition": "ドライ〜ライト",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/absolution-beam/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_beam.png"
+  },
+  {
+    "slug": "abs-archrival-gold",
+    "img": "/whitekuma/balls/ballimg/abs_archrival_gold.webp",
+    "brand": "ABS",
+    "model": "ARCHRIVAL GOLD",
+    "rg": "2.460",
+    "differential": "0.052",
+    "intDiff": "0.016",
+    "weights": {
+      "15": {
+        "rg": "2.460",
+        "diff": "0.052",
+        "mbDiff": "0.016"
+      }
+    },
+    "core": "GMI With Magnet 衝撃吸収コアシステムⅤ",
+    "coreType": "Asymmetric",
+    "coverstock": "AR 78 GOLD Pearl",
+    "coverType": "Pearl",
+    "finish": "#1000 ⇒ ポリッシュ",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2018-02",
+    "releaseTs": 1518652800000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "GOLD PEARL",
+    "weight": "11～16lbs",
+    "condition": "ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/archrival-gold/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_arch_rival.png"
+  },
+  {
+    "slug": "pro-am-lastinvader",
+    "img": "/whitekuma/balls/ballimg/pro_am_lastinvader.webp",
+    "brand": "PRO-am",
+    "model": "LASTINVADER",
+    "rg": "2.500",
+    "differential": "0.049",
+    "intDiff": "0.000",
+    "weights": {
+      "12": {
+        "rg": "2.650",
+        "diff": "0.035",
+        "mbDiff": "0.000"
+      },
+      "13": {
+        "rg": "2.590",
+        "diff": "0.045",
+        "mbDiff": "0.000"
+      },
+      "14": {
+        "rg": "2.560",
+        "diff": "0.046",
+        "mbDiff": "0.000"
+      },
+      "15": {
+        "rg": "2.500",
+        "diff": "0.049",
+        "mbDiff": "0.000"
+      },
+      "16": {
+        "rg": "2.480",
+        "diff": "0.051",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "∞(インフィニティー)2.50",
+    "coreType": "Symmetric",
+    "coverstock": "MO5.5P α",
+    "coverType": "",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Black/Platinum/Purple",
+    "weight": "12～16lbs",
+    "condition": "ミディアム～ミディアムヘビー",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/lastinvader/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/core_inv.png"
+  },
+  {
+    "slug": "pro-am-red-ranger",
+    "img": "/whitekuma/balls/ballimg/pro_am_red_ranger.webp",
+    "brand": "PRO-am",
+    "model": "RED RANGER",
+    "rg": "2.550",
+    "differential": "0.038",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.550",
+        "diff": "0.038",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "EVER-TRUE SYMMETRICAL CORE",
+    "coreType": "Symmetric",
+    "coverstock": "HYPER X SOLID REACTIVE",
+    "coverType": "Solid",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Wine Red/Rose Red",
+    "weight": "10～16lbs",
+    "condition": "ライト～ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/red-ranger/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_ranger-1.png"
   }
 ]

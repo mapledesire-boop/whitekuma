@@ -8590,7 +8590,7 @@
  },
  "storm_iq_tour_nano_purple": {
   "file": "storm_iq_tour_nano_purple.webp",
-  "bytes": 8250
+  "bytes": 7466
  },
  "elite_predator_xmax": {
   "file": "elite_predator_xmax.webp",
@@ -9199,7 +9199,7 @@
  },
  "storm_iq_tour_blue": {
   "file": "storm_iq_tour_blue.webp",
-  "bytes": 9178
+  "bytes": 11092
  },
  "storm_iq_tour_purple": {
   "file": "storm_iq_tour_purple.webp",
@@ -10544,5 +10544,33 @@
  "900_global_origin_black_pearl": {
   "file": "900_global_origin_black_pearl.webp",
   "bytes": 11306
+ },
+ "abs_absolution_beam": {
+  "file": "abs_absolution_beam.webp",
+  "bytes": 20232
+ },
+ "abs_archrival_gold": {
+  "file": "abs_archrival_gold.webp",
+  "bytes": 18736
+ },
+ "pro_am_lastinvader": {
+  "file": "pro_am_lastinvader.webp",
+  "bytes": 22994
+ },
+ "pro_am_purple_ranger": {
+  "file": "pro_am_purple_ranger.webp",
+  "bytes": 18238
+ },
+ "pro_am_red_ranger": {
+  "file": "pro_am_red_ranger.webp",
+  "bytes": 20786
+ },
+ "ebonite_cyclone_blue_red_sparkle": {
+  "file": "ebonite_cyclone_blue_red_sparkle.webp",
+  "bytes": 18274
+ },
+ "storm_iq_tour_red": {
+  "file": "storm_iq_tour_red.webp",
+  "bytes": 9228
  }
 }
