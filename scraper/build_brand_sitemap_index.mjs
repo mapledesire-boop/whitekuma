@@ -60,16 +60,58 @@ const SITEMAP_ROOTS = {
 const dayKey = new Date().toISOString().slice(0, 10);
 let cache = {};
 try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch {}
-if (cache.day === dayKey && cache.index && Object.keys(cache.index).length) {
-  console.log(`快取命中：${Object.keys(cache.index).length} 筆（${cache.day}）`);
+
+/* 續跑：快取是今天的，但有些品牌還沒抓完（上次中斷）→ 只補那些品牌。
+ * 如果所有品牌都完成了 → 快取命中，直接結束。
+ *
+ * 為什麼需要：Storm 官網有 621 個產品頁要抓，整輪很久；
+ * 中途被砍時若只存檔不記「哪些品牌完成了」，
+ * 下一次會以為快取已滿而直接跳過 → 永遠補不上那半套。 */
+const doneBrands = new Set(cache.day === dayKey ? (cache.done || []) : []);
+
+/* 全部品牌都做完了 → 快取命中，直接結束 */
+const allBrands = Object.keys(SITEMAP_ROOTS);
+if (doneBrands.size && allBrands.every(b => doneBrands.has(b))) {
+  console.log(`快取命中：${Object.keys(cache.index || {}).length} 筆（${cache.day}，全部品牌已完成）`);
   process.exit(0);
 }
 
-const index = {};
+const index = cache.day === dayKey && cache.index ? { ...cache.index } : {};
+
+/* 非球商品：衣服、帽子、油、配件、文件…
+ * 品牌官網的 sitemap 會把這些跟球混在一起（Swag 尤其嚴重），
+ * 索引裡若混進這些 → 自動修復時會把衣服的圖配給球。 */
+const NON_BALL_PRODUCT = /\b(shirt|tshirt|tee|polo|hoodie|sweater|sweatshirt|jersey|jerzee|pullover|beanie|cap|hat|trucker|snapback|visors?|sock|shoe|sneaker|towel|shammy|blanket|sherpa|oil|kit|holder|hand|grip|pointer|tote|backpack|bag|case|gift|deal|sale|shop|store|support|history|about|contact|faq|guide|news|blog|event|career|privacy|terms|shipping|warranty|apparel|merch|staff|team|membership|league|tournament|scarf|vest|jacket|shorts|pants|rings|bracelet|necklace|wallet|sleeve|cleaner|tape|zip|ball\s*bag|bowling\s*bag)\b/i;
+
+/* 明顯不是球的型號名（行銷用語、球隊、大學…）
+ * 注意：不能要求「型號名必須含 ball/pearl 之類的詞」——
+ * Columbia 300 的正式球名（SAVAGE、CHAOS、Wrath、Wow…）本來就沒有那些詞。 */
+const NOT_A_BALL = /\b(university|college|college|team|championship|champion|merch|apparel|performance\s*line|technology|adhesion|resurfacing)\b/i;
+
+/* checkpoint：每抓完一個品牌就寫一次快取。
+ * 為什麼需要：Storm 官網有 621 個產品頁要抓，整輪要跑很久，
+ * 中途被砍（CI timeout / 記憶體）時，如果只在最後寫檔就會全部白費，
+ * 下一次又要從頭抓。逐品牌存檔 → 中斷時已完成的部分仍然保留。 */
+let lastCheckpoint = 0;
+function checkpoint(force = false) {
+  const now = Date.now();
+  if (!force && now - lastCheckpoint < 15000) return;
+  lastCheckpoint = now;
+  try {
+    fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index, done: [...doneBrands] }, null, 1));
+  } catch { /* 寫不進去就下次再存 */ }
+}
 
 function addRecord(brand, title, url, page) {
   const key = norm(brand + ' ' + title);
   if (!key || !url) return;
+  /* 排除非球商品（衣服、帽子、油、配件…）。
+   * Swag 官網的 sitemap 混了很多 T-shirt / hoodie / hat / 技術文件，
+   * 這些進索引後會被當成球圖來源 → 圖片錯配的來源之一。
+   * 判斷依據：型號名不含任何球樣特徵詞。 */
+  if (NON_BALL_PRODUCT.test(title)) return;
+  /* 明顯不是球的名稱（球隊、大學、行銷用語…） */
+  if (NOT_A_BALL.test(title)) return;
   if (!index[key]) index[key] = { brand, model: title, url, page };
 }
 
@@ -100,6 +142,51 @@ function parseUrlset(xml, brand) {
   return n;
 }
 
+/* 從產品頁 HTML 挑出真正的球體照片。
+ *
+ * 為什麼不能只用 og:image：
+ *   Storm 官網的 og:image 是「產品代碼圖」（contents/BBMVIO/BBMVIO.png），
+ *   那是內部料號的示意圖，不是球 → 拿去當球圖會全部錯配。
+ *   真正的球照是頁面裡 product_pages/Balls/<Brand>/<Ball>/<file>.png 的連結。
+ *   同一個路徑下還混著 .pdf（技術資料表）與 .html（影片輪播）→ 只取圖檔。 */
+function pickImage(html) {
+  const imgExt = /\.(?:png|jpe?g|webp)(?:\?[^"'<>]*)?/i;
+  const allLinks = [...html.matchAll(/(?:href|src)="([^"]+)"/gi)].map(x => x[1]);
+  const ballImgs = allLinks.filter(u =>
+    /product_pages\/Balls\//i.test(u) && imgExt.test(u)
+    && !/video-carousel|\.pdf/i.test(u)
+    /* 排除模板變數（${sku} / '+attributeValue+'）與說明圖 */
+    && !/\$\{|\+attributeValue\+|\/Tech_Spec_Icons\/|\/Sequencing\/|\/Coresequencing\//i.test(u));
+  if (ballImgs.length) {
+    /* 只認真正的球體渲染圖。
+     *
+     * Storm 官網 product_pages/Balls/... 底下同時混著：
+     *   - xxx_NoShadow.png / xxx 3D Ball.png  → 真的球體渲染圖 ✔
+     *   - BBMVIO.png / EOS.png / Ion_Max.png    → 產品代碼圖（內部料號示意）✘
+     * 所以不能「有 product_pages/Balls 連結就用」，
+     * 必須命中 NoShadow / 3D Ball，否則會把料號圖配給球。
+     * 排除 teaser / hero / maintenance / tech data（宣傳圖或 PDF 封面）。 */
+    const junk = /teaser|hero|maintenance|tech|adsheet|ad-sheet|data|thumb/i;
+    const isBallRender = u => /noshadow|3d\s*ball/i.test(u) && !junk.test(u);
+    /* 優先用 NoShadow / 3D Ball 的渲染圖；
+     * 沒有就用任何 product_pages/Balls 底下的圖
+     * （實測 BBMVXD.png = Equinox Solid 真球照、BBMVCN.png = Concept 真球照，
+     *   這些檔名雖像料號但仍是球圖）。 */
+    const pick = ballImgs.find(isBallRender)
+      || ballImgs.find(u => !junk.test(u))
+      || '';
+    if (pick) return pick.replace(/&amp;/g, '&');
+  }
+  /* 其他品牌用 og:image */
+  const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+  if (!og) return '';
+  const img = og[1];
+  if (/logo|icon|favicon/i.test(img)) return '';
+  if (/commercebuild\.com.*\/contents\/BBM/i.test(img)) return '';  /* Storm 產品代碼圖 */
+  return img;
+}
+
 async function walk(brand, url, depth = 0) {
   const xml = await get(url);
   if (!xml || depth > 3) return 0;
@@ -120,25 +207,30 @@ async function walk(brand, url, depth = 0) {
         .map(x => x[1].trim())
         .filter(u => /bowling-ball|\/products\//i.test(u));
       console.log(`    ${brand}: ${pages.length} 個產品頁待抓`);
+      /* 並行抓頁面（8 路）。Storm 有 621 頁，序列抓要 7 分鐘以上，
+       * 在 CI 的 90 分鐘 timeout 內很危險 → 並行拉快到 1 分鐘左右。 */
+      const CONC = 8;
+      let idx = 0;
       let got = 0;
-      for (const pg of pages) {
-        const html = await get(pg);
-        if (!html) continue;
-        const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
-          || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
-        if (!og) continue;
-        const img = og[1];
-        if (/logo|icon|favicon/i.test(img)) continue;
-        const slug = decodeURIComponent(pg.split('/').filter(Boolean).pop() || '')
-          .replace(/\.(html?|php)$/i, '')
-          .replace(/[-_]+/g, ' ')
-          .replace(/\s*bowling ball\s*$/i, '')
-          .trim();
-        if (!slug) continue;
-        addRecord(brand, slug, img, pg);
-        got++;
-        await sleep(90);
+      async function worker() {
+        while (idx < pages.length) {
+          const pg = pages[idx++];
+          const html = await get(pg);
+          if (!html) continue;
+          const img = pickImage(html);
+          if (!img) continue;
+          const slug = decodeURIComponent(pg.split('/').filter(Boolean).pop() || '')
+            .replace(/\.(html?|php)$/i, '')
+            .replace(/[-_]+/g, ' ')
+            .replace(/\s*bowling ball\s*$/i, '')
+            .trim();
+          if (!slug) continue;
+          addRecord(brand, slug, img, pg);
+          got++;
+          checkpoint();
+        }
       }
+      await Promise.all(Array.from({ length: CONC }, worker));
       n = got;
     }
   }
@@ -146,6 +238,10 @@ async function walk(brand, url, depth = 0) {
 }
 
 for (const [brand, roots] of Object.entries(SITEMAP_ROOTS)) {
+  if (doneBrands.has(brand)) {
+    console.log(`  ${brand}: 已完成（續跑跳過）`);
+    continue;
+  }
   let total = 0;
   for (const r of roots) {
     const got = await walk(brand, r);
@@ -153,8 +249,25 @@ for (const [brand, roots] of Object.entries(SITEMAP_ROOTS)) {
     await sleep(200);
   }
   console.log(`  ${brand}: ${total} 筆`);
+  doneBrands.add(brand);
+  checkpoint(true);
   await sleep(300);
 }
 
-fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index }, null, 1));
+/* 清掉不符合規則的舊條目。
+ * 續跑機制會跳過已完成的品牌 → 那些品牌是用「舊版過濾規則」建的，
+ * 舊規則比現在寬鬆（例如 Swag 的 T-shirt / hoodie 會混進來）。
+ * 不清的話，這些非球商品會進到自動修復的比對來源裡 → 圖片錯配。
+ * 只刪「本來就不該在索引裡」的條目，不影響任何既有球資料。 */
+const beforeClean = Object.keys(index).length;
+let removed = 0;
+for (const [k, v] of Object.entries(index)) {
+  if (NON_BALL_PRODUCT.test(v.model) || NOT_A_BALL.test(v.model)) {
+    delete index[k];
+    removed++;
+  }
+}
+if (removed) console.log(`🧹 清掉 ${removed} 筆不符合規則的舊條目（${beforeClean} → ${Object.keys(index).length}）`);
+
+fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index, done: [...doneBrands] }, null, 1));
 console.log(`\n✅ 索引 ${Object.keys(index).length} 筆 → scraper/.brand_sitemap_index_cache.json`);
