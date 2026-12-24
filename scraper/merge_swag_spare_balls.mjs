@@ -34,6 +34,24 @@ if (!swag.length) {
 const slugify = s => String(s || '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
+/* Swag 官網只寫「Weights 16-12 pounds」→ 前端需要的是逐磅物件
+ * { "16": {rg,diff,mbDiff}, "12": {...} }。
+ * 塑膠 spare 球的 RG / Diff 各磅一致（官網只給一個值），
+ * 所以把球級的 rg / diff 展開到每一磅。 */
+function weightsToObject(spec) {
+  const out = {};
+  const w = String(spec.weights || '');
+  const m = w.match(/(\d+)\s*[-–]\s*(\d+)/);
+  if (!m) return out;
+  const rg = spec.rg || '';
+  const diff = spec.diff || '';
+  for (const lb of [Number(m[1]), Number(m[2])]) {
+    if (!lb || lb <= 0) continue;
+    out[String(lb)] = { rg, diff, mbDiff: '' };
+  }
+  return out;
+}
+
 let added = 0, enriched = 0;
 const before = db.length;
 /* 把球照 URL 也寫進 ball_images.json，
@@ -65,6 +83,11 @@ for (const s of swag) {
     if (!existing.finish && s.spec.finish) existing.finish = s.spec.finish;
     if (!existing.rg && s.spec.rg) existing.rg = s.spec.rg;
     if (!existing.differential && s.spec.diff) existing.differential = s.spec.diff;
+    /* 舊版寫入的是字串 "16-12"，前端需要逐磅物件 → 轉換 */
+    if (typeof existing.weights === 'string') {
+      const obj = weightsToObject({ weights: existing.weights, rg: existing.rg || s.spec.rg, diff: existing.differential || s.spec.diff });
+      if (Object.keys(obj).length) { existing.weights = obj; enriched++; }
+    }
     continue;
   }
 
@@ -88,7 +111,7 @@ for (const s of swag) {
     isSpare: true,
     source: 'swagbowling.com',
     sourceUrl: s.url,
-    weights: s.spec.weights || '',
+    weights: weightsToObject(s.spec),
   });
   added++;
   console.log(`  + ${s.brand} | ${s.model} | ${s.spec.coverstock} | RG ${s.spec.rg} | ${s.imgUrl ? '🖼' : '❌'}`);

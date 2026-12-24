@@ -118,6 +118,18 @@ node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗�
 node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗，沿用既有資料"
 node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗，沿用既有圖片"
 
+echo "=== [5c3/6] 自動修復色款錯圖（色款資料更新後再跑一次）==="
+# 色款錯配的修正來源是 ball_colourways.json（每個色款各自的圖），
+# 而那份資料是在 5c2 才更新的 → 所以自動修復要在那之後再跑一次。
+# 第一次執行（3f）處理「型號／品牌」層級的錯圖，這次處理色款層級。
+node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 色款錯圖自動修復失敗，沿用既有資料"
+
+echo "=== [5c4/6] 重抓被修正的縮圖 ==="
+# fix_ball_image_mismatch.mjs 會把受影響的縮圖標成 stale，
+# download_ball_thumbs.mjs 看到 stale 或來源 URL 變了就會重抓。
+# 否則線上仍是舊的錯圖。
+node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖重抓失敗，沿用既有縮圖"
+
 echo "=== [5d/6] 補齊材質類型與核心對稱性（珍珠/霧面/… 、對稱/非對稱）==="
 # 來源站 ReRack 的對稱性欄位名是 "Symmetry"，舊版抓 "Layout" 所以永遠抓不到；
 # 舊球頁面又常缺 "Cover type"，因此另外用 bowwwl 的欄位頁與品牌目錄表補齊。
