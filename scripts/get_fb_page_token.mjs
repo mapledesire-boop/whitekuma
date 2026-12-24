@@ -28,7 +28,8 @@ const REPO = process.env.GH_REPO || 'mapledesire-boop/whitekuma';
 const REDIRECT_URI = process.env.FB_REDIRECT_URI || 'https://mapledesire-boop.github.io/whitekuma/';
 const SCOPES = 'pages_read_engagement,pages_show_list';
 
-const APP_ID = process.argv[2];
+/* App ID 可以用參數傳，或放在 FB_APP_ID 環境變數／GitHub secret */
+const APP_ID = process.argv[2] || process.env.FB_APP_ID || '';
 const SECRET_ARG = process.argv[3];
 const CODE_ARG = process.argv[4];
 if (!APP_ID || SECRET_ARG === undefined) {
