@@ -59,9 +59,16 @@ for (const item of bc) {
      第一段就是系列名，例如 Exclusive / Bowling Ball）。 */
   let brand = BRAND_ALIAS[item.brand] || item.brand;
   if (!brand) {
-    const first = String(item.model).trim().split(/\s+/)[0];
-    /* 「Retractable Handle」這類是配件不是球 → 跳過 */
-    if (/^(retractable\s+handle|handle|grip|thumb|glove|ball\s*bag|kit|tool|sleeve|tote|holder)/i.test(first)) {
+    const modelAll = String(item.model).trim();
+    const first = modelAll.split(/\s+/)[0];
+    /* 「Retractable Handle」這類是配件不是球 → 跳過
+     *
+     * ⚠️ 這裡要比對「整個 model」而不是只有第一個詞：
+     * 原先寫 first（= "Retractable"）去比 /^(retractable\s+handle|...)/，
+     * 兩詞片語永遠不會命中 → 「Other | Retractable Handle」被當成球加進球庫。
+     * 球庫裡確實有 Ebonite | Pin Slasher 這種「Pin 開頭的真球」，
+     * 所以也不能用單字比對 → 一律比整個 model。 */
+    if (/^(retractable\s*handle|handle|grip|thumb|glove|ball\s*bag|kit|tool|sleeve|tote|holder|ball\s*rack|ball\s*return|wrist\s*guard|shoe|cover\s*bag)/i.test(modelAll)) {
       continue;
     }
     brand = /^(exclusive|bowling|ball|plastic|house|pro|pro[- ]?shop)/i.test(first)
