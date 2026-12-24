@@ -95,15 +95,37 @@ function colourWords(s) {
 }
 
 const dayKey = new Date().toISOString().slice(0, 10);
-let cache = { day: dayKey, index: {}, done: [] };
+let cache = { day: dayKey, index: {}, done: [], failed: [] };
 try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch {}
 
-/* 續跑：只抓還沒抓過的 slug */
-const already = new Set(Object.keys(cache.index || {}));
-if (process.env.WAYBACK_REBUILD === '1') { cache = { day: dayKey, index: {}, done: [] }; already.clear(); }
-if (cache.day !== dayKey) { cache = { day: dayKey, index: {}, done: [] }; already.clear(); }
+/* 續跑：只抓還沒抓過的 slug。
+ *
+ * 重要：Wayback 上的 Storm 舊站是「固定時點的存檔」（2008-12-18 那份），
+ * 內容不會變 → 索引沒有每天重建的理由。全量重建 = 每天打 157 次存檔站，
+ * 正是我們最不想對 web.archive.org 做的事。
+ * → 索引跨日保留，只在超過 REFRESH_DAYS 或明確要求時才重抓。 */
+const REFRESH_DAYS = 7;
+const ageDays = cache.day ? Math.floor((Date.now() - Date.parse(cache.day + 'T00:00:00Z')) / 86400000) : Infinity;
 
-console.log(`已有索引 ${already.size} 筆（${cache.day}）`);
+const already = new Set(Object.keys(cache.index || {}));
+if (process.env.WAYBACK_REBUILD === '1') {
+  cache = { day: dayKey, index: {}, done: [], failed: [], missing: [] };
+  already.clear();
+} else if (ageDays > REFRESH_DAYS) {
+  console.log(`索引已 ${ageDays} 天未更新 → 重建（Wayback 舊站內容固定，重建只是換存檔時點）`);
+  cache = { day: dayKey, index: {}, done: [], failed: [], missing: [] };
+  already.clear();
+}
+
+/* indexDay = 索引內容的建置日（不是「上次執行日」）。
+ * 每天執行都要寫入快取，但 indexDay 不該每天變，否則 ageDays 永遠是 0 → 永不重建。 */
+const indexDay = cache.day || dayKey;
+
+/* 上次失敗的 slug：因為不會進 index，下次執行自然會再試。
+ * 「存檔裡確實沒有球」的 slug：Wayback 存檔是固定時點的固定內容 → 永久性缺失，不重試。 */
+const missingSet = new Set(cache.missing || []);
+
+console.log(`已有索引 ${already.size} 筆（${cache.day || '無'}，${ageDays} 天前）`);
 
 /* 步驟 1：列出所有產品頁 slug */
 let slugs = [];
@@ -131,11 +153,26 @@ if (!slugs.length) {
   console.log(`→ ${slugs.length} 個 slug`);
 }
 
-const pending = slugs.filter(s => !already.has(s));
+const pending = slugs.filter(s => !already.has(s) && !missingSet.has(s));
 console.log(`待抓 ${pending.length} 個（並行 ${CONCURRENCY}）`);
 
 let done = 0, hit = 0, miss = 0;
 const index = { ...(cache.index || {}) };
+const failed = new Set();
+/* 存檔頁抓得到、但裡面沒有球（該 slug 當時不是產品頁，例如系列頁 'exclusive'）。
+ * Wayback 存檔是固定時點的固定內容 → 這種「確實沒有」是永久性的，不該每天重抓。 */
+const missing = new Set(missingSet);
+
+const save = () => fs.writeFileSync(
+  CACHE,
+  JSON.stringify(
+    {
+      day: indexDay, lastRun: dayKey, index,
+      done: Object.keys(index), failed: [...failed], missing: [...missing],
+    },
+    null, 1
+  )
+);
 
 await pool(pending, async (slug) => {
   const stamp = '20081218090406';
@@ -143,7 +180,7 @@ await pool(pending, async (slug) => {
   try {
     const html = await fetchText(url, 45000);
     const p = parseProductPage(html);
-    if (!p) { miss++; done++; return; }
+    if (!p) { missing.add(slug); miss++; done++; return; }
     index[slug] = {
       url: `https://web.archive.org/web/${stamp}im_/http://www.stormbowling.com/img/balls/${p.ballId}/ball-medium.jpg`,
       page: url,
@@ -155,13 +192,16 @@ await pool(pending, async (slug) => {
     };
     hit++; done++;
   } catch (e) {
+    /* 抓不到就記成失敗，不要記成「已完成」→ 下次（隔天或過期重建時）會再試 */
+    failed.add(slug);
     miss++; done++;
   }
   if (done % 20 === 0) {
     console.log(`  ${done}/${pending.length}（命中 ${hit}）`);
-    fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index, done: Object.keys(index) }, null, 1));
+    save();
   }
 });
 
-fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index, done: Object.keys(index) }, null, 1));
+save();
 console.log(`\n✅ 索引 ${Object.keys(index).length} 筆（新增命中 ${hit}、失敗 ${miss}）→ ${path.relative(process.cwd(), CACHE)}`);
+if (failed.size) console.log(`⚠️ ${failed.size} 個 slug 抓不到，下一次執行會重試`);
