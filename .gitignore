@@ -6,3 +6,10 @@ scraper/.colourway_probe.json
 
 # 補圖爬蟲的暫存快取（可重生成，不進版控）
 scraper/.sitemap_cache.json
+
+# 球圖自動修復用的可信來源索引（可重跑建置腳本產生，不進版控）
+# 理由：這幾個檔案合計約 2MB、且每次重建內容會變動，
+# 進版控會讓每次 diff 都很雜亂。建置腳本已在每日流程裡。
+scraper/.bowling_com_index_cache.json
+scraper/.bowwwl_index_cache.json
+scraper/.brand_sitemap_index_cache.json

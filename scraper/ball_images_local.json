@@ -113,7 +113,7 @@
  },
  "motiv_jackal_ghost_v2": {
   "file": "motiv_jackal_ghost_v2.webp",
-  "bytes": 10816
+  "bytes": 11324
  },
  "radical_intel_tour": {
   "file": "radical_intel_tour.webp",
@@ -693,7 +693,7 @@
  },
  "columbia_300_burst": {
   "file": "columbia_300_burst.webp",
-  "bytes": 43630
+  "bytes": 24608
  },
  "storm_hy_road": {
   "file": "storm_hy_road.webp",
@@ -737,7 +737,7 @@
  },
  "hammer_black_widow_viz_a_ball": {
   "file": "hammer_black_widow_viz_a_ball.webp",
-  "bytes": 40698
+  "bytes": 45634
  },
  "hammer_purple_pearl_urethane": {
   "file": "hammer_purple_pearl_urethane.webp",
@@ -1025,7 +1025,7 @@
  },
  "roto_grip_liberty": {
   "file": "roto_grip_liberty.webp",
-  "bytes": 21752
+  "bytes": 14046
  },
  "motiv_venom_shock_pearl": {
   "file": "motiv_venom_shock_pearl.webp",
@@ -1649,7 +1649,7 @@
  },
  "swag_ace": {
   "file": "swag_ace.webp",
-  "bytes": 5976
+  "bytes": 17730
  },
  "swag_craze_solid": {
   "file": "swag_craze_solid.webp",
@@ -1897,7 +1897,7 @@
  },
  "storm_fast": {
   "file": "storm_fast.webp",
-  "bytes": 47728
+  "bytes": 9130
  },
  "dv8_hellcat": {
   "file": "dv8_hellcat.webp",
@@ -7210,7 +7210,7 @@
  },
  "storm_mix_red_silver": {
   "file": "storm_mix_red_silver.webp",
-  "bytes": 12738
+  "bytes": 17134
  },
  "ebonite_mission_250k": {
   "file": "ebonite_mission_250k.webp",
@@ -7518,19 +7518,19 @@
  },
  "storm_manic": {
   "file": "storm_manic.webp",
-  "bytes": 18490
+  "bytes": 17064
  },
  "ebonite_boom": {
   "file": "ebonite_boom.webp",
-  "bytes": 10330
+  "bytes": 21496
  },
  "ebonite_evolve": {
   "file": "ebonite_evolve.webp",
-  "bytes": 13536
+  "bytes": 19722
  },
  "ebonite_magic_touch": {
   "file": "ebonite_magic_touch.webp",
-  "bytes": 8266
+  "bytes": 19752
  },
  "columbia_300_hyjinx": {
   "file": "columbia_300_hyjinx.webp",
@@ -7542,7 +7542,7 @@
  },
  "storm_el_nino_x_it": {
   "file": "storm_el_nino_x_it.webp",
-  "bytes": 3832
+  "bytes": 5900
  },
  "storm_tropical_surge_midnight": {
   "file": "storm_tropical_surge_midnight.webp",
@@ -7574,7 +7574,7 @@
  },
  "storm_electrical_storm": {
   "file": "storm_electrical_storm.webp",
-  "bytes": 2564
+  "bytes": 2656
  },
  "abs_ultra_bend_lv1_0_lv2_0_lv3_0_lv4_0_lv5_0_lv6_0": {
   "file": "abs_ultra_bend_lv1_0_lv2_0_lv3_0_lv4_0_lv5_0_lv6_0.webp",
@@ -8450,7 +8450,7 @@
  },
  "columbia_300_scout_black": {
   "file": "columbia_300_scout_black.webp",
-  "bytes": 8270
+  "bytes": 12804
  },
  "hammer_raw_hammer_black_solid": {
   "file": "hammer_raw_hammer_black_solid.webp",
@@ -9146,19 +9146,19 @@
  },
  "storm_mix_black_silver": {
   "file": "storm_mix_black_silver.webp",
-  "bytes": 19616
+  "bytes": 17536
  },
  "storm_mix_blue_silver": {
   "file": "storm_mix_blue_silver.webp",
-  "bytes": 23260
+  "bytes": 21820
  },
  "storm_mix_purple_silver": {
   "file": "storm_mix_purple_silver.webp",
-  "bytes": 18752
+  "bytes": 16734
  },
  "storm_mix_red_silver_gold": {
   "file": "storm_mix_red_silver_gold.webp",
-  "bytes": 30776
+  "bytes": 28632
  },
  "storm_mix_blackout": {
   "file": "storm_mix_blackout.webp",
@@ -9199,7 +9199,7 @@
  },
  "storm_iq_tour_blue": {
   "file": "storm_iq_tour_blue.webp",
-  "bytes": 11092
+  "bytes": 8308
  },
  "storm_iq_tour_purple": {
   "file": "storm_iq_tour_purple.webp",
@@ -13708,5 +13708,17 @@
  "motiv_primal_rage_5_yr_le": {
   "file": "motiv_primal_rage_5_yr_le.webp",
   "bytes": 17756
+ },
+ "swag_dragon_midnight_poly": {
+  "file": "swag_dragon_midnight_poly.webp",
+  "bytes": 13026
+ },
+ "swag_dragon_stained_glass_poly": {
+  "file": "swag_dragon_stained_glass_poly.webp",
+  "bytes": 25994
+ },
+ "swag_dragon_cotton_candy_poly": {
+  "file": "swag_dragon_cotton_candy_poly.webp",
+  "bytes": 20386
  }
 }

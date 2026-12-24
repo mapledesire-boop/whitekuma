@@ -1,0 +1,62 @@
+[
+  {
+    "brand": "Swag",
+    "model": "Dragon Stained Glass Poly",
+    "slug": "swag-dragon-stained-glass-poly-bowling-ball",
+    "url": "https://www.swagbowling.com/product/swag-dragon-stained-glass-poly-bowling-ball/",
+    "title": "SWAG Dragon Stained Glass Poly Bowling Ball",
+    "imgUrl": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-dragon-stained-glass-v2-600-jan2026.jpg",
+    "spec": {
+      "coverstock": "Polyester",
+      "core": "3 Piece Core",
+      "coreType": "Symmetric",
+      "finish": "Polished box finish",
+      "rg": "2.68",
+      "diff": "0.006",
+      "weights": "16-10",
+      "usbc": true
+    },
+    "status": "spare / plastic",
+    "isSpare": true
+  },
+  {
+    "brand": "Swag",
+    "model": "Dragon Midnight Poly",
+    "slug": "swag-dragon-midnight-poly-bowling-ball",
+    "url": "https://www.swagbowling.com/product/swag-dragon-midnight-poly-bowling-ball/",
+    "title": "SWAG Dragon Midnight Poly Bowling Ball",
+    "imgUrl": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-black-dragon-midnight-poly-600-jan2026.jpg",
+    "spec": {
+      "coverstock": "Polyester",
+      "core": "3 Piece Core",
+      "coreType": "Symmetric",
+      "finish": "Polished box finish",
+      "rg": "2.68",
+      "diff": "0.006",
+      "weights": "16-12",
+      "usbc": true
+    },
+    "status": "spare / plastic",
+    "isSpare": true
+  },
+  {
+    "brand": "Swag",
+    "model": "Dragon Cotton Candy Poly",
+    "slug": "swag-dragon-cotton-candy-poly-bowling-ball",
+    "url": "https://www.swagbowling.com/product/swag-dragon-cotton-candy-poly-bowling-ball/",
+    "title": "SWAG Dragon Cotton Candy Poly Bowling Ball",
+    "imgUrl": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-dragon-cotton-candy-poly-600-jan2026.jpg",
+    "spec": {
+      "coverstock": "Polyester",
+      "core": "3 Piece Core",
+      "coreType": "Symmetric",
+      "finish": "Polished box finish",
+      "rg": "2.68",
+      "diff": "0.006",
+      "weights": "16-12",
+      "usbc": true
+    },
+    "status": "spare / plastic",
+    "isSpare": true
+  }
+]
