@@ -83,6 +83,9 @@ echo "=== [3e/6] 建立可信圖源索引（自動修復錯配球圖用）==="
 node $NODE_MEM scraper/build_bowwwl_index.mjs || echo "⚠️ bowwwl 索引建立失敗"
 node $NODE_MEM scraper/build_bowling_com_index.mjs || echo "⚠️ bowling.com 索引建立失敗"
 node $NODE_MEM scraper/build_brand_sitemap_index.mjs || echo "⚠️ 品牌 sitemap 索引建立失敗"
+# Storm 舊站（Wayback）索引：停產款的球照只剩存檔，
+# 而且舊站 slug 帶色款（big-hit-blue-red-pearl）→ 色款錯配的最佳交叉比對來源。
+node $NODE_MEM scraper/build_wayback_storm_index.mjs || echo "⚠️ Wayback Storm 索引建立失敗"
 
 echo "=== [3f/6] 自動修復錯配球圖（全自動，不需人工維護）==="
 # 只改「確定是錯圖」的球；找不到可靠替代就保留原圖並記錄到

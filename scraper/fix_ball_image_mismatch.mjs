@@ -163,6 +163,50 @@ function idFromUrl(u) {
   return segs.length ? norm(segs[segs.length - 1]) : '';
 }
 
+/* 真色款詞：排除 pearl / solid —— 那是材質/表面處理，不是顏色。
+ * 把 pearl 當顏色會造成大量誤判（Pearl 球常配任意底色）。 */
+const TRUE_COLOUR_WORDS = new Set([
+  'black', 'blue', 'red', 'green', 'gold', 'silver', 'purple', 'pink',
+  'white', 'clear', 'orange', 'yellow', 'cyan', 'magenta', 'turquoise',
+  'violet', 'chrome', 'carbon', 'teal', 'navy', 'bronze', 'rainbow',
+  'swirl', 'royal', 'plum', 'ivory', 'maroon', 'olive', 'lime', 'gray',
+  'grey', 'tan', 'beige', 'brown', 'amber', 'copper', 'gunmetal',
+  'burgundy', 'fuchsia', 'chartreuse', 'tangerine', 'scarlet', 'ice',
+  'emerald', 'lavender',
+]);
+function trueColourWords(s) {
+  return new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => TRUE_COLOUR_WORDS.has(w)));
+}
+
+/* 規則 D2：色款「部分不符」 —— 型號的顏色沒有全部出現在圖檔名，
+ * 或圖檔名多出型號沒有的顏色 → 這張圖是別的色款。
+ *
+ * 規則 D 只看「完全沒有交集」→ 漏掉最常見的一類：
+ *   Storm | Tropical Storm - Green / Yellow 的圖是 storm-tropical-storm-pearl-blue-yellow.png
+ *   （有 yellow 這個共同詞就放行，但整張圖其實是藍黃色）
+ *   Motiv | Freestyle Pink Black 的圖是 motiv-freestyle-black-blue-front.png
+ *   900 Global | Afterburner - Purple/Black 的圖是 900-global-afterburner-blue-black.png
+ * 這些靠看檔名就能確認是錯圖。 */
+function colourPartialMismatch(ball, rec) {
+  const mc = trueColourWords(ball.model);
+  if (!mc.size) return null;
+  const fc = trueColourWords(rawFileName(rec.url));
+  if (!fc.size) return null;
+  const missing = [...mc].filter(c => !fc.has(c));
+  /* 只看「型號的顏色沒出現在圖檔名」這個方向。
+   * 反方向（圖檔名多出型號沒有的顏色）不夠可靠：
+   * 有些圖檔名會多寫顏色（例：Storm Ice Storm → Storm-Ice-Storm-Teal-Silver
+   * 其實是多色款的通版圖），判成錯圖會誤修。 */
+  if (!missing.length) return null;
+  if (missing.length === mc.size && fc.size === mc.size) return null;
+  return {
+    fileColours: [...fc].join('/'),
+    modelColours: [...mc].join('/'),
+    missing: missing.join('/'),
+  };
+}
+
 /* 圖片是否可接受：檔名含型號詞，且不是非球商品 */
 function imgAcceptable(url, ball, title) {
   if (!url) return false;
@@ -373,15 +417,54 @@ const wbIndex = (() => {
   catch { return {}; }
 })();
 
+/* 舊站 slug 的正規化形式 → 用來比對我們的球名
+ * 舊站 slug 帶色款：classic/big-hit-blue-red-pearl → "big hit blue red pearl"
+ * 我們的球名可能是「Big Hit Blue/Red Pearl」或「Big Hit - Blue/Red Pearl」。 */
+function waybackKey(slug) {
+  return norm(String(slug || '').split('/').pop().replace(/[-_]+/g, ' '));
+}
+
+/* 球名 → 舊站 slug 的候選
+ * 「Big Hit Blue/Red Pearl」→ big hit blue red pearl
+ * 「Blast - Strawberry」→ blast strawberry
+ * 「Clear Storm Teal」→ clear storm teal */
+function waybackCandidates(ball) {
+  const raw = String(ball.model || '').toLowerCase();
+  const out = new Set();
+  /* 去掉分隔符號後的整串 */
+  out.add(raw.replace(/[^a-z0-9]+/g, ' ').trim());
+  /* 去掉「- 之後的色款」：Blast - Strawberry → blast */
+  const core = raw.split(/\s*[-–—]\s*/)[0].replace(/[^a-z0-9]+/g, ' ').trim();
+  out.add(core);
+  return [...out].filter(Boolean);
+}
+
 function fromWayback(ball) {
-  const brand = String(ball.brand || '').toLowerCase().trim();
-  const modelRaw = String(ball.model || '').toLowerCase().trim();
-  const models = [modelRaw];
-  const noColor = modelRaw.split(/\s*[-–—]\s*(?=[a-z])/)[0].trim();
-  if (noColor && noColor !== modelRaw) models.push(noColor);
-  for (const m of models) {
-    const hit = wbIndex[norm(brand + ' ' + m)];
-    if (hit && hit.url) return hit.url;   /* 存檔圖的檔名沒有型號 → 不做 imgAcceptable 檢查 */
+  /* 這份索引的鍵是 slug（如 classic/big-hit-blue-red-pearl），
+   * 值裡的 model 是舊站產品頁的標題。 */
+  const brand = norm(ball.brand || '');
+  if (brand !== 'storm') return '';   /* 目前只建了 Storm 的舊站索引 */
+
+  const cands = waybackCandidates(ball);
+  /* 核心詞 = 去掉色款後的型號詞（Set 去重後可能只剩 1 個 → 取最後一個） */
+  const coreWords = cands[cands.length - 1].split(' ').filter(Boolean);
+
+  /* 1) slug 的核心詞完全命中我們的球名核心詞 */
+  const mc = colourWords(ball.model);
+  for (const [slug, v] of Object.entries(wbIndex)) {
+    const sk = waybackKey(slug);
+    /* slug 詞集合要包含我們的核心詞 */
+    const sWords = sk.split(' ').filter(Boolean);
+    const cWords = coreWords;
+    if (!cWords.length) continue;
+    if (!cWords.every(w => sWords.includes(w))) continue;
+    /* 色款檢查：舊站標題的顏色要跟我們的球名顏色有交集
+     * （舊站每個色款各有自己的球照 → 這正是修色款錯配的最佳來源） */
+    if (mc.size) {
+      const vc = colourWords(v.model);
+      if (vc.size && ![...vc].some(t => mc.has(t))) continue;
+    }
+    return v.url;
   }
   return '';
 }
@@ -659,6 +742,27 @@ for (const b of balls) {
       why: `圖片是別的色款（檔名顏色 ${cm.fileColours}，該球顏色 ${cm.modelColours}）`,
       colourMismatch: cm,
     });
+    continue;
+  }
+
+  /* 規則 D2：色款「部分不符」 → 也是別的色款的圖 */
+  const cm2 = colourPartialMismatch(b, rec);
+  if (cm2) {
+    /* 只有在「真的有替代圖」時才當成錯配。
+     * 有些球名帶的顏色在官方檔名裡本來就不出現
+     * （例：Storm Lights Out TE - Black/Red 的官方檔名是
+     *  storm-lights-out-te-black.png，red 是 logo 配色），
+     * 這種不是錯配，卻沒有替代圖可換 → 不修、也不記為待解。 */
+    const alt = fromColourways(b);
+    if (!alt || norm(alt) === norm(rec.url)) continue;
+    const need2 = (cm2.missing || '').split('/').filter(Boolean);
+    const got2 = trueColourWords(rawFileName(alt));
+    if (need2.length && !need2.every(c => got2.has(c))) continue;
+    suspects.push({
+      ball: b, key, rec,
+      why: `圖片是別的色款（檔名顏色 ${cm2.fileColours}，該球顏色 ${cm2.modelColours}；缺 ${cm2.missing || '無'}／多 ${cm2.extra || '無'}）`,
+      colourMismatch: cm2,
+    });
   }
 }
 
@@ -676,6 +780,7 @@ for (const s of suspects) {
   let from = '';
   for (const [name, fn] of [
     ['colourways 色款圖', fromColourways],
+    ['Storm 舊站存檔', fromWayback],
     ['bowwwl 型號頁', fromBowwwlModelPage],
     ['品牌官網 sitemap', fromBrandSitemap],
     ['bowwwl 索引', fromBowwwlIndex],
@@ -685,8 +790,31 @@ for (const s of suspects) {
     ['品牌���網', fromBrandSite],
   ]) {
     try { newUrl = await fn(ball); } catch (e) { newUrl = ''; }
-    if (newUrl) { from = name; break; }
-    await sleep(300);
+    if (!newUrl) { await sleep(300); continue; }
+
+    /* A fix must actually change the image, and the new filename must
+     * contain the colour that was missing. Sources without colour
+     * overlap (e.g. the generic <model>-various-colors image) leave
+     * rule D2 unresolved -> that is not a fix, so try the next source. */
+    if (s.colourMismatch && norm(newUrl) === norm(rec.url)) {
+      console.log(`  [warn] ${name}: same image as current -> next source`);
+      newUrl = "";
+      await sleep(300);
+      continue;
+    }
+    if (s.colourMismatch && s.colourMismatch.missing) {
+      const need = s.colourMismatch.missing.split("/").filter(Boolean);
+      const got = trueColourWords(rawFileName(newUrl));
+      if (need.length && !need.every(c => got.has(c))) {
+        console.log(`  [warn] ${name}: candidate filename lacks missing colour (${need.join("/")}) -> next source`);
+        newUrl = "";
+        await sleep(300);
+        continue;
+      }
+    }
+
+    from = name;
+    break;
   }
 
   if (newUrl) {

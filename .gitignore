@@ -13,3 +13,5 @@ scraper/.sitemap_cache.json
 scraper/.bowling_com_index_cache.json
 scraper/.bowwwl_index_cache.json
 scraper/.brand_sitemap_index_cache.json
+scraper/.wayback_storm_index_cache.json
+scraper/.wayback_storm_slugs.json

@@ -2650,7 +2650,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_eagle_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-break-core.png?itok=NSNR5fAv",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_eagle_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -2842,7 +2842,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_honey_badger_black_edition.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-grapnel-2-0-ai-core.png?itok=n_c1JfwQ",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_honey_badger_black_edition.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -2873,7 +2873,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_honey_badger_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-grapnel-core.png?itok=M6_F-uE1",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_honey_badger_black_silver.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -2904,7 +2904,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_honey_badger_extreme_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-grapnel-core.png?itok=M6_F-uE1",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_honey_badger_extreme_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -2935,7 +2935,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_honey_badger_teal.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-grapnel-core.png?itok=M6_F-uE1",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_honey_badger_teal.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -2976,7 +2976,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_honey_badger_wine_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-grapnel-2-0-ai-core.png?itok=n_c1JfwQ",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_honey_badger_wine_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -4418,7 +4418,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_origin_black_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-ellipse-ai-core.png?itok=AhtD3isP",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_origin_black_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -4459,7 +4459,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_reality_magenta.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-disturbance-ai-core.png?itok=xIli2so0",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_reality_magenta.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -4717,7 +4717,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/900_global_the_break_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/900-global-the-break-core.png?itok=y4TC7W8v",
+    "coreImg": "/whitekuma/balls/ballimg/core_900_global_the_break_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -6311,7 +6311,7 @@
     "condition": "ドライ〜ライト",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/absolution-beam/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_beam.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_abs_absolution_beam.webp"
   },
   {
     "slug": "abs-archrival-gold",
@@ -6345,7 +6345,7 @@
     "condition": "ミディアム",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/archrival-gold/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_arch_rival.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_abs_archrival_gold.webp"
   },
   {
     "slug": "900-global-x",
@@ -6508,7 +6508,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/amf_omg_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/amf-omg-core.png?itok=uPwb2feC",
+    "coreImg": "/whitekuma/balls/ballimg/core_amf_omg_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -7116,7 +7116,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_black_rhino_pro.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-rhino-pro-2-piece-core.png?itok=qLFBO8mG",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_black_rhino_pro.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -7157,7 +7157,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_black_rhino_pro_vintage.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-vintage-light-bulb-plus-core.png?itok=LR55cbO0",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_black_rhino_pro_vintage.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -9344,7 +9344,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_fury_emerald_black_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-fury-core.png?itok=s0A_VOEv",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_fury_emerald_black_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -9385,7 +9385,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_fury_orange_red_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-fury-core.png?itok=s0A_VOEv",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_fury_orange_red_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -9426,7 +9426,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_fury_pink_ice_silver_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-fury-core.png?itok=s0A_VOEv",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_fury_pink_ice_silver_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -9467,7 +9467,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_fury_purple_blue_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-fury-core.png?itok=s0A_VOEv",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_fury_purple_blue_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -9508,7 +9508,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_fury_red_blue_black_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-fury-core.png?itok=s0A_VOEv",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_fury_red_blue_black_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -11205,7 +11205,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_knock_out_black_and_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/melee-low-rg-core.png?itok=lQOaFOt7",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_knock_out_black_and_blue.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -13079,7 +13079,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_purple_rhino_pro_1992.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-rhino-pro-2-piece-core.png?itok=qLFBO8mG",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_purple_rhino_pro_1992.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -15522,7 +15522,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_arctic_blast.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_arctic_blast.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15548,7 +15548,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_berry_blast.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_berry_blast.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15574,7 +15574,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_caribbean_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_caribbean_blue.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15600,7 +15600,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_deep_space.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_deep_space.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15626,7 +15626,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_frozen_bliss.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_frozen_bliss.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15652,7 +15652,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_indigo_swirl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_indigo_swirl.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15678,7 +15678,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_night_sky.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_night_sky.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15704,7 +15704,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_ocean_reef.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_ocean_reef.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15730,7 +15730,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_razzle_dazzle.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_razzle_dazzle.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -15756,7 +15756,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/brunswick_tzone_scarlet_shadow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_brunswick_tzone_scarlet_shadow.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -19703,7 +19703,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_black_silver.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19745,7 +19745,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_blue_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_blue_green.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19787,7 +19787,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_blue_orange_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_blue_orange_green.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19829,7 +19829,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_navy_purple_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_navy_purple_yellow.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19871,7 +19871,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_neon_orange_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_neon_orange_green.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19913,7 +19913,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_orange_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_orange_purple.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19955,7 +19955,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_pink_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_pink_black.webp"
   },
   {
     "brand": "Columbia 300",
@@ -19997,7 +19997,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_red_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_red_blue.webp"
   },
   {
     "brand": "Columbia 300",
@@ -20039,7 +20039,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_freeze_scarlet_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-modified-messenger-core.png?itok=-0Fbi4NT"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_freeze_scarlet_black.webp"
   },
   {
     "slug": "columbia-300-full-swing",
@@ -20507,7 +20507,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_jazz_orange_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-jazz-core.png?itok=eTyuFSNw"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_jazz_orange_yellow.webp"
   },
   {
     "brand": "Columbia 300",
@@ -20539,7 +20539,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_jazz_purple_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-jazz-core.png?itok=eTyuFSNw"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_jazz_purple_pink.webp"
   },
   {
     "brand": "Columbia 300",
@@ -20571,7 +20571,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_jazz_red_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-jazz-core.png?itok=eTyuFSNw"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_jazz_red_blue.webp"
   },
   {
     "slug": "columbia-300-piranha-solid",
@@ -21927,7 +21927,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_messenger_powercor_pearl_blue_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-messenger-powercor-core.png?itok=xNM09FVL",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_messenger_powercor_pearl_blue_red.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -22081,7 +22081,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_black_blue_bronze.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_black_blue_bronze.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22123,7 +22123,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_black_cherry_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_black_cherry_yellow.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22165,7 +22165,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_purple_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_purple_blue_silver.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22207,7 +22207,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_purple_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_purple_pink.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22249,7 +22249,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_red_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_red_gold.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22291,7 +22291,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_red_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_red_silver.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22333,7 +22333,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_red_smoke_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_red_smoke_white.webp"
   },
   {
     "brand": "Columbia 300",
@@ -22375,7 +22375,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_nitrous_silver_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-nitrous-core.png?itok=gxMB2aoa"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_nitrous_silver_black.webp"
   },
   {
     "slug": "columbia-300-pulse-hybrid",
@@ -24357,7 +24357,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_scout_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebi-pancake-core.png?itok=9xNchELX",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_scout_black.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -24438,7 +24438,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_speed_deep_bruise_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/columbia-300-shifter-core.png?itok=iPo9_0xn",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_speed_deep_bruise_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -24984,7 +24984,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_mint_frost.webp"
   },
   {
     "slug": "dv8-decree",
@@ -25887,7 +25887,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_black_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_black_blue.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -25913,7 +25913,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_diamond.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_diamond.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -25939,7 +25939,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_lava.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_lava.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -25965,7 +25965,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_lava_fire.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_lava_fire.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -25991,7 +25991,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_lime_swirl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_lime_swirl.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -26017,7 +26017,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_patriot_sparkle.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_patriot_sparkle.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -26043,7 +26043,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_peek_a_boo_berry.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_peek_a_boo_berry.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -26069,7 +26069,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_pink_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_pink_black.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -26095,7 +26095,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_scarlet.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_scarlet.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -26121,7 +26121,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/columbia_300_white_dot_wild_orchid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_columbia_300_white_dot_wild_orchid.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -32691,7 +32691,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/ebonite_fireball_purple_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebonite-fireball-core.png?itok=J6Nbe1oG",
+    "coreImg": "/whitekuma/balls/ballimg/core_ebonite_fireball_purple_gold.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -32752,7 +32752,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/ebonite_game_breaker_3_black_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebonite-enhanced-v2-core.png?itok=yUO-eYk0",
+    "coreImg": "/whitekuma/balls/ballimg/core_ebonite_game_breaker_3_black_blue.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -34577,7 +34577,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/ebonite_pearlized_red_wolf.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebonite-wolf-core.png?itok=QnzuEt8Q",
+    "coreImg": "/whitekuma/balls/ballimg/core_ebonite_pearlized_red_wolf.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -37723,7 +37723,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_3_d_offset_black_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-high-rev-offset-core.png?itok=B6xGYq_f",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_3_d_offset_black_solid.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -37764,7 +37764,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_3_d_offset_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-high-rev-offset-core.png?itok=B6xGYq_f",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_3_d_offset_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -37805,7 +37805,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_3_d_offset_purple_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-high-rev-offset-core.png?itok=B6xGYq_f",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_3_d_offset_purple_silver.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -37846,7 +37846,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_3_d_offset_red_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-high-rev-offset-core.png?itok=B6xGYq_f",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_3_d_offset_red_solid.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -39165,7 +39165,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_axe_black_smoke.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_axe_black_smoke.webp"
   },
   {
     "brand": "Hammer",
@@ -39192,7 +39192,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_axe_green_smoke.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_axe_green_smoke.webp"
   },
   {
     "brand": "Hammer",
@@ -39219,7 +39219,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_axe_pink_smoke.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_axe_pink_smoke.webp"
   },
   {
     "brand": "Hammer",
@@ -39246,7 +39246,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_axe_purple_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_axe_purple_pink.webp"
   },
   {
     "brand": "Hammer",
@@ -39273,7 +39273,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_axe_purple_smoke.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5"
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_axe_purple_smoke.webp"
   },
   {
     "slug": "hammer-backlash",
@@ -39332,7 +39332,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_backlash_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/hammer-saucer-core.png?itok=FsNqdfqi",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_backlash_blue_silver.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -39373,7 +39373,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_backlash_red_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/hammer-saucer-core.png?itok=FsNqdfqi",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_backlash_red_purple.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -39414,7 +39414,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_big_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_big_blue.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -39455,7 +39455,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_big_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_big_blue_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -39496,7 +39496,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_big_blue_spare.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebi-pancake-core.png?itok=9xNchELX",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_big_blue_spare.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -39537,7 +39537,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-led-core.png?itok=ynEtnvTF",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -39621,7 +39621,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_2_0_ghost_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_2_0_ghost_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -39662,7 +39662,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_2_0_hybrid_black_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_2_0_hybrid_black_gold.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -39703,7 +39703,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_3_0_hybrid_black_sapphire.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_3_0_hybrid_black_sapphire.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -39744,7 +39744,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_3_0_poison_black_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_3_0_poison_black_solid.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -39785,7 +39785,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_3_0_poison_black_burgundy_cherry.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_3_0_poison_black_burgundy_cherry.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -39931,7 +39931,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_black_pearl_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_black_pearl_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -39972,7 +39972,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_black_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_black_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -40013,7 +40013,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_black_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_black_gold.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -40054,7 +40054,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_caramel_urethane_bgd.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_caramel_urethane_bgd.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -40095,7 +40095,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_clear.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebi-pancake-core.png?itok=9xNchELX",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_clear.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -40242,7 +40242,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_gold.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -40283,7 +40283,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_grey_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_grey_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41526,7 +41526,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_pink.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -41567,7 +41567,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_purple_pearl_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_purple_pearl_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41608,7 +41608,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_purple_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_purple_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41649,7 +41649,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_red_pearl_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_red_pearl_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41733,7 +41733,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_urethane_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_urethane_blue_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41774,7 +41774,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_urethane_pink_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_urethane_pink_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -41858,7 +41858,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_black_widow_xr_gold_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_black_widow_xr_gold_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -42005,7 +42005,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_blue_vibe_2006.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/hammer-vibe-core.png?itok=3fqNdjmU",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_blue_vibe_2006.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -42046,7 +42046,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_blue_vibe_2017.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/hammer-vibe-core.png?itok=3fqNdjmU",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_blue_vibe_2017.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -44424,7 +44424,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_head_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-spheroid-core-2025.png?itok=fo-fHO3m",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_head_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -44465,7 +44465,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_hot_sauce_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-contrusion-core.png?itok=B2LfVs6x",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_hot_sauce_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -44506,7 +44506,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_magenta_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-led-core.png?itok=ynEtnvTF",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_magenta_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -45298,7 +45298,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_purple_pearl_urethane_kr_limited.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-led-core.png?itok=ynEtnvTF",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_purple_pearl_urethane_kr_limited.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -45334,7 +45334,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_purple_solid_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-fab-core.png?itok=okKiqWPw",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_purple_solid_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -45375,7 +45375,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_purple_vibe.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/hammer-vibe-core.png?itok=3fqNdjmU",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_purple_vibe.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -46104,7 +46104,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_razyr_black_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebi-pancake-core.png?itok=9xNchELX",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_razyr_black_red.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -46145,7 +46145,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_razyr_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/ebi-pancake-core.png?itok=9xNchELX",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_razyr_purple.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -46456,7 +46456,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_red_pearl_urethane.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-fab-core.png?itok=okKiqWPw",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_red_pearl_urethane.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -47918,7 +47918,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_spike_black_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-nasty-core.png?itok=Nk5elNOx",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_spike_black_blue.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -47959,7 +47959,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_spike_black_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-nasty-core.png?itok=Nk5elNOx",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_spike_black_gold.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -48000,7 +48000,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_spike_orange_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-nasty-core.png?itok=Nk5elNOx",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_spike_orange_blue.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -48147,7 +48147,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_taboo_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_taboo_blue_silver.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -48188,7 +48188,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_taboo_deep_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-taboo-core.png?itok=95jW0X1-",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_taboo_deep_purple.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -48229,7 +48229,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_taboo_jet_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-gas-mask-core.png?itok=EBdvyMhp",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_taboo_jet_black.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -48371,7 +48371,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_vibe_purple_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-vibe-core.jpg?itok=jHFQRuWD",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_vibe_purple_gold.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -48412,7 +48412,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_web_pearl_2019.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-spheroid-core.png?itok=jLjiGdhB",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_web_pearl_2019.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -48453,7 +48453,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_web_pearl_2021_jade_smoke.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-spheroid-core.png?itok=jLjiGdhB",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_web_pearl_2021_jade_smoke.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -48489,7 +48489,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/hammer_x_twelve_black_p.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/hammer-vibe-2-0-core_0.jpg?itok=s3sKlXT_",
+    "coreImg": "/whitekuma/balls/ballimg/core_hammer_x_twelve_black_p.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -53409,7 +53409,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/legends_black_pearl_atlantis.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/legends-dynasty-core.png?itok=YOAOYaAA",
+    "coreImg": "/whitekuma/balls/ballimg/core_legends_black_pearl_atlantis.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -53435,7 +53435,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/legends_blue_diamond_limited.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/legends-dynasty-v2-core.png?itok=rOY-9FmZ",
+    "coreImg": "/whitekuma/balls/ballimg/core_legends_blue_diamond_limited.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -53831,7 +53831,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_ascend_dark_purple_purple_blue_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_dark_purple_purple_blue_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -53868,7 +53868,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_ascend_green_teal_black_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_green_teal_black_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -53905,7 +53905,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_ascend_navy_teal_yellow_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_navy_teal_yellow_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -53942,7 +53942,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_ascend_red_black_tangerine_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_red_black_tangerine_m_logo.webp"
   },
   {
     "slug": "motiv-ascend-red-black-tangerine",
@@ -53980,7 +53980,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_red_black_tangerine.webp"
   },
   {
     "slug": "motiv-ascend-dark-purple-purple-blue",
@@ -54018,7 +54018,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_dark_purple_purple_blue.webp"
   },
   {
     "brand": "Motiv",
@@ -54181,7 +54181,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_green_teal_black.webp"
   },
   {
     "brand": "Motiv",
@@ -54237,7 +54237,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-flux-v2-core.png?itok=yp7yebwu"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascend_navy_teal_yellow.webp"
   },
   {
     "brand": "Motiv",
@@ -54557,7 +54557,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_ascent_pearl_green_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-recon-core.png?itok=UNtdO9_M",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_ascent_pearl_green_purple.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -54750,7 +54750,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_black_green_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_black_green_pink.webp"
   },
   {
     "brand": "Motiv",
@@ -54792,7 +54792,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_black_green_pink_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_black_green_pink_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -54834,7 +54834,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_black_yellow_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_black_yellow_pink.webp"
   },
   {
     "brand": "Motiv",
@@ -54876,7 +54876,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_black_yellow_pink_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_black_yellow_pink_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -54918,7 +54918,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_navy_red_blue_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_navy_red_blue_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -54960,7 +54960,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_purple_silver_black_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_purple_silver_black_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -55002,7 +55002,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_red_gold_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_red_gold_black.webp"
   },
   {
     "brand": "Motiv",
@@ -55044,7 +55044,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_sky_blue_silver_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_sky_blue_silver_white.webp"
   },
   {
     "brand": "Motiv",
@@ -55086,7 +55086,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_aspire_sky_blue_silver_white_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_sky_blue_silver_white_m_logo.webp"
   },
   {
     "brand": "Motiv",
@@ -55342,7 +55342,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_navy_red_blue.webp"
   },
   {
     "slug": "motiv-aspire-purple-silver-black",
@@ -55385,7 +55385,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_aspire_purple_silver_black.webp"
   },
   {
     "slug": "motiv-aspire-sky-silver-white",
@@ -56944,7 +56944,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_freestyle_black_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-recon-core.png?itok=UNtdO9_M"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_freestyle_black_blue_pearl.webp"
   },
   {
     "brand": "Motiv",
@@ -56986,7 +56986,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_freestyle_pink_black_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-recon-core.png?itok=UNtdO9_M"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_freestyle_pink_black_pearl.webp"
   },
   {
     "slug": "motiv-gt1",
@@ -59267,7 +59267,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_green_silver_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_green_silver_white.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -59308,7 +59308,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_green_silver_white_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_green_silver_white_m_logo.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -59349,7 +59349,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_red_navy_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_red_navy_blue.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -59390,7 +59390,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_red_navy_blue_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_red_navy_blue_m_logo.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -59431,7 +59431,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_yellow_pink_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_yellow_pink_blue.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -59472,7 +59472,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_propel_yellow_pink_blue_m_logo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-tyro-core.png?itok=ahTwR4kO",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_propel_yellow_pink_blue_m_logo.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -61299,7 +61299,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/motiv_recon_rx1_orange.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/motiv-recon-core.png?itok=UNtdO9_M",
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_recon_rx1_orange.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -65059,7 +65059,7 @@
     "condition": "ミディアム",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b6/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_accuroll5.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_nanodesu_accu_roll.webp"
   },
   {
     "slug": "motiv-united-revolt",
@@ -66438,7 +66438,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/motiv-flux-core.png?itok=JhAocBhP"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_thrill_blue_purple_pearl.webp"
   },
   {
     "slug": "motiv-thrill-magenta-wine-pearl",
@@ -66471,7 +66471,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/motiv-flux-core.png?itok=JhAocBhP"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_thrill_magenta_wine_pearl.webp"
   },
   {
     "slug": "motiv-thrill-pink-yellow-pearl",
@@ -66504,7 +66504,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/motiv-flux-core.png?itok=JhAocBhP"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_thrill_pink_yellow_pearl.webp"
   },
   {
     "slug": "motiv-top-thrill-blue-green",
@@ -67089,7 +67089,7 @@
     "releaseTs": null,
     "status": null,
     "isNew": false,
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_vip_affliction.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_motiv_vip_affliction_limited_edition.webp"
   },
   {
     "slug": "motiv-vip-exj-limited-edition",
@@ -73115,7 +73115,7 @@
     "condition": "ミディアム～ミディアムヘビー",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/conquest/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_conquest.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_pro_am_conquest.webp"
   },
   {
     "slug": "radical-results-plus",
@@ -74996,7 +74996,7 @@
     "condition": "ミディアム～ミディアムヘビー",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/lastinvader/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/core_inv.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_pro_am_lastinvader.webp"
   },
   {
     "slug": "pro-am-race-p1000",
@@ -75064,7 +75064,7 @@
     "condition": "ライト～ミディアム",
     "origin": "Japan",
     "sourceUrl": "https://www.absbowling.co.jp/product/red-ranger/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_ranger-1.png"
+    "coreImg": "/whitekuma/balls/ballimg/core_pro_am_red_ranger.webp"
   },
   {
     "slug": "pro-am-super-volante",
@@ -75260,7 +75260,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/probowl_challenger_pearl_various_colors.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/probowl-challenger-core.png?itok=yzGVkmA3",
+    "coreImg": "/whitekuma/balls/ballimg/core_probowl_challenger_pearl_various_colors.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75286,7 +75286,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_antidote_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-140%20core.png?itok=RtLSCT5g",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_antidote_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75312,7 +75312,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_blood_moon_rising_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-19-5-dual-density-core.png?itok=WSEeSRYT",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_blood_moon_rising_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -75338,7 +75338,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_blue_moon.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-195-core.png?itok=Js-SjQz2",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_blue_moon.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -75364,7 +75364,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_blueprint_pearl_project_1_618.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-19-5-symmetric.png?itok=QJx5aoUW",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_blueprint_pearl_project_1_618.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75390,7 +75390,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_blueprint_project_1_618.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-19-5-symmetric.png?itok=QJx5aoUW",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_blueprint_project_1_618.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -75416,7 +75416,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_force_pink_label.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-precessional-core.png?itok=1p8FHk4D",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_force_pink_label.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -75442,7 +75442,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_fortress_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-equinox-core.png?itok=U59fnlzu",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_fortress_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -75608,7 +75608,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_aqua_silver_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_aqua_silver_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75634,7 +75634,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_black_hot_pink_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_black_hot_pink_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75660,7 +75660,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_black_silver_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_black_silver_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75686,7 +75686,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_blue_dark_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_blue_dark_blue_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75712,7 +75712,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_purple_steel_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_purple_steel_blue_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75738,7 +75738,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_pearl_path_rising_red_white_blue_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core.png?itok=XWm46a_4",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_pearl_path_rising_red_white_blue_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -75764,7 +75764,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_solid_path_rising_black_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core_0.png?itok=1H2c-PkF",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_solid_path_rising_black_solid.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -75790,7 +75790,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_path_rising_solid_path_rising_purple_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-new-era-139-core_0.png?itok=1H2c-PkF",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_path_rising_solid_path_rising_purple_solid.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -75816,7 +75816,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_pathogen_plague_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-19-5-urethane-core.png?itok=Cm2BbaTG",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_pathogen_plague_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Asymmetric"
   },
@@ -75842,7 +75842,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_pink_moon.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-sg-19-5-dual-density-core.png?itok=WSEeSRYT",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_pink_moon.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -75883,7 +75883,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/pyramid_prime_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/pyramid-fractal-torus-core.jpg?itok=gEpdvrzL",
+    "coreImg": "/whitekuma/balls/ballimg/core_pyramid_prime_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -78766,7 +78766,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_black_grenade.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-grenade-core.png?itok=wxtp6k6N",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_black_grenade.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -80085,7 +80085,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_3tp_3_tone_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_3tp_3_tone_purple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80126,7 +80126,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_au_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_au_gold.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80167,7 +80167,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bgb_burgundy_gold_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_bgb_burgundy_gold_black.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80208,7 +80208,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_black_sky.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_black_sky.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80249,7 +80249,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bms_blue_magenta_snow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_bms_blue_magenta_snow.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80290,7 +80290,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bnb_blue_navy_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_bnb_blue_navy_black.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80331,7 +80331,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bp_black_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_bp_black_pink.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80372,7 +80372,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_bry_burgundy_red_yale_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_bry_burgundy_red_yale_blue.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80413,7 +80413,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_btp_black_tealpurple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_btp_black_tealpurple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80454,7 +80454,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_etf_electric_blue_teal_fuchsia.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_etf_electric_blue_teal_fuchsia.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80495,7 +80495,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_hsb_hybrid_silver_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_hsb_hybrid_silver_black.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80536,7 +80536,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_hyb_hybrid_black_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_hyb_hybrid_black_blue.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80597,7 +80597,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_ink_ink_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_ink_ink_blue.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -80654,7 +80654,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_m_m_magenta_midnight.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_m_m_magenta_midnight.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80695,7 +80695,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_par_purple_azure_ruby.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_par_purple_azure_ruby.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -80736,7 +80736,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_pbr_purple_black_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_pbr_purple_black_red.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -80777,7 +80777,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_pow_pink_onyx_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_pow_pink_onyx_white.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80818,7 +80818,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_pro_purple_raspberry_orange.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_pro_purple_raspberry_orange.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -80859,7 +80859,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_rap_royal_aqua_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_rap_royal_aqua_purple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80900,7 +80900,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_rig_red_indigo_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_rig_red_indigo_gold.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -80941,7 +80941,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_rip_royal_imperial_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_rip_royal_imperial_purple.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -80982,7 +80982,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_rn_royal_navy.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_rn_royal_navy.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -81023,7 +81023,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_say_silver_aqua_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_say_silver_aqua_yellow.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -81082,7 +81082,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_teal_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_teal_black.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -81316,7 +81316,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_usa_ultra_red_snow_azure.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_usa_ultra_red_snow_azure.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -81375,7 +81375,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustle_wm_white_magenta.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustle_wm_white_magenta.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -81432,7 +81432,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustler_black_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustler_black_solid.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -81838,7 +81838,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_hustler_red_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_hustler_red_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -83031,7 +83031,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_idol_lime_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-ikon-core.png?itok=Z8nirBhD",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_idol_lime_green.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -83496,7 +83496,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/roto_grip_rg_clear_poly.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_roto_grip_rg_clear_poly.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -85753,7 +85753,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_blue_iq.webp"
   },
   {
     "slug": "roto-grip-x-cell-master",
@@ -87322,7 +87322,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_blue_q.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_blue_iq.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -87422,7 +87422,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_clear_storm_electric_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_clear_storm_electric_blue.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -87458,7 +87458,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_clear_storm_gold_belmo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_clear_storm_gold_belmo.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -87494,7 +87494,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_clear_storm_pink_pwba.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_clear_storm_pink_pwba.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -87535,7 +87535,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_clear_storm_white_navy.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_clear_storm_white_navy.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -87576,7 +87576,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_black_sp.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_black_sp.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -87617,7 +87617,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_blue.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -87658,7 +87658,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_blue_sp.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_blue_sp.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -87785,7 +87785,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_gold.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -87826,7 +87826,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_green.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -88727,7 +88727,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_red_limited.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_red_limited.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -88768,7 +88768,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_code_red_sp.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad4-core.png?itok=usPbLPx0",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_code_red_sp.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -88938,7 +88938,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_confidence_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_confidence_blue_silver.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -88979,7 +88979,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_confidence_red_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_confidence_red_purple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -89020,7 +89020,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_confidence_red_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_confidence_red_silver.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -89318,7 +89318,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_deep_gravity_gold_v.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-shape-lock-hd-core.png?itok=LPGWNzLG",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_deep_gravity_gold_v.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -91053,7 +91053,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_eraser_pearl_particle.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-pbt-a-core.png?itok=m7y0n8s5",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_eraser_pearl_particle.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -91146,7 +91146,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_fired_up_ii.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-twin-v-core.png?itok=7yp5iJb1",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_fired_up_ii.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -91212,7 +91212,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_flame_urethane_purple_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_flame_urethane_purple_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -91253,7 +91253,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_flame_urethane_teal_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_flame_urethane_teal_pearl.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -91361,7 +91361,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_glow_blue_bronze_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_glow_blue_bronze_gold.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -91402,7 +91402,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_glow_green_purple_orange.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_glow_green_purple_orange.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -91443,7 +91443,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_glow_navy_silver_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_glow_navy_silver_black.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -91484,7 +91484,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_glow_purple_royal_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_glow_purple_royal_silver.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -91525,7 +91525,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_glow_red_orange_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_glow_red_orange_gold.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -91566,7 +91566,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_golden_gate.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-ignition-core.png?itok=4Vm9t1Fp",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_golden_gate.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -91988,7 +91988,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_spear.webp"
   },
   {
     "slug": "storm-identity",
@@ -92075,7 +92075,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-c3-ai-core.png?itok=ACPYE9YP"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_a_i.webp"
   },
   {
     "slug": "storm-hyper-motor",
@@ -92397,7 +92397,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_78_u.webp"
   },
   {
     "slug": "storm-hy-road-flash",
@@ -93168,7 +93168,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_hy_road_black_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-inverted-fe2-core_0.png?itok=yDuBoz0i",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_hy_road_black_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -93209,7 +93209,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_hy_road_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-inverted-fe2-core_0.png?itok=yDuBoz0i",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_hy_road_purple.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -93250,7 +93250,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_30_flame.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_30_flame.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -93291,7 +93291,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_30_frozen.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_30_frozen.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -93332,7 +93332,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_30_snow_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_30_snow_white.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -93376,7 +93376,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_storm_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_storm_black_silver.webp"
   },
   {
     "brand": "Storm",
@@ -93418,7 +93418,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_storm_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_storm_blue_silver.webp"
   },
   {
     "brand": "Storm",
@@ -93460,7 +93460,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_storm_blue_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_storm_blue_white.webp"
   },
   {
     "brand": "Storm",
@@ -93502,7 +93502,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_storm_purple_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_storm_purple_silver.webp"
   },
   {
     "brand": "Storm",
@@ -93544,7 +93544,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ice_storm_purple_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ice_storm_purple_white.webp"
   },
   {
     "brand": "Storm",
@@ -93700,7 +93700,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_invasion_nano_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-origin-core.png?itok=f-5xxMT1",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_invasion_nano_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -93741,7 +93741,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_ion_pro_pearl_paint_the_lanes_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-element-tour-ai-core.png?itok=9n8D_vws",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_ion_pro_pearl_paint_the_lanes_pink.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -93804,7 +93804,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_30.webp"
   },
   {
     "brand": "Storm",
@@ -93843,7 +93843,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_black.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21"
@@ -93890,7 +93890,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_sapphire.webp"
   },
   {
     "slug": "storm-level-up",
@@ -94149,7 +94149,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_galaxy.webp"
   },
   {
     "brand": "Storm",
@@ -94188,7 +94188,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_blue.webp",
     "coverType": "Solid",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -94232,7 +94232,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_dark_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_dark_green.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21"
@@ -94322,7 +94322,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_winner.webp"
   },
   {
     "slug": "storm-lightning-storm-clear",
@@ -94533,7 +94533,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_teal.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_teal.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -94668,7 +94668,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_ruby.webp"
   },
   {
     "slug": "storm-marvel-maxx-pink",
@@ -94798,7 +94798,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_u.webp"
   },
   {
     "brand": "Storm",
@@ -94837,7 +94837,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_nano_purple.webp",
     "coverType": "Solid",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -94967,7 +94967,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_nano_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_nano_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -95011,7 +95011,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_pink.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -95103,7 +95103,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_emerald.webp"
   },
   {
     "slug": "storm-lock-up",
@@ -95276,7 +95276,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_nano.webp"
   },
   {
     "slug": "storm-iq-tour-fusion",
@@ -95320,7 +95320,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_fusion.webp"
   },
   {
     "brand": "Storm",
@@ -95359,7 +95359,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21",
@@ -95408,7 +95408,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_edition.webp"
   },
   {
     "brand": "Storm",
@@ -95447,7 +95447,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_pearl_sle.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_pearl_sle.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21"
@@ -95489,7 +95489,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_purple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21"
@@ -95531,7 +95531,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_iq_tour_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-c3-centripetal-control-core.png?itok=jbvrlY_t",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_iq_tour_red.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric",
     "modelFixedAt": "2026-12-21"
@@ -95773,7 +95773,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_lights_out_te_black_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_lights_out_te_black_red.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -95814,7 +95814,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_lights_out_te_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_lights_out_te_blue.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -95855,7 +95855,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_lights_out_te_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_lights_out_te_pink.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -95896,7 +95896,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_lights_out_te_purple_orange.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_lights_out_te_purple_orange.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -95937,7 +95937,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_locked_in_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-rad-x-core.png?itok=P8d_IJAR",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_locked_in_gold.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -96011,7 +96011,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_marvel_maxx_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-centripetal-core.png?itok=xcuq3hGU",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_marvel_maxx_gold.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -96052,7 +96052,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_marvel_maxx_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-centripetal-core.png?itok=xcuq3hGU",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_marvel_maxx_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -97305,7 +97305,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_black_silver.webp"
   },
   {
     "brand": "Storm",
@@ -97347,7 +97347,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_blackout.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_blackout.webp"
   },
   {
     "brand": "Storm",
@@ -97389,7 +97389,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_blue_orange.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_blue_orange.webp"
   },
   {
     "brand": "Storm",
@@ -97431,7 +97431,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_blue_silver.webp"
   },
   {
     "brand": "Storm",
@@ -97473,7 +97473,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_green_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_green_white.webp"
   },
   {
     "brand": "Storm",
@@ -97515,7 +97515,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_pink_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_pink_white.webp"
   },
   {
     "brand": "Storm",
@@ -97557,7 +97557,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_purple_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_purple_silver.webp"
   },
   {
     "brand": "Storm",
@@ -97599,7 +97599,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_purple_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_purple_yellow.webp"
   },
   {
     "brand": "Storm",
@@ -97641,7 +97641,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_red_silver_gold.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_red_silver_gold.webp"
   },
   {
     "brand": "Storm",
@@ -97683,7 +97683,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_royal_cherry.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_royal_cherry.webp"
   },
   {
     "brand": "Storm",
@@ -97725,7 +97725,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_mix_sky_cobalt_violet.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_sky_cobalt_violet.webp"
   },
   {
     "slug": "storm-nova",
@@ -97811,7 +97811,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_black_purple.webp"
   },
   {
     "brand": "Storm",
@@ -97996,7 +97996,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_mix_red_silver.webp"
   },
   {
     "brand": "Storm",
@@ -100121,7 +100121,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_pink_clear_poly.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_pink_clear_poly.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -100162,7 +100162,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_pitch_black_78_u_blue_label.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-capacitor-core.png?itok=y-gClMtd",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_pitch_black_78_u_blue_label.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -100237,7 +100237,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_pitch_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-capacitor-core.png?itok=y-gClMtd",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_pitch_red.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -100278,7 +100278,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_polar_ice_hybrid_black_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_polar_ice_hybrid_black_blue.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -100319,7 +100319,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_polar_ice_solid_blue_green.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_polar_ice_solid_blue_green.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -100360,7 +100360,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_polar_ice_solid_red_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-traditional-3-piece-core.png?itok=UuB2sWSC",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_polar_ice_solid_red_purple.webp",
     "coverType": "Urethane",
     "coreType": "Symmetric"
   },
@@ -102338,7 +102338,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_spot_on_black_silver_caramel.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_spot_on_black_silver_caramel.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -102364,7 +102364,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_spot_on_blue_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_spot_on_blue_black_silver.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -102390,7 +102390,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_spot_on_blue_black_white.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_spot_on_blue_black_white.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -102416,7 +102416,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_spot_on_pink_purple_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/brunswick-bullet-core.png?itok=8IGUTvz5",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_spot_on_pink_purple_silver.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -102452,7 +102452,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_striking_out_breast_cancer_clear_poly.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_striking_out_breast_cancer_clear_poly.webp",
     "coverType": "Polyester",
     "coreType": "Symmetric"
   },
@@ -103813,7 +103813,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_teal_30.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-centripetal-core.png?itok=xcuq3hGU",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_teal_30.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -103872,7 +103872,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_team_storm_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_team_storm_blue.webp"
   },
   {
     "brand": "Storm",
@@ -103909,7 +103909,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_team_storm_red.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_team_storm_red.webp"
   },
   {
     "brand": "Storm",
@@ -103946,7 +103946,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_team_storm_white_belmo.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_team_storm_white_belmo.webp"
   },
   {
     "slug": "storm-triple-x-factor",
@@ -104297,7 +104297,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_team_storm_black.webp"
   },
   {
     "slug": "storm-team-storm-white",
@@ -104335,7 +104335,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_team_storm_white.webp"
   },
   {
     "brand": "Storm",
@@ -104364,7 +104364,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_thunderstruck_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-fe2-core.png?itok=upUueCeX",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_thunderstruck_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104405,7 +104405,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_breeze_pearl_blue_green_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_breeze_pearl_blue_green_yellow.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104446,7 +104446,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_breeze_pearl_carbon_chrome.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_breeze_pearl_carbon_chrome.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104487,7 +104487,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_breeze_pearl_kona_blue_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_breeze_pearl_kona_blue_silver.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104528,7 +104528,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_breeze_pearl_purple_gold_cherry.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_breeze_pearl_purple_gold_cherry.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104569,7 +104569,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_breeze_solid_black_teal.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_breeze_solid_black_teal.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -104610,7 +104610,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_hybrid_black_cherry.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_hybrid_black_cherry.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -104651,7 +104651,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_hybrid_black_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_hybrid_black_silver.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -104692,7 +104692,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_hybrid_black_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_hybrid_black_purple.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -104733,7 +104733,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_pearl_orange_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_pearl_orange_purple.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104774,7 +104774,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_pearl_red_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_pearl_red_blue.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -104815,7 +104815,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_heat_solid_indigo_violet.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-turbine-core.png?itok=zfqKxgRx",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_heat_solid_indigo_violet.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -104921,7 +104921,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_black_pink.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_black_pink.webp"
   },
   {
     "brand": "Storm",
@@ -104963,7 +104963,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_blue_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_blue_yellow.webp"
   },
   {
     "brand": "Storm",
@@ -105005,7 +105005,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_green_yellow.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_green_yellow.webp"
   },
   {
     "brand": "Storm",
@@ -105047,7 +105047,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_majestic_purple_ivory.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_majestic_purple_ivory.webp"
   },
   {
     "brand": "Storm",
@@ -105089,7 +105089,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_ocean_sky.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_ocean_sky.webp"
   },
   {
     "brand": "Storm",
@@ -105131,7 +105131,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_orange_navy.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_orange_navy.webp"
   },
   {
     "brand": "Storm",
@@ -105173,7 +105173,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_red_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_red_black.webp"
   },
   {
     "brand": "Storm",
@@ -105215,7 +105215,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_red_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_red_purple.webp"
   },
   {
     "brand": "Storm",
@@ -105257,7 +105257,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_royal_lime.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_royal_lime.webp"
   },
   {
     "brand": "Storm",
@@ -105299,7 +105299,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_violet_charcoal.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_violet_charcoal.webp"
   },
   {
     "brand": "Storm",
@@ -105341,7 +105341,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_white_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_white_blue.webp"
   },
   {
     "brand": "Storm",
@@ -105383,7 +105383,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_yellow_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_yellow_purple.webp"
   },
   {
     "brand": "Storm",
@@ -105425,7 +105425,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_storm_yellow_silver.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/node%3Afield_brand/storm-camber-core-b.png?itok=WZY-4G82"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_storm_yellow_silver.webp"
   },
   {
     "slug": "storm-tropical-surge",
@@ -105487,7 +105487,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_carbon_chrome.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_carbon_chrome.webp"
   },
   {
     "brand": "Storm",
@@ -105529,7 +105529,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_pink_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_pink_black.webp"
   },
   {
     "brand": "Storm",
@@ -105571,7 +105571,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_pink_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_pink_purple.webp"
   },
   {
     "brand": "Storm",
@@ -105613,7 +105613,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_purple.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_purple.webp"
   },
   {
     "brand": "Storm",
@@ -105655,7 +105655,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_teal_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_teal_blue.webp"
   },
   {
     "brand": "Storm",
@@ -105697,7 +105697,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_yellow_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_yellow_black.webp"
   },
   {
     "brand": "Storm",
@@ -105736,7 +105736,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_black_cherry_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_black_cherry_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -105781,7 +105781,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_gold_bronze_medallion.webp"
   },
   {
     "brand": "Storm",
@@ -105840,7 +105840,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_kiwi_apple_avocado.webp"
   },
   {
     "slug": "storm-tropical-surge-midnight",
@@ -105883,7 +105883,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb"
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_midnight.webp"
   },
   {
     "brand": "Storm",
@@ -106002,7 +106002,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/storm_tropical_surge_purple_navy_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-surge-core.png?itok=kFmmbCjb",
+    "coreImg": "/whitekuma/balls/ballimg/core_storm_tropical_surge_purple_navy_solid.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -108506,7 +108506,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_assassin_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-assassin-core.png?itok=XP1jAjqh",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_assassin_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -108532,7 +108532,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_black_pearl_anchor.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/legends-objet-core.png?itok=AP2eF4sH",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_black_pearl_anchor.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -108558,7 +108558,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_black_pearl_bloody_ocean.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/legends-objet-core.png?itok=AP2eF4sH",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_black_pearl_bloody_ocean.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -108584,7 +108584,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_black_pearl_treasure.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/legends-objet-core.png?itok=AP2eF4sH",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_black_pearl_treasure.webp",
     "coverType": "Pearl",
     "coreType": "Asymmetric"
   },
@@ -108625,7 +108625,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_craze_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-craze-core.png?itok=idjasvcg",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_craze_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -108671,7 +108671,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-dragon-stained-glass-core.png?itok=TV7P9wPt"
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_dragon_cotton_candy_poly.webp"
   },
   {
     "slug": "swag-dragon-midnight-poly",
@@ -108715,7 +108715,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-dragon-stained-glass-core.png?itok=TV7P9wPt"
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_dragon_midnight_poly.webp"
   },
   {
     "slug": "swag-dragon-stained-glass-poly",
@@ -108759,7 +108759,7 @@
         "mbDiff": ""
       }
     },
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-dragon-stained-glass-core.png?itok=TV7P9wPt"
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_dragon_stained_glass_poly.webp"
   },
   {
     "slug": "track-blazing-heat",
@@ -110520,7 +110520,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_jerk_black_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_jerk_black_solid.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -110561,7 +110561,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_jerk_orange_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_jerk_orange_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -110602,7 +110602,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_jerk_pink_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_jerk_pink_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -110643,7 +110643,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_shield_black_pink_solid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_shield_black_pink_solid.webp",
     "coverType": "Solid",
     "coreType": "Symmetric"
   },
@@ -110684,7 +110684,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_shield_pink_pearl.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_shield_pink_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
   },
@@ -110725,7 +110725,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/swag_shield_purple_lime_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/swag-prezzie-core.png?itok=RUz_2rYV",
+    "coreImg": "/whitekuma/balls/ballimg/core_swag_shield_purple_lime_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Symmetric"
   },
@@ -112660,7 +112660,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/track_archetype_red_blue.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/track-i-core-3-slim.png?itok=lkybAKbY",
+    "coreImg": "/whitekuma/balls/ballimg/core_track_archetype_red_blue.webp",
     "coverType": "Solid",
     "coreType": "Asymmetric"
   },
@@ -116644,7 +116644,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/track_strata_hybrid.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/track-strata-core.png?itok=AQfL-Etr",
+    "coreImg": "/whitekuma/balls/ballimg/core_track_strata_hybrid.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
@@ -116740,7 +116740,7 @@
       }
     },
     "img": "/whitekuma/balls/ballimg/track_theorem_purple_black.webp",
-    "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/track-mc2-core.png?itok=91FLawzb",
+    "coreImg": "/whitekuma/balls/ballimg/core_track_theorem_purple_black.webp",
     "coverType": "Hybrid",
     "coreType": "Asymmetric"
   },
