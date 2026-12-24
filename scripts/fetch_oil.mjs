@@ -128,7 +128,15 @@ function collectOilPosts(md) {
 async function fetchFbPostsViaGraph() {
   if (!FB_ACCESS_TOKEN) return [];
   const fields = 'id,message,created_time,full_picture,attachments{media,subattachments{media,image}}';
-  const url = `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${encodeURIComponent(FB_ACCESS_TOKEN)}`;
+  /* token 可能是三種形式：
+       - app-id|app-secret（App Access Token）
+       - app-id|client-token（Client Token）
+       - 一般長字串（Page / User access token）
+     Graph API 的 access_token 參數裡，垂直線必須保持原樣（不能 %7C），
+     所以只對 token 做部分跳脫：把 %7C 還原成 |。
+   */
+  const tokenParam = encodeURIComponent(FB_ACCESS_TOKEN).replace(/%7C/g, '|');
+  const url = `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${tokenParam}`;
   const res = await fetch(url, { headers: { 'user-agent': 'whitekuma-oil-fetcher/3.0' } });
   const text = await res.text();
   if (!res.ok) throw new Error(`Graph API HTTP ${res.status}: ${text.slice(0, 300)}`);

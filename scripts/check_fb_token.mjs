@@ -35,7 +35,9 @@ function show(label, obj) {
 }
 
 /* 1. token 基本資訊 */
-const dbg = await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(token)}`);
+/* token 裡的 | 必須保持原樣 */
+const tokParam = encodeURIComponent(token).replace(/%7C/g, '|');
+const dbg = await fetch(`${GRAPH}/debug_token?input_token=${tokParam}&access_token=${tokParam}`);
 const dbgJson = await dbg.json();
 if (dbgJson.error) {
   console.error('❌ token 無效：' + dbgJson.error.message);
@@ -58,7 +60,7 @@ if (expiresAt && expiresAt - now < 24 * 3600 * 1000) {
 }
 
 /* 2. 能不能讀這個粉專 */
-const pageRes = await fetch(`${GRAPH}/${PAGE_ID}?fields=id,name,access_token&access_token=${encodeURIComponent(token)}`);
+const pageRes = await fetch(`${GRAPH}/${PAGE_ID}?fields=id,name,access_token&access_token=${tokParam}`);
 const pageJson = await pageRes.json();
 console.log('\n── 粉專存取權 ──');
 if (pageJson.error) {
@@ -71,7 +73,7 @@ if (pageJson.error) {
 
 /* 3. 實際抓貼文 */
 const fields = 'id,message,created_time,full_picture,attachments{media,subattachments{media,image}}';
-const postsRes = await fetch(`${GRAPH}/${PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${encodeURIComponent(token)}`);
+const postsRes = await fetch(`${GRAPH}/${PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${tokParam}`);
 const postsJson = await postsRes.json();
 console.log('\n── 貼文 ──');
 if (postsJson.error) {

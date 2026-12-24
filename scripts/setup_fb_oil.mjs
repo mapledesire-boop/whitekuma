@@ -57,7 +57,8 @@ console.log('   ✅ App Token 已取得（有效期限 ' + Math.round((tokJson.e
 
 /* ── 2. 驗證能不能讀粉專 ─────────────────────────────────── */
 console.log('② 驗證粉專存取權 …');
-const pageRes = await fetch(`${GRAPH}/${PAGE_ID}?fields=id,name&access_token=${encodeURIComponent(token)}`);
+const tokParam = encodeURIComponent(token).replace(/%7C/g, '|');
+const pageRes = await fetch(`${GRAPH}/${PAGE_ID}?fields=id,name&access_token=${tokParam}`);
 const pageJson = await pageRes.json();
 if (pageJson.error) {
   console.error('❌ 讀不到粉專：' + pageJson.error.message);
@@ -69,7 +70,7 @@ if (pageJson.error) {
 console.log('   ✅ 粉專：' + pageJson.name);
 
 const fields = 'id,message,created_time,full_picture,attachments{media,subattachments{media,image}}';
-const postsRes = await fetch(`${GRAPH}/${PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${encodeURIComponent(token)}`);
+const postsRes = await fetch(`${GRAPH}/${PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${tokParam}`);
 const postsJson = await postsRes.json();
 if (postsJson.error) {
   console.error('❌ 讀貼文失敗：' + postsJson.error.message);
