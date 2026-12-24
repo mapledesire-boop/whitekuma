@@ -104111,5 +104111,3072 @@
     "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/storm-hex-core.png?itok=MIqT_1ok",
     "coverType": "Polyester",
     "coreType": "Symmetric"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Red/Black/Gold Pearl",
+    "slug": "brunswick-rhino-red-black-gold-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_red_black_gold_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-red-black-gold-pearl.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "95 (scale 10-250)",
+    "laneCondition": "Light Oil",
+    "length": "160 (scale 25-235)",
+    "sku": "BRU60105813"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Blue/Cadet Grey/Silver Pearl",
+    "slug": "brunswick-rhino-blue-cadet-grey-silver-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_blue_cadet_grey_silver_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-blue-cadet-grey-silver-pearl.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Late",
+    "sku": "BRU60108609"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Twist Pink/Black",
+    "slug": "brunswick-twist-pink-black",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_twist_pink_black.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-twist-pink-black.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "BRU60108401"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "TZone Black/Purple/Silver",
+    "slug": "brunswick-tzone-black-purple-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tzone_black_purple_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tzone-black-purple-silver.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Late",
+    "sku": "BRU60108635"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "TZone Scarlet/Gold/Black",
+    "slug": "brunswick-tzone-scarlet-gold-black",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tzone_scarlet_gold_black.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tzone-scarlet-gold-black.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Late",
+    "sku": "BRU60108636"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Purple/Pink/Berry Pearl",
+    "slug": "brunswick-rhino-purple-pink-berry-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_purple_pink_berry_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-purple-pink-berry-pearl.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Late",
+    "sku": "BRU60108611"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "TZone Wild Orchid",
+    "slug": "brunswick-tzone-wild-orchid",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tzone_wild_orchid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tzone-wild-orchid.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Late",
+    "sku": "BRU60108634"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Carbon/Lime/Silver Pearl",
+    "slug": "brunswick-rhino-carbon-lime-silver-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_carbon_lime_silver_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-carbon-lime-silver-pearl.htm",
+    "coverstock": "Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Late",
+    "sku": "BRU60108151"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Purple/Black Solid",
+    "slug": "brunswick-rhino-purple-black-solid",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_purple_black_solid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-purple-black-solid.htm",
+    "coverstock": "R-16 Solid Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light oil",
+    "length": "Medium",
+    "sku": "BRU60108391"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Twist Lavender/Lime",
+    "slug": "brunswick-twist-lavender-lime",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_twist_lavender_lime.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-twist-lavender-lime.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "BRU60106516"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "TZone Peek-A-Boo Berry",
+    "slug": "brunswick-tzone-peek-a-boo-berry",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tzone_peek_a_boo_berry.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tzone-peek-a-boo-berry.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Late",
+    "sku": "BRU60108633"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Sea Turtle Viz-A-Ball",
+    "slug": "brunswick-sea-turtle-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_sea_turtle_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-sea-turtle-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Sea Turtle",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400651"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Hearts Glow Pink Viz-a-Ball",
+    "slug": "brunswick-hearts-glow-pink-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_hearts_glow_pink_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-hearts-glow-pink-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Hearts/ Glows in blacklight",
+    "laneCondition": "Any",
+    "sku": "BRU60400534"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Lizard Eye Glow Viz-a-Ball",
+    "slug": "brunswick-lizard-eye-glow-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_lizard_eye_glow_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-lizard-eye-glow-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "laneCondition": "Any",
+    "sku": "BRU60400528"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Paint Splatter Viz-A-Ball",
+    "slug": "brunswick-paint-splatter-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_paint_splatter_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-paint-splatter-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Paint Splatter",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400641"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Retro Flowers Viz-A-Ball",
+    "slug": "brunswick-retro-flowers-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_retro_flowers_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-retro-flowers-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Retro Flowers",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400650"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Shark Glow Viz-A-Ball",
+    "slug": "brunswick-shark-glow-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_shark_glow_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-shark-glow-viz-a-ball.htm",
+    "coverstock": "Plastic/Polyester",
+    "finish": "High-Gloss Polish",
+    "ballFeaturing": "Shark/ Glows in blacklight",
+    "hookPotential": "25 (Low) on a Scale from 10-175)",
+    "laneCondition": "Any",
+    "length": "235 (Long) on a Scale from 25-235)",
+    "sku": "BRU60400561"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Stars and Stripes Viz-A-Ball",
+    "slug": "brunswick-stars-and-stripes-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_stars_and_stripes_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-stars-and-stripes-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Stars and Stripes",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400621"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Butterflies Glow Viz-a-Ball",
+    "slug": "brunswick-butterflies-glow-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_butterflies_glow_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-butterflies-glow-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Butterflies flitting among green foliage on a purple background / Glows in blacklight",
+    "laneCondition": "Any",
+    "sku": "BRU60400526"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "TZone Galactic Sparkle",
+    "slug": "brunswick-tzone-galactic-sparkle",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tzone_galactic_sparkle.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tzone-galactic-sparkle.htm",
+    "coverstock": "Polyester",
+    "sku": "BRU60106550"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Flaming Skull Viz-A-Ball",
+    "slug": "brunswick-flaming-skull-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_flaming_skull_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-flaming-skull-viz-a-ball.htm",
+    "coverstock": "Plastic/Polyester",
+    "finish": "High-Gloss Polish",
+    "ballFeaturing": "Flaming Skull",
+    "hookPotential": "25 (Low) on a Scale from 10-175)",
+    "laneCondition": "Any",
+    "length": "235 (Long) on a Scale from 25-235)",
+    "sku": "BRU60400630"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Tie-Dye Burst Viz-A-Ball",
+    "slug": "brunswick-tie-dye-burst-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_tie_dye_burst_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-tie-dye-burst-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Multicolor Tie-Dye Burst",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400642"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Team Brunswick White Viz-A-Ball",
+    "slug": "brunswick-team-brunswick-white-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_team_brunswick_white_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-team-brunswick-white-viz-a-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Crown Factory Polish",
+    "ballFeaturing": "Team Brunswick logo",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400652"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Stars and Stripes Viz-A-Ball-DRILLED",
+    "slug": "brunswick-stars-and-stripes-viz-a-ball-drilled",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_stars_and_stripes_viz_a_ball_drilled.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-stars-and-stripes-viz-a-ball-drilled.htm",
+    "coverstock": "Plastic",
+    "finish": "Polished",
+    "ballFeaturing": "Stars and Stripes",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "BRU60400621DRILLED"
+  },
+  {
+    "brand": "Storm",
+    "model": "Ice Storm Ocean Blue",
+    "slug": "storm-ice-storm-ocean-blue",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_ice_storm_ocean_blue.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-ice-storm-ocean-blue.htm",
+    "coverstock": "Hybrid Polyester",
+    "laneCondition": "Any",
+    "sku": "STBBPVOB"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Pearl Red/White/Purple",
+    "slug": "storm-tropical-surge-pearl-red-white-purple",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_pearl_red_white_purple.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-pearl-red-white-purple.htm",
+    "coverstock": "Reactor Pearl Coverstock",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBT1VWP"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Hybrid Black/Cherry",
+    "slug": "storm-tropical-surge-hybrid-black-cherry",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_hybrid_black_cherry.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-hybrid-black-cherry.htm",
+    "coverstock": "Reactor Hybrid Reactive",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBT1TQY"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Pearl Teal/Blue",
+    "slug": "storm-tropical-surge-pearl-teal-blue",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_pearl_teal_blue.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-pearl-teal-blue.htm",
+    "coverstock": "Reactor Pearl Coverstock",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBT1TQZ"
+  },
+  {
+    "brand": "Storm",
+    "model": "Ice Storm Black/White/Gold",
+    "slug": "storm-ice-storm-black-white-gold",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_ice_storm_black_white_gold.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-ice-storm-black-white-gold.htm",
+    "coverstock": "Pearl Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "STBBPVWG"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Pearl Kiwi-Apple-Avocado",
+    "slug": "storm-tropical-surge-pearl-kiwi-apple-avocado",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_pearl_kiwi_apple_avocado.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-pearl-kiwi-apple-avocado.htm",
+    "coverstock": "Reactor Pearl Coverstock",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBBMVKV"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Pearl Pink/Purple",
+    "slug": "storm-tropical-surge-pearl-pink-purple",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_pearl_pink_purple.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-pearl-pink-purple.htm",
+    "coverstock": "Reactor Pearl Coverstock",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBT1TQI"
+  },
+  {
+    "brand": "Storm",
+    "model": "IQ Tour",
+    "slug": "storm-iq-tour",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_iq_tour.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-iq-tour.htm",
+    "coverstock": "R2S Solid Reactive",
+    "laneCondition": "Medium-Heavy Oil",
+    "sku": "STBBMTQT"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Solid Black/Blue/Pink",
+    "slug": "storm-tropical-surge-solid-black-blue-pink",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_solid_black_blue_pink.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-solid-black-blue-pink.htm",
+    "coverstock": "Reactor Solid Reactive",
+    "laneCondition": "Light",
+    "sku": "STBT1VKK"
+  },
+  {
+    "brand": "Storm",
+    "model": "Pitch Black Solid Urethane",
+    "slug": "storm-pitch-black-solid-urethane",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_pitch_black_solid_urethane.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-pitch-black-solid-urethane.htm",
+    "coverstock": "Controll Solid Urethane",
+    "laneCondition": "Light Oil",
+    "sku": "STBBMTUB"
+  },
+  {
+    "brand": "Storm",
+    "model": "Ice Storm Teal/Silver/Graphite",
+    "slug": "storm-ice-storm-teal-silver-graphite",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_ice_storm_teal_silver_graphite.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-ice-storm-teal-silver-graphite.htm",
+    "coverstock": "Pearl Polyester",
+    "laneCondition": "Any",
+    "sku": "STBBPVVG"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Purple/White/Blue",
+    "slug": "storm-mix-purple-white-blue",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_purple_white_blue.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-purple-white-blue.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "laneCondition": "Light",
+    "sku": "STBBPVXP"
+  },
+  {
+    "brand": "Storm",
+    "model": "Tropical Surge Pearl Gold-Bronze-Medallion",
+    "slug": "storm-tropical-surge-pearl-gold-bronze-medallion",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_tropical_surge_pearl_gold_bronze_medallion.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-tropical-surge-pearl-gold-bronze-medallion.htm",
+    "coverstock": "Reactor Pearl Coverstock",
+    "laneCondition": "Light to medium oil",
+    "sku": "STBBMVGM"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Black/White",
+    "slug": "storm-mix-black-white",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_black_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-black-white.htm",
+    "coverstock": "U1S&#x2122; Pearl Urethane",
+    "laneCondition": "Light oil volume",
+    "sku": "STBBPTXI"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Platinum",
+    "slug": "storm-mix-platinum",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_platinum.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-platinum.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "hookPotential": "Low",
+    "laneCondition": "Light oil volume",
+    "length": "Late",
+    "sku": "STBBPVPI"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Black/Purple/Pink",
+    "slug": "storm-mix-black-purple-pink",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_black_purple_pink.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-black-purple-pink.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "laneCondition": "Light",
+    "sku": "STBBPVBP"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Red/White/Navy",
+    "slug": "storm-mix-red-white-navy",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_red_white_navy.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-red-white-navy.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "hookPotential": "Low",
+    "laneCondition": "Light oil volume",
+    "length": "Late",
+    "sku": "STBBPVRW"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Lime/Custard/Royal",
+    "slug": "storm-mix-lime-custard-royal",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_lime_custard_royal.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-lime-custard-royal.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "laneCondition": "Light",
+    "sku": "STBBPVYC"
+  },
+  {
+    "brand": "Storm",
+    "model": "Clear Lightning Storm",
+    "slug": "storm-clear-lightning-storm",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_clear_lightning_storm.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-clear-lightning-storm.htm",
+    "coverstock": "Clear Polyester",
+    "laneCondition": "All",
+    "sku": "STBBPVCL"
+  },
+  {
+    "brand": "Storm",
+    "model": "Mix Purple/Jade/Steel",
+    "slug": "storm-mix-purple-jade-steel",
+    "img": [
+      "/whitekuma/balls/ballimg/storm_mix_purple_jade_steel.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/storm-mix-purple-jade-steel.htm",
+    "coverstock": "U1S Pearl Urethane",
+    "laneCondition": "Light",
+    "sku": "STBBPVXJ"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Black Widow 3.0 Solid",
+    "slug": "hammer-black-widow-3-0-solid",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_black_widow_3_0_solid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-black-widow-3-0-solid.htm",
+    "coverstock": "HK22 - Aggression Solid Reactive",
+    "hookPotential": "High",
+    "laneCondition": "Medium to heavy oil",
+    "length": "Middle",
+    "sku": "HAM60108089"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Hybrid Red/Smoke/Black",
+    "slug": "hammer-raw-hybrid-red-smoke-black",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_hybrid_red_smoke_black.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-hybrid-red-smoke-black.htm",
+    "coverstock": "Juiced Hybrid",
+    "laneCondition": "Light to medium oil",
+    "sku": "HAM60106911"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Solid Black/Grey",
+    "slug": "hammer-raw-solid-black-grey",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_solid_black_grey.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-solid-black-grey.htm",
+    "coverstock": "Juiced Solid Reactive",
+    "laneCondition": "Medium oil",
+    "sku": "HAM60108607"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Hybrid Blue/Black/Orange",
+    "slug": "hammer-raw-hybrid-blue-black-orange",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_hybrid_blue_black_orange.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-hybrid-blue-black-orange.htm",
+    "coverstock": "Juiced Hybrid",
+    "laneCondition": "Light to medium oil",
+    "sku": "HAM60108141"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Pearl Red/White/Purple",
+    "slug": "hammer-raw-pearl-red-white-purple",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_pearl_red_white_purple.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-pearl-red-white-purple.htm",
+    "coverstock": "Juiced Pearl Reactive",
+    "laneCondition": "Light to medium oil",
+    "sku": "HAM60108605"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Pearl Black/Purple/Teal",
+    "slug": "hammer-raw-pearl-black-purple-teal",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_pearl_black_purple_teal.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-pearl-black-purple-teal.htm",
+    "coverstock": "Juiced Pearl",
+    "laneCondition": "Light to medium oil",
+    "sku": "HAM60108139"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Raw Pearl Smoke/Blue/Gold",
+    "slug": "hammer-raw-pearl-smoke-blue-gold",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_raw_pearl_smoke_blue_gold.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-raw-pearl-smoke-blue-gold.htm",
+    "coverstock": "Juiced Pearl",
+    "laneCondition": "Light to medium oil",
+    "sku": "HAM60108389"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Turbine Viz-A-Ball",
+    "slug": "hammer-turbine-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_turbine_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-turbine-viz-a-ball.htm",
+    "coverstock": "Polyester",
+    "ballFeaturing": "Hammer Logo",
+    "hookPotential": "Low",
+    "length": "Long",
+    "sku": "HAM60400626"
+  },
+  {
+    "brand": "Hammer",
+    "model": "Diamond Plate Viz-A-Ball",
+    "slug": "hammer-diamond-plate-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/hammer_diamond_plate_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/hammer-diamond-plate-viz-a-ball.htm",
+    "coverstock": "Polyester",
+    "ballFeaturing": "Hammer Logo on Diamond Plate Background",
+    "hookPotential": "Low",
+    "length": "Long",
+    "sku": "HAM60400627"
+  },
+  {
+    "brand": "Ebonite",
+    "model": "Game Breaker 5 Solid",
+    "slug": "ebonite-game-breaker-5-solid",
+    "img": [
+      "/whitekuma/balls/ballimg/ebonite_game_breaker_5_solid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ebonite-game-breaker-5-solid.htm",
+    "coverstock": "GB 12.7 Solid Reactive",
+    "laneCondition": "Medium to heavy oil",
+    "sku": "EBO60108117"
+  },
+  {
+    "brand": "Ebonite",
+    "model": "Viz-A-Ball",
+    "slug": "ebonite-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/ebonite_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ebonite-viz-a-ball.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "length": "Long",
+    "sku": "EBO60400646"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Frenzy Blue/Teal Pearl",
+    "slug": "motiv-frenzy-blue-teal-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_frenzy_blue_teal_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-frenzy-blue-teal-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Medium",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBFNBNT"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Frenzy Red/Black Pearl",
+    "slug": "motiv-frenzy-red-black-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_frenzy_red_black_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-frenzy-red-black-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Medium",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBFNRDB"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Ascend Dark Purple/Purple/Blue Pearl",
+    "slug": "motiv-ascend-dark-purple-purple-blue-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_ascend_dark_purple_purple_blue_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-ascend-dark-purple-purple-blue-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBASDPB"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Aspire Black/Red/Gold",
+    "slug": "motiv-aspire-black-red-gold",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_aspire_black_red_gold.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-aspire-black-red-gold.htm",
+    "coverstock": "Polyester",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "TLMTVBAEBRG"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Max Thrill Blue/Yellow Pearl",
+    "slug": "motiv-max-thrill-blue-yellow-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_max_thrill_blue_yellow_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-max-thrill-blue-yellow-pearl.htm",
+    "coverstock": "Turmoil XP3 Pearl Reactive",
+    "hookPotential": "Medium",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBMTHPL"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Ascend Green/Teal/Black Pearl",
+    "slug": "motiv-ascend-green-teal-black-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_ascend_green_teal_black_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-ascend-green-teal-black-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBASBGT"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Ascend Red/Black/Tangerine Pearl",
+    "slug": "motiv-ascend-red-black-tangerine-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_ascend_red_black_tangerine_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-ascend-red-black-tangerine-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBASRBT"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Stadium",
+    "slug": "motiv-stadium",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_stadium.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-stadium.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0002"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Venom Lime/Black Spare",
+    "slug": "motiv-venom-lime-black-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_venom_lime_black_spare.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-venom-lime-black-spare.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0005"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Venom Gold Spare",
+    "slug": "motiv-venom-gold-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_venom_gold_spare.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-venom-gold-spare.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "OTBB-MTV-0013"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Ascend Navy/Teal/Yellow Pearl",
+    "slug": "motiv-ascend-navy-teal-yellow-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_ascend_navy_teal_yellow_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-ascend-navy-teal-yellow-pearl.htm",
+    "coverstock": "Vitality Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "TLMTVBASNTY"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Liberty",
+    "slug": "motiv-liberty",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_liberty.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-liberty.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0001"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Crest",
+    "slug": "motiv-crest",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_crest.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-crest.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0003"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Spare",
+    "slug": "motiv-jackal-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_spare.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-spare.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0006"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Pixel Black/Aqua",
+    "slug": "motiv-jackal-pixel-black-aqua",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_pixel_black_aqua.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-pixel-black-aqua.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0007"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Pixel Black/Purple",
+    "slug": "motiv-jackal-pixel-black-purple",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_pixel_black_purple.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-pixel-black-purple.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0008"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Venom Purple/Orange Spare",
+    "slug": "motiv-venom-purple-orange-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_venom_purple_orange_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-venom-purple-orange-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0009"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Velocity Red/Grey",
+    "slug": "motiv-velocity-red-grey",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_velocity_red_grey.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-velocity-red-grey.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0010"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Velocity Black/Lime",
+    "slug": "motiv-velocity-black-lime",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_velocity_black_lime.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-velocity-black-lime.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0011"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Primal Spare",
+    "slug": "motiv-primal-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_primal_spare.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-primal-spare.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "OTBB-MTV-0012"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Pixel Spare Crimson",
+    "slug": "motiv-jackal-pixel-spare-crimson",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_pixel_spare_crimson.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-pixel-spare-crimson.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0014"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Venom Red/Yellow Spare",
+    "slug": "motiv-venom-red-yellow-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_venom_red_yellow_spare.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-venom-red-yellow-spare.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "OTBB-MTV-0015"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Blue/Copper Spare",
+    "slug": "motiv-jackal-blue-copper-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_blue_copper_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-blue-copper-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0016"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Jackal Purple/Grey Spare",
+    "slug": "motiv-jackal-purple-grey-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_jackal_purple_grey_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-jackal-purple-grey-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0017"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Stadium Purple Spare",
+    "slug": "motiv-stadium-purple-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_stadium_purple_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-stadium-purple-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0018"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Stadium Red Spare",
+    "slug": "motiv-stadium-red-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_stadium_red_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-stadium-red-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0019"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Stadium Teal Spare",
+    "slug": "motiv-stadium-teal-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_stadium_teal_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-stadium-teal-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0020"
+  },
+  {
+    "brand": "Motiv",
+    "model": "Primal Red/Lime Spare",
+    "slug": "motiv-primal-red-lime-spare",
+    "img": [
+      "/whitekuma/balls/ballimg/motiv_primal_red_lime_spare.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/motiv-primal-red-lime-spare.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "hookPotential": "Low",
+    "laneCondition": "Any",
+    "length": "Long",
+    "sku": "KROTBBMTV0021"
+  },
+  {
+    "brand": "Radical",
+    "model": "Torpedo Pearl",
+    "slug": "radical-torpedo-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/radical_torpedo_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/radical-torpedo-pearl.htm",
+    "coverstock": "HK22C+ Pearl Reactive",
+    "laneCondition": "Heavy Oil",
+    "sku": "RB60108349"
+  },
+  {
+    "brand": "Radical",
+    "model": "Torpedo Direct Hit Pearl",
+    "slug": "radical-torpedo-direct-hit-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/radical_torpedo_direct_hit_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/radical-torpedo-direct-hit-pearl.htm",
+    "coverstock": "Low Friction Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Dry or any for spares",
+    "length": "Late",
+    "sku": "RB60108371"
+  },
+  {
+    "brand": "Columbia 300",
+    "model": "White Dot Scarlet/Gold/Black",
+    "slug": "columbia-300-white-dot-scarlet-gold-black",
+    "img": [
+      "/whitekuma/balls/ballimg/columbia_300_white_dot_scarlet_gold_black.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/columbia-300-white-dot-scarlet-gold-black.htm",
+    "coverstock": "Plastic",
+    "laneCondition": "Any",
+    "sku": "COL60106756"
+  },
+  {
+    "brand": "Columbia 300",
+    "model": "White Dot Blue/Black/Silver",
+    "slug": "columbia-300-white-dot-blue-black-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/columbia_300_white_dot_blue_black_silver.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/columbia-300-white-dot-blue-black-silver.htm",
+    "coverstock": "Plastic",
+    "laneCondition": "Any",
+    "sku": "COL60106549"
+  },
+  {
+    "brand": "Roto Grip",
+    "model": "Hustle VP Pearl",
+    "slug": "roto-grip-hustle-vp-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/roto_grip_hustle_vp_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/roto-grip-hustle-vp-pearl.htm",
+    "coverstock": "VTC Pearl Reactive",
+    "hookPotential": "Low to Medium",
+    "laneCondition": "Light to Medium Oil",
+    "length": "Long",
+    "sku": "RGBBMRVU"
+  },
+  {
+    "brand": "Roto Grip",
+    "model": "Hustle M+M Pearl",
+    "slug": "roto-grip-hustle-m-m-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/roto_grip_hustle_m_m_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/roto-grip-hustle-m-m-pearl.htm",
+    "coverstock": "VTC Pearl Reactive",
+    "laneCondition": "Light to Medium Oil",
+    "sku": "RGBBMRQA"
+  },
+  {
+    "brand": "Roto Grip",
+    "model": "Hustle SOS Hybrid",
+    "slug": "roto-grip-hustle-sos-hybrid",
+    "img": [
+      "/whitekuma/balls/ballimg/roto_grip_hustle_sos_hybrid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/roto-grip-hustle-sos-hybrid.htm",
+    "coverstock": "VTC Hybrid Reactive",
+    "hookPotential": "Low to Medium",
+    "laneCondition": "Light to Medium Oil",
+    "length": "Mid-Lane",
+    "sku": "RGBBMRSJ"
+  },
+  {
+    "brand": "Roto Grip",
+    "model": "Hustle X-Ray Solid",
+    "slug": "roto-grip-hustle-x-ray-solid",
+    "img": [
+      "/whitekuma/balls/ballimg/roto_grip_hustle_x_ray_solid.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/roto-grip-hustle-x-ray-solid.htm",
+    "coverstock": "VTC Solid Reactive",
+    "laneCondition": "Light to Medium Oil",
+    "sku": "RGBBMRQX"
+  },
+  {
+    "brand": "Track",
+    "model": "Viz-A-Ball",
+    "slug": "track-viz-a-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/track_viz_a_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/track-viz-a-ball.htm",
+    "coverstock": "Polyester",
+    "ballFeaturing": "Track",
+    "hookPotential": "Low",
+    "length": "Long",
+    "sku": "TK60400625"
+  },
+  {
+    "brand": "DV8",
+    "model": "Double Trouble Pearl",
+    "slug": "dv8-double-trouble-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/dv8_double_trouble_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/dv8-double-trouble-pearl.htm",
+    "coverstock": "HK22 - Havoc Pearl Reactive",
+    "hookPotential": "285 (High)",
+    "laneCondition": "Medium Oil",
+    "length": "Late",
+    "sku": "DV60108591"
+  },
+  {
+    "brand": "900 Global",
+    "model": "900Global Onyx Clear",
+    "slug": "900-global-900global-onyx-clear",
+    "img": [
+      "/whitekuma/balls/ballimg/900_global_900global_onyx_clear.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/900global-onyx-clear.htm",
+    "coverstock": "Clear Polyester",
+    "laneCondition": "All",
+    "sku": "GLBBPGOX"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Purple/Royal/Silver",
+    "slug": "kr-strikeforce-polyester-purple-royal-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_purple_royal_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-purple-royal-silver.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2475"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Pink/Sky/White",
+    "slug": "kr-strikeforce-polyester-pink-sky-white",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_pink_sky_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-pink-sky-white.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2490"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Monsters Inc Mike Wazowski",
+    "slug": "kr-strikeforce-disney-monsters-inc-mike-wazowski",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_monsters_inc_mike_wazowski.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-monsters-inc-mike-wazowski.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0006"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Blue/Black/Silver",
+    "slug": "kr-strikeforce-polyester-blue-black-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_blue_black_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-blue-black-silver.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2476"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Star Wars Death Star",
+    "slug": "kr-strikeforce-star-wars-death-star",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_star_wars_death_star.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-star-wars-death-star.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0095"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Peanuts Snoopy Bowling",
+    "slug": "kr-strikeforce-peanuts-snoopy-bowling",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_peanuts_snoopy_bowling.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-peanuts-snoopy-bowling.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-PNT-0004"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Marvel Spider-Man Icon",
+    "slug": "kr-strikeforce-marvel-spider-man-icon",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_marvel_spider_man_icon.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-marvel-spider-man-icon.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "KROTBBDIS0078"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Red/Black/White",
+    "slug": "kr-strikeforce-polyester-red-black-white",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_red_black_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-red-black-white.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2474"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Black Sparkle",
+    "slug": "kr-strikeforce-polyester-black-sparkle",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_black_sparkle.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-black-sparkle.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2254"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Polyester Blue/Green/Silver",
+    "slug": "kr-strikeforce-polyester-blue-green-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_polyester_blue_green_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-polyester-blue-green-silver.htm",
+    "coverstock": "Polyester/Plastic",
+    "laneCondition": "Any",
+    "sku": "KR2255"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Jacksonville Jaguars Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-jacksonville-jaguars-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_jacksonville_jaguars_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-jacksonville-jaguars-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Jacksonville Jaguars",
+    "laneCondition": "Any",
+    "sku": "KRNFL1614"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL Graffiti Las Vegas Raiders Ball",
+    "slug": "kr-strikeforce-nfl-graffiti-las-vegas-raiders-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_graffiti_las_vegas_raiders_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-graffiti-las-vegas-raiders-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Las Vegas Raiders",
+    "laneCondition": "Any",
+    "sku": "KRNFL1334"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Buffalo Bills Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-buffalo-bills-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_buffalo_bills_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-buffalo-bills-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Buffalo Bills",
+    "laneCondition": "Any",
+    "sku": "KRNFL1603"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Denver Broncos Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-denver-broncos-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_denver_broncos_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-denver-broncos-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Denver Broncos",
+    "laneCondition": "Any",
+    "sku": "KRNFL1609"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire San Francisco 49ers Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-san-francisco-49ers-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_san_francisco_49ers_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-san-francisco-49ers-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "San Francisco 49ers",
+    "laneCondition": "Any",
+    "sku": "KRNFL1626"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Cars Lightning McQueen",
+    "slug": "kr-strikeforce-disney-cars-lightning-mcqueen",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_cars_lightning_mcqueen.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-cars-lightning-mcqueen.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0020"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Star Wars Darth Vader Lightsaber",
+    "slug": "kr-strikeforce-star-wars-darth-vader-lightsaber",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_star_wars_darth_vader_lightsaber.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-star-wars-darth-vader-lightsaber.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "KROTBBDIS0034"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL Graffiti Minnesota Vikings Ball",
+    "slug": "kr-strikeforce-nfl-graffiti-minnesota-vikings-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_graffiti_minnesota_vikings_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-graffiti-minnesota-vikings-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Minnesota Vikings",
+    "laneCondition": "Any",
+    "sku": "KRNFL1317"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Clear Red Rose Ball",
+    "slug": "kr-strikeforce-clear-red-rose-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_clear_red_rose_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-clear-red-rose-ball.htm",
+    "coverstock": "Polyester",
+    "ballFeaturing": "Red Rose",
+    "sku": "KR1500"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Chicago Bears Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-chicago-bears-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_chicago_bears_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-chicago-bears-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Chicago Bears",
+    "laneCondition": "Any",
+    "sku": "KRNFL1605"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Cincinnati Bengals Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-cincinnati-bengals-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_cincinnati_bengals_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-cincinnati-bengals-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Cincinnati Bengals",
+    "laneCondition": "Any",
+    "sku": "KRNFL160KRNFL16060"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Green Bay Packers Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-green-bay-packers-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_green_bay_packers_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-green-bay-packers-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Green Bay Packers",
+    "laneCondition": "Any",
+    "sku": "KRNFL1611"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "MLB Ball New York Yankees",
+    "slug": "kr-strikeforce-mlb-ball-new-york-yankees",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_mlb_ball_new_york_yankees.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-mlb-ball-new-york-yankees.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-MLB-3019"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL Engraved Pittsburgh Steelers",
+    "slug": "kr-strikeforce-nfl-engraved-pittsburgh-steelers",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_engraved_pittsburgh_steelers.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-engraved-pittsburgh-steelers.htm",
+    "coverstock": "Polyester",
+    "laneCondition": "Any",
+    "sku": "KR1724"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Grey Camo Spare Ball",
+    "slug": "kr-strikeforce-grey-camo-spare-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_grey_camo_spare_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-grey-camo-spare-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KROTBBSFB005"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Beauty and the Beast Characters",
+    "slug": "kr-strikeforce-disney-beauty-and-the-beast-characters",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_beauty_and_the_beast_characters.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-beauty-and-the-beast-characters.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0002"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Lilo & Stitch",
+    "slug": "kr-strikeforce-disney-lilo-stitch",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_lilo_stitch.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-lilo---stitch.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0011"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Toy Story 3 Characters",
+    "slug": "kr-strikeforce-disney-toy-story-3-characters",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_toy_story_3_characters.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-toy-story-3-characters.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0024"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Marvel Hulk Icon",
+    "slug": "kr-strikeforce-marvel-hulk-icon",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_marvel_hulk_icon.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-marvel-hulk-icon.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "KROTBBDIS0070"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Rise Red/Black Pearl",
+    "slug": "kr-strikeforce-rise-red-black-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_rise_red_black_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-rise-red-black-pearl.htm",
+    "coverstock": "Thrust Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light oil",
+    "length": "Long",
+    "sku": "KR2479"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Disney Lilo & Stitch Double Trouble",
+    "slug": "kr-strikeforce-disney-lilo-stitch-double-trouble",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_disney_lilo_stitch_double_trouble.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-disney-lilo---stitch-double-trouble.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-DIS-0091"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "Peanuts Friends",
+    "slug": "kr-strikeforce-peanuts-friends",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_peanuts_friends.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-peanuts-friends.htm",
+    "coverstock": "Polyester",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-PNT-0003"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL Graffiti San Francisco 49ers Ball",
+    "slug": "kr-strikeforce-nfl-graffiti-san-francisco-49ers-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_graffiti_san_francisco_49ers_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-graffiti-san-francisco-49ers-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "San Francisco 49ers",
+    "laneCondition": "Any",
+    "sku": "KRNFL1326"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Dallas Cowboys Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-dallas-cowboys-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_dallas_cowboys_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-dallas-cowboys-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Dallas Cowboys",
+    "laneCondition": "Any",
+    "sku": "KRNFL1608"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Indianapolis Colts Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-indianapolis-colts-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_indianapolis_colts_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-indianapolis-colts-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Indianapolis Colts",
+    "laneCondition": "Any",
+    "sku": "KRNFL1613"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Kansas City Chiefs Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-kansas-city-chiefs-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_kansas_city_chiefs_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-kansas-city-chiefs-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Kansas City Chiefs",
+    "laneCondition": "Any",
+    "sku": "KRNFL1615"
+  },
+  {
+    "brand": "KR Strikeforce",
+    "model": "NFL on Fire Miami Dolphins Ball",
+    "slug": "kr-strikeforce-nfl-on-fire-miami-dolphins-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/kr_strikeforce_nfl_on_fire_miami_dolphins_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/kr-strikeforce-nfl-on-fire-miami-dolphins-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Miami Dolphins",
+    "laneCondition": "Any",
+    "sku": "KRNFL1616"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Purple/Royal/Silver",
+    "slug": "elite-star-purple-royal-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_purple_royal_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-purple-royal-silver.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0037"
+  },
+  {
+    "brand": "Elite",
+    "model": "EZ Hook Pearl Red/Black/Gold",
+    "slug": "elite-ez-hook-pearl-red-black-gold",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_ez_hook_pearl_red_black_gold.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-ez-hook-pearl-red-black-gold.htm",
+    "coverstock": "Reactive EZ Hook Pearl Coverstock",
+    "hookPotential": "Medium",
+    "laneCondition": "Light to Medium Oil",
+    "sku": "ELITE1135"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Red/Black/White",
+    "slug": "elite-star-red-black-white",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_red_black_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-red-black-white.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0033"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Pink/Sky Blue/White",
+    "slug": "elite-star-pink-sky-blue-white",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_pink_sky_blue_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-pink-sky-blue-white.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0035"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Ice Blue/White",
+    "slug": "elite-star-ice-blue-white",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_ice_blue_white.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-ice-blue-white.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE1172"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Blue/Black/Silver",
+    "slug": "elite-star-blue-black-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_blue_black_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-blue-black-silver.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0032"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Blue Pearl",
+    "slug": "elite-star-blue-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_blue_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-blue-pearl.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0031"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Purple Pearl",
+    "slug": "elite-star-purple-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_purple_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-purple-pearl.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0036"
+  },
+  {
+    "brand": "Elite",
+    "model": "Alien Head",
+    "slug": "elite-alien-head",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_alien_head.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-alien-head.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE1123"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Red/White/Blue",
+    "slug": "elite-star-red-white-blue",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_red_white_blue.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-red-white-blue.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0086"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Blue/Green/Black",
+    "slug": "elite-star-blue-green-black",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_blue_green_black.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-blue-green-black.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0087"
+  },
+  {
+    "brand": "Elite",
+    "model": "Xmax Predator",
+    "slug": "elite-xmax-predator",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_xmax_predator.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-xmax-predator.htm",
+    "coverstock": "XF Gravitational Pearl",
+    "hookPotential": "High",
+    "laneCondition": "Heavy Oil",
+    "sku": "ELITE0040"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Pink Pearl",
+    "slug": "elite-star-pink-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_pink_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-pink-pearl.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0034"
+  },
+  {
+    "brand": "Elite",
+    "model": "EZ Hook Pearl Teal/Blue",
+    "slug": "elite-ez-hook-pearl-teal-blue",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_ez_hook_pearl_teal_blue.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-ez-hook-pearl-teal-blue.htm",
+    "coverstock": "Reactive EZ Hook Pearl Coverstock",
+    "hookPotential": "Medium",
+    "laneCondition": "Light to Medium Oil",
+    "sku": "ELITE1093"
+  },
+  {
+    "brand": "Elite",
+    "model": "Alien Limited Edition",
+    "slug": "elite-alien-limited-edition",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_alien_limited_edition.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-alien-limited-edition.htm",
+    "coverstock": "XF Gravitational Solid Reactive",
+    "hookPotential": "High",
+    "laneCondition": "Heavy Oil",
+    "sku": "EALE"
+  },
+  {
+    "brand": "Elite",
+    "model": "Alien Revolution",
+    "slug": "elite-alien-revolution",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_alien_revolution.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-alien-revolution.htm",
+    "coverstock": "XF Gravitational Pearl",
+    "hookPotential": "High",
+    "laneCondition": "Medium- Heavy Oil",
+    "sku": "ELITE0039"
+  },
+  {
+    "brand": "Elite",
+    "model": "EZ Hook Pearl Black/Silver",
+    "slug": "elite-ez-hook-pearl-black-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_ez_hook_pearl_black_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-ez-hook-pearl-black-silver.htm",
+    "coverstock": "Reactive EZ Hook Pearl Coverstock",
+    "hookPotential": "Medium",
+    "laneCondition": "Light to Medium Oil",
+    "sku": "ELITE1092"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Silver Pearl",
+    "slug": "elite-star-silver-pearl",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_silver_pearl.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-silver-pearl.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE0088"
+  },
+  {
+    "brand": "Elite",
+    "model": "Star Carbon/Lime/Silver",
+    "slug": "elite-star-carbon-lime-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/elite_star_carbon_lime_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/elite-star-carbon-lime-silver.htm",
+    "coverstock": "Elite Armour Poly",
+    "laneCondition": "Any",
+    "sku": "ELITE1173"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Super Bowl LX Champion Seattle Seahawks Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-super-bowl-lx-champion-seattle-seahawks-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_super_bowl_lx_champion_seattle_seahawks_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-super-bowl-lx-champion-seattle-seahawks-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-NFL-0054"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Leopard Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-leopard-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_leopard_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-leopard-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-0051"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL San Francisco 49ers Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-san-francisco-49ers-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_san_francisco_49ers_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-san-francisco-49ers-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2526"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Detroit Lions Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-detroit-lions-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_detroit_lions_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-detroit-lions-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2510"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Green Bay Packers Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-green-bay-packers-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_green_bay_packers_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-green-bay-packers-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2511"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling U.S. Military Air Force",
+    "slug": "on-the-ball-bowling-ontheballbowling-u-s-military-air-force",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_u_s_military_air_force.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-u-s--military-air-force.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "U.S. Military Branch - Air Force",
+    "laneCondition": "Any",
+    "sku": "OTBB-010-0003"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Cats Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-cats-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_cats_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-cats-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-ROB-0002"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Dinosaurs Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-dinosaurs-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_dinosaurs_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-dinosaurs-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-ROB-0005"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling SpongeBob Faces Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-spongebob-faces-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_spongebob_faces_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-spongebob-faces-ball.htm",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-SPO-0004"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Shamrocks Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-shamrocks-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_shamrocks_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-shamrocks-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-0050"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling White Leopard Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-white-leopard-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_white_leopard_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-white-leopard-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-0052"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling MLB Houston Astros 2022 World Series Champs Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-mlb-houston-astros-2022-world-series-champs-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_mlb_houston_astros_2022_world_series_champs_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-mlb-houston-astros-2022-world-series-champs-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Houston Astros",
+    "laneCondition": "Any",
+    "sku": "OTBB-MLB-0060"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Denver Broncos Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-denver-broncos-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_denver_broncos_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-denver-broncos-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2509"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Indianapolis Colts Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-indianapolis-colts-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_indianapolis_colts_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-indianapolis-colts-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2513"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL New England Patriots Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-new-england-patriots-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_new_england_patriots_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-new-england-patriots-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2518"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Pittsburgh Steelers Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-pittsburgh-steelers-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_pittsburgh_steelers_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-pittsburgh-steelers-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2524"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling All Things Pabst Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-all-things-pabst-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_all_things_pabst_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-all-things-pabst-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KROTBBPBR0001"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling 2024 World Series Champions Los Angeles Dodgers Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-2024-world-series-champions-los-angeles-dodgers-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_2024_world_series_champions_los_angeles_dodgers_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-2024-world-series-champions-los-angeles-dodgers-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRMLB0062"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Mossy Oak Nautical Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-mossy-oak-nautical-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_mossy_oak_nautical_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-mossy-oak-nautical-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Mossy Oak Nautical Camo Pattern",
+    "laneCondition": "Any",
+    "sku": "OTBBOAK0005"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Plasma",
+    "slug": "on-the-ball-bowling-ontheballbowling-plasma",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_plasma.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-plasma.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Plasma",
+    "laneCondition": "Any",
+    "sku": "OTBB-012-0001"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling U.S. Military Coast Guard",
+    "slug": "on-the-ball-bowling-ontheballbowling-u-s-military-coast-guard",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_u_s_military_coast_guard.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-u-s--military-coast-guard.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "U.S. Military Branch - Coast Guard",
+    "laneCondition": "Any",
+    "sku": "OTBB-010-0005"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Houk Design Stop Sign",
+    "slug": "on-the-ball-bowling-ontheballbowling-houk-design-stop-sign",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_houk_design_stop_sign.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-houk-design-stop-sign.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Houk Design: Stop Sign",
+    "laneCondition": "Any",
+    "sku": "OTBB-A04-0012"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Strike Out Autism",
+    "slug": "on-the-ball-bowling-ontheballbowling-strike-out-autism",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_strike_out_autism.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-strike-out-autism.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Strike Out Autism!",
+    "laneCondition": "Any",
+    "sku": "OTBB-004-0003"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Let Freedom Ring",
+    "slug": "on-the-ball-bowling-ontheballbowling-let-freedom-ring",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_let_freedom_ring.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-let-freedom-ring.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Eagle & United States Flag",
+    "laneCondition": "Any",
+    "sku": "OTBB-WWC-0007"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Pink Camouflage",
+    "slug": "on-the-ball-bowling-ontheballbowling-pink-camouflage",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_pink_camouflage.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-pink-camouflage.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Pink Camouflage",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-0037"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Dogs Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-dogs-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_dogs_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-dogs-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-ROB-0001"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Billiard Yellow 1 Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-billiard-yellow-1-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_billiard_yellow_1_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-billiard-yellow-1-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-1001"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Billiard Black 8 Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-billiard-black-8-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_billiard_black_8_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-billiard-black-8-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-1008"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Billiard Red Stripe 11 Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-billiard-red-stripe-11-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_billiard_red_stripe_11_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-billiard-red-stripe-11-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-011-1011"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling SpongeBob Beach Party Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-spongebob-beach-party-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_spongebob_beach_party_ball.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-spongebob-beach-party-ball.htm",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "sku": "OTBB-SPO-0003"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling MLB Cleveland Guardians Baseball Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-mlb-cleveland-guardians-baseball-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_mlb_cleveland_guardians_baseball_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-mlb-cleveland-guardians-baseball-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Cleveland Guardians",
+    "laneCondition": "Any",
+    "sku": "OTBB-MLB-3059"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Celtic Butterfly",
+    "slug": "on-the-ball-bowling-ontheballbowling-celtic-butterfly",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_celtic_butterfly.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-celtic-butterfly.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Celtic Totems",
+    "laneCondition": "Any",
+    "sku": "OTBB-TAT-0101"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling Death Dealer",
+    "slug": "on-the-ball-bowling-ontheballbowling-death-dealer",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_death_dealer.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-death-dealer.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Death Dealer",
+    "laneCondition": "Any",
+    "sku": "OTBB-TAT-0401"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling TMNT Michelangelo Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-tmnt-michelangelo-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_tmnt_michelangelo_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-tmnt-michelangelo-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Teenage Mutant Ninja Turtles - Michelangelo \"Mikey\"",
+    "laneCondition": "Any",
+    "sku": "KROTBBTMT0004"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Atlanta Falcons Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-atlanta-falcons-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_atlanta_falcons_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-atlanta-falcons-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2501"
+  },
+  {
+    "brand": "On The Ball Bowling",
+    "model": "OnTheBallBowling NFL Baltimore Ravens Marble Ball",
+    "slug": "on-the-ball-bowling-ontheballbowling-nfl-baltimore-ravens-marble-ball",
+    "img": [
+      "/whitekuma/balls/ballimg/on_the_ball_bowling_ontheballbowling_nfl_baltimore_ravens_marble_ball.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/ontheballbowling-nfl-baltimore-ravens-marble-ball.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "KRNFL2502"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Rhino Magenta/Navy/Purple",
+    "slug": "brunswick-rhino-magenta-navy-purple",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_rhino_magenta_navy_purple.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-rhino-magenta-navy-purple.htm",
+    "coverstock": "R-16 Solid Reactive",
+    "hookPotential": "95 (scale 10-250)",
+    "laneCondition": "Light oil",
+    "length": "160 (scale 25-235)",
+    "sku": "BRU60106512"
+  },
+  {
+    "brand": "Brunswick",
+    "model": "Twist Blue/Silver",
+    "slug": "brunswick-twist-blue-silver",
+    "img": [
+      "/whitekuma/balls/ballimg/brunswick_twist_blue_silver.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/brunswick-twist-blue-silver.htm",
+    "coverstock": "R-16 Pearl Reactive",
+    "hookPotential": "Low",
+    "laneCondition": "Light Oil",
+    "length": "Long",
+    "sku": "BRU60106063"
   }
 ]

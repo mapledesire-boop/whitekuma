@@ -44,6 +44,12 @@ echo "=== [3/6] 抓真實球照 URL ==="
 # 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
 node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
 
+echo "=== [3a/6] 抓 bowling.com 球目錄（含 Plastic / Spare 球） ==="
+# ReRack 只提供「可訂做的正式球」，缺塑膠球 / spare 球
+# （例：Brunswick Paint Splatter Viz-A-Ball）。bowling.com 有全品牌目錄。
+# 抓不到就沿用既有資料，不讓流程失敗。
+node $NODE_MEM scraper/crawl_bowling_com.mjs || echo "⚠️ bowling.com 球目錄抓取失敗，沿用既有資料"
+
 echo "=== [3b/6] 從 bowwwl.com 補圖 ==="
 node $NODE_MEM scraper/crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗，沿用既有資料"
 node $NODE_MEM scraper/crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗，沿用既有資料"
@@ -52,10 +58,17 @@ node $NODE_MEM scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ b
 node $NODE_MEM scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗，沿用既有資料"
 
 echo "=== [4/6] 下載縮圖 ==="
+# 先把 bowling.com 的圖片 URL 寫進 ball_images.json，下載器才知道要抓什麼。
+node $NODE_MEM scraper/merge_bowling_com.mjs || echo "⚠️ bowling.com 合併失敗，沿用既有資料"
 node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗，沿用既有縮圖"
 
 echo "=== [5/6] 合併資料庫 ==="
 node $NODE_MEM scraper/merge_bowling_balls.mjs
+
+echo "=== [5a/6] 再併一次 bowling.com（把 img 換成本機縮圖路徑） ==="
+# merge_bowling_balls 會重寫 bowling_db.json，所以要在它之後再跑一次，
+# 這次 img 會指向已下載的本機 420px WebP。
+node $NODE_MEM scraper/merge_bowling_com.mjs || echo "⚠️ bowling.com 合併失敗，沿用既有資料"
 
 echo "=== [5b/6] 併入日本品牌球款（必須在 merge_bowling_balls 之後，會覆寫 bowling_db.json） ==="
 node $NODE_MEM scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗，沿用既有資料"
