@@ -14040,7 +14040,7 @@
   },
   {
     "slug": "hammer-hammer-effect-tour",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/hammer_hammer_effect_tour.webp",
     "brand": "Hammer",
     "model": "Hammer Effect Tour",
     "rg": "2.47",
@@ -14362,7 +14362,7 @@
   },
   {
     "slug": "900-global-onyx-polyester",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/900_global_onyx_polyester.webp",
     "brand": "900 Global",
     "model": "Onyx Polyester",
     "rg": "2.68",
@@ -19102,7 +19102,7 @@
   },
   {
     "slug": "hammer-hammer-effect",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/hammer_hammer_effect.webp",
     "brand": "Hammer",
     "model": "Hammer Effect",
     "rg": "2.47",
@@ -29629,7 +29629,7 @@
   },
   {
     "slug": "columbia-300-messenger-powercor-pearl-original",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_messenger_powercor_pearl_original.webp",
     "brand": "Columbia 300",
     "model": "Messenger Powercor Pearl Original",
     "rg": "2.52",
@@ -44799,7 +44799,7 @@
   },
   {
     "slug": "storm-super-son-q",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/storm_super_son_q.webp",
     "brand": "Storm",
     "model": "Super Son Q",
     "rg": "2.47",
@@ -45965,7 +45965,7 @@
   },
   {
     "slug": "motiv-2020-revolt",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_2020_revolt.webp",
     "brand": "Motiv",
     "model": "2020 Revolt",
     "rg": "2.47",
@@ -60190,7 +60190,7 @@
   },
   {
     "slug": "motiv-sapphire-jackal",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_sapphire_jackal.webp",
     "brand": "Motiv",
     "model": "Sapphire Jackal",
     "rg": "2.46",
@@ -72535,7 +72535,7 @@
   },
   {
     "slug": "columbia-300-complete-bedlam",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_complete_bedlam.webp",
     "brand": "Columbia 300",
     "model": "Complete Bedlam",
     "rg": "2.53",
@@ -72551,7 +72551,8 @@
     "released": "2010",
     "releaseTs": 1262304000000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.columbia300.com"
   },
   {
     "slug": "columbia-300-outburst",
@@ -74923,7 +74924,7 @@
   },
   {
     "slug": "storm-super-fast",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/storm_super_fast.webp",
     "brand": "Storm",
     "model": "Super Fast",
     "rg": "2.53",
@@ -79070,7 +79071,7 @@
   },
   {
     "slug": "track-solution-power-plus",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/track_solution_power_plus.webp",
     "brand": "Track",
     "model": "Solution Power Plus",
     "rg": "2.50",
@@ -79086,7 +79087,8 @@
     "released": "2005",
     "releaseTs": 1104537600000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.trackbowling.com"
   },
   {
     "slug": "track-solution-power-plus-ex",
@@ -80270,7 +80272,7 @@
   },
   {
     "slug": "columbia-300-formula",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_formula.webp",
     "brand": "Columbia 300",
     "model": "Formula",
     "rg": "2.50",
@@ -80286,11 +80288,12 @@
     "released": "2003",
     "releaseTs": 1041379200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.columbia300.com"
   },
   {
     "slug": "columbia-300-hyde",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_hyde.webp",
     "brand": "Columbia 300",
     "model": "Hyde",
     "rg": "2.48",
@@ -80306,7 +80309,8 @@
     "released": "2003",
     "releaseTs": 1041379200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.columbia300.com"
   },
   {
     "slug": "columbia-300-jekyll",
@@ -80330,7 +80334,7 @@
   },
   {
     "slug": "columbia-300-messenger-ti-traction",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_messenger_ti_traction.webp",
     "brand": "Columbia 300",
     "model": "Messenger Ti Traction",
     "rg": "2.51",
@@ -80919,7 +80923,7 @@
   },
   {
     "slug": "columbia-300-icon",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_icon.webp",
     "brand": "Columbia 300",
     "model": "Icon",
     "rg": "2.54",
@@ -80935,11 +80939,12 @@
     "released": "2002",
     "releaseTs": 1009843200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.columbia300.com"
   },
   {
     "slug": "columbia-300-icon-2",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_icon_2.webp",
     "brand": "Columbia 300",
     "model": "Icon 2",
     "rg": "2.53",
@@ -80955,11 +80960,12 @@
     "released": "2002",
     "releaseTs": 1009843200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "imgSource": "www.columbia300.com"
   },
   {
     "slug": "columbia-300-icon-300",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_icon_300.webp",
     "brand": "Columbia 300",
     "model": "Icon 300",
     "rg": "2.53",
@@ -81411,7 +81417,7 @@
   },
   {
     "slug": "columbia-300-classic-rock",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_classic_rock.webp",
     "brand": "Columbia 300",
     "model": "Classic Rock",
     "rg": "2.52",
@@ -81451,7 +81457,7 @@
   },
   {
     "slug": "columbia-300-game-pearl",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_game_pearl.webp",
     "brand": "Columbia 300",
     "model": "Game Pearl",
     "rg": "2.48",
@@ -81471,7 +81477,7 @@
   },
   {
     "slug": "storm-erase-it",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/storm_erase_it.webp",
     "brand": "Storm",
     "model": "Erase It",
     "rg": "2.54",
@@ -81595,7 +81601,7 @@
   },
   {
     "slug": "storm-ultra-hot",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/storm_ultra_hot.webp",
     "brand": "Storm",
     "model": "Ultra Hot",
     "rg": "2.60",
@@ -81662,7 +81668,7 @@
   },
   {
     "slug": "columbia-300-cuda-c-2000",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_cuda_c_2000.webp",
     "brand": "Columbia 300",
     "model": "Cuda C 2000",
     "rg": "2.52",
@@ -81682,7 +81688,7 @@
   },
   {
     "slug": "columbia-300-messenger-tec",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_messenger_tec.webp",
     "brand": "Columbia 300",
     "model": "Messenger Tec",
     "rg": "2.55",
@@ -81850,7 +81856,7 @@
   },
   {
     "slug": "storm-power-bolt",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/storm_power_bolt.webp",
     "brand": "Storm",
     "model": "Power Bolt",
     "rg": "2.53",
@@ -81998,7 +82004,7 @@
   },
   {
     "slug": "columbia-300-extreme-chaos",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/columbia_300_extreme_chaos.webp",
     "brand": "Columbia 300",
     "model": "Extreme Chaos",
     "rg": "2.56",
@@ -84446,7 +84452,7 @@
   },
   {
     "slug": "motiv-apire-black-red-gold",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_apire_black_red_gold.webp",
     "brand": "Motiv",
     "model": "Apire Black Red Gold",
     "rg": "2.75",
@@ -84623,7 +84629,7 @@
   },
   {
     "slug": "motiv-ascent-pearl-grn-prp",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_ascent_pearl_grn_prp.webp",
     "brand": "Motiv",
     "model": "Ascent Pearl Grn Prp",
     "rg": "2.59",
@@ -85024,7 +85030,7 @@
   },
   {
     "slug": "motiv-primal-rage-5-yr-le",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_primal_rage_5_yr_le.webp",
     "brand": "Motiv",
     "model": "Primal Rage 5 Yr Le",
     "rg": "2.55",
@@ -85044,7 +85050,7 @@
   },
   {
     "slug": "motiv-revolt-uprising-limited-edition",
-    "img": "",
+    "img": "/whitekuma/balls/ballimg/motiv_revolt_uprising_limited_edition.webp",
     "brand": "Motiv",
     "model": "Revolt Uprising Limited Edition",
     "rg": "2.47",

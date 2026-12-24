@@ -21,6 +21,45 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const MAX_EDGE = 420;          /* 手機辨識用，420px 足夠 */
 const MIN_BYTES = 1200;
 
+/* ─────────────────────────────────────────────────────────────────────
+ * 下載 fallback：有些來源擋 Node fetch（Cloudflare 403）或只有 http
+ *   - http:// → 試 https://（Shopify CDN 兩者都可，但 https 較穩）
+ *   - 擋 Cloudflare → 走 wsrv.nl 圖片代理（伺服器端取圖）
+ *   - Wayback 限流 → 用 curl（Node fetch 對 Wayback 會 429）
+ * ───────────────────────────────────────────────────────────────────── */
+async function downloadVia(url, timeoutMs = 30000) {
+  const tries = [];
+  const u = new URL(url);
+  if (u.protocol === 'http:') tries.push(url.replace(/^http:/, 'https:'));
+  tries.push(url);
+  /* wsrv.nl 代理（只對一般 http(s) 圖有意，archive/cdn.sh 也行） */
+  if (/^https?:/.test(url)) {
+    tries.push('https://wsrv.nl/?url=' + u.host + u.pathname + (u.search || ''));
+  }
+  for (const t of tries) {
+    try {
+      const res = await fetch(t, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeoutMs) });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length >= 2000) return buf;
+    } catch { /* 換下一個 */ }
+  }
+  /* 最後用 curl（Wayback 對 Node fetch 回 429，但 curl 正常） */
+  for (const t of tries) {
+    try {
+      const { stdout } = await execFileP('curl', [
+        '-sL', '--max-time', '60', '-A', UA, '-w', '\n__CODE__%{http_code}', t,
+      ], { maxBuffer: 128 * 1024 * 1024, encoding: 'buffer' });
+      const s = stdout.toString('latin1');
+      const i = s.lastIndexOf('__CODE__');
+      const code = i >= 0 ? s.slice(i + 9).trim() : '0';
+      const body = Buffer.from(s.slice(0, i >= 0 ? i : s.length), 'latin1');
+      if (code === '200' && body.length >= 2000) return body;
+    } catch { /* 換下一個 */ }
+  }
+  return null;
+}
+
 const imgs = JSON.parse(fs.readFileSync(path.join(DIR, 'ball_images.json'), 'utf8'));
 let local = {};
 try { local = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { /* fresh */ }
@@ -60,10 +99,8 @@ async function worker() {
       fs.unlinkSync(fp);
     }
     try {
-      const res = await fetch(v.url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
-      if (!res.ok) { fail++; continue; }
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length < 2000) { fail++; continue; }
+      const buf = await downloadVia(v.url);
+      if (!buf) { fail++; continue; }
       const tmp = path.join(IMG_DIR, '_t_' + file + '.img');
       fs.writeFileSync(tmp, buf);
       await execFileP('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp,

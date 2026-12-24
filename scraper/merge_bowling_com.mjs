@@ -99,6 +99,16 @@ for (const item of bc) {
       hit.img = [item.imageUrl];
       imgFilled++;
     }
+    /* 既有球但 bowling.com 沒這款（停產款）→ 用 ball_images.json 裡
+       品牌官網抓到的圖（crawl_missing_ball_images.mjs 寫進來的） */
+    if (!hasImg && !item.imageUrl) {
+      const src = imgs[fk];
+      if (src && src.url) {
+        hit.img = [src.url];
+        hit.imgSource = src.source || 'brand-site';
+        imgFilled++;
+      }
+    }
     /* 已經有 bowling.com 遠端網址的，但本機縮圖已存在 →
        換成本機 420px WebP（優先序：RTDB > 本機縮圖 > 來源網址） */
     if (fk && imgLocal[fk] && imgLocal[fk].file) {
@@ -167,6 +177,46 @@ const dropped = beforeLen - kept.length;
 if (dropped) console.log(`   移除 bowling.com 的非球商品 ${dropped} 筆`);
 db.length = 0;
 db.push(...kept);
+
+/* ─────────────────────────────────────────────────────────────────────
+ * 補圖：所有「還是沒圖」的球 → 從 ball_images.json 拿圖
+ *
+ * 這一段處理的不只是 bowling.com 的球：
+ * bowling.com 沒有已停產的舊款（Columbia 300 Icon / Storm Super Son Q…），
+ * 那些球的圖是 crawl_missing_ball_images.mjs 從品牌官網抓的，
+ * 存在 ball_images.json 裡，但不會經過上面的 bowling.com 迴圈。
+ * ───────────────────────────────────────────────────────────────────── */
+{
+  let filled = 0;
+  for (const b of db) {
+    const has = Array.isArray(b.img) ? b.img.length : !!b.img;
+    if (has) continue;
+    const fk = frontKeyOf(b.brand, b.model);
+    const src = imgs[fk];
+    if (!src || !src.url) continue;
+    b.img = [src.url];
+    b.imgSource = src.source || 'brand-site';
+    filled++;
+  }
+  if (filled) console.log(`   從 ball_images.json 補圖 ${filled} 顆`);
+
+  /* 已補圖的球：若本機縮圖已存在 → 換成本機路徑
+   * （避免線上依賴來源站，來源站的圖檔名可能改或檔案被清掉） */
+  let localized = 0;
+  for (const b of db) {
+    const arr = Array.isArray(b.img) ? b.img : (b.img ? [b.img] : []);
+    if (!arr.length) continue;
+    const first = String(arr[0]);
+    if (!first.startsWith('http')) continue;
+    const fk = frontKeyOf(b.brand, b.model);
+    const loc = imgLocal[fk];
+    if (!loc || !loc.file) continue;
+    const localPath = '/whitekuma/balls/ballimg/' + loc.file;
+    b.img = [localPath, ...arr.filter(u => u !== localPath)];
+    localized++;
+  }
+  if (localized) console.log(`   圖片換成本機縮圖 ${localized} 顆`);
+}
 
 fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
 fs.writeFileSync(path.join(DIR, 'ball_images.json'), JSON.stringify(imgs, null, 2));

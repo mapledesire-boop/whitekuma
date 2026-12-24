@@ -57,6 +57,15 @@ node $NODE_MEM scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ b
 # 把 bowwwl 的結果併入主 ball_images.json（已存在的不覆蓋）
 node $NODE_MEM scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗，沿用既有資料"
 
+echo "=== [3c/6] 從官方 sitemap 補圖（停產款官網已下架但 sitemap 留著圖） ==="
+# Shopify 站的 sitemap 內含 <image:title> / <image:loc>，可直接與型號比對，
+# 比「猜產品頁 slug」精準得多。
+node $NODE_MEM scraper/crawl_sitemap_ball_images.mjs || echo "⚠️ sitemap 補圖抓取失敗，沿用既有資料"
+
+echo "=== [3d/6] 從 Wayback 補圖（Storm 舊站等已改版官網） ==="
+# Storm 官網改版後只賣配件，球已下架 → 走 Internet Archive 的舊站存檔。
+node $NODE_MEM scraper/crawl_archived_ball_images.mjs || echo "⚠️ Wayback 補圖抓取失敗，沿用既有資料"
+
 echo "=== [4/6] 下載縮圖 ==="
 # 先把 bowling.com 的圖片 URL 寫進 ball_images.json，下載器才知道要抓什麼。
 node $NODE_MEM scraper/merge_bowling_com.mjs || echo "⚠️ bowling.com 合併失敗，沿用既有資料"

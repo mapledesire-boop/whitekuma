@@ -3,3 +3,6 @@ scraper/.colourway_probe.json
 
 # ffmpeg 暫存輸出
 *.raw
+
+# 補圖爬蟲的暫存快取（可重生成，不進版控）
+scraper/.sitemap_cache.json
