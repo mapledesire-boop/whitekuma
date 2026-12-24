@@ -116208,21 +116208,6 @@
     "sku": "KRNFL2540"
   },
   {
-    "brand": "Other",
-    "model": "Retractable Handle",
-    "slug": "other-retractable-handle",
-    "img": [
-      "/whitekuma/balls/ballimg/other_retractable_handle.webp"
-    ],
-    "weights": {},
-    "status": "spare",
-    "source": "bowling.com",
-    "sourcePage": "https://www.bowling.com/products/retractable-handle-bowling-ball.htm",
-    "coverstock": "Plastic",
-    "laneCondition": "Any",
-    "sku": "INTJHB"
-  },
-  {
     "brand": "Exclusive",
     "model": "Exclusive Purple Tie-Dye",
     "slug": "exclusive-exclusive-purple-tie-dye",

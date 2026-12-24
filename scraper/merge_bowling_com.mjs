@@ -60,6 +60,10 @@ for (const item of bc) {
   let brand = BRAND_ALIAS[item.brand] || item.brand;
   if (!brand) {
     const first = String(item.model).trim().split(/\s+/)[0];
+    /* 「Retractable Handle」這類是配件不是球 → 跳過 */
+    if (/^(retractable\s+handle|handle|grip|thumb|glove|ball\s*bag|kit|tool|sleeve|tote|holder)/i.test(first)) {
+      continue;
+    }
     brand = /^(exclusive|bowling|ball|plastic|house|pro|pro[- ]?shop)/i.test(first)
       ? first
       : 'Other';
@@ -150,6 +154,19 @@ for (const item of bc) {
   addedList.push(rec);
   if (item.imageUrl) imgs[fk] = { url: item.imageUrl, source: 'bowling.com', slug: item.slug };
 }
+
+/* 清掉 bowling.com 帶進來的「非球」商品（配件、把手…）。
+ * 只動 source === 'bowling.com' 的項目 — 使用者自己上傳 / 其他來源的球不碰。 */
+const isNonBall = (b) =>
+  b.source === 'bowling.com' &&
+  /^(retractable\s+handle|handle|grip|thumb|glove|ball\s*bag|kit|tool|sleeve|tote|holder)\b/i
+    .test(String(b.model || '').trim());
+const beforeLen = db.length;
+const kept = db.filter((b) => !isNonBall(b));
+const dropped = beforeLen - kept.length;
+if (dropped) console.log(`   移除 bowling.com 的非球商品 ${dropped} 筆`);
+db.length = 0;
+db.push(...kept);
 
 fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
 fs.writeFileSync(path.join(DIR, 'ball_images.json'), JSON.stringify(imgs, null, 2));
