@@ -1782,11 +1782,12 @@
     "fixedFrom": "colourways 色款圖"
   },
   "hammer_black_widow_3_0_silver_pearl": {
-    "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Hammer_Black_Widow_3.0_Bowling_Ball_-_BowlersParadise.com-2002433.png?v=1722477790",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-30-silver-pearl.png?itok=Tzfjqto5",
     "brand": "Hammer",
     "model": "Black Widow 3 0 Silver Pearl",
-    "source": "bowlingballs.com",
-    "title": "Hammer Black Widow 3.0 Bowling Ball"
+    "source": "auto-fix",
+    "title": "Hammer Black Widow 3 0 Silver Pearl Bowling Ball",
+    "fixedFrom": "colourways 色款圖"
   },
   "roto_grip_hustle_m_m": {
     "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Roto_Grip_Hustle_M_M_Bowling_Ball_-_BowlersParadise.com-2016444.png?v=1722504375",
@@ -15772,11 +15773,12 @@
     "title": "alter-ego"
   },
   "motiv_freestyle_pink_black": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-pink-black-front.png",
     "brand": "Motiv",
     "model": "Freestyle Pink Black",
-    "source": "bowwwl.com",
-    "title": "freestyle-various-colors"
+    "source": "auto-fix",
+    "title": "Motiv Freestyle Pink Black Bowling Ball",
+    "fixedFrom": "colourways 色款圖"
   },
   "motiv_rx1_orange": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-recon-rx1-orange.png?itok=Wd-fM_cv",
@@ -16657,11 +16659,12 @@
     "title": "Power Groove Reactive - Black / Pink Pearl"
   },
   "brunswick_power_groove_reactive_pink_blue_pearl": {
-    "url": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/transforms/bowlerproducts/Products/Balls/Affordable/851027/Power_Groove_Pink_Pearl_1600x1600_18694ddcf445590f9b69434f3e02c496.png",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/brunswick-power-groove-reactive-pink-blue-pearl.png",
     "brand": "Brunswick",
     "model": "Power Groove Reactive - Pink / Blue Pearl",
-    "source": "Brunswick 官網",
-    "title": "Power Groove Reactive - Pink / Blue Pearl"
+    "source": "auto-fix",
+    "title": "Brunswick Power Groove Reactive - Pink / Blue Pearl Bowling Ball",
+    "fixedFrom": "colourways 色款圖"
   },
   "brunswick_avalanche_black_electric_green": {
     "url": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/transforms/bowlerproducts/Products/Balls/Affordable/851058/Avalanche_Pearl_1600x1600_18694ddcf445590f9b69434f3e02c496.png",
@@ -16708,12 +16711,13 @@
     "tier": 3
   },
   "columbia_300_white_dot_black_blue": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-blue-dot.png?itok=4flprfCy",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-white-dot-black-blue.png",
     "brand": "Columbia 300",
     "model": "White Dot - Black/Blue",
-    "source": "bowwwl.com",
-    "title": "blue-dot",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Columbia 300 White Dot - Black/Blue Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "columbia_300_beast_blue_pearl": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-blue-pearl.png?itok=bkUS4Vio",
@@ -17276,20 +17280,22 @@
     "tier": 3
   },
   "storm_match_up_hybrid_black_red_blue": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-black-pearl.png?itok=RPE79vB5",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-hybrid-black-red-blue.png",
     "brand": "Storm",
     "model": "Match Up Hybrid - Black/Red/Blue",
-    "source": "bowwwl.com",
-    "title": "match-up-black-pearl",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Match Up Hybrid - Black/Red/Blue Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_match_up_pearl_black_pink": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-black-pearl.png?itok=RPE79vB5",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-match-up-pearl-black-pink.png",
     "brand": "Storm",
     "model": "Match Up Pearl - Black/Pink",
-    "source": "bowwwl.com",
-    "title": "match-up-black-pearl",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Match Up Pearl - Black/Pink Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "roto_grip_idol_lime_green": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-idol-lime-green.png?itok=IZuOHZKb",
@@ -17380,12 +17386,13 @@
     "tier": 3
   },
   "storm_tropical_heat_pearl_orange_purple": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-hybrid-black-purple.png?itok=7G2ilAbM",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-pearl-orange-purple.png",
     "brand": "Storm",
     "model": "Tropical Heat Pearl - Orange / Purple",
-    "source": "bowwwl.com",
-    "title": "tropical-heat-hybrid-black-purple",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Tropical Heat Pearl - Orange / Purple Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_heat_pearl_red_blue": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-heat-pearl-red-blue.png",
@@ -18401,12 +18408,13 @@
     "tier": 0
   },
   "storm_ice_storm_purple_white": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ice-storm-blue-white.png?itok=QlBMvodj",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ice-storm-purple-white.png",
     "brand": "Storm",
     "model": "Ice Storm - Purple/White",
-    "source": "bowwwl.com",
-    "title": "ice-storm-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Ice Storm - Purple/White Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_surge_purple": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-surge-purple.png",
@@ -18462,12 +18470,13 @@
     "fixedFrom": "colourways 色款圖"
   },
   "columbia_300_messenger_red_black": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-black-gold.png?itok=EAnjfCl4",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-messenger-red-black.png",
     "brand": "Columbia 300",
     "model": "Messenger - Red/Black",
-    "source": "bowwwl.com",
-    "title": "messenger-2019-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Columbia 300 Messenger - Red/Black Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "900_global_afterburner_blue_black": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-blue-black.png?itok=kvJx06I5",
@@ -18478,12 +18487,13 @@
     "tier": 0
   },
   "900_global_afterburner_purple_black": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-blue-black.png?itok=kvJx06I5",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-afterburner-purple-black.png",
     "brand": "900 Global",
     "model": "Afterburner - Purple/Black",
-    "source": "bowwwl.com",
-    "title": "afterburner-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "900 Global Afterburner - Purple/Black Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "roto_grip_hustle_rap_royal_aqua_purple": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-rap.png?itok=0QWP8gwA",
@@ -18652,12 +18662,13 @@
     "tier": 0
   },
   "storm_glow_red_orange_gold": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-glow-green-purple-orange.png?itok=16t3gvu1",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-glow-red-orange-gold.png",
     "brand": "Storm",
     "model": "Glow - Red/Orange/Gold",
-    "source": "bowwwl.com",
-    "title": "glow-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Glow - Red/Orange/Gold Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_hit_pearl_blue": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-hit-pearl-blue.png?itok=g-t_0JY7",
@@ -18744,12 +18755,13 @@
     "tier": 0
   },
   "storm_polar_ice_solid_red_purple": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-polar-ice-solid-blue-green.png?itok=MKbkBJqv",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-polar-ice-solid-red-purple.png",
     "brand": "Storm",
     "model": "Polar Ice Solid - Red/Purple",
-    "source": "bowwwl.com",
-    "title": "polar-ice-solid-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Polar Ice Solid - Red/Purple Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_team_storm_blue": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-team-storm-blue.png",
@@ -18787,12 +18799,13 @@
     "tier": 0
   },
   "storm_tropical_storm_white_blue": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-tropical-storm-white-blue.png",
     "brand": "Storm",
     "model": "Tropical Storm - White / Blue",
-    "source": "bowwwl.com",
-    "title": "tropical-storm-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Tropical Storm - White / Blue Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_storm_black_pink": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-black-pink.png",
@@ -18804,12 +18817,13 @@
     "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_storm_green_yellow": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-green-yellow.png",
     "brand": "Storm",
     "model": "Tropical Storm - Green / Yellow",
-    "source": "bowwwl.com",
-    "title": "tropical-storm-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Tropical Storm - Green / Yellow Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_storm_red_black": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-red-black.png",
@@ -18830,12 +18844,13 @@
     "fixedFrom": "colourways 色款圖"
   },
   "storm_tropical_storm_yellow_purple": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-blue-yellow.png?itok=aeBiq_p3",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-tropical-storm-pearl-yellow-purple.png",
     "brand": "Storm",
     "model": "Tropical Storm - Yellow / Purple",
-    "source": "bowwwl.com",
-    "title": "tropical-storm-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Storm Tropical Storm - Yellow / Purple Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "hammer_diesel_2017_black_red_orange": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/hammer-diesel-2017.png?itok=eY7vFqjA",
@@ -18862,12 +18877,13 @@
     "tier": 0
   },
   "motiv_freestyle_pink_black_pearl": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-black-blue-front.png?itok=ohVNCJ2A",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-freestyle-pink-black-front.png",
     "brand": "Motiv",
     "model": "Freestyle - Pink/Black Pearl",
-    "source": "bowwwl.com",
-    "title": "freestyle-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Motiv Freestyle - Pink/Black Pearl Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "columbia_300_beast_cherry_gold_white": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/columbia-300-beast-cherry-gold-white.png?itok=d_k1G08_",
@@ -19060,12 +19076,13 @@
     "fixedFrom": "colourways 色款圖"
   },
   "pyramid_path_pink_yellow_black": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-hot-pink-lime-green.png?itok=RDa1mbH2",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/pyramid-path-pink-yellow-black.png",
     "brand": "Pyramid",
     "model": "Path - Pink/Yellow/Black",
-    "source": "bowwwl.com",
-    "title": "path-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Pyramid Path - Pink/Yellow/Black Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "900_global_boost_emerald_gold": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/900-global-boost-emerald-gold.png?itok=C4ujx4i5",
@@ -19166,12 +19183,13 @@
     "fixedFrom": "colourways 色款圖"
   },
   "motiv_aspire_red_gold_black": {
-    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-aspire-navy-red-blue.png?itok=wHmqfBXS",
+    "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-aspire-red-gold-black.png",
     "brand": "Motiv",
     "model": "Aspire - Red/Gold/Black",
-    "source": "bowwwl.com",
-    "title": "aspire-various-colors",
-    "tier": 0
+    "source": "auto-fix",
+    "title": "Motiv Aspire - Red/Gold/Black Bowling Ball",
+    "tier": 0,
+    "fixedFrom": "colourways 色款圖"
   },
   "roto_grip_hustle_bnb_blue_navy_black": {
     "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-bnb.png?itok=i--P8btq",

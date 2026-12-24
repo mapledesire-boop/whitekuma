@@ -30,8 +30,41 @@ const imgs = read('ball_images.json', {});
 const local = read('ball_images_local.json', {});
 /* 使用者手動上傳的圖 → 不檢查（使用者自己放的，一定是對的） */
 const overrides = read('ball_image_overrides.json', {});
+const colourways = read('ball_colourways.json', {});
+
+/* 色款圖候選：ball_colourways.json 裡每個色款各自的圖。
+ * 這是「色款錯配」唯一可信的修正來源 → 檢查器只報那些
+ * 真的有替代圖的球，否則每日流程會永遠卡在幾顆無法修的球上。 */
+function colourwayImageFor(ball) {
+  const mc = trueColourWords(ball.model);
+  if (!mc.size) return '';
+  const core = modelCoreWords(ball.model);
+  if (!core.length) return '';
+  let best = '', bestScore = 0;
+  for (const [, v] of Object.entries(colourways)) {
+    if (!v || v.brand !== ball.brand || !v.image) continue;
+    const hc = colourWords(v.model || '');
+    if (!hc.size) continue;
+    if (![...mc].every(t => hc.has(t))) continue;
+    const vCore = new Set(modelCoreWords(v.baseModel || v.model));
+    let score = 0;
+    for (const w of core) if ([...vCore].some(x => x.includes(w) || w.includes(x))) score++;
+    if (score > bestScore) { bestScore = score; best = v.image; }
+  }
+  return bestScore > 0 ? best : '';
+}
 
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/* 型號核心詞：去掉顏色詞與材質/表面處理詞（pearl、solid、hybrid…）
+ * 這些不是「型號」的一部分。 */
+function modelCoreWords(model) {
+  return String(model || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .filter(w => !COLOUR_WORDS.has(w))
+    .filter(w => !['pearl', 'solid', 'hybrid', 'urethane', 'reactive', 'polyester',
+      'poly', 'plastic', 'sanded', 'rubber'].includes(w));
+}
 
 /* 從 URL 抽出產品識別字串（就是圖檔名）
  *
@@ -123,6 +156,47 @@ function colourMismatch(ball, rec) {
 }
 
 /* 型號詞（去掉品牌前綴與非型號詞） */
+/* 真色款詞：排除 pearl / solid —— 那是材質/表面處理，不是顏色。
+ * 把 pearl 當顏色會造成大量誤判（Pearl 球常配任意底色）。 */
+const TRUE_COLOUR_WORDS = new Set([
+  'black', 'blue', 'red', 'green', 'gold', 'silver', 'purple', 'pink',
+  'white', 'clear', 'orange', 'yellow', 'cyan', 'magenta', 'turquoise',
+  'violet', 'chrome', 'carbon', 'teal', 'navy', 'bronze', 'rainbow',
+  'swirl', 'royal', 'plum', 'ivory', 'maroon', 'olive', 'lime', 'gray',
+  'grey', 'tan', 'beige', 'brown', 'amber', 'copper', 'gunmetal',
+  'burgundy', 'fuchsia', 'chartreuse', 'tangerine', 'scarlet', 'ice',
+  'emerald', 'lavender',
+]);
+function trueColourWords(s) {
+  return new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => TRUE_COLOUR_WORDS.has(w)));
+}
+
+/* 色款「部分不符」：型號的顏色沒有全部出現在圖檔名，或圖檔名多出型號沒有的顏色
+ * → 也是別的色款的圖。
+ * 規則 D 只看「完全沒有交集」→ 漏掉最常見的一類：
+ *   Storm | Tropical Storm - Green / Yellow 的圖是 storm-tropical-storm-pearl-blue-yellow.png
+ *   Motiv | Freestyle Pink Black 的圖是 motiv-freestyle-black-blue-front.png
+ * 靠檔名就能確認是錯圖。 */
+function colourPartialMismatch(ball, rec) {
+  const mc = trueColourWords(ball.model);
+  if (!mc.size) return null;
+  const fc = trueColourWords(rawFileName(rec.url));
+  if (!fc.size) return null;
+  const missing = [...mc].filter(c => !fc.has(c));
+  /* 只看「型號的顏色沒出現在圖檔名」這個方向。
+   * 反方向（圖檔名多出型號沒有的顏色）不夠可靠：
+   * 有些圖檔名會多寫顏色（例：Storm Ice Storm → Storm-Ice-Storm-Teal-Silver
+   * 其實是多色款的通版圖），判成錯圖會誤修。 */
+  if (!missing.length) return null;
+  if (missing.length === mc.size && fc.size === mc.size) return null;
+  return {
+    fileColours: [...fc].join('/'),
+    modelColours: [...mc].join('/'),
+    missing: missing.join('/'),
+  };
+}
+
 function modelWords(model) {
   /* 注意：要先用原始字串分詞，再各自正規化。
    * 若先 norm 再 split，會得到一整串（例如 "afterdarkpearlbluesilver"），
@@ -237,6 +311,28 @@ for (const b of balls) {
     mismatches.push({
       ball: `${b.brand} | ${b.model}`, key,
       reason: `圖片是別的色款（檔名顏色 ${cm.fileColours}，該球顏色 ${cm.modelColours}）`,
+      title: rec.title, url: rec.url,
+    });
+    continue;
+  }
+
+  /* 色款「部分不符」 → 也是別的色款的圖 */
+  const cm2 = colourPartialMismatch(b, rec);
+  if (cm2) {
+    /* 只有在「真的有替代圖」時才回報。
+     * 有些球名帶的顏色在官方檔名裡本來就不出現
+     * （例：Storm Lights Out TE - Black/Red 的官方檔名是
+     *  storm-lights-out-te-black.png，red 是 logo 配色），
+     * 這種不是錯配，卻沒有替代圖可換 →
+     * 回報它只會讓每日流程永遠卡住。 */
+    const alt = colourwayImageFor(b);
+    if (!alt || norm(alt) === norm(rec.url)) continue;
+    const need = (cm2.missing || '').split('/').filter(Boolean);
+    const got = trueColourWords(rawFileName(alt));
+    if (need.length && !need.every(c => got.has(c))) continue;
+    mismatches.push({
+      ball: `${b.brand} | ${b.model}`, key,
+      reason: `圖片是別的色款（檔名顏色 ${cm2.fileColours}，該球顏色 ${cm2.modelColours}；缺 ${cm2.missing || '無'}／多 ${cm2.extra || '無'}）`,
       title: rec.title, url: rec.url,
     });
     continue;
