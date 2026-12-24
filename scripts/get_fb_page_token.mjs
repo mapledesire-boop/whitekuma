@@ -52,7 +52,7 @@ if (CODE_ARG === '--url') {
   const url = `https://www.facebook.com/v21.0/dialog/oauth?client_id=${APP_ID}` +
     `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
     `&scope=${encodeURIComponent(SCOPES)}` +
-    `&state=oilsetup` +
+    `&state=oilsetup_${Date.now().toString(36)}` +
     `&response_type=code`;
   console.log('把下面這行網址貼到瀏覽器，按「繼續」並授權，然後把跳轉後的網址整條複製回來給我：\n');
   console.log(url);
