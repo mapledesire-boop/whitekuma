@@ -1,77 +1,71 @@
-# Tiger 球の運動館（台中館）油圖
+# 台中館油圖自動更新
 
-網站顯示檔案：
+網站**自己**在跑，不需要人工介入，也不依賴 OpenClaw / AI 端。
 
-- `oil/taichung/current.webp`：目前油圖（由排程更新）
-- `oil/taichung/current.json`：目前油圖資訊（更新時間、來源貼文、原始圖片網址）
-- `oil/taichung/history/`：歷史油圖版本（每次圖片內容變更時保留一份，另外也會補抓鏡像站上的舊油圖）
-- `oil/taichung/history.json`：歷史版本索引（含每個版本的 `period` 期間標籤，例如 `11/25 - 12/8`）
-- `oil/taichung/periods.json`：檔名 → 油圖期間的對照表
-- `oil/taichung/archive.json`：鏡像站上抓到的所有油圖版本（原始網址、期間、雜湊）
-- `oil/taichung/last-sha.txt`：上次擷取到的圖片雜湊，用來判斷是否有更新
+- 更新頻率：**每天 20:00（台北時間）**，另加 09:00 / 15:00 / 00:00 三個保險時段
+- 執行環境：GitHub Actions（`.github/workflows/oil-update.yml`）
+- 既有油圖**不會被刪除**：抓取失敗或來源沒更新時保留現有油圖；workflow 另有「偵測到刪除就還原」保險
 
-## 抓取方式
+## 來源優先順序
 
-台中館粉專（`tigerbowlingsports`，Page ID `206052282785980`）的貼文對未登入者
-全部導向「Log into Facebook」，Facebook 直連回 HTTP 400，Graph API 公開端點也拿不到貼文。
+1. **Facebook 直接來源**（需要憑證，見下方「啟用 Facebook 直接來源」）
+2. **鏡像站** `localgymsandfitness.com`（免憑證，但會落後）
 
-目前採用 **第三方鏡像站 + Jina Reader**：
+> 實測（2026-12-24）：鏡像站整站最新貼文停在 `2026/11/05`，台中館停在 `2026/12/09`，
+> 因此 Facebook 直接來源優先；沒有憑證時仍會用鏡像站，網站照常運作。
 
-- 來源頁：`https://www.localgymsandfitness.com/TW/Taichung/206052282785980/Tiger球の運動館`
-  （該站會鏡像粉專貼文，含貼文文字、日期與原圖網址）
-- 用 Jina Reader（`https://r.jina.ai/<url>`，`X-Return-Format: markdown`）讀成 Markdown。
-- 從 Markdown 找出含「油圖／上油／油型」的貼文及其後最近的日期標題。
-- 圖片託管在 `img3/img4/img5.localgymsandfitness.com`，一般 HTTP GET 即可下載
-  （不需帶簽名參數）。**注意：實際可下載的副檔名只有 `.webp`**，Markdown 裡寫的
-  `.jpg` 一律 404，所以腳本會在 `.jpg` 失敗時自動改試 `.webp`。
-- 腳本會把頁面上**所有**含「油圖／上油／油型」的貼文都存成歷史版本
-  （`history/v-<id>.webp`），網站就能切換舊油圖；已存在的版本不會重複下載。
-- 鏡像站回傳的 `.jpg` 實為 **animated WebP**（VP8X＋ANIM＋多個 ANMF frame），
-  ffmpeg / ffprobe 都無法直接解碼，所以腳本自己從 RIFF 解析 ANMF 子 chunk
-  取第一個 VP8 chunk 重組成單張 WebP，再交給 ffmpeg 轉檔（長邊上限 1600px）。
+## 啟用 Facebook 直接來源（選填，建議）
 
-腳本：`scripts/fetch_oil.mjs`
+有兩種憑證，任選其一。設定完 GitHub Actions 就會自動優先使用。
 
-### 環境變數（都是選填）
+### 方式 A：Graph API Page access token（推薦）
 
-| 變數 | 說明 |
-| --- | --- |
-| `JINA_API_KEY` | Jina Reader API key（免費方案 10M tokens）。沒有也能跑，只是無 key 時限速 20 RPM（每週抓一次足夠） |
+1. 到 [developers.facebook.com](https://developers.facebook.com/apps/) 建立 App
+2. 加入 **Facebook Login** 產品
+3. 在「工具 → 粉專 token」取得 `tigerbowlingsports` 的 Page access token
+4. 設成 GitHub Actions secret：
 
-Token 只存在執行環境，不入 Git、不入網站。
+```
+FB_ACCESS_TOKEN = EAAxxxxx
+```
 
-## 排程
+程式會走 `GET /v21.0/206052282785980/posts?fields=id,message,created_time,full_picture,attachments{...}`
+只挑文字含「油圖 / 上油 / 油型」的貼文，並優先取 `attachments` 裡的原圖（不縮圖）。
 
-每週三 20:00（Asia/Taipei）由 OpenClaw automation 執行，流程：
-執行腳本 → 有變更才 `git add oil/` → commit → **用 `python3 scripts/push_gh.py main` 推送** → 檢查線上檔案。
+### 方式 B：登入態 cookie（備援）
 
-> ⚠️ `git push` 帶 `GITHUB_TOKEN` 會回 HTTP 401「Invalid username or token」，
-> 所以一律改用 `scripts/push_gh.py`（走 GitHub REST API 推送）。
+若拿不到 Page token，可用自己登入後瀏覽器裡的 cookie 字串：
 
-離開碼：`0` = 成功或未變更、`3` = 找不到油圖（保留現有）、`1` = 其他錯誤。
+```
+FB_COOKIE = c_user=xxx; xs=xxx; datr=xxx; fr=xxx
+```
 
-## 沒有 Facebook Token 也能更新：管理員手動上傳
+程式會讀 `mbasic.facebook.com/tigerbowlingsports` 的貼文頁 HTML 解析。
+cookie 失效時會自動記錄錯誤並退回鏡像站。
 
-1. 用有「🎳 球庫管理」權限（或總管理員）的 Google 帳號登入網站
-2. 進入「預定對戰圖鑑」→ 按「🛢️ 油圖」
-3. 按「⬆️ 上傳油圖」→ 選擇圖片（上限 700KB）
-4. 圖片會立刻顯示給全站使用者
+> 設定方式（GitHub 網頁）：Repository → Settings → Secrets and variables → Actions → New repository secret
 
-資料存放位置（Firebase Realtime Database）：
+## 檔案結構
 
-- `bowlingBallSettings/oilPatternMeta`：`{ updatedAt, count, items: [{ key, updatedAt }] }`
-- `bowlingBallSettings/oilPatternImages/<key>`：圖片本身（dataURL）
+| 檔案 | 說明 |
+|---|---|
+| `oil/taichung/current.webp` | 網站顯示的最新油圖（單張 WebP，原畫質） |
+| `oil/taichung/current.json` | 顯示時間、貼文連結、原始圖片網址、來源種類 |
+| `oil/taichung/history.json` | 歷史版本索引（網站版本切換用） |
+| `oil/taichung/history/` | 每個期間的歷史油圖（永久保留） |
+| `oil/taichung/status.json` | 自動更新狀態（上次檢查時間／結果／錯誤） |
+| `oil/taichung/archive.json` | 來源網址對照表（重出原畫質用） |
+| `oil/taichung/periods.json` | 檔名 → 油圖期間對照 |
 
-手動上傳時間比自動抓取時間新時，彈窗顯示手動上傳的版本。
+## 油圖管理
 
-## 油圖彈窗功能
+- 查看油圖：主站「🛢️ 油圖」按鈕（只顯示油圖本身，支援版本切換與手機縮放）
+- 手動上傳／清除：只有「🛢️ 油圖管理」（`oiladmin`）權限者可操作，與球庫管理權限分開
+- 管理後台會顯示自動更新狀態（上次檢查時間、成功／失敗、目前油圖期間）
 
-- **只有油圖本身**：不顯示標題、時間、來源連結等文案，只有右上角圓形 ✖ 關閉鈕
-  （管理員另有「⬆️ 上傳油圖」「🗑️ 清除油圖」）。
-- **版本切換**：油圖上方有版本按鈕（依油圖期間排序，新的在最前面），
-  可在目前版與歷史版之間切換。
-- **放大縮小**：手機雙指縮放（1×～6×）、單指拖曳、雙擊還原；
-  桌機支援滾輪縮放與拖曳。手機上油圖預設滿版（`100dvh`）顯示，不需拖曳。
-- **手機滿版**：≤560px 時彈窗滿版 `100dvh`、無圓角、圖片以高度撐滿畫面。
+## 測試
 
-圖片不會在開啟網頁時自動下載，只有打開油圖彈窗時才載入，避免手機流量負擔。
+```bash
+node tests/test-oil-pipeline.mjs          # 排程、保護、狀態記錄
+node tests/test-oil-facebook-source.mjs   # Facebook 來源解析
+```

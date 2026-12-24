@@ -51,6 +51,12 @@ jobs:
       - name: 抓台中館油圖
         env:
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          # Facebook 直接來源（選填，但設定後優先於會落後的鏡像站）
+          # FB_ACCESS_TOKEN：Graph API Page access token
+          # FB_COOKIE：登入態 cookie 字串（備援）
+          # 兩者都沒設定時，腳本自動退回鏡像站，網站照常運作。
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          FB_COOKIE: ${{ secrets.FB_COOKIE }}
         run: |
           set -uo pipefail
           node scripts/fetch_oil.mjs

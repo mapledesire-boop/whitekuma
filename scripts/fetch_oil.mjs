@@ -48,6 +48,20 @@ const MIRROR_URLS = [
   MIRROR_URL + '?sort=latest',
   'https://www.localgymsandfitness.com/TW/Taichung/206052282785980/Tiger%E7%90%83%E3%81%AE%E9%81%8B%E5%8B%95%E9%A4%A8/'
 ];
+/* ── Facebook 直接來源（可選）──────────────────────────────────
+   鏡像站（localgymsandfitness）普遍落後（實測整站最新貼文停在 2026/11/05），
+   所以保留「直接讀 Facebook」這條路。
+
+   兩種憑證任選其一（都能放在 GitHub Actions secrets）：
+     FB_ACCESS_TOKEN   Graph API Page access token
+                      → 走 /vXX.0/{page_id}/posts（最穩，建議用這個）
+     FB_COOKIE        使用者登入態的 cookie 字串
+                      → 走 mbasic.facebook.com 的貼文頁 HTML 解析（備援）
+
+   兩者都沒有時，腳本會自動退回鏡像站，網站照常運作。 */
+const FB_PAGE_ID = '206052282785980';
+const FB_ACCESS_TOKEN = process.env.FB_ACCESS_TOKEN || '';
+const FB_COOKIE = process.env.FB_COOKIE || '';
 const PAGE_LABEL = 'Tiger 球の運動館（台中館）';
 const PAGE_URL = 'https://www.facebook.com/tigerbowlingsports/';
 const JINA_KEY = process.env.JINA_API_KEY || '';
@@ -108,6 +122,85 @@ function collectOilPosts(md) {
     .map(it => ({ url: it.url, alt: it.alt, postedOn: dateAfter(it.pos) }));
 }
 
+/* ── Facebook 來源 ──────────────────────────────────────────── */
+
+/* Graph API：拿到貼文文字 + 原圖網址 + 發文時間 */
+async function fetchFbPostsViaGraph() {
+  if (!FB_ACCESS_TOKEN) return [];
+  const fields = 'id,message,created_time,full_picture,attachments{media,subattachments{media,image}}';
+  const url = `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/posts?fields=${encodeURIComponent(fields)}&limit=25&access_token=${encodeURIComponent(FB_ACCESS_TOKEN)}`;
+  const res = await fetch(url, { headers: { 'user-agent': 'whitekuma-oil-fetcher/3.0' } });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Graph API HTTP ${res.status}: ${text.slice(0, 300)}`);
+  let json;
+  try { json = JSON.parse(text); } catch (_) { throw new Error('Graph API 回傳不是 JSON'); }
+  if (json.error) throw new Error(`Graph API 錯誤 ${json.error.code}: ${json.error.message}`);
+  const posts = [];
+  for (const p of json.data || []) {
+    const message = p.message || '';
+    if (!/油圖|上油|油型/.test(message)) continue;
+    /* 原圖優先：attachments → full_picture */
+    let img = p.full_picture || '';
+    const atts = (p.attachments && p.attachments.data) || [];
+    for (const a of atts) {
+      const subs = (a.subattachments && a.subattachments.data) || [];
+      for (const sub of subs) {
+        const m = sub.media || {};
+        if (m.image && m.image.src) { img = m.image.src; break; }
+      }
+      if (img && img !== p.full_picture) break;
+    }
+    if (!img) continue;
+    const created = p.created_time ? new Date(p.created_time) : null;
+    posts.push({
+      url: img,
+      alt: message.slice(0, 300),
+      postedOn: created && !isNaN(created)
+        ? `${created.getUTCFullYear()}-${String(created.getUTCMonth() + 1).padStart(2, '0')}-${String(created.getUTCDate()).padStart(2, '0')}`
+        : '',
+      source: 'facebook-graph'
+    });
+  }
+  return posts;
+}
+
+/* mbasic 備援：用 cookie 讀貼文頁 HTML，解析文字與圖片網址 */
+async function fetchFbPostsViaCookie() {
+  if (!FB_COOKIE) return [];
+  const res = await fetch('https://mbasic.facebook.com/tigerbowlingsports', {
+    headers: {
+      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36',
+      'accept-language': 'zh-TW,zh;q=0.9',
+      'cookie': FB_COOKIE
+    }
+  });
+  const html = await res.text();
+  if (!res.ok) throw new Error(`mbasic HTTP ${res.status}`);
+  if (/Log into Facebook|login\?next=/i.test(html)) throw new Error('cookie 已失效（被導向登入頁）');
+  const posts = [];
+  /* 貼文區塊：<div class="userContentWrapper"> ... 文字 ... <img src="..."> */
+  const blocks = html.split(/userContentWrapper/i).slice(1);
+  for (const b of blocks) {
+    /* 貼文文字：抓 tag 之間的純文字，含「油圖／上油／油型」即為油圖貼文。
+       前綴長度不設下限（實測貼文開頭可能是「12/22-1/5油圖」只有幾個字）。 */
+    const textM = b.match(/userContentWrapper[^>]*>([\s\S]{0,3000}?)<\/div>/i) ||
+      b.match(/>([^<>]{0,600}(?:油圖|上油|油型)[^<>]{0,600})</i);
+    const text = (textM && textM[1] ? textM[1] : '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&').replace(/&#039;/g, "'").replace(/&quot;/g, '"')
+      .replace(/\s+/g, ' ').trim();
+    if (!/油圖|上油|油型/.test(text)) continue;
+    const imgM = b.match(/src="(https:\/\/scontent[^"]+\.(?:jpg|png|webp)[^"]*)"/i) ||
+      b.match(/src="(https:\/\/look\.instagram\.com[^"]*)"/i);
+    if (!imgM) continue;
+    const timeM = b.match(/data-utime="(\d+)"/i);
+    const postedOn = timeM ? new Date(parseInt(timeM[1], 10) * 1000).toISOString().slice(0, 10) : '';
+    posts.push({ url: imgM[1].replace(/&amp;/g, '&'), alt: text.slice(0, 300), postedOn, source: 'facebook-cookie' });
+  }
+  return posts;
+}
+
 /* 從貼文文字抽出油圖適用的日期區間，例如「11/25-12/8油圖」 */
 function pickPeriod(md, alt) {
   const m = alt.match(/(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2})\/(\d{1,2})\s*油圖/);
@@ -125,9 +218,14 @@ function imageCandidates(url) {
 }
 
 async function download(url, output) {
+  /* 來源不同，referer 也要不同：
+     - 鏡像站圖（img*.localgymsandfitness.com）→ referer 鏡像站
+     - Facebook 原圖（scontent*.fbcdn.net）→ referer facebook.com
+     否則 Facebook 會回 403。 */
+  const isFb = /fbcdn\.net|facebook\.com|instagram\.com/.test(url);
   const headers = {
     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36',
-    'referer': 'https://www.localgymsandfitness.com/'
+    'referer': isFb ? 'https://www.facebook.com/' : 'https://www.localgymsandfitness.com/'
   };
   let lastErr = null;
   for (const cand of imageCandidates(url)) {
@@ -403,7 +501,34 @@ try {
   let lastErr = null;
   let usedUrl = '';
   let posts = [];
-  /* 依序嘗試多個來源；每個來源最多重試 3 次 */
+  let fbSource = '';
+
+  /* ── 步驟 1：先試 Facebook 直接來源（有憑證才會啟用）─────────────
+     優先級高於鏡像站，因為鏡像站整站落後（實測最新貼文停在 2026/11/05）。 */
+  if (FB_ACCESS_TOKEN || FB_COOKIE) {
+    console.log('嘗試 Facebook 直接來源 …');
+    for (const [name, fn] of [['facebook-graph', fetchFbPostsViaGraph], ['facebook-cookie', fetchFbPostsViaCookie]]) {
+      try {
+        const fbPosts = await fn();
+        if (fbPosts && fbPosts.length) {
+          posts = fbPosts;
+          fbSource = name;
+          usedUrl = PAGE_URL;
+          console.log(`   ✅ ${name} 取得 ${fbPosts.length} 則油圖貼文`);
+          break;
+        }
+        console.warn(`   ${name} 沒取得油圖貼文`);
+      } catch (e) {
+        console.warn(`   ${name} 失敗：${e && e.message ? e.message : e}`);
+        lastErr = e;
+      }
+    }
+  } else {
+    console.log('未設定 FB_ACCESS_TOKEN / FB_COOKIE，改用鏡像站來源。');
+  }
+
+  /* ── 步驟 2：Facebook 沒結果時才用鏡像站（依序嘗試多個形式）────── */
+  if (!posts.length) {
   for (const mirror of MIRROR_URLS) {
     console.log(`讀取 ${mirror} …`);
     let attemptMd = '';
@@ -433,6 +558,7 @@ try {
     posts = attemptPosts;
     usedUrl = mirror;
     break;
+  }
   }
   if (!posts.length) {
     console.log('所有來源都找不到油圖貼文，保留目前油圖。');
@@ -476,6 +602,7 @@ try {
     writeStatus({
       lastResult: 'unchanged',
       lastError: null,
+      lastSource: fbSource || 'mirror',
       lastSuccessAt: (fs.existsSync(path.join(OUT, 'current.json'))
         ? (JSON.parse(fs.readFileSync(path.join(OUT, 'current.json'), 'utf8')).fetchedAt || null)
         : null),
@@ -511,6 +638,7 @@ try {
     fetchedAt: new Date().toISOString(),
     sourceUrl: usedUrl || MIRROR_URL,
     sourcePage: usedUrl || MIRROR_URL,
+    sourceKind: fbSource || 'mirror',
     imageUrl: post.url,
     sha256: digest,
     file: 'current.webp',
@@ -530,7 +658,8 @@ try {
     lastSuccessAt: new Date().toISOString(),
     currentPeriod: period || '',
     currentPostedOn: post.postedOn || '',
-    currentSha256: digest
+    currentSha256: digest,
+    lastSource: fbSource || 'mirror'
   });
 } catch (err) {
   console.error('❌ 台中館油圖擷取失敗：' + (err?.message || err));

@@ -48,6 +48,19 @@ ok(/lastResult:\s*'error'/.test(fetch), '失敗時記錄 error');
 ok(/checkedAt/.test(fetch), '記錄 checkedAt（上次檢查時間）');
 ok(/process\.exit\(3\)/.test(fetch), '找不到油圖時 exit 3（保留現有油圖，不視為失敗）');
 
+console.log('\n【Facebook 直接來源】');
+ok(/FB_ACCESS_TOKEN/.test(fetch), '支援 Graph API Page access token');
+ok(/FB_COOKIE/.test(fetch), '支援登入態 cookie 備援');
+ok(/fetchFbPostsViaGraph/.test(fetch), '有 Graph API 抓貼文函式');
+ok(/fetchFbPostsViaCookie/.test(fetch), '有 cookie 抓貼文函式');
+ok(/v21\.0/.test(fetch), '使用 Graph API v21.0');
+ok(/fbcdn\.net/.test(fetch), 'Facebook 原圖下載時帶對的 referer');
+ok(/sourceKind/.test(fetch), '記錄本次資料來源種類（facebook-graph / facebook-cookie / mirror）');
+ok(/未設定 FB_ACCESS_TOKEN/.test(fetch), '沒有憑證時自動退回鏡像站');
+const wfEnv = wf;
+ok(/FB_ACCESS_TOKEN: \$\{\{ secrets\.FB_ACCESS_TOKEN \}\}/.test(wfEnv), 'workflow 有傳入 FB_ACCESS_TOKEN');
+ok(/FB_COOKIE: \$\{\{ secrets\.FB_COOKIE \}\}/.test(wfEnv), 'workflow 有傳入 FB_COOKIE');
+
 console.log('\n【抓取腳本：多來源容錯】');
 ok(/MIRROR_URLS/.test(fetch), '有多來源嘗試清單');
 ok(/for \(const mirror of MIRROR_URLS\)/.test(fetch), '逐一嘗試各來源');
