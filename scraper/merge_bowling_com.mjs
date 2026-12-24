@@ -51,8 +51,19 @@ let added = 0, imgFilled = 0, dup = 0;
 const addedList = [];
 
 for (const item of bc) {
-  if (!item.model || !item.brand) continue;
-  const brand = BRAND_ALIAS[item.brand] || item.brand;
+  if (!item.model) continue;
+  /* bowling.com 有些商品不標品牌（例如 "Exclusive Purple Tie-Dye"、
+     "Bowling Ball - Undrilled"）。這些不能直接丟掉，
+     否則會漏掉整個 Exclusive 系列。
+     處理方式：品牌未知 → 用模型名第一段當品牌（實務上這些系列的
+     第一段就是系列名，例如 Exclusive / Bowling Ball）。 */
+  let brand = BRAND_ALIAS[item.brand] || item.brand;
+  if (!brand) {
+    const first = String(item.model).trim().split(/\s+/)[0];
+    brand = /^(exclusive|bowling|ball|plastic|house|pro|pro[- ]?shop)/i.test(first)
+      ? first
+      : 'Other';
+  }
   const model = String(item.model).trim();
   const key = norm(brand) + '|' + norm(model);
 

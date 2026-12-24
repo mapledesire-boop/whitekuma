@@ -116206,5 +116206,228 @@
     "finish": "Rubbing and Finishing Compound Single Buff",
     "laneCondition": "Any",
     "sku": "KRNFL2540"
+  },
+  {
+    "brand": "Other",
+    "model": "Retractable Handle",
+    "slug": "other-retractable-handle",
+    "img": [
+      "/whitekuma/balls/ballimg/other_retractable_handle.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/retractable-handle-bowling-ball.htm",
+    "coverstock": "Plastic",
+    "laneCondition": "Any",
+    "sku": "INTJHB"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Purple Tie-Dye",
+    "slug": "exclusive-exclusive-purple-tie-dye",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_purple_tie_dye.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-purple-tie-dye.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0008"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Red Tie-Dye",
+    "slug": "exclusive-exclusive-red-tie-dye",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_red_tie_dye.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-red-tie-dye.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff A few tiny pit holes in the cover stock of the ball are normal Patterns may not align",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0006"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Turquoise Polka Dot",
+    "slug": "exclusive-exclusive-turquoise-polka-dot",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_turquoise_polka_dot.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-turquoise-polka-dot.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0005"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Pin Punisher",
+    "slug": "exclusive-exclusive-pin-punisher",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_pin_punisher.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-pin-punisher.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Skull and Flames",
+    "laneCondition": "Any",
+    "sku": "EXCPINPUN"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Pink Polka Dot",
+    "slug": "exclusive-exclusive-pink-polka-dot",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_pink_polka_dot.webp"
+    ],
+    "weights": {},
+    "status": "plastic",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-pink-polka-dot.htm",
+    "sku": "OTBB-BOW-0002"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Black with Pink/White Polka Dots",
+    "slug": "exclusive-exclusive-black-with-pink-white-polka-dots",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_black_with_pink_white_polka_dots.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-black-with-pink-white-polka-dots.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "A Black ball with Pink and White Polka Dots",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0003"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Green Tie-Dye",
+    "slug": "exclusive-exclusive-green-tie-dye",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_green_tie_dye.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-green-tie-dye.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0007"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Orange Tie-Dye",
+    "slug": "exclusive-exclusive-orange-tie-dye",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_orange_tie_dye.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-orange-tie-dye.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0009"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive White Polka Dot",
+    "slug": "exclusive-exclusive-white-polka-dot",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_white_polka_dot.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-white-polka-dot.htm",
+    "coverstock": "Plastic",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0004"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Pin Reaper",
+    "slug": "exclusive-exclusive-pin-reaper",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_pin_reaper.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-pin-reaper.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "The Reaper",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0006-2"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Bowl Happy Black",
+    "slug": "exclusive-exclusive-bowl-happy-black",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_bowl_happy_black.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-bowl-happy-black.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0009-1"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Bowl Happy Purple Marble",
+    "slug": "exclusive-exclusive-bowl-happy-purple-marble",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_bowl_happy_purple_marble.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-bowl-happy-purple-marble.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "laneCondition": "Any",
+    "sku": "OTBB-BOW-0010"
+  },
+  {
+    "brand": "Exclusive",
+    "model": "Exclusive Pin Punisher Black/White",
+    "slug": "exclusive-exclusive-pin-punisher-black-white",
+    "img": [
+      "/whitekuma/balls/ballimg/exclusive_exclusive_pin_punisher_black_white.webp"
+    ],
+    "weights": {},
+    "status": "spare",
+    "source": "bowling.com",
+    "sourcePage": "https://www.bowling.com/products/exclusive-pin-punisher-black-white.htm",
+    "coverstock": "Plastic",
+    "finish": "Rubbing and Finishing Compound Single Buff",
+    "ballFeaturing": "Skull and Flames",
+    "laneCondition": "Any",
+    "sku": "EXCPINPUNBW"
   }
 ]
