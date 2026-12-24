@@ -146,22 +146,30 @@ function parseProduct(html, item) {
 
 const items = new Map();
 
+/* 分頁偵測：分類頁有 ?page=N，每頁約 42 筆
+ * plastic-balls / spare-balls 各有 20 頁、kids-balls 19 頁，
+ * 只抓第 1 頁會漏掉 500+ 顆球。 */
+function lastPage(html) {
+  const ps = [...html.matchAll(/[?&]page=(\d+)/g)].map((m) => +m[1]);
+  return ps.length ? Math.max(...ps) : 1;
+}
+
 console.log('抓 bowling.com 分類頁…');
 for (const brand of BRANDS) {
-  const urls = [
-    `${BASE}/shopping/${brand}/bowling-balls/all`,
-    `${BASE}/shopping/${brand}/bowling-balls/plastic-balls`,
-  ];
+  const base = `${BASE}/shopping/${brand}/bowling-balls/all`;
   let found = 0;
-  for (const u of urls) {
-    try {
-      const html = await get(u);
+  try {
+    const first = await get(base);
+    const pages = lastPage(first);
+    for (let p = 1; p <= pages; p++) {
+      const html = p === 1 ? first : await get(`${base}?page=${p}`);
       const list = parseListings(html);
       for (const it of list) if (!items.has(it.slug)) { it.brandSlug = brand; items.set(it.slug, it); }
       found += list.length;
-    } catch (e) {
-      console.log(`  ⚠️  ${u} → ${e.message}`);
+      if (p < pages) await sleep(350);
     }
+  } catch (e) {
+    console.log(`  ⚠️  ${base} → ${e.message}`);
   }
   console.log(`  ${brand}: ${found} 連結（累計 ${items.size}）`);
   await sleep(400);
@@ -170,14 +178,21 @@ for (const brand of BRANDS) {
 /* 全站塑膠球 / 特殊分類（spare 球主要集中在此） */
 console.log('\n抓全站 plastic / spare 分類…');
 for (const cat of EXTRA_CATS) {
-  const u = `${BASE}/shopping/all/bowling-balls/${cat}`;
+  const base = `${BASE}/shopping/all/bowling-balls/${cat}`;
   try {
-    const html = await get(u);
-    const list = parseListings(html);
-    for (const it of list) if (!items.has(it.slug)) { it.brandSlug = 'all'; items.set(it.slug, it); }
-    console.log(`  ${cat}: ${list.length} 連結（累計 ${items.size}）`);
+    const first = await get(base);
+    const pages = lastPage(first);
+    let n = 0;
+    for (let p = 1; p <= pages; p++) {
+      const html = p === 1 ? first : await get(`${base}?page=${p}`);
+      const list = parseListings(html);
+      for (const it of list) if (!items.has(it.slug)) { it.brandSlug = 'all'; items.set(it.slug, it); }
+      n += list.length;
+      if (p < pages) await sleep(350);
+    }
+    console.log(`  ${cat}: ${pages} 頁 / ${n} 連結（累計 ${items.size}）`);
   } catch (e) {
-    console.log(`  ⚠️  ${cat} → ${e.message}`);
+    console.log(`  ⚠️  ${base} → ${e.message}`);
   }
   await sleep(400);
 }

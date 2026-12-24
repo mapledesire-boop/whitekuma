@@ -99,6 +99,12 @@ for (const item of bc) {
     if (item.imageUrl && !imgs[fk]) {
       imgs[fk] = { url: item.imageUrl, source: 'bowling.com', slug: item.slug };
     }
+    /* 既有球但來源標為 spare/plastic → 補上 status
+     * （原本只寫球庫新增的球，會讓撞到既有球的 spare 沒有標記） */
+    if (item.isSpare && !hit.status) {
+      hit.status = 'spare';
+      hit.source = hit.source || 'bowling.com';
+    }
     continue;
   }
 
