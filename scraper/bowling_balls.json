@@ -12,7 +12,7 @@
     "finish": "1500 Polished",
     "released": "Apr 2019",
     "surface": null,
-    "layout": null,
+    "layout": "Symmetric",
     "weight": null,
     "releaseDate": "Apr 2019",
     "status": null
@@ -30,7 +30,7 @@
     "finish": "1500 Polished",
     "released": "Jul 2018",
     "surface": null,
-    "layout": null,
+    "layout": "Symmetric",
     "weight": null,
     "releaseDate": "Jul 2018",
     "status": null
@@ -48,7 +48,7 @@
     "finish": "1500 Polished",
     "released": "Aug 2020",
     "surface": null,
-    "layout": null,
+    "layout": "Symmetric",
     "weight": null,
     "releaseDate": "Aug 2020",
     "status": null

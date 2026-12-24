@@ -264,23 +264,69 @@ console.log(`\n共 ${slugs.length} 顆\n=== 2. 抓規格 ===`);
 
 /* 球款規格快取：同樣帶老化（超過 BALL_CACHE_MAX_AGE_DAYS 就重抓那一顆，
    這樣 ReRack 更新規格（例如改 RG）也會被反映到網站上）。 */
+/* 快取的 fetchedAt 代表「這批規格實際被重新抓取的時間」，
+   不是「這個腳本最近跑過的時間」。
+   之前 writeBallCache() 無條件把 fetchedAt 更新成現在，
+   導致兩個問題：
+     1. 30 天老化永遠不會到期 → ReRack 改了規格（例如 RG）也永遠抓不到，
+        規格被永久凍結在第一次抓取的樣子。
+     2. 每次跑都產生只有時間戳不同的 .ball_cache.json →
+        git diff 永遠不乾淨 → 每日 CI 都會推一個沒實質內容的 commit。
+
+   修法：每一顆球各記一個抓取時間（ballAt[slug]），
+   每顆球各自計算老化 → 該重抓的單獨重抓，不會拖累其他球。
+   _meta.fetchedAt 則取所有球裡最新的抓取時間 → 沒有任何球被重抓時，
+   整個檔案內容完全不變 → git diff 乾淨。 */
 let ballCache = {};
+/* 每顆球的抓取時間：slug → ISO 字串 */
+let ballCacheAt = {};
+let nowIso = () => new Date().toISOString();
 try {
   const raw = JSON.parse(fs.readFileSync(BALL_CACHE, 'utf8'));
   const meta = raw && raw._meta;
   if (meta && meta.fetchedAt) {
-    const ageDays = (Date.now() - Date.parse(meta.fetchedAt)) / 86400000;
-    if (ageDays >= 0 && ageDays <= BALL_CACHE_MAX_AGE_DAYS) {
-      ballCache = raw.balls || {};
-      console.log(`  （規格快取 ${Object.keys(ballCache).length} 顆，${Math.round(ageDays)} 天前抓取）`);
-    } else {
-      console.log('  （規格快取已過期 → 全部重抓）');
+    /* 舊版快取沒有 per-ball 時間 → 全部視為在 _meta.fetchedAt 那時抓的 */
+    const legacyAt = raw.ballAt || null;
+    ballCache = raw.balls || {};
+    ballCacheAt = {};
+    let staleCount = 0;
+    for (const slug of Object.keys(ballCache)) {
+      const at = legacyAt && legacyAt[slug] ? legacyAt[slug] : meta.fetchedAt;
+      ballCacheAt[slug] = at;
+      const ageDays = (Date.now() - Date.parse(at)) / 86400000;
+      if (!(ageDays >= 0 && ageDays <= BALL_CACHE_MAX_AGE_DAYS)) {
+        /* 這顆過期 → 不用它的快取，這輪重抓 */
+        delete ballCache[slug];
+        delete ballCacheAt[slug];
+        staleCount++;
+      }
     }
+    const fresh = Object.keys(ballCache).length;
+    const ageDays = (Date.now() - Date.parse(meta.fetchedAt)) / 86400000;
+    console.log(`  （規格快取 ${fresh} 顆可用、${staleCount} 顆已過期需重抓；最近抓取於 ${Math.round(ageDays)} 天前）`);
   }
 } catch { /* 首次 */ }
 
+/* 整個快取檔的最新抓取時間：所有球裡最新的一個。
+   沒有任何球被重抓 → 這個值不變 → 檔案內容完全不變。 */
+function latestFetchedAt() {
+  let latest = null;
+  for (const at of Object.values(ballCacheAt)) {
+    if (!latest || at > latest) latest = at;
+  }
+  return latest || nowIso();
+}
+
 function writeBallCache() {
-  fs.writeFileSync(BALL_CACHE, JSON.stringify({ _meta: { fetchedAt: new Date().toISOString() }, balls: ballCache }), 'utf8');
+  fs.writeFileSync(
+    BALL_CACHE,
+    JSON.stringify({
+      _meta: { fetchedAt: latestFetchedAt() },
+      balls: ballCache,
+      ballAt: ballCacheAt
+    }),
+    'utf8'
+  );
 }
 
 const balls = [];
@@ -295,6 +341,8 @@ for (const slug of slugs) {
   if (b) {
     balls.push(b);
     ballCache[slug] = b;
+    /* 這顆真的重新抓到了 → 記下它自己的抓取時間（每顆球各自老化） */
+    ballCacheAt[slug] = nowIso();
     if (done % 25 === 0) writeBallCache();
   }
   done++;
