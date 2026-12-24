@@ -18,6 +18,9 @@
 
 有兩種憑證，任選其一。設定完 GitHub Actions 就會自動優先使用。
 
+> 📌 **最快路徑**：App 已建立好，詳細步驟見 [`oil/FB_SETUP.md`](FB_SETUP.md)。
+> 交出 App Secret 後跑一次 `scripts/setup_fb_oil.mjs` 就全部完成。
+
 ### 方式 A：Graph API Page access token（推薦）
 
 1. 到 [developers.facebook.com](https://developers.facebook.com/apps/) 建立 App
