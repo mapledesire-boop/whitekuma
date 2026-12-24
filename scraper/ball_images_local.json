@@ -13588,5 +13588,41 @@
  "exclusive_exclusive_pin_punisher_black_white": {
   "file": "exclusive_exclusive_pin_punisher_black_white.webp",
   "bytes": 11308
+ },
+ "abs_absolution_beam": {
+  "file": "abs_absolution_beam.webp",
+  "bytes": 20232
+ },
+ "abs_archrival_gold": {
+  "file": "abs_archrival_gold.webp",
+  "bytes": 18736
+ },
+ "nanodesu_accu_roll": {
+  "file": "nanodesu_accu_roll.webp",
+  "bytes": 25040
+ },
+ "pro_am_lastinvader": {
+  "file": "pro_am_lastinvader.webp",
+  "bytes": 22994
+ },
+ "pro_am_purple_ranger": {
+  "file": "pro_am_purple_ranger.webp",
+  "bytes": 18238
+ },
+ "pro_am_red_ranger": {
+  "file": "pro_am_red_ranger.webp",
+  "bytes": 20786
+ },
+ "pro_am_conquest": {
+  "file": "pro_am_conquest.webp",
+  "bytes": 25908
+ },
+ "storm_iq_tour_red": {
+  "file": "storm_iq_tour_red.webp",
+  "bytes": 9228
+ },
+ "track_hx05": {
+  "file": "track_hx05.webp",
+  "bytes": 29826
  }
 }

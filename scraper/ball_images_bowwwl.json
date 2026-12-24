@@ -308,7 +308,7 @@
  "storm_iq_tour_sapphire": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-sapphire.png?itok=AeS16_6Y",
   "brand": "Storm",
-  "model": "Iq Tour Sapphire",
+  "model": "IQ Tour Sapphire",
   "title": "iq-tour-sapphire",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-sapphire",
   "source": "bowwwl.com",
@@ -1973,7 +1973,7 @@
  "storm_iq_spear": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-spear.png?itok=nPZ5WC_U",
   "brand": "Storm",
-  "model": "Iq Spear",
+  "model": "IQ Spear",
   "title": "iq-spear",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-spear",
   "source": "bowwwl.com",
@@ -2133,13 +2133,13 @@
   "tier": 3
  },
  "storm_blue_iq": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
   "brand": "Storm",
-  "model": "Blue Iq",
-  "title": "blue-iq",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/blue-iq",
+  "model": "Blue !Q",
+  "title": "q-tour-blue",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
   "source": "bowwwl.com",
-  "tier": 3
+  "tier": 1
  },
  "storm_code_impact": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-impact.png?itok=Y5hmC3KC",
@@ -2342,7 +2342,7 @@
  "storm_iq_tour_a_i": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ai.png?itok=BPBtkdlq",
   "brand": "Storm",
-  "model": "Iq Tour A I",
+  "model": "IQ Tour A.I.",
   "title": "iq-tour-ai",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-ai",
   "source": "bowwwl.com",
@@ -3881,7 +3881,7 @@
  "storm_iq_tour_winner": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-winner.jpg?itok=15no2tA9",
   "brand": "Storm",
-  "model": "Iq Tour Winner",
+  "model": "IQ Tour Winner",
   "title": "iq-tour-winner",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-winner",
   "source": "bowwwl.com",
@@ -4223,7 +4223,7 @@
  "storm_iq_tour_78_u": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-78-u.png?itok=4LHR0V5N",
   "brand": "Storm",
-  "model": "Iq Tour 78 U",
+  "model": "IQ Tour 78/U",
   "title": "iq-tour-78u",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-78u",
   "source": "bowwwl.com",
@@ -5177,7 +5177,7 @@
  "storm_iq_tour_ruby": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ruby.png?itok=dih7FekJ",
   "brand": "Storm",
-  "model": "Iq Tour Ruby",
+  "model": "IQ Tour Ruby",
   "title": "iq-tour-ruby",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-ruby",
   "source": "bowwwl.com",
@@ -5348,7 +5348,7 @@
  "storm_iq_tour_galaxy": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-galaxy.jpg?itok=tu7DRB99",
   "brand": "Storm",
-  "model": "Iq Tour Galaxy",
+  "model": "IQ Tour Galaxy",
   "title": "iq-tour-galaxy",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-galaxy",
   "source": "bowwwl.com",
@@ -6185,7 +6185,7 @@
  "storm_iq_tour_blue": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
   "brand": "Storm",
-  "model": "Iq Tour Blue",
+  "model": "IQ Tour Blue",
   "title": "blue-iq",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/blue-iq",
   "source": "bowwwl.com",
@@ -6653,7 +6653,7 @@
  "storm_iq_tour_u": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-u.png?itok=Tk43CYyl",
   "brand": "Storm",
-  "model": "Iq Tour U",
+  "model": "IQ Tour/U",
   "title": "iq-tour-u",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-u",
   "source": "bowwwl.com",
@@ -6734,7 +6734,7 @@
  "storm_iq_tour_nano_purple": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano-purple.png?itok=bp5Qrw_l",
   "brand": "Storm",
-  "model": "Iq Tour Nano Purple",
+  "model": "IQ Tour Nano Purple",
   "title": "iq-tour-nano-purple",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-purple",
   "source": "bowwwl.com",
@@ -7859,7 +7859,7 @@
  "storm_iq_tour_nano_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "Iq Tour Nano Pearl",
+  "model": "IQ Tour Nano Pearl",
   "title": "iq-tour-nano-pearl",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
   "source": "bowwwl.com",
@@ -7958,7 +7958,7 @@
  "storm_iq_tour_pink": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-iq-tour-pink.png?itok=Lk8FbkDH",
   "brand": "Storm",
-  "model": "Iq Tour Pink",
+  "model": "IQ Tour Pink",
   "title": "iq-tour-pink",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-pink",
   "source": "bowwwl.com",
@@ -8858,7 +8858,7 @@
  "storm_iq_tour_emerald": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-emerald.png?itok=ueMLUu06",
   "brand": "Storm",
-  "model": "Iq Tour Emerald",
+  "model": "IQ Tour Emerald",
   "title": "iq-tour-emerald",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-emerald",
   "source": "bowwwl.com",
@@ -11792,7 +11792,7 @@
  "storm_iq_tour_30": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-30.png?itok=H8aNwWt_",
   "brand": "Storm",
-  "model": "Iq Tour 30",
+  "model": "IQ Tour 30",
   "title": "iq-tour-30",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-30",
   "source": "bowwwl.com",
@@ -12476,7 +12476,7 @@
  "storm_iq_tour_nano": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "Iq Tour Nano",
+  "model": "IQ Tour Nano",
   "title": "iq-tour-nano-pearl",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-nano-pearl",
   "source": "bowwwl.com",
@@ -13853,7 +13853,7 @@
  "storm_iq_tour_edition": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-edition.png?itok=UsjUcyM_",
   "brand": "Storm",
-  "model": "Iq Tour Edition",
+  "model": "IQ Tour Edition",
   "title": "iq-tour-edition",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-edition",
   "source": "bowwwl.com",
@@ -17468,15 +17468,6 @@
   "source": "bowwwl.com",
   "tier": 3
  },
- "storm_q_tour_nano_pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
-  "brand": "Storm",
-  "model": "!Q Tour Nano Pearl",
-  "title": "q-tour-nano",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-nano",
-  "source": "bowwwl.com",
-  "tier": 1
- },
  "storm_clear_storm_electric_blue": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/clear-storm-electric-blue.png?itok=tGLSC7Eu",
   "brand": "Storm",
@@ -18062,21 +18053,12 @@
   "source": "bowwwl.com",
   "tier": 3
  },
- "storm_q_tour_black": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-black.png?itok=fdXE08v9",
+ "storm_iq_tour_red": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-red.png?itok=Q0P89QU1",
   "brand": "Storm",
-  "model": "!Q Tour Black",
-  "title": "q-tour-black",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-black",
-  "source": "bowwwl.com",
-  "tier": 3
- },
- "storm_q_tour_pearl_sle": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-pearl-sle.png?itok=wK7nbqml",
-  "brand": "Storm",
-  "model": "!Q Tour Pearl SLE",
-  "title": "q-tour-pearl-sle",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl-sle",
+  "model": "IQ Tour Red",
+  "title": "iq-tour-red",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/iq-tour-red",
   "source": "bowwwl.com",
   "tier": 3
  },
@@ -18845,15 +18827,6 @@
   "source": "bowwwl.com",
   "tier": 3
  },
- "storm_q_tour_blue": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
-  "brand": "Storm",
-  "model": "!Q Tour Blue",
-  "title": "q-tour-blue",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
-  "source": "bowwwl.com",
-  "tier": 3
- },
  "ebonite_mission_complete_black_pink_purple": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-complete-usbc.png?itok=cDWIW-q1",
   "brand": "Ebonite",
@@ -18905,15 +18878,6 @@
   "model": "OMG Pearl",
   "title": "omg-pearl",
   "page": "https://www.bowwwl.com/bowling-ball-database/amf/omg-pearl",
-  "source": "bowwwl.com",
-  "tier": 3
- },
- "storm_q_tour_pearl": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-gold-pearl.png?itok=O0ra7Nag",
-  "brand": "Storm",
-  "model": "!Q Tour Pearl",
-  "title": "q-tour-pearl",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-pearl",
   "source": "bowwwl.com",
   "tier": 3
  },
@@ -19024,15 +18988,6 @@
   "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-rip-royalimperialpurple",
   "source": "bowwwl.com",
   "tier": 2
- },
- "storm_q_tour_dark_green": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-dark-green.png?itok=RFK5rTZ6",
-  "brand": "Storm",
-  "model": "!Q Tour Dark Green",
-  "title": "q-tour-dark-green",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-dark-green",
-  "source": "bowwwl.com",
-  "tier": 3
  },
  "swag_shield_pink_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-shield-pearl.png?itok=Ib-6ipD1",
@@ -19358,15 +19313,6 @@
   "source": "bowwwl.com",
   "tier": 3
  },
- "storm_q_tour_purple": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-purple.png?itok=kEMPAL5j",
-  "brand": "Storm",
-  "model": "!Q Tour Purple",
-  "title": "q-tour-purple",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-purple",
-  "source": "bowwwl.com",
-  "tier": 3
- },
  "hammer_black_widow_2_0_ghost_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-2-0-ghost.png?itok=Pd8eddlZ",
   "brand": "Hammer",
@@ -19492,15 +19438,6 @@
   "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-bgb-burgundygoldblack",
   "source": "bowwwl.com",
   "tier": 2
- },
- "storm_q_tour_teal": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-teal.jpg?itok=r17dYIa0",
-  "brand": "Storm",
-  "model": "!Q Tour Teal",
-  "title": "q-tour-teal",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-teal",
-  "source": "bowwwl.com",
-  "tier": 3
  },
  "probowl_challenger_pearl_various_colors": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/probowl-challenger-black-silver.jpg?itok=JICLFWZg",
@@ -19835,15 +19772,6 @@
   "source": "bowwwl.com",
   "tier": 3
  },
- "storm_blue_q": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
-  "brand": "Storm",
-  "model": "Blue !Q",
-  "title": "q-tour-blue",
-  "page": "https://www.bowwwl.com/bowling-ball-database/storm/q-tour-blue",
-  "source": "bowwwl.com",
-  "tier": 1
- },
  "kr_strikeforce_rise_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/kr-strikeforce-rise-blue-teal-pearl.png?itok=2SZBV37A",
   "brand": "Kr Strikeforce",
@@ -20066,6 +19994,87 @@
   "model": "Clear Storm Pink PWBA",
   "title": "clear-storm-pink-pwba",
   "page": "https://www.bowwwl.com/bowling-ball-database/storm/clear-storm-pink-pwba",
+  "source": "bowwwl.com",
+  "tier": 3
+ },
+ "storm_clear_lightning_storm": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lightning-storm-clear.png?itok=gWjp5B_4",
+  "brand": "Storm",
+  "model": "Clear Lightning Storm",
+  "title": "lightning-storm-clear",
+  "page": "https://www.bowwwl.com/bowling-ball-database/storm/lightning-storm-clear",
+  "source": "bowwwl.com",
+  "tier": 3
+ },
+ "hammer_black_widow_3_0_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-black-widow-3-0.png?itok=GHblrlxT",
+  "brand": "Hammer",
+  "model": "Black Widow 3.0 Solid",
+  "title": "black-widow-30",
+  "page": "https://www.bowwwl.com/bowling-ball-database/hammer/black-widow-30",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "radical_torpedo_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/radical-torpedo.png?itok=dhpNq2k4",
+  "brand": "Radical",
+  "model": "Torpedo Pearl",
+  "title": "torpedo",
+  "page": "https://www.bowwwl.com/bowling-ball-database/radical/torpedo",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "radical_torpedo_direct_hit_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/radical-torpedo-direct-hit.png?itok=NXTOS13G",
+  "brand": "Radical",
+  "model": "Torpedo Direct Hit Pearl",
+  "title": "torpedo-direct-hit",
+  "page": "https://www.bowwwl.com/bowling-ball-database/radical/torpedo-direct-hit",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "roto_grip_hustle_vp_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-vp.png?itok=snyu0Mc4",
+  "brand": "Roto Grip",
+  "model": "Hustle VP Pearl",
+  "title": "hustle-vp",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-vp",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "roto_grip_hustle_sos_hybrid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-sos.png?itok=aOc6KCuO",
+  "brand": "Roto Grip",
+  "model": "Hustle SOS Hybrid",
+  "title": "hustle-sos",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-sos",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "roto_grip_hustle_x_ray_solid": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-hustle-x-ray.png?itok=HLMCZJHS",
+  "brand": "Roto Grip",
+  "model": "Hustle X-Ray Solid",
+  "title": "hustle-x-ray",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-x-ray",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "dv8_double_trouble_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/dv8-double-trouble.png?itok=uNAMAqAc",
+  "brand": "DV8",
+  "model": "Double Trouble Pearl",
+  "title": "double-trouble",
+  "page": "https://www.bowwwl.com/bowling-ball-database/dv8/double-trouble",
+  "source": "bowwwl.com",
+  "tier": 1
+ },
+ "elite_xmax_predator": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/elite-xmax-predator.png?itok=iE5507Yx",
+  "brand": "Elite",
+  "model": "Xmax Predator",
+  "title": "predator-xmax",
+  "page": "https://www.bowwwl.com/bowling-ball-database/elite/predator-xmax",
   "source": "bowwwl.com",
   "tier": 3
  }
