@@ -138,6 +138,16 @@ if git diff --quiet -- scraper/ balls/index.html balls/ballimg; then
   exit 0
 fi
 
+# ═══════════════════════════════════════════════════════════════════
+# 球圖完整性檢查：DB 指向的本機縮圖必須真的存在。
+# 2026-12-24 曾因 push 工具把「遠端有、本地無」的路徑當成刪除，
+# 誤刪 368 張圖 → 線上大量破圖。缺圖時直接中止，不推上去。
+# ═══════════════════════════════════════════════════════════════════
+node $NODE_MEM scraper/check_ball_images.mjs || {
+  echo "=== 球圖完整性檢查失敗，中止 push ==="
+  exit 1
+}
+
 echo "=== 有變更，commit + push ==="
 # 把 scraper/ 底下所有（含點檔快取，例如 .bowwwl_img_cache.json）與 balls/ 的產物一起納入。
 # 理由見 workflow 註解：白名單曾漏掉 ball_core_local.json；而 bash 的 * 不匹配點檔，
@@ -153,6 +163,10 @@ git -c user.name="OpenClaw Bot" -c user.email="openclaw-bot@users.noreply.github
 # git push 帶 token 會回 HTTP 401「Invalid username or token」，改走 GitHub REST API
 if ! python3 scripts/push_gh.py main; then
   echo "=== push_gh.py 推送失敗，改用 git push 嘗試 ==="
+  # ⚠️ 不要用 --force：本地 clone 不等於遠端完整內容（雲端 CI 下載的圖檔本地沒有），
+  #    force push 會把那些圖從遠端刪掉 → 線上破圖。
+  #    一般 git push 會因為「遠端有、本地無」而拒絕（非 fast-forward），
+  #    這是安全的：寧可推不上去，也不要刪掉別人的圖。
   git push "https://x-access-token:${GITHUB_TOKEN}@github.com/mapledesire-boop/whitekuma.git" HEAD:main || {
     echo "=== 推送失敗（兩種方式都不行） ==="
     exit 1

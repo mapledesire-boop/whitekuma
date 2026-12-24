@@ -89,6 +89,15 @@ jobs:
             cp scraper/bowling_compare.html balls/index.html
           fi
 
+      # 球圖完整性檢查：DB 指向的圖必須真的存在。
+      # 2026-12-24 曾發生 368 張圖被誤刪（push 工具把「遠端有本地無」當刪除），
+      # 導致線上大量破圖。所以 push 前一定要先驗。
+      - name: 球圖完整性檢查（缺圖則中止）
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          node scraper/check_ball_images.mjs
+
       - name: 有變更就 commit + push
         run: |
           set -euo pipefail
