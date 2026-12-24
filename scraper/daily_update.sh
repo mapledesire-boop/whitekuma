@@ -22,7 +22,8 @@ unset NO_PROXY no_proxy || true
 # 這台 pod 的總記憶體上限 960MB，同時還有瀏覽器與本機伺服器在跑；
 # 不設上限的話，單一爬蟲被 OOM killer 砍掉時會留下半寫入的 JSON。
 # 設上限 → 變成 Node 自己丟清楚的錯誤，流程可以走 fallback 分支。
-NODE_MEM="--max-old-space-size=384"
+# CI runner 記憶體比較多，可以用 WHITEKUMA_NODE_MEM 覆寫。
+NODE_MEM="${WHITEKUMA_NODE_MEM:---max-old-space-size=384}"
 
 echo "=== [1/6] 抓 ReRack ==="
 node $NODE_MEM scraper/crawl_bowling_balls.mjs
@@ -170,19 +171,13 @@ node $NODE_MEM scraper/guard_ball_count.mjs || {
   cp scraper/bowling_compare.html balls/index.html
 }
 
-# 有沒有變更
-if git diff --quiet -- scraper/ balls/index.html balls/ballimg; then
-  echo "=== 沒有變更，跳過 commit/push ==="
-  exit 0
-fi
-
 # ═══════════════════════════════════════════════════════════════════
 # 球圖完整性檢查：DB 指向的本機縮圖必須真的存在。
 # 2026-12-24 曾因 push 工具把「遠端有、本地無」的路徑當成刪除，
 # 誤刪 368 張圖 → 線上大量破圖。缺圖時直接中止，不推上去。
 # ═══════════════════════════════════════════════════════════════════
 node $NODE_MEM scraper/check_ball_images.mjs || {
-  echo "=== 球圖完整性檢查失敗，中止 push ==="
+  echo "=== 球圖完整性檢查失敗，中止 ==="
   exit 1
 }
 
@@ -193,12 +188,32 @@ node $NODE_MEM scraper/check_ball_images.mjs || {
 # 這些要人工看過才能推 → 檢查不通過就中止 push。
 # ═══════════════════════════════════════════════════════════════════
 node $NODE_MEM scraper/check_ball_image_mismatch.mjs || {
-  echo "=== 球圖錯配檢查失敗（仍有錯圖或待解個案），中止 push ==="
+  echo "=== 球圖錯配檢查失敗（仍有錯圖或待解個案），中止 ==="
   node $NODE_MEM scraper/report_unresolved_images.mjs || true
   exit 1
 }
 
-echo "=== 有變更，commit + push ==="
+# ───────────────────────────────────────────────────────────────────
+# --no-push：只跑資料流程，不 commit/push。
+#
+# 為什麼需要這個模式：
+#   GitHub Actions 的每日 workflow 與這支腳本原本各自維護一份流程，
+#   結果兩邊漂移 —— workflow 少了 merge_bowling_com 等 14 個步驟，
+#   跑出來的球庫比正式版少 ~1300 顆，剛好被 guard_ball_count 擋下並還原，
+#   等於每天的自動更新都在「跑完再丟掉」，從來沒有真正更新過。
+#   改成 workflow 直接呼叫這支腳本 → 流程只有一份，不會再漂移。
+#   workflow 端再自己做 commit + push（需要 CI 的 git 設定與 origin）。
+# ───────────────────────────────────────────────────────────────────
+if [ "${1:-}" = "--no-push" ]; then
+  echo "=== --no-push：資料流程完成，跳過 commit/push ==="
+  exit 0
+fi
+
+# 有沒有變更
+if git diff --quiet -- scraper/ balls/index.html balls/ballimg; then
+  echo "=== 沒有變更，跳過 commit/push ==="
+  exit 0
+fi
 # 把 scraper/ 底下所有（含點檔快取，例如 .bowwwl_img_cache.json）與 balls/ 的產物一起納入。
 # 理由見 workflow 註解：白名單曾漏掉 ball_core_local.json；而 bash 的 * 不匹配點檔，
 # 所以 glob 也會漏掉點檔快取。用 -A 但把範圍限於 scraper/ 與 balls/。
