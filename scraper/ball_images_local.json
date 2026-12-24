@@ -13708,5 +13708,53 @@
  "motiv_primal_rage_5_yr_le": {
   "file": "motiv_primal_rage_5_yr_le.webp",
   "bytes": 17756
+ },
+ "abs_absolution_beam": {
+  "file": "abs_absolution_beam.webp",
+  "bytes": 20232
+ },
+ "abs_archrival_gold": {
+  "file": "abs_archrival_gold.webp",
+  "bytes": 18736
+ },
+ "nanodesu_accu_roll": {
+  "file": "nanodesu_accu_roll.webp",
+  "bytes": 25040
+ },
+ "pro_am_lastinvader": {
+  "file": "pro_am_lastinvader.webp",
+  "bytes": 22994
+ },
+ "pro_am_purple_ranger": {
+  "file": "pro_am_purple_ranger.webp",
+  "bytes": 18238
+ },
+ "pro_am_red_ranger": {
+  "file": "pro_am_red_ranger.webp",
+  "bytes": 20786
+ },
+ "pro_am_conquest": {
+  "file": "pro_am_conquest.webp",
+  "bytes": 25908
+ },
+ "storm_q_tour_nano_pearl": {
+  "file": "storm_q_tour_nano_pearl.webp",
+  "bytes": 13430
+ },
+ "storm_q_tour_pearl_sle": {
+  "file": "storm_q_tour_pearl_sle.webp",
+  "bytes": 17752
+ },
+ "storm_q_tour_nano_purple": {
+  "file": "storm_q_tour_nano_purple.webp",
+  "bytes": 13430
+ },
+ "storm_q_tour_dark_green": {
+  "file": "storm_q_tour_dark_green.webp",
+  "bytes": 17906
+ },
+ "storm_q_tour_teal": {
+  "file": "storm_q_tour_teal.webp",
+  "bytes": 12350
  }
 }
