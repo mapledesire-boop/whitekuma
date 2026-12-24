@@ -197,14 +197,55 @@ for (const cat of EXTRA_CATS) {
   await sleep(400);
 }
 
+/* 詳情快取：只抓沒見過的 slug。
+ *
+ * 為什麼需要： bowling.com 有 900+ 個產品，逐頁抓詳情要 35 分鐘。
+ * 每日流程的 workflow timeout 只有 90 分鐘，扣掉其他步驟就很緊。
+ * 而實際上每天新上架的球只有 0~5 顆。
+ * 快取 key 用 slug + 產品頁 URL（URL 變了就是內容變了，要重抓）。
+ *
+ * TTL：球頁的規格／圖片偶爾會更新（改 SKU、換照片），只靠 URL 比對
+ * 抓不到這種變動 → 每 TTL 天全量重抓一次當作定期校準。
+ * 快取檔放 scraper/.bowling_com_cache.json（點檔，workflow 會一起 commit）。 */
+const CACHE_FILE = path.join(ROOT, 'scraper', '.bowling_com_cache.json');
+const TTL_DAYS = 7;
+let cache = {};
+try { cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { cache = {}; }
+
+/* 過期的快取項目強制重抓 */
+const now = Date.now();
+let expired = 0;
+for (const [k, v] of Object.entries(cache)) {
+  /* 舊快取檔沒有 __fetchedAt → 視為剛抓過（不重抓，否則一次要 35 分鐘） */
+  if (!v.__fetchedAt) { v.__fetchedAt = now; continue; }
+  const age = now - v.__fetchedAt;
+  if (age > TTL_DAYS * 86400000) {
+    delete cache[k];
+    expired++;
+  }
+}
+if (expired) console.log(`  （${expired} 筆快取已過 ${TTL_DAYS} 天 → 重抓）`);
+
 console.log(`\n共 ${items.size} 個產品，抓詳情…`);
 const out = [];
 let i = 0;
+let cached = 0, fetched = 0;
 for (const item of items.values()) {
   i++;
+  const ck = item.slug + '|' + item.url;
+  if (cache[ck]) {
+    const { __fetchedAt, ...rec } = cache[ck];
+    out.push(rec);
+    cached++;
+    if (i % 40 === 0) console.log(`  ${i}/${items.size}`);
+    continue;
+  }
   try {
     const html = await get(item.url);
-    out.push(parseProduct(html, item));
+    const parsed = parseProduct(html, item);
+    out.push(parsed);
+    cache[ck] = { ...parsed, __fetchedAt: now };
+    fetched++;
     if (i % 40 === 0) console.log(`  ${i}/${items.size}`);
   } catch (e) {
     console.log(`  ⚠️  ${item.slug}: ${e.message}`);
@@ -212,7 +253,17 @@ for (const item of items.values()) {
   await sleep(220);
 }
 
-fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
+/* 只保留這次用到的快取項目（清掉已下架的） */
+const keep = {};
+for (const item of items.values()) {
+  const ck = item.slug + '|' + item.url;
+  if (cache[ck]) keep[ck] = cache[ck];
+}
+fs.writeFileSync(CACHE_FILE, JSON.stringify(keep, null, 0));
+console.log(`  快取命中 ${cached} | 新抓 ${fetched}`);
+
+/* 輸出不含快取專用欄位 */
+fs.writeFileSync(OUT, JSON.stringify(out.map(({ __fetchedAt, ...r }) => r), null, 2));
 const spares = out.filter((x) => x.isSpare);
 console.log(`\n✅ 寫入 ${OUT}`);
 console.log(`   總數 ${out.length} | SPARE ${spares.length}`);
