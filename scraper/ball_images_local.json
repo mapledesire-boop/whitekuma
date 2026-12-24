@@ -11308,5 +11308,29 @@
  "brunswick_twist_blue_silver": {
   "file": "brunswick_twist_blue_silver.webp",
   "bytes": 16970
+ },
+ "brunswick_world_viz_a_ball": {
+  "file": "brunswick_world_viz_a_ball.webp",
+  "bytes": 27274
+ },
+ "brunswick_white_viz_a_ball": {
+  "file": "brunswick_white_viz_a_ball.webp",
+  "bytes": 2796
+ },
+ "brunswick_unicorn_viz_a_ball": {
+  "file": "brunswick_unicorn_viz_a_ball.webp",
+  "bytes": 15846
+ },
+ "brunswick_smiley_viz_a_ball": {
+  "file": "brunswick_smiley_viz_a_ball.webp",
+  "bytes": 7296
+ },
+ "brunswick_tiger_viz_a_ball": {
+  "file": "brunswick_tiger_viz_a_ball.webp",
+  "bytes": 33302
+ },
+ "brunswick_sunflower_viz_a_ball": {
+  "file": "brunswick_sunflower_viz_a_ball.webp",
+  "bytes": 29880
  }
 }

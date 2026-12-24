@@ -56,24 +56,46 @@ for (const item of bc) {
   const model = String(item.model).trim();
   const key = norm(brand) + '|' + norm(model);
 
-  /* bowling.com 的分類球名常帶系列名，跟既有庫對不上時，
-     嘗試用「型號去掉第一段」再比一次（例：Paint Splatter Viz-A-Ball） */
+  /* bowling.com 的型號有時會重複品牌前綴（例：900Global Portal、
+     品牌為 900 Global 而型號又寫成 900Global Portal）。
+     這種情況去掉第一段就能對上既有球。
+     ⚠️ 但不能無條件去前綴：「Brunswick | Tiger Viz-A-Ball」去掉第一段
+     會變成「Viz-A-Ball」，而既有庫有「Brunswick | Viz A Ball」——
+     那是不同的球，誤併會讓新球消失。
+     判準：只有當第一段本身就是「品牌名（去掉空格）」時才去前綴。 */
   let hit = dbIndex.get(key);
   if (!hit) {
-    const alt = model.replace(/^[^ ]+\s+/, '');
-    if (alt && alt !== model) hit = dbIndex.get(norm(brand) + '|' + norm(alt));
+    const firstWord = model.split(/\s+/)[0];
+    const brandNoSpace = brand.replace(/\s+/g, '');
+    const firstNoSpace = firstWord.replace(/[^a-z0-9]/gi, '');
+    const brandCmp = norm(brand);
+    if (firstNoSpace && (firstNoSpace === brandNoSpace || norm(firstWord) === brandCmp)) {
+      const alt = model.slice(firstWord.length).trim();
+      if (alt) hit = dbIndex.get(norm(brand) + '|' + norm(alt));
+    }
   }
 
   if (hit) {
     dup++;
+    const fk = frontKeyOf(hit.brand, hit.model);
     /* 既有球但沒圖 → 補 bowling.com 的圖 */
     const hasImg = Array.isArray(hit.img) ? hit.img.length : !!hit.img;
     if (!hasImg && item.imageUrl) {
       hit.img = [item.imageUrl];
       imgFilled++;
     }
+    /* 已經有 bowling.com 遠端網址的，但本機縮圖已存在 →
+       換成本機 420px WebP（優先序：RTDB > 本機縮圖 > 來源網址） */
+    if (fk && imgLocal[fk] && imgLocal[fk].file) {
+      const localPath = '/whitekuma/balls/ballimg/' + imgLocal[fk].file;
+      const cur = Array.isArray(hit.img) ? hit.img : (hit.img ? [hit.img] : []);
+      if (cur.some(u => typeof u === 'string' && u.includes('cdn-images.bowling.com'))
+          && !cur.includes(localPath)) {
+        hit.img = [localPath, ...cur.filter(u => !(typeof u === 'string' && u.includes('cdn-images.bowling.com')))];
+        imgFilled++;
+      }
+    }
     /* 記錄圖片來源，供下載縮圖 */
-    const fk = frontKeyOf(hit.brand, hit.model);
     if (item.imageUrl && !imgs[fk]) {
       imgs[fk] = { url: item.imageUrl, source: 'bowling.com', slug: item.slug };
     }
