@@ -1565,6 +1565,434 @@
         html[data-layout="large"] #historyBattlesBadgeCount { font-size: 0.95rem; }
 
         /* ============================================================
+           版面 11：長輩友善（friendly）
+           老花／高齡使用者的專屬版型。設計原則：
+             1. 字要大 —— 用「根元素字級」放大，而不是只調 body
+                （實測：本專案字級 475 條全用 rem，rem 只跟 html 的
+                 font-size 連動，調 body 完全無效）
+             2. 對比要高 —— 文字與背景的亮度差拉開，避免淺字配淺底
+             3. 觸控目標要大 —— 按鈕最少 60px 高，點得到不會按錯
+             4. 資訊分層清楚 —— 大標題、大次要資訊、小註解，層級明確
+             5. 不刪任何功能 —— 只改外觀與字級，功能與資料流完全保留
+           與「large」版面不同：large 只是放大，friendly 還重新排版
+           （單欄大卡、粗邊框、清楚的圖示、減少資訊密度）。
+           ============================================================ */
+
+        /* ★ 關鍵：rem 的基準是「根元素 font-size」，不是 body。
+             16px → 20px 等於全站 rem 字級一體放大 25%。
+             這一條讓 475 條 rem 規則全部一起變大。 */
+        html[data-layout="friendly"] {
+            --friendly-radius: 20px;
+            /* ★ 全站 364 條 rem 規則「全部」都是 font-size
+               （實測：本專案 rem 只用在字級，padding/margin 都用 px）。
+               所以把根元素字級從 16px 拉高，就能一次把
+               「含 inline style 的元素」也一起放大 —— 那些元素
+               沒有 class，用 CSS 選擇器抓不到，只能靠 rem 基準。 */
+            font-size: 21px;
+        }
+        html[data-layout="friendly"] body {
+            max-width: 720px;
+            font-size: 19px;
+            line-height: 1.85;
+            /* 高對比底色：純白 + 極深文字 */
+            --bg-color: #FFFFFF;
+            --card-bg: #FFFFFF;
+            --surface-2: #F4F6F9;
+            --surface-3: #E9EDF3;
+            --text-main: #0A0F1A;
+            --text-strong: #000000;
+            --text-mid: #26303F;
+            --text-sub: #3D4858;
+            --text-faint: #566172;
+            --border-line: #C6CFDC;
+            --border-soft: #D3DAE5;
+            --radius: var(--friendly-radius);
+            --radius-lg: 26px;
+            --radius-sm: 20px;
+        }
+        /* 標題：最大、最粗、最清楚 */
+        html[data-layout="friendly"] .header-container {
+            padding: 20px 18px 18px 18px;
+            border-radius: var(--friendly-radius);
+        }
+        html[data-layout="friendly"] .header-img { width: 108px; height: 108px; }
+        html[data-layout="friendly"] .header-title {
+            font-size: 2.35rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+        }
+        html[data-layout="friendly"] .subtitle {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+        /* 區塊：大卡、粗邊框、寬鬆間距 */
+        html[data-layout="friendly"] .box {
+            padding: 24px 20px 26px 20px;
+            margin-bottom: 26px;
+            border-radius: var(--friendly-radius);
+            border-width: 2.5px;
+            border-color: var(--border-line);
+            box-shadow: 0 3px 14px rgba(10,15,26,0.07);
+        }
+        html[data-layout="friendly"] .section-header h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            line-height: 1.35;
+        }
+        html[data-layout="friendly"] .section-header { margin-bottom: 16px; }
+        /* 列表文字與小標 */
+        html[data-layout="friendly"] .empty-text { font-size: 1.08rem; }
+        html[data-layout="friendly"] .hub-title { font-size: 1.24rem; font-weight: 900; }
+        html[data-layout="friendly"] .hub-sub { font-size: 1rem; line-height: 1.7; }
+        /* 表單標籤 */
+        html[data-layout="friendly"] label {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        /* 所有主要按鈕：至少 60px 高，夠大很好按 */
+        html[data-layout="friendly"] .action-btn,
+        html[data-layout="friendly"] .hub-btn,
+        html[data-layout="friendly"] .btn-pool-trigger,
+        html[data-layout="friendly"] .btn-category-trigger {
+            font-size: 1.18rem;
+            font-weight: 900;
+            min-height: 60px;
+            padding: 12px 20px;
+            border-radius: 16px;
+            border-width: 2.5px;
+        }
+        html[data-layout="friendly"] .btn-pool-trigger > span:first-child,
+        html[data-layout="friendly"] .btn-category-trigger > span:first-child {
+            font-size: 1.18rem;
+            font-weight: 900;
+        }
+        html[data-layout="friendly"] .btn-pool-trigger > span:last-child,
+        html[data-layout="friendly"] .btn-category-trigger > span:last-child {
+            font-size: 0.98rem;
+        }
+        /* 次要按鈕（編輯、篩選、取消…）也要夠大不好按錯
+           ⚠️ 這些按鈕��多都帶 inline style（例如 style="font-size:0.78rem"），
+           inline style 的優先度比一般規則高，所以這裡必須 !important 才贏得過。 */
+        html[data-layout="friendly"] .btn-edit,
+        html[data-layout="friendly"] .btn-danger,
+        html[data-layout="friendly"] .btn-copy,
+        html[data-layout="friendly"] .btn-line,
+        html[data-layout="friendly"] .btn-filter,
+        html[data-layout="friendly"] .btn-purple,
+        html[data-layout="friendly"] .btn-green,
+        html[data-layout="friendly"] .signup-btn,
+        html[data-layout="friendly"] .mode-btn,
+        html[data-layout="friendly"] .sg-mgmt-btn {
+            font-size: 1.05rem !important;
+            min-height: 52px !important;
+            padding: 10px 16px;
+            font-weight: 900;
+            border-width: 2px;
+            border-radius: 12px;
+        }
+        /* 事件卡片（報名區主卡） */
+        html[data-layout="friendly"] .sg-ev-card {
+            min-height: 76px;
+            padding: 16px 14px;
+            border-width: 2px;
+            border-radius: 16px;
+        }
+        /* 事件卡本身沒有字級（內容都是子元素），但它要夠大很好按 */
+        html[data-layout="friendly"] .sg-ev-head { font-size: 1.15rem; }
+        /* 小徽章也放大（車輛數、油圖等） */
+        html[data-layout="friendly"] .btn-usage-badge,
+        html[data-layout="friendly"] .auth-chip,
+        html[data-layout="friendly"] .top-summary-bar {
+            font-size: 1.02rem;
+            font-weight: 800;
+        }
+        html[data-layout="friendly"] .btn-usage-badge {
+            font-size: 1.02rem !important;
+            min-height: 46px !important;
+        }
+        html[data-layout="friendly"] .top-summary-total { font-size: 1.12rem; }
+        /* 輸入框：字級 ≥17px（iOS 不會自動放大），高度加大
+           ⚠️ 必須 !important：本專案有 input{font-size:16px !important}，
+           一般覆寫會被它擋掉 */
+        html[data-layout="friendly"] input,
+        html[data-layout="friendly"] select,
+        html[data-layout="friendly"] textarea {
+            font-size: 19px !important;
+            min-height: 58px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border-width: 2.5px;
+        }
+        html[data-layout="friendly"] textarea {
+            min-height: 120px;
+            line-height: 1.7;
+        }
+        /* 彈窗：內容放大、捲動好讀 */
+        html[data-layout="friendly"] .modal-content {
+            padding: 24px 20px 30px 20px;
+            font-size: 1.08rem;
+        }
+        html[data-layout="friendly"] .modal-header h3 { font-size: 1.5rem; }
+        html[data-layout="friendly"] .modal-close { font-size: 1.3rem; }
+        /* 主題／版面選單字也放大 */
+        html[data-layout="friendly"] .theme-name,
+        html[data-layout="friendly"] .layout-name { font-size: 1.1rem; font-weight: 900; }
+        html[data-layout="friendly"] .theme-desc,
+        html[data-layout="friendly"] .layout-desc { font-size: 0.96rem; line-height: 1.65; }
+        html[data-layout="friendly"] #upcomingBattlesBadgeCount,
+        html[data-layout="friendly"] #historyBattlesBadgeCount { font-size: 1.02rem; }
+        /* 登入列 */
+        html[data-layout="friendly"] .auth-btn {
+            font-size: 1.08rem;
+            font-weight: 800;
+            min-height: 54px;
+            padding: 10px 18px;
+        }
+        /* 表格：欄位加大，不會擠在一起 */
+        html[data-layout="friendly"] table { font-size: 1.02rem; }
+        html[data-layout="friendly"] th,
+        html[data-layout="friendly"] td { padding: 14px 10px; }
+        /* 友善模式切換鈕本身 */
+        html[data-layout="friendly"] .friendly-toggle-card {
+            border-width: 3px;
+            border-color: var(--poke-purple);
+        }
+        html[data-layout="friendly"] .friendly-toggle-btn {
+            font-size: 1.22rem;
+            font-weight: 900;
+            min-height: 64px;
+            padding: 12px 22px;
+            border-radius: 18px;
+            border-width: 3px;
+        }
+
+        /* ============================================================
+           長輩友善模式：小字級覆寫層（自動產生）
+           ------------------------------------------------------------
+           原版有 153 條小於 1rem 的字級規則（例如 0.68rem ≈ 11px），
+           老花使用者根本看不到。這一層把每一條拉到至少 1.06rem（≈21px），
+           並保留原本「手動處理過」的選擇器不動。
+           ============================================================ */
+/* 生成：153 條小字級覆寫（掃出 153 條小字規則，跳過 0 條含偽類/子代者） */
+html[data-layout="friendly"] .auth-chip { font-size: 1.15rem; }
+html[data-layout="friendly"] .auth-badge { font-size: 1.06rem; }
+html[data-layout="friendly"] .auth-loading { font-size: 1.12rem; }
+html[data-layout="friendly"] .review-author-display { font-size: 1.15rem; }
+html[data-layout="friendly"] .draw-ev-date { font-size: 1.15rem; }
+html[data-layout="friendly"] .draw-ev-sub { font-size: 1.09rem; }
+html[data-layout="friendly"] .draw-ev-hint { font-size: 1.06rem; }
+html[data-layout="friendly"] .draw-ev-empty { font-size: 1.15rem; }
+html[data-layout="friendly"] .draw-roster .roster-chip { font-size: 1.09rem; }
+html[data-layout="friendly"] .mode-btn { font-size: 1.09rem; }
+html[data-layout="friendly"] .evt-chip { font-size: 1.09rem; }
+html[data-layout="friendly"] .perm-who { font-size: 1.15rem; }
+html[data-layout="friendly"] .perm-mail { font-size: 1.06rem; }
+html[data-layout="friendly"] .perm-check { font-size: 1.06rem; }
+html[data-layout="friendly"] .hub-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .nickname-map-gname { font-size: 1.15rem; }
+html[data-layout="friendly"] .nickname-map-uid { font-size: 1.06rem; }
+html[data-layout="friendly"] .signup-meta { font-size: 1.15rem; }
+html[data-layout="friendly"] .signup-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .signup-chip { font-size: 1.12rem; }
+html[data-layout="friendly"] .signup-empty { font-size: 1.15rem; }
+html[data-layout="friendly"] .signup-count { font-size: 1.09rem; }
+html[data-layout="friendly"] .sg-info-item { font-size: 1.09rem; }
+html[data-layout="friendly"] .sg-dl-label { font-size: 1.12rem; }
+html[data-layout="friendly"] .sg-dl-time { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-dl-remain { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-dl-remind { font-size: 1.06rem; }
+html[data-layout="friendly"] .draw-stuck-head { font-size: 1.15rem; }
+html[data-layout="friendly"] .draw-stuck-item { font-size: 1.09rem; }
+html[data-layout="friendly"] .sg-roster-title { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-roster-count { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-roster .signup-chip { font-size: 1.12rem; }
+html[data-layout="friendly"] .sg-actions .signup-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-locked { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-ev-count { font-size: 1.12rem; }
+html[data-layout="friendly"] .sg-ev-date { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-ev-sub { font-size: 1.12rem; }
+html[data-layout="friendly"] .sg-ev-dl { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-ev-badge { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-ev-roster .signup-chip { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-ev-hint { font-size: 1.06rem; }
+html[data-layout="friendly"] .sg-back { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-share-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-mgmt-arrow { font-size: 1.09rem; }
+html[data-layout="friendly"] .sg-child-label { font-size: 1.09rem; }
+html[data-layout="friendly"] .sg-child-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-child-hint { font-size: 1.06rem; }
+html[data-layout="friendly"] .reg-event-chevron { font-size: 1.12rem; }
+html[data-layout="friendly"] .adm-people { font-size: 1.06rem; }
+html[data-layout="friendly"] .adm-chip { font-size: 1.06rem; }
+html[data-layout="friendly"] .reg-event-date { font-size: 1.15rem; }
+html[data-layout="friendly"] .reg-row { font-size: 1.15rem; }
+html[data-layout="friendly"] .reg-row-mail { font-size: 1.06rem; }
+html[data-layout="friendly"] .reg-del { font-size: 1.06rem; }
+html[data-layout="friendly"] .top-summary-item { font-size: 1.09rem; }
+html[data-layout="friendly"] .btn-pool-trigger { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-paste { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-team-size { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-select-trigger { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-sm-manage { font-size: 1.12rem; }
+html[data-layout="friendly"] .name-tag { font-size: 1.15rem; }
+html[data-layout="friendly"] button.action-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-danger { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-copy { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-line { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-edit { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-filter { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-purple { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-green { font-size: 1.15rem; }
+html[data-layout="friendly"] .toast-msg { font-size: 1.15rem; }
+html[data-layout="friendly"] .filter-title { font-size: 1.15rem; }
+html[data-layout="friendly"] .filter-date-grid input[type="date"] { font-size: 1.15rem; }
+html[data-layout="friendly"] .filter-separator { font-size: 1.15rem; }
+html[data-layout="friendly"] .filter-btn-grid button { font-size: 1.12rem; }
+html[data-layout="friendly"] .result-item { font-size: 1.15rem; }
+html[data-layout="friendly"] .meal-badge { font-size: 1.15rem; }
+html[data-layout="friendly"] .history-date-title { font-size: 1.15rem; }
+html[data-layout="friendly"] .history-teams { font-size: 1.15rem; }
+html[data-layout="friendly"] .oil-version-btn { font-size: 1.12rem; }
+html[data-layout="friendly"] .oil-version-btn small { font-size: 1.06rem; }
+html[data-layout="friendly"] .modal-rest-item { font-size: 1.15rem; }
+html[data-layout="friendly"] .modal-rest-item .btn-del-rest { font-size: 1.12rem; }
+html[data-layout="friendly"] .size-option-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] .draggable-player { font-size: 1.15rem; }
+html[data-layout="friendly"] .draggable-player .btn-del-p { font-size: 1.15rem; }
+html[data-layout="friendly"] .trainer-list-item { font-size: 1.15rem; }
+html[data-layout="friendly"] .review-author { font-size: 1.15rem; }
+html[data-layout="friendly"] .review-stars { font-size: 1.15rem; }
+html[data-layout="friendly"] .review-content { font-size: 1.15rem; }
+html[data-layout="friendly"] .review-date { font-size: 1.06rem; }
+html[data-layout="friendly"] .btn-del-rest { font-size: 1.12rem; }
+html[data-layout="friendly"] .btn-pin-rest { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-black-rest { font-size: 1.15rem; }
+html[data-layout="friendly"] .btn-action button.action-btn { font-size: 1.15rem; }
+html[data-layout="friendly"] #myBallsModal .mb-clear { font-size: 1.15rem; }
+html[data-layout="friendly"] #myBallsModal .mb-filterbtn { font-size: 1.15rem; }
+html[data-layout="friendly"] #myBallsModal .mb-filterbar .mbf-chip { font-size: 1.06rem; }
+html[data-layout="friendly"] #myBallsModal .mb-filterbar .mbf-clear { font-size: 1.06rem; }
+html[data-layout="friendly"] #ballFilterModal .mbf-group h4 { font-size: 1.15rem; }
+html[data-layout="friendly"] #ballFilterModal .mbf-chipbtn { font-size: 1.15rem; }
+html[data-layout="friendly"] .mb-name { font-size: 1.15rem; }
+html[data-layout="friendly"] .mb-brand { font-size: 1.06rem; }
+html[data-layout="friendly"] .mb-edit-hint { font-size: 1.06rem; }
+html[data-layout="friendly"] .mb-spec { font-size: 1.06rem; }
+html[data-layout="friendly"] .mb-weight-badge { font-size: 1.06rem; }
+html[data-layout="friendly"] .mb-hand-badge { font-size: 1.06rem; }
+html[data-layout="friendly"] .bs-name { font-size: 1.15rem; }
+html[data-layout="friendly"] .bs-spec { font-size: 1.06rem; }
+html[data-layout="friendly"] #myBallsModal .bs-item .btn { font-size: 1.09rem; }
+html[data-layout="friendly"] .theme-name { font-size: 1.15rem; }
+html[data-layout="friendly"] .theme-tick { font-size: 1.15rem; }
+html[data-layout="friendly"] .theme-desc { font-size: 1.15rem; }
+html[data-layout="friendly"] .layout-tick { font-size: 1.15rem; }
+html[data-layout="friendly"] #upcomingBattlesBadgeCount { font-size: 1.15rem; }
+html[data-layout="friendly"] .sg-ev-meal { font-size: 1.06rem; }
+html[data-layout="friendly"] .meal-person-tag { font-size: 1.06rem; }
+html[data-layout="friendly"] .meal-tg { font-size: 1.15rem; }
+html[data-layout="friendly"] .meal-tg-note { font-size: 1.06rem; }
+html[data-layout="friendly"] .meal-tg-sep { font-size: 1.06rem; }
+html[data-layout="friendly"] .meal-note-tag { font-size: 1.06rem; }
+html[data-layout="friendly"] .meal-summary { font-size: 1.15rem; }
+html[data-layout="friendly"] .fm-name { font-size: 1.15rem; }
+html[data-layout="friendly"] .fm-sub { font-size: 1.06rem; }
+html[data-layout="friendly"] .ms-person-name { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-diet-value { font-size: 1.15rem; }
+html[data-layout="friendly"] .meal-diet-btn { font-size: 1.12rem; }
+html[data-layout="friendly"] .ms-diet-row { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-table { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-table th { font-size: 1.06rem; }
+html[data-layout="friendly"] .ms-count { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-event-meta { font-size: 1.06rem; }
+html[data-layout="friendly"] .ms-kid-note { font-size: 1.06rem; }
+html[data-layout="friendly"] .ms-people-label { font-size: 1.09rem; }
+html[data-layout="friendly"] .ms-chips .signup-chip { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-act { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-diet-card-head { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-diet-card-head .ms-diet-code { font-size: 1.06rem; }
+html[data-layout="friendly"] .ms-diet-card-text { font-size: 1.15rem; }
+html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
+
+        /* ============================================================
+           長輩友善模式：切換卡（首頁最下方）
+           ============================================================ */
+        .friendly-toggle-card {
+            margin-top: 34px;
+            padding: 20px 18px;
+            border: 2px dashed var(--border-line);
+            border-radius: var(--radius);
+            background: var(--surface-2);
+            text-align: center;
+        }
+        .friendly-toggle-title {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .friendly-toggle-desc {
+            font-size: 0.84rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        .friendly-toggle-btn {
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 900;
+            min-height: 54px;
+            padding: 0 20px;
+            border-radius: 14px;
+            border: 2.5px solid var(--poke-purple);
+            background: var(--poke-purple);
+            color: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .friendly-toggle-btn:active { transform: scale(0.97); }
+        .friendly-toggle-btn[disabled] {
+            opacity: 0.55;
+            cursor: not-allowed;
+            background: var(--surface-3);
+            color: var(--text-sub);
+            border-color: var(--border-line);
+        }
+        .friendly-toggle-state {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+        .friendly-toggle-state.on { color: var(--poke-purple); }
+        /* 未開放時的說明框 */
+        .friendly-toggle-locked {
+            font-size: 0.86rem;
+            color: var(--text-sub);
+            background: var(--surface-3);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px 14px;
+            line-height: 1.7;
+            display: none;
+        }
+        .friendly-toggle-locked.show { display: block; }
+
+        /* ============================================================
            版面 3：卡片磚牆
            區塊改成明顯卡片：有色頂條、圓角加大、間距放寬，
            適合一眼掃視。手機單欄，平板以上兩欄。
@@ -2262,6 +2690,26 @@
         <div id="myAdminList"></div>
     </div>
 
+    <!-- 長輩友善模式切換（首頁最下方）
+         這個模式是給老花／高齡使用者的：字大、對比高、按鈕大。
+         - 只有「後台有開啟」時，其他人才切得進來
+         - 切換狀態綁在登入帳號上（members/<uid>/friendlyMode），
+           同一個帳號在任何裝置都保持同一模式
+         - 未登入 → 提示先登入（因為要綁帳號） -->
+    <div class="friendly-toggle-card" id="friendlyToggleCard">
+        <div class="friendly-toggle-title">👓 長輩友善模式</div>
+        <div class="friendly-toggle-desc">
+            字體放大、對比提高、按鈕加大，專為看不清楚螢幕的使用者設計。<br>
+            開啟後會跟著你的登入帳號走，所有裝置都一樣。
+        </div>
+        <button type="button" class="friendly-toggle-btn" id="friendlyToggleBtn" onclick="toggleFriendlyMode()">
+            <span id="friendlyToggleBtnIcon">🔍</span>
+            <span id="friendlyToggleBtnText">開啟友善模式</span>
+        </button>
+        <div class="friendly-toggle-state" id="friendlyToggleState"></div>
+        <div class="friendly-toggle-locked" id="friendlyToggleLocked"></div>
+    </div>
+
     <!-- 後台管理彈窗（管理員） -->
     <div id="adminHubModal" class="modal-backdrop" style="display:none;">
         <div class="modal-content">
@@ -2357,6 +2805,12 @@
                 <button type="button" class="hub-btn" style="background:var(--text-main);" onclick="closeAdminHub(); openPermissionModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemFriendly" data-perm="admin" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
+                <div class="hub-title" style="color:var(--poke-purple);">👓 長輩友善模式</div>
+                <div class="hub-sub">開放大字易讀版型給需要的使用者（每個人各自綁定自己的帳號）</div>
+                <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openFriendlyAdminModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemTheme" data-perm="theme" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
                 <div class="hub-title" style="color:var(--poke-purple);">🎨 版面風格</div>
                 <div class="hub-sub">十種主題任選，立即切換全站外觀</div>
@@ -2387,6 +2841,50 @@
             <div class="btn-action" style="margin-top: 14px;">
                 <button type="button" class="action-btn btn-secondary" onclick="closeDataCheckModal()">關閉</button>
                 <button type="button" class="action-btn btn-primary" onclick="renderDataCheckList()">🔄 重新檢查</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 長輩友善模式：後台開關（僅總管理員） -->
+    <div id="friendlyAdminModal" class="modal-backdrop" style="display: none; z-index: 2500;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>👓 長輩友善模式</h3>
+                <button type="button" class="modal-close" onclick="closeFriendlyAdminModal()">✖</button>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.75;">
+                這是給老花／看不清楚螢幕的使用者用的專屬版型：
+                字體放大、對比提高、按鈕加大，版面重新排過，
+                但<strong>所有功能都完整保留</strong>（抽籤、報名、球庫、用餐統計都不變）。<br><br>
+                <strong>關閉時</strong>，任何人都無法切換到這個模式。<br>
+                <strong>開啟時</strong>，每個人可以在首頁最下方自行切換，
+                而且切換狀態會<strong>綁在他的登入帳號上</strong>
+                —— 同一個帳號在電腦、手機、平板都會保持同一個模式。
+            </p>
+
+            <div class="ms-diet-card" style="margin-bottom:16px;">
+                <div class="ms-diet-card-head">
+                    <span class="ms-diet-code">全站開關</span>
+                    <span>是否開放友善模式</span>
+                </div>
+                <div class="ms-diet-card-text" style="margin-bottom:12px;">
+                    關閉後，連已開啟的使用者都會自動退回標準版型。
+                    <br>（但他們的個人偏好會保留，日後重新開放時會自動恢復）
+                </div>
+                <button type="button" class="action-btn" id="friendlyAdminToggleBtn" onclick="toggleFriendlyEnabled()"
+                        style="min-height:52px;font-size:1rem;font-weight:900;">讀取中…</button>
+            </div>
+
+            <div class="ms-diet-card">
+                <div class="ms-diet-card-head">
+                    <span class="ms-diet-code">使用狀況</span>
+                    <span>目前有多少人開啟了</span>
+                </div>
+                <div id="friendlyAdminUsers" class="ms-diet-card-text">讀取中…</div>
+            </div>
+
+            <div class="btn-action" style="margin-top:16px;">
+                <button type="button" class="action-btn btn-secondary" onclick="closeFriendlyAdminModal()">關閉</button>
             </div>
         </div>
     </div>
@@ -4812,6 +5310,16 @@
             renderAuthBar();
             renderDrawBoxVisibility();
             renderNicknameGate();
+            /* 長輩友善模式：登入／登出都要重算
+               - 登入 → 讀這個人的 members/<uid>/friendlyMode 綁定
+               - 登出 → 退回標準版型（不能留著別人的模式） */
+            if (user) {
+                applyFriendlyBinding();
+            } else {
+                friendlyState.active = false;
+                applyFriendlyMode(false, friendlyBaseLayout());
+                renderFriendlyToggle();
+            }
             document.dispatchEvent(new CustomEvent('authready', { detail: { user, isAdmin: authState.isAdmin } }));
         });
 
@@ -5134,11 +5642,288 @@
           { id:'list',     name:'清單時間軸', desc:'拿掉卡片外框，改用時間軸圓點串起區塊', thumb:'l-list', blocks:[7,7,7,7] },
           { id:'zen',      name:'極簡留白', desc:'無框無底，只留髮絲線與留白，專注閱讀', thumb:'l-zen', blocks:[2,2,2,2,2] }
         ];
+        /* ⚠️ 'friendly'（長輩友善）刻意不放在 LAYOUTS 裡：
+           它是「跟登入帳號綁定的個人模式」，不是全站共用的版面。
+           放進來會讓管理員在版面選單選它 → 寫進 settings/layout → 全站都變大。
+           友善模式的唯一入口是首頁最下方的切換鈕（受後台開關控制）。 */
+
+
+        /* ============================================================
+           長輩友善模式（friendly mode）
+           ------------------------------------------------------------
+           三層設計，彼此獨立：
+             1. 版型軸線：html[data-layout="friendly"]
+                → 只是外觀與字級，功能與資料流完全不動
+             2. 全域開關：settings/friendlyModeEnabled
+                → 後台可開可關。關掉時任何人都切不進友善模式
+                （但已經在友善模式的人會被退回一般版型）
+             3. 個人綁定：members/<uid>/friendlyMode = true
+                → 綁在登入帳號上，同一帳號所有裝置一致
+
+           ⚠️ 為什麼不放進 settings（全域）？
+           settings/theme 是「全站共用的外觀」， everybody 共用一份。
+           但友善模式是「特定使用者需要」，
+           放全域會讓切換到的人把全站都變大，
+           而且沒登入的人無法個別使用。
+           所以個人狀態放 members/<uid>（該 uid 自己可寫），
+           開關放 settings（只有管理員可寫）。
+           ============================================================ */
+        const FRIENDLY_KEY = 'friendly';
+        const FRIENDLY_TOGGLE_KEY = 'friendlyMode';
+
+        /* 友善模式的狀態（不進 settingsState，避免跟全站設定混在一起） */
+        const friendlyState = {
+            enabled: false,      /* 後台有沒有開放這個功能 */
+            active: false,       /* 這個人現在是不是在友善模式 */
+            ready: false,        /* 開關狀態載入了沒 */
+            saving: false
+        };
+
+        /* 套用友善版型。回傳實際套用的版型 id。
+           friendly 是「疊在別的版型之上」的：它在一般版型基礎上
+           把字級與卡片放大，所以要先決定基礎版型。 */
+        function applyFriendlyMode(on, baseLayout) {
+            const base = LAYOUTS.some(l => l.id === baseLayout) ? baseLayout : 'classic';
+            if (on) {
+                /* 友善模式是「疊在基礎版型之上」的一層，
+                   底下那個版型要另外記在 bw-base-layout，
+                   否則關掉友善模式時會不知道要回到哪一種版面。 */
+                try { localStorage.setItem('bw-base-layout', base); } catch(e) {}
+                document.documentElement.setAttribute('data-layout', 'friendly');
+                try { localStorage.setItem('bw-friendly', '1'); } catch(e) {}
+                return 'friendly';
+            }
+            document.documentElement.setAttribute('data-layout', base);
+            try { localStorage.setItem('bw-layout', base); } catch(e) {}
+            try { localStorage.setItem('bw-friendly', '0'); } catch(e) {}
+            return base;
+        }
+
+        /* 目前套用的版型是不是友善模式 */
+        function isFriendlyLayout() {
+            return document.documentElement.getAttribute('data-layout') === 'friendly';
+        }
+
+        /* 個人綁定的基礎版型（不含 friendly 疊加） */
+        function friendlyBaseLayout() {
+            try {
+                const v = localStorage.getItem('bw-base-layout');
+                if (v && LAYOUTS.some(l => l.id === v)) return v;
+            } catch(e) {}
+            try {
+                const v = localStorage.getItem('bw-layout');
+                if (v && v !== 'friendly' && LAYOUTS.some(l => l.id === v)) return v;
+            } catch(e) {}
+            return 'classic';
+        }
+
+        /* 切換鈕的畫面 */
+        function renderFriendlyToggle() {
+            const btn = document.getElementById('friendlyToggleBtn');
+            const icon = document.getElementById('friendlyToggleBtnIcon');
+            const text = document.getElementById('friendlyToggleBtnText');
+            const state = document.getElementById('friendlyToggleState');
+            const locked = document.getElementById('friendlyToggleLocked');
+            if (!btn) return;
+
+            /* 後台還沒開放 → 說明清楚為什麼不能切 */
+            if (!friendlyState.enabled) {
+                btn.setAttribute('disabled', 'disabled');
+                btn.style.display = 'none';
+                if (locked) {
+                    locked.classList.add('show');
+                    locked.innerHTML = '👓 長輩友善模式目前<strong>尚未開放</strong>。<br>請聯絡管理員在後台開啟後再使用。';
+                }
+                if (state) { state.textContent = ''; state.classList.remove('on'); }
+                return;
+            }
+
+            btn.removeAttribute('disabled');
+            btn.style.display = '';
+            if (locked) { locked.classList.remove('show'); locked.innerHTML = ''; }
+
+            if (friendlyState.active) {
+                icon.textContent = '👁️';
+                text.textContent = '關閉友善模式';
+                if (state) {
+                    state.textContent = '✅ 已開啟友善模式（跟著你的帳號，所有裝置都一樣）';
+                    state.classList.add('on');
+                }
+            } else {
+                icon.textContent = '🔍';
+                text.textContent = '開啟友善模式';
+                if (state) {
+                    state.textContent = friendlyState.ready && !authState.user
+                        ? '登入後可開啟（狀態會綁在帳號上）'
+                        : '目前是標準版型';
+                    state.classList.remove('on');
+                }
+            }
+        }
+
+        /* 切換友善模式 */
+        window.toggleFriendlyMode = async function() {
+            if (friendlyState.saving) return;
+            /* 後台沒開 → 不准切 */
+            if (!friendlyState.enabled) {
+                showToast('友善模式尚未開放，請聯絡管理員');
+                return;
+            }
+            /* 必須登入：狀態要綁在帳號上 */
+            if (!authState.user) {
+                showToast('請先登入，才能開啟友善模式');
+                try { await signInWithGoogle(); } catch (e) {}
+                return;
+            }
+
+            friendlyState.saving = true;
+            const next = !friendlyState.active;
+            try {
+                /* 個人綁定：members/<uid>/friendlyMode
+                   規則：members/$uid 可由本人寫（rules 已允許 auth.uid === $uid） */
+                await update(ref(db, `members/${authState.user.uid}`), {
+                    [FRIENDLY_TOGGLE_KEY]: next
+                });
+                friendlyState.active = next;
+                /* 立刻套用（不等待 RTDB 回推，讓手感即時） */
+                applyFriendlyMode(next, friendlyBaseLayout());
+                renderFriendlyToggle();
+                showToast(next ? '已開啟長輩友善模式 ✓' : '已切回標準版型');
+            } catch (e) {
+                console.error(e);
+                showToast('切換失敗：' + (e.message || e));
+            } finally {
+                friendlyState.saving = false;
+            }
+        };
+
+        /* 從 members 讀出這個人的友善模式綁定 */
+        function applyFriendlyBinding() {
+            if (!authState.user || !memberState.ready) return;
+            const m = memberState.members[authState.user.uid] || {};
+            const want = m[FRIENDLY_TOGGLE_KEY] === true;
+            friendlyState.active = want;
+            /* 後台關掉時強制退出友善模式（不管個人綁定是什麼） */
+            const effective = want && friendlyState.enabled;
+            applyFriendlyMode(effective, friendlyBaseLayout());
+            renderFriendlyToggle();
+        }
+
+        /* 後台開關的變化 → 即時套用/退回 */
+        function onFriendlyEnabledSnap(val) {
+            friendlyState.enabled = val === true;
+            friendlyState.ready = true;
+            if (!friendlyState.enabled) {
+                /* 後台關掉了 → 這個人「當下」要退回標準版型。
+                   ⚠️ 但不清掉他的個人綁定（members/<uid>/friendlyMode）：
+                   全站開關只是「暫時不開放」，不是抹掉他的偏好。
+                   這樣管理者重新打開時，他會回到自己選的狀態
+                   —— 符合「綁定跟著登入帳號走」的需求。 */
+                if (isFriendlyLayout()) {
+                    applyFriendlyMode(false, friendlyBaseLayout());
+                }
+            } else if (friendlyState.active) {
+                applyFriendlyMode(true, friendlyBaseLayout());
+            }
+            renderFriendlyToggle();
+            /* 後台彈窗的按鈕也要跟著更新，
+               否則管理者在開啟彈窗前會一直看到「讀取中…」。 */
+            renderFriendlyAdminBtn();
+        }
+
+        /* ============================================================
+           長輩友善模式：後台開關（僅總管理員）
+           存在 settings/friendlyModeEnabled（true = 開放）。
+           規則：settings/$key 只有管理員或有對應權限者能寫，
+           所以這裡用 admin 權限把關。 */
+        window.openFriendlyAdminModal = function() {
+            if (!authState.isAdmin) { showToast('只有總管理員能設定長輩友善模式'); return; }
+            document.getElementById('friendlyAdminModal').style.display = 'flex';
+            renderFriendlyAdminBtn();
+            renderFriendlyAdminUsers();
+        };
+        window.closeFriendlyAdminModal = function() {
+            document.getElementById('friendlyAdminModal').style.display = 'none';
+        };
+
+        function renderFriendlyAdminBtn() {
+            const btn = document.getElementById('friendlyAdminToggleBtn');
+            if (!btn) return;
+            if (!friendlyState.ready) {
+                btn.textContent = '讀取中…';
+                btn.disabled = true;
+                return;
+            }
+            btn.disabled = false;
+            btn.textContent = friendlyState.enabled ? '✅ 已開放（點擊關閉）' : '🚫 目前關閉（點擊開放）';
+            btn.style.background = friendlyState.enabled ? 'var(--ok-bg)' : 'var(--surface-2)';
+            btn.style.color = friendlyState.enabled ? 'var(--ok-text)' : 'var(--text-mid)';
+            btn.style.borderColor = friendlyState.enabled ? 'var(--ok-text)' : 'var(--border-soft)';
+            btn.setAttribute('aria-pressed', friendlyState.enabled ? 'true' : 'false');
+        }
+
+        window.toggleFriendlyEnabled = async function() {
+            if (!authState.isAdmin) { showToast('只有總管理員能設定長輩友善模式'); return; }
+            const btn = document.getElementById('friendlyAdminToggleBtn');
+            const next = !friendlyState.enabled;
+            if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+            try {
+                await set(ref(db, 'settings/friendlyModeEnabled'), next);
+                friendlyState.enabled = next;
+                renderFriendlyAdminBtn();
+                renderFriendlyToggle();
+                showToast(next ? '✅ 已開放長輩友善模式' : '已關閉長輩友善模式');
+            } catch (e) {
+                console.error(e);
+                showToast('❌ 設定失敗：' + (e && e.code ? e.code : (e && e.message ? e.message : '未知錯誤')));
+                renderFriendlyAdminBtn();
+            }
+        };
+
+        /* 統計目前有多少人開啟了（需要讀 members；只有管理員能讀到） */
+        function renderFriendlyAdminUsers() {
+            const el = document.getElementById('friendlyAdminUsers');
+            if (!el) return;
+            const all = memberState.members || {};
+            const uids = Object.keys(all).filter(u => all[u] && all[u][FRIENDLY_TOGGLE_KEY] === true);
+            if (!memberState.ready) {
+                el.textContent = '讀取中…';
+                return;
+            }
+            if (!uids.length) {
+                el.innerHTML = '目前還沒有人開啟友善模式。<br><span style="color:var(--text-sub);">成員可以在首頁最下方的「長輩友善模式」自行切換。</span>';
+                return;
+            }
+            const names = uids.map(u => {
+                const m = all[u] || {};
+                return m.nickname || m.outsideName || m.realName || m.email || u.slice(0, 8);
+            });
+            el.innerHTML = `目前有 <strong>${uids.length}</strong> 人開啟：<br>` +
+                names.map(n => escapeHtml(n)).join('、');
+        }
+
+        /* 啟動時先套用本機記住的（避免閃爍），再由 RTDB 校正 */
+        (function initFriendlyLocal() {
+            let on = false;
+            try { on = localStorage.getItem('bw-friendly') === '1'; } catch(e) {}
+            if (on) applyFriendlyMode(true, friendlyBaseLayout());
+            renderFriendlyToggle();
+        })();
 
         function applyLayout(id) {
             const valid = LAYOUTS.some(l => l.id === id) ? id : 'classic';
+            /* 友善模式優先：個人模式開著時，不讓全站版面設定把它蓋掉。
+               但基礎版型仍然要記下來（bw-base-layout），
+               關掉友善模式時才知道要回到哪一種版面。 */
+            if (friendlyState.active && friendlyState.enabled) {
+                try { localStorage.setItem('bw-base-layout', valid); } catch(e) {}
+                document.documentElement.setAttribute('data-layout', 'friendly');
+                try { localStorage.setItem('bw-friendly', '1'); } catch(e) {}
+                return 'friendly';
+            }
             document.documentElement.setAttribute('data-layout', valid);
             try { localStorage.setItem('bw-layout', valid); } catch(e) {}
+            try { localStorage.setItem('bw-friendly', '0'); } catch(e) {}
             return valid;
         }
 
@@ -5204,9 +5989,12 @@
         };
         window.pickLayout = function(id) {
             if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
+            /* ⚠️ applyLayout() 在友善模式生效時會回傳 'friendly'，
+               但後台全站版面設定不能存 'friendly'（否則全站都變大）。
+               所以存檔一律存「使用者選的那個 id」。 */
             settingsState.layout = applyLayout(id);
-            paintLayoutGrid(settingsState.layout);
-            saveLayout(settingsState.layout);
+            paintLayoutGrid(id);
+            saveLayout(id);
         };
         window.resetTheme = function() {
             if (!can('theme')) { showToast('你沒有更換版面的權限'); return; }
@@ -5216,6 +6004,8 @@
             paintLayoutGrid('classic');
             saveTheme('classic');
             saveLayout('classic');
+            /* 一併清掉友善模式留下的基礎版型紀錄，回到最乾淨的預設 */
+            try { localStorage.removeItem('bw-base-layout'); } catch(e) {}
         };
 
         async function saveTheme(id) {
@@ -5272,6 +6062,9 @@
             /* 常態帶入全部常客：開啟後每一場的用餐名單都自動含常客 */
             settingsState.mealAutoRegular = v.mealAutoRegular === true;
             settingsState.ready = true;
+            /* 長輩友善模式的後台開關（settings/friendlyModeEnabled）
+               → 開：別人才切得進來；關：任何人都切不進來 */
+            onFriendlyEnabledSnap(v.friendlyModeEnabled === true);
             /* 這個開關會影響所有場次的名單 → 開著的畫面要重畫。 */
             renderMealAutoRegularBtn();
             const msx = document.getElementById('mealStatsModal');
@@ -5280,7 +6073,9 @@
             const grid = document.getElementById('themeGrid');
             if (grid) paintThemeGrid(settingsState.theme);
             const lgrid = document.getElementById('layoutGrid');
-            if (lgrid) paintLayoutGrid(settingsState.layout);
+            /* 全站版面是共用的，所以這裡畫的是 settings 的值，
+               不是套用後的結果（套用後可能是 'friendly'，版面選單沒有friendly）。 */
+            if (lgrid) paintLayoutGrid(v.layout || 'classic');
         });
 
         function fmtDeadline(ms) {
@@ -6540,7 +7335,11 @@
             if (!u || !memberState.ready) return;
             if (myMember()) return;
             try {
-                await set(ref(db, `members/${u.uid}`), {
+                /* ⚠️ 用 update() 而不是 set()：
+                   set() 會整個覆蓋 members/<uid>，
+                   會把「長輩友善模式的綁定」friendlyMode 洗掉。
+                   update() 只補上缺的欄位，既有欄位（含 friendlyMode）保留。 */
+                await update(ref(db, `members/${u.uid}`), {
                     nickname: '',
                     email: u.email || '',
                     realName: u.displayName || '',
@@ -6565,6 +7364,10 @@
             else renderMemberAdminList();
             const cm = document.getElementById('childSettingsModal');
             if (cm && cm.style.display !== 'none') renderChildMemberList();
+            /* 長輩友善模式：跟登入帳號綁定 → members/<uid>/friendlyMode */
+            applyFriendlyBinding();
+            /* 開啟人數統計（管理員用） */
+            renderFriendlyAdminUsers();
         }
 
         /* ==================== 報名系統 ==================== */
