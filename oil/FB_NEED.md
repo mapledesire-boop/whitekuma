@@ -1,80 +1,117 @@
-# 你需要去 Facebook 拿的資料（清單）
+# Facebook 油圖來源：最終可行方案
 
-App 已建立好（編號 `29518900174442486`，名稱「保齡球」）。
-以下 **3 件事**，做完我就能把油圖自動更新接上。
+## 已實測排除的路徑（不要再試）
+
+| 路徑 | 實測結果 |
+|---|---|
+| `facebook.com/tigerbowlingsports`（一般 UA） | 302 → `/login/?next=` |
+| `mbasic.facebook.com/tigerbowlingsports` | HTTP 200，但 `og:title` = "Log in or sign up to view" |
+| `facebookexternalhit` UA | HTTP 200，375KB HTML，`<link rel="canonical" href="/login">` |
+| `m.facebook.com` | 302 → 登入頁 |
+| Page Plugin（`plugins/page.php`） | 200 但內容空白 |
+| `feeds/page.php?...&format=rss20` | 404 |
+| Graph API `oembed_post` | 「Meta oEmbed Read」需 App Review |
+| Graph API `oembed` | 缺 `pages_read_engagement` |
+| Graph API App Token（App ID + App Secret） | 可換出且**永不過期**，但讀貼文回 `(#100)` 缺 `pages_read_engagement` |
+| RSSHub / sotwe / picuki / tikvib | 403 或路由不存在 |
+| 鏡像站 `localgymsandfitness.com` | 落後（台中市 30 家最新貼文分佈 2026/08/31～2026/12/07），且近期回 403 |
+
+**結論**：讀粉專貼文在 FB 現行政策下**必須**具備 `pages_read_engagement` 權限 + 使用者授權取得 Page access token。沒有捷徑。
 
 ---
 
-## ① 加權限（必做）
+## 你的 App `29518900174442486` 為何不能用
 
-**位置**：https://developers.facebook.com/apps/29518900174442486/permissions/
+「新增更多使用案例」對話框的 **「全部 (1)」只有「透�� Meta 廣告管理員建立和管理應用程式廣告」**。
 
-在搜尋框輸入並按「Request」／「加入」：
+Meta 官方文件（Create an App with Meta）：
 
-| 權限 | 用途 | 審查 |
+> *"You can add multiple use cases to a single app, provided they are compatible with each other. For example, you can add the Access Threads API use case to an app with the Manage everything on your Page use case, but you can't add the Authenticate and request data from users with Facebook Login use case since it is incompatible."*
+
+且：
+
+> *"Use cases cannot be removed after you create your app."*
+
+這個 App 是**廣告用途**建立的，粉專相關使用案例與它不相容，無法補加。
+
+---
+
+## ✅ 正確做法：另建一個 App（10 分鐘）
+
+### 步驟 1：建立新 App
+🔗 `https://developers.facebook.com/apps/creation/`
+
+建立時的「使用案例」**必須選**：
+
+> **管理粉專上的所有內容 (Manage everything on your Page)**
+
+> 官方：「The following permissions are required for this use case and added by default:
+> `business_management`, `pages_show_list`, `public_profile`.
+> Click **Add** next to each additional features or permissions.」
+
+其他選項（Facebook Login、廣告管理員）都**不要選**。
+
+### 步驟 2：加入 `pages_read_engagement`
+進入 App → 左側 **「使用案例」** → **管理粉專上的所有內容** → 權限右邊按 **「新增」(Add)** → 選 `pages_read_engagement`
+
+（`pages_show_list` / `business_management` / `public_profile` 會自動帶）
+
+### 步驟 3：設定重新導向網址
+**應用程式設定 → 基本資訊 → 有效 OAuth 重新導向 URI** → 新增：
+
+```
+https://mapledesire-boop.github.io/whitekuma/
+```
+
+### 步驟 4：把 App ID + App Secret 給我
+
+我會立刻跑：
+
+```bash
+node scripts/get_fb_page_token.mjs <APP_ID> <APP_SECRET> --url
+```
+
+產生授權網址給你 → 你貼到瀏覽器按「繼續」授權 → 跳轉後網址整條貼回來給我 → 我完成：
+
+1. 換 User Token → 延長成 60 天長期 token
+2. `/me/accounts` 取 `tigerbowlingsports` 的 Page access token
+3. 實測讀貼文，列出油圖貼文
+4. libsodium 加密寫入 GitHub Actions secret `FB_ACCESS_TOKEN`
+5. 立刻觸發一次油圖更新驗證
+
+### 步驟 5（選做，但建議）：永久 token
+60 天到期後要續期。要**永久有效**就用 Business Manager 的 System User：
+
+**Business Settings → 使用者 → 系統使用者 → 建立 → 對這個系統使用者指派「開發者應用程式」= 你的新 App**，再在粉專的「配對帳號」指派該系統使用者為粉專管理者 → 得到永久 token。
+
+---
+
+## 需要的資料（最終版）
+
+| 項目 | 來源 | 必要 |
 |---|---|---|
-| `pages_read_engagement` | 讀粉專的貼文、照片、影片 | Standard Access，不用審查 |
-| `pages_show_list` | 列出 App 可管理的粉專 | Standard Access，不用審查 |
-
-> 官方說明：`pages_read_engagement` 依賴 `pages_show_list`，**兩個都要加**。
-
----
-
-## ② 確認粉專角色（必做）
-
-**位置**：https://developers.facebook.com/apps/29518900174442486/roles/
-
-確認列表裡有 `tigerbowlingsports`（Tiger 球の運動館）這則權限，角色是 **管理員（Admin）**。
-
-如果沒有，需要請粉專管理員做這件事：
-粉專 → 設定 → 進階版權限 → **管理應用程式** → 加上你的 App → 授予「管理員」。
+| 新 App ID | 建立新 App 後的基本資訊 | ✅ |
+| 新 App Secret | 同頁「顯示」 | ✅ |
+| `tigerbowlingsports` 粉專管理權限 | 粉專設定 → 進階版權限 → 管理應用程式 | ✅ |
+| `pages_read_engagement` 權限 | 使用案例頁按「新增」 | ✅ |
+| OAuth 重新導向 URI | 基本資訊頁 | ✅ |
 
 ---
 
-## ③ 拿 Token（必做，兩個都拿給我）
+## 附帶效益（已上線）
 
-### 3a. Client Token（優先給這個）
+新 App 的審核缺項我已備好：
 
-**位置**：https://developers.facebook.com/apps/29518900174442486/settings/basic/?section=advanced
-
-往下找到 **Client token** → 按「顯示」→ 複製。
-
-> 這個 token 搭配 App ID 使用，格式是 `29518900174442486|<client_token>`。
-> **不會過期**，最適合長期排程。
-
-### 3b. App Secret（備援）
-
-同一頁的 **App secret** → 按「顯示」（會要求輸入密碼）→ 複製。
-
-> 這個能換出 App Access Token。如果你的 App 有把粉專加進「App 擁有」的粉專清單，
-> App Token 也可以直接讀貼文，而且**永不過期**。
+| 項目 | 網址 |
+|---|---|
+| 隱私權政策 | `https://mapledesire-boop.github.io/whitekuma/privacy.html` |
+| 服務條款 | `https://mapledesire-boop.github.io/whitekuma/terms.html` |
+| App 圖示 1024×1024 | `https://mapledesire-boop.github.io/whitekuma/meta/app-icon.png` |
+| 資料刪除要求網址 | `https://mapledesire-boop.github.io/whitekuma/privacy.html`（同頁說明刪除流程） |
 
 ---
 
-## 拿到之後怎麼給我
+## 既有油圖不會被刪除
 
-直接貼在對話裡就行，我會用一支已寫好、已測試的腳本處理：
-
-```
-1. 換／驗證 token 能不能讀 tigerbowlingsports
-2. 列出讀到的油圖貼文（確認抓得到）
-3. 用 libsodium 加密寫入 GitHub Actions secret「FB_ACCESS_TOKEN」
-4. 立刻觸發一次油圖更新，驗證真的抓到新油圖
-```
-
-之後網站每天 20:00（台北）就會自己去 Facebook 抓，優先於會落後的鏡像站。
-
----
-
-## ⚠️ 一個提醒：你的 App 現在是「調整中」
-
-你的截圖顯示 App 模式是 **「調整中」（Development mode）**。
-
-影響：
-- 拿到的 token 可能有效期較短（短則數小時、長則 60 天）
-- 每日排程可能在 token 到期前就失效
-
-**建議**：把 App 切到 **「正式上線」（Live）** 後再拿 token。
-切換路徑：App Dashboard → 左上角「設定 → 基本設定」→ 捲到最下方 **「正式上線」（Go Live）→ 切換模式**。
-
-不切也能先跑 —— 我跑完會用 `check_fb_token.mjs` 印出 token 的到期時間告訴你，到期時間太短的話再切 Live 重新產一次就好。
+`scripts/fetch_oil.mjs` 三路徑都保留現有檔案；workflow 另有「偵測到刪除就還原」保險。
+即使 Facebook 來源失效，網站仍會繼續用鏡像站來源，既有油圖一律不刪。
