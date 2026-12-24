@@ -196,11 +196,12 @@
   "title": "Prime Day Deal Radical No Doubt Solid Bowling Ball"
  },
  "motiv_jackal_ghost_v2": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/HammerFalloutBowlingBall.png?v=1784039788",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/motiv-jackal-ghost-v2.png",
   "brand": "Motiv",
   "model": "Jackal Ghost V2",
-  "source": "bowlingballs.com",
-  "title": "Motiv Jackal Ghost V2 Bowling Ball"
+  "source": "auto-fix",
+  "title": "Motiv Jackal Ghost V2 Bowling Ball",
+  "fixedFrom": "bowwwl 索引"
  },
  "motiv_venom_hysteria": {
   "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv-Venom-Hysteria-Bowling-Ball.png?v=1783443273",
@@ -350,7 +351,7 @@
   "title": "Prime Day Deal Radical Intel Recon Bowling Ball"
  },
  "900_global_viking_conquest": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Roto-Grip-Hustle-sos-Bowling-Ball_47b70e8d-0964-4702-bbcb-097c638d9662.png?v=1780683667",
+  "url": "https://cdn-images.bowling.com/productimages/900global-viking-conquest-bowling-ball-30304.jpg",
   "brand": "900 Global",
   "model": "Viking Conquest",
   "source": "bowlingballs.com",
@@ -567,7 +568,7 @@
   "title": "Brunswick Crown Victory Pearl Bowling Ball"
  },
  "brunswick_combat_hybrid": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Roto-Grip-Gremlin-Tour-X-Bowling-Ball_0d5cb9c4-caaf-4f63-9757-a8c39ad0eb23.png?v=1770814531",
+  "url": "https://cdn-images.bowling.com/productimages/brunswick-combat-hybrid-bowling-ball-29043.jpg",
   "brand": "Brunswick",
   "model": "Combat Hybrid",
   "source": "bowlingballs.com",
@@ -1204,11 +1205,12 @@
   "title": "OnTheBallBowling Spirit Warrior Ball Bowling Ball by Laurie Prindle"
  },
  "columbia_300_burst": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Brunswick_Tie-Dye_Burst_Viz-A-Ball_Bowling_Ball_-_BowlersParadise.com-1993116.png?v=1722464349",
+  "url": "https://cdn.shopify.com/s/files/1/0062/0226/1619/files/Burst_1600x1707_website.png?v=1700242010",
   "brand": "Columbia 300",
   "model": "Burst",
-  "source": "bowlingballs.com",
-  "title": "Brunswick Tie-Dye Burst Viz-A-Ball Bowling Ball"
+  "source": "auto-fix",
+  "title": "Columbia 300 Burst Bowling Ball",
+  "fixedFrom": "品牌官網 sitemap"
  },
  "brunswick_viz_a_ball": {
   "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Brunswick_Unicorn_Viz-A-Ball_Bowling_Ball_-_BowlersParadise.com-1993432.png?v=1722464683",
@@ -1288,11 +1290,12 @@
   "title": "Motiv Black Venom Bowling Ball"
  },
  "hammer_black_widow_viz_a_ball": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Brunswick_Hammer_Black_Widow_Viz-A-Ball_Bowling_Ball_-_BowlersParadise.com-1990889.jpg?v=1722460501",
+  "url": "https://cdn.shopify.com/s/files/1/0030/3330/1104/files/Black_Widow_Viz-A-Ball_2022_FRONT_1600x1707_website.png?v=1709760211",
   "brand": "Hammer",
   "model": "Black Widow Viz A Ball",
-  "source": "bowlingballs.com",
-  "title": "Brunswick Hammer Black Widow Viz-A-Ball Bowling Ball"
+  "source": "auto-fix",
+  "title": "Hammer Black Widow Viz A Ball Bowling Ball",
+  "fixedFrom": "品牌官網 sitemap"
  },
  "hammer_purple_pearl_urethane": {
   "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Hammer_Purple_Pearl_Urethane_Bowling_Ball_-_BowlersParadise.com-2003198.jpg?v=1722479159",
@@ -1799,11 +1802,12 @@
   "title": "Ontheballbowling Furious Frank Bowling Ball by Dave Savage"
  },
  "roto_grip_liberty": {
-  "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Ontheballbowling_Motiv_Liberty_Spare_Bowling_Ball_-_BowlersParadise.com-2014150.jpg?v=1722499650",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/roto-grip-liberty.png",
   "brand": "Roto Grip",
   "model": "Liberty",
-  "source": "bowlingballs.com",
-  "title": "Ontheballbowling Motiv Liberty Spare Bowling Ball"
+  "source": "auto-fix",
+  "title": "Roto Grip Liberty Bowling Ball",
+  "fixedFrom": "bowwwl 索引"
  },
  "motiv_venom_shock_pearl": {
   "url": "https://cdn.shopify.com/s/files/1/0079/4928/7522/files/Motiv_Venom_Shock_Bowling_Ball_-_BowlersParadise.com-2012066.jpg?v=1722496084",
@@ -2891,11 +2895,12 @@
   "title": "Precision Solid"
  },
  "swag_ace": {
-  "url": "https://www.bowlersparadise.com/cdn/shop/files/ELITE_Ace_Single_Roller_Blue_Bowling_Bag_-_BowlersParadise.com-2000093_600x.png?v=1722473508",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/swag-ace.png",
   "brand": "Swag",
   "model": "Ace",
-  "source": "www.bowlingballs.com 官網",
-  "title": "ELITE Ace Single Roller Blue Bowling Bag"
+  "source": "auto-fix",
+  "title": "Swag Ace Bowling Ball",
+  "fixedFrom": "bowwwl 索引"
  },
  "swag_craze_solid": {
   "url": "https://www.swagbowling.com/wp-content/uploads/2025/01/hype-craze-solid-jan2025.jpg",
@@ -3297,11 +3302,12 @@
   "title": "300C"
  },
  "storm_fast": {
-  "url": "https://www.bowlersparadise.com/cdn/shop/files/KR_Strikeforce_Fast_4_Ball_Roller_Black_White_Bowling_Bag_-_BowlersParadise.com-2005041_600x.png?v=1722482363",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/250/images/608/C32202C7-9193-EB30-2862F5E298B59B6E__45277.1671098420.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Fast",
-  "source": "www.bowlingballs.com 官網",
-  "title": "KR Strikeforce Fast 4 Ball Roller Black/White Bowling Bag"
+  "source": "auto-fix",
+  "title": "Storm Fast Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "dv8_captiv8": {
   "url": "https://dv8bowling.nyc3.cdn.digitaloceanspaces.com/production/transforms/bowlerproducts/Products/Balls/DV8/SSS/53760/Captiv8_1600x1600_18694ddcf445590f9b69434f3e02c496.png",
@@ -5878,7 +5884,7 @@
  "storm_iq_spear": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-spear.png?itok=nPZ5WC_U",
   "brand": "Storm",
-  "model": "IQ Spear",
+  "model": "Iq Spear",
   "source": "bowwwl.com",
   "title": "iq-spear",
   "tier": 3
@@ -5980,12 +5986,12 @@
   "tier": 3
  },
  "storm_blue_iq": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
   "brand": "Storm",
-  "model": "Blue !Q",
+  "model": "Blue Iq",
   "source": "bowwwl.com",
-  "title": "q-tour-blue",
-  "tier": 1
+  "title": "blue-iq",
+  "tier": 3
  },
  "storm_code_impact": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-code-impact.png?itok=Y5hmC3KC",
@@ -6086,7 +6092,7 @@
  "storm_iq_tour_a_i": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ai.png?itok=BPBtkdlq",
   "brand": "Storm",
-  "model": "IQ Tour A.I.",
+  "model": "Iq Tour A I",
   "source": "bowwwl.com",
   "title": "iq-tour-ai",
   "tier": 3
@@ -7086,7 +7092,7 @@
  "storm_iq_tour_winner": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-winner.jpg?itok=15no2tA9",
   "brand": "Storm",
-  "model": "IQ Tour Winner",
+  "model": "Iq Tour Winner",
   "source": "bowwwl.com",
   "title": "iq-tour-winner",
   "tier": 3
@@ -7982,7 +7988,7 @@
  "storm_iq_tour_ruby": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-ruby.png?itok=dih7FekJ",
   "brand": "Storm",
-  "model": "IQ Tour Ruby",
+  "model": "Iq Tour Ruby",
   "source": "bowwwl.com",
   "title": "iq-tour-ruby",
   "tier": 3
@@ -8086,7 +8092,7 @@
  "storm_iq_tour_galaxy": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-galaxy.jpg?itok=tu7DRB99",
   "brand": "Storm",
-  "model": "IQ Tour Galaxy",
+  "model": "Iq Tour Galaxy",
   "source": "bowwwl.com",
   "title": "iq-tour-galaxy",
   "tier": 3
@@ -8660,12 +8666,13 @@
   "tier": 3
  },
  "storm_iq_tour_blue": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-blue-iq.png?itok=8elm-n9j",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png",
   "brand": "Storm",
   "model": "IQ Tour Blue",
-  "source": "bowwwl.com",
-  "title": "blue-iq",
-  "tier": 1
+  "source": "auto-fix",
+  "title": "Storm IQ Tour Blue Bowling Ball",
+  "tier": 1,
+  "fixedFrom": "bowwwl 索引"
  },
  "storm_ghost_lock": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-ghost-lock.png?itok=tCQBuK_x",
@@ -8974,7 +8981,7 @@
  "storm_iq_tour_u": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-u.png?itok=Tk43CYyl",
   "brand": "Storm",
-  "model": "IQ Tour/U",
+  "model": "Iq Tour U",
   "source": "bowwwl.com",
   "title": "iq-tour-u",
   "tier": 3
@@ -9030,7 +9037,7 @@
  "storm_iq_tour_nano_purple": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano-purple.png?itok=bp5Qrw_l",
   "brand": "Storm",
-  "model": "IQ Tour Nano Purple",
+  "model": "Iq Tour Nano Purple",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-purple",
   "tier": 3
@@ -9797,7 +9804,7 @@
  "storm_iq_tour_nano_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "IQ Tour Nano Pearl",
+  "model": "Iq Tour Nano Pearl",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-pearl",
   "tier": 3
@@ -9861,7 +9868,7 @@
  "storm_iq_tour_pink": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/node%3Afield_brand/storm-iq-tour-pink.png?itok=Lk8FbkDH",
   "brand": "Storm",
-  "model": "IQ Tour Pink",
+  "model": "Iq Tour Pink",
   "source": "bowwwl.com",
   "title": "iq-tour-pink",
   "tier": 3
@@ -10501,7 +10508,7 @@
  "storm_iq_tour_emerald": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-emerald.png?itok=ueMLUu06",
   "brand": "Storm",
-  "model": "IQ Tour Emerald",
+  "model": "Iq Tour Emerald",
   "source": "bowwwl.com",
   "title": "iq-tour-emerald",
   "tier": 3
@@ -12155,7 +12162,7 @@
  "storm_iq_tour_30": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-30.png?itok=H8aNwWt_",
   "brand": "Storm",
-  "model": "IQ Tour 30",
+  "model": "Iq Tour 30",
   "source": "bowwwl.com",
   "title": "iq-tour-30",
   "tier": 3
@@ -12522,7 +12529,7 @@
  "storm_iq_tour_nano": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-%21Q-tour-nano-pearl.png?itok=9DAaUw6q",
   "brand": "Storm",
-  "model": "IQ Tour Nano",
+  "model": "Iq Tour Nano",
   "source": "bowwwl.com",
   "title": "iq-tour-nano-pearl",
   "tier": 1
@@ -15647,11 +15654,12 @@
   "title": "code-of-honor"
  },
  "storm_mix_red_silver": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "url": "https://cdn-images.bowling.com/productimages/storm-mix-red-silver-bowling-ball-8569.jpg",
   "brand": "Storm",
   "model": "Mix Red Silver",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver"
+  "source": "auto-fix",
+  "title": "Storm Mix Red Silver Bowling Ball",
+  "fixedFrom": "bowling.com 商品頁"
  },
  "ebonite_mission_250k": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/ebonite-mission-250k.png?itok=wrsjvEt6",
@@ -15912,36 +15920,44 @@
   "productName": "Track LX16 Bowling Ball"
  },
  "storm_manic": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/270/630/C353D5BC-AA4B-DE74-35F41C1439E2F992__48453.1708294202.jpg?c=1",
+  "url": "https://cdn-images.bowling.com/productimages/storm-manic-bowling-ball-5403.jpg",
   "brand": "Storm",
   "model": "Manic",
   "page": "https://123bowl.com/bowling-balls/storm/manic/",
-  "source": "123bowl.com",
-  "productName": "Storm Manic Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Manic Bowling Ball",
+  "title": "Storm Manic Bowling Ball",
+  "fixedFrom": "bowling.com 商品頁"
  },
  "ebonite_boom": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/14268/13378/4F7D6D65-D819-408B-8050E0B34B51E3A7__33519.1681691328.jpg?c=1",
+  "url": "https://cdn.shopify.com/s/files/1/0609/8790/0156/products/Boom_1600x1600_3edc3f33-9608-4cfa-bbaf-2e68ee9d7ca0.png?v=1657569592",
   "brand": "Ebonite",
   "model": "Boom",
   "page": "https://123bowl.com/bowling-balls/ebonite/boom/",
-  "source": "123bowl.com",
-  "productName": "Ebonite Boom Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Ebonite Boom Bowling Ball",
+  "title": "Ebonite Boom Bowling Ball",
+  "fixedFrom": "品牌官網 sitemap"
  },
  "ebonite_evolve": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/3744/4421/B25E98C3-376A-4BAE-BF11D0891FAE222B__25661.1772848557.jpg?c=1",
+  "url": "https://cdn.shopify.com/s/files/1/0609/8790/0156/products/Evolve_1600x1600_345ce809-9aa5-4d3b-bd55-abb663dc7308.png?v=1657134190",
   "brand": "Ebonite",
   "model": "Evolve",
   "page": "https://123bowl.com/bowling-balls/ebonite/evolve/",
-  "source": "123bowl.com",
-  "productName": "Ebonite Evolve Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Ebonite Evolve Bowling Ball",
+  "title": "Ebonite Evolve Bowling Ball",
+  "fixedFrom": "品牌官網 sitemap"
  },
  "ebonite_magic_touch": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/15342/17033/DF9B21C5-1E54-4F44-97D6E82E4C85CD1F__11351.1671105457.1280.1280__16346.1772848483.jpg?c=1",
+  "url": "https://cdn.shopify.com/s/files/1/0609/8790/0156/products/Magic_Touch_1600x1600_a1c65422-5bfe-4b85-a55e-36d59d1e4034.png?v=1656614062",
   "brand": "Ebonite",
   "model": "Magic Touch",
   "page": "https://123bowl.com/ebonite-magic-touch-bowling-ball/",
-  "source": "123bowl.com",
-  "productName": "Ebonite Magic Touch Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Ebonite Magic Touch Bowling Ball",
+  "title": "Ebonite Magic Touch Bowling Ball",
+  "fixedFrom": "品牌官網 sitemap"
  },
  "columbia_300_hyjinx": {
   "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/2651/14758/hyjinx__25155.1708305280.jpg?c=1",
@@ -15960,68 +15976,84 @@
   "productName": "Columbia 300 Jinx Bowling Ball"
  },
  "storm_el_nino_x_it": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/430/922/CB2548FA-D207-8ADB-C5B4F9A6EB2E717D__87063.1680307784.jpg?c=1",
+  "url": "https://cdn-images.bowling.com/productimages/storm-el-nino-x-it-bowling-ball-6183.jpg",
   "brand": "Storm",
   "model": "El Nino X It",
   "page": "https://123bowl.com/bowling-balls/storm/el-nino-x-it/",
-  "source": "123bowl.com",
-  "productName": "Storm El Nino X-it Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm El Nino X-it Bowling Ball",
+  "title": "Storm El Nino X It Bowling Ball",
+  "fixedFrom": "bowling.com 商品頁"
  },
  "storm_el_nino_wrath": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/432/926/CB25C82E-9089-52BA-2569973087441C5D__56868.1680131739.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/432/images/926/CB25C82E-9089-52BA-2569973087441C5D__56868.1680131739.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "El Nino Wrath",
   "page": "https://123bowl.com/bowling-balls/storm/el-nino-wrath/",
-  "source": "123bowl.com",
-  "productName": "Storm El Nino Wrath Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm El Nino Wrath Bowling Ball",
+  "title": "Storm El Nino Wrath Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_fire_power": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/413/885/CB219BD2-AB82-7FF7-77E48F962AB403ED__44684.1680134695.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/413/images/885/CB219BD2-AB82-7FF7-77E48F962AB403ED__44684.1680134695.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Fire Power",
   "page": "https://123bowl.com/bowling-balls/storm/fire-power/",
-  "source": "123bowl.com",
-  "productName": "Storm Fire Power Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Fire Power Bowling Ball",
+  "title": "Storm Fire Power Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_hot_shot": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/439/938/CB2745DE-F7BD-6230-D013A50F4FD63075__64506.1680221319.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/439/images/938/CB2745DE-F7BD-6230-D013A50F4FD63075__64506.1680221319.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Hot Shot",
   "page": "https://123bowl.com/bowling-balls/storm/hot-shot/",
-  "source": "123bowl.com",
-  "productName": "Storm Hot Shot Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Hot Shot Bowling Ball",
+  "title": "Storm Hot Shot Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_lightning_flash": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/417/895/CB224296-9417-1C41-039F48D0F88607D7__94082.1680135763.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/417/images/895/CB224296-9417-1C41-039F48D0F88607D7__94082.1680135763.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Lightning Flash",
   "page": "https://123bowl.com/bowling-balls/storm/lightning-flash/",
-  "source": "123bowl.com",
-  "productName": "Storm Lightning Flash Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Lightning Flash Bowling Ball",
+  "title": "Storm Lightning Flash Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_thunder_flash": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/424/909/CB23D67B-0BC7-7CE0-CF189976F22B7DE5__90203.1680135948.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/424/images/909/CB23D67B-0BC7-7CE0-CF189976F22B7DE5__90203.1680135948.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Thunder Flash",
   "page": "https://123bowl.com/bowling-balls/storm/thunder-flash/",
-  "source": "123bowl.com",
-  "productName": "Storm Thunder Flash Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Thunder Flash Bowling Ball",
+  "title": "Storm Thunder Flash Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_meteor_flash": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/423/907/CB23ACC7-DB6E-B4DA-A06B433E302C7CAB__25226.1680135588.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/423/images/907/CB23ACC7-DB6E-B4DA-A06B433E302C7CAB__25226.1680135588.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Meteor Flash",
   "page": "https://123bowl.com/bowling-balls/storm/meteor-flash/",
-  "source": "123bowl.com",
-  "productName": "Storm Meteor Flash Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Meteor Flash Bowling Ball",
+  "title": "Storm Meteor Flash Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "storm_electrical_storm": {
-  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/images/stencil/1280x1280/products/408/871/CB1FE466-CEE6-C55D-BC7BA67335764A65__80471.1680386450.jpg?c=1",
+  "url": "https://cdn11.bigcommerce.com/s-ceb3frm3uw/products/408/images/871/CB1FE466-CEE6-C55D-BC7BA67335764A65__80471.1680386450.386.513.jpg?c=1",
   "brand": "Storm",
   "model": "Electrical Storm",
   "page": "https://123bowl.com/bowling-balls/storm/electrical-storm/",
-  "source": "123bowl.com",
-  "productName": "Storm Electrical Storm Bowling Ball"
+  "source": "auto-fix",
+  "productName": "Storm Electrical Storm Bowling Ball",
+  "title": "Storm Electrical Storm Bowling Ball",
+  "fixedFrom": "123Bowl 產品頁"
  },
  "hammer_tnba_chalk": {
   "url": "https://hammerbowling.com/cdn/shop/files/TNBA_The_Chalk_1600x1707_website.png?v=1755614780",
@@ -17514,12 +17546,13 @@
   "tier": 3
  },
  "columbia_300_scout_black": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-scout-black.png?itok=UtawfYfz",
+  "url": "https://cdn.shopify.com/s/files/1/0062/0226/1619/files/Scout_Black_1600x1707_website.png?v=1700599758",
   "brand": "Columbia 300",
   "model": "Scout Black",
-  "source": "bowwwl.com",
-  "title": "scout-black",
-  "tier": 3
+  "source": "auto-fix",
+  "title": "Columbia 300 Scout Black Bowling Ball",
+  "tier": 3,
+  "fixedFrom": "品牌官網 sitemap"
  },
  "hammer_raw_hammer_orange_black_hybrid": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/hammer-raw-hammer-orange-black-hybrid.png?itok=pGob56nN",
@@ -19278,36 +19311,40 @@
   "title": "Bash - Black / Red"
  },
  "storm_mix_black_silver": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-mix-black-silver.png",
   "brand": "Storm",
   "model": "Mix - Black/Silver",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver",
-  "tier": 0
+  "source": "auto-fix",
+  "title": "Storm Mix - Black/Silver Bowling Ball",
+  "tier": 0,
+  "fixedFrom": "bowwwl 索引"
  },
  "storm_mix_blue_silver": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "url": "https://cdn-images.bowling.com/productimages/storm-mix-blue-silver-bowling-ball-16378.jpg",
   "brand": "Storm",
   "model": "Mix - Blue/Silver",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver",
-  "tier": 0
+  "source": "auto-fix",
+  "title": "Storm Mix - Blue/Silver Bowling Ball",
+  "tier": 0,
+  "fixedFrom": "bowling.com 商品頁"
  },
  "storm_mix_purple_silver": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "url": "https://cdn-images.bowling.com/productimages/storm-mix-purple-silver-bowling-ball-15028.jpg",
   "brand": "Storm",
   "model": "Mix - Purple/Silver",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver",
-  "tier": 0
+  "source": "auto-fix",
+  "title": "Storm Mix - Purple/Silver Bowling Ball",
+  "tier": 0,
+  "fixedFrom": "bowling.com 商品頁"
  },
  "storm_mix_red_silver_gold": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-marvel-maxx-silver.png?itok=MEO03T27",
+  "url": "https://cdn-images.bowling.com/productimages/storm-mix-red-silver-gold-bowling-ball-18594.jpg",
   "brand": "Storm",
   "model": "Mix - Red/Silver/Gold",
-  "source": "bowwwl.com",
-  "title": "marvel-maxx-silver",
-  "tier": 0
+  "source": "auto-fix",
+  "title": "Storm Mix - Red/Silver/Gold Bowling Ball",
+  "tier": 0,
+  "fixedFrom": "bowling.com 商品頁"
  },
  "storm_mix_blackout": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-lightning-blackout.png?itok=CsSJo0pe",
@@ -23359,13 +23396,45 @@
   "page": "https://www.motivbowling.com/products/balls/retired-balls/primal-rage-5-yr-le.html",
   "via": "wsrv.nl proxy (motiv 直連 403)"
  },
+ "swag_dragon_stained_glass_poly": {
+  "url": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-dragon-stained-glass-v2-600-jan2026.jpg",
+  "brand": "Swag",
+  "model": "Dragon Stained Glass Poly",
+  "source": "swagbowling.com",
+  "page": "https://www.swagbowling.com/product/swag-dragon-stained-glass-poly-bowling-ball/",
+  "title": "Swag Dragon Stained Glass Poly Bowling Ball"
+ },
+ "swag_dragon_midnight_poly": {
+  "url": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-black-dragon-midnight-poly-600-jan2026.jpg",
+  "brand": "Swag",
+  "model": "Dragon Midnight Poly",
+  "source": "swagbowling.com",
+  "page": "https://www.swagbowling.com/product/swag-dragon-midnight-poly-bowling-ball/",
+  "title": "Swag Dragon Midnight Poly Bowling Ball"
+ },
+ "swag_dragon_cotton_candy_poly": {
+  "url": "https://www.swagbowling.com/wp-content/uploads/2026/02/swag-dragon-cotton-candy-poly-600-jan2026.jpg",
+  "brand": "Swag",
+  "model": "Dragon Cotton Candy Poly",
+  "source": "swagbowling.com",
+  "page": "https://www.swagbowling.com/product/swag-dragon-cotton-candy-poly-bowling-ball/",
+  "title": "Swag Dragon Cotton Candy Poly Bowling Ball"
+ },
  "storm_q_tour_nano_pearl": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
   "brand": "Storm",
   "model": "!Q Tour Nano Pearl",
   "source": "bowwwl.com",
   "title": "q-tour-nano",
-  "tier": 0
+  "tier": 1
+ },
+ "storm_q_tour_black": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-black.png?itok=fdXE08v9",
+  "brand": "Storm",
+  "model": "!Q Tour Black",
+  "source": "bowwwl.com",
+  "title": "q-tour-black",
+  "tier": 3
  },
  "storm_q_tour_pearl_sle": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-pearl-sle.png?itok=wK7nbqml",
@@ -23373,7 +23442,23 @@
   "model": "!Q Tour Pearl SLE",
   "source": "bowwwl.com",
   "title": "q-tour-pearl-sle",
-  "tier": 0
+  "tier": 3
+ },
+ "storm_q_tour_blue": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
+  "brand": "Storm",
+  "model": "!Q Tour Blue",
+  "source": "bowwwl.com",
+  "title": "q-tour-blue",
+  "tier": 3
+ },
+ "storm_q_tour_pearl": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-gold-pearl.png?itok=O0ra7Nag",
+  "brand": "Storm",
+  "model": "!Q Tour Pearl",
+  "source": "bowwwl.com",
+  "title": "q-tour-pearl",
+  "tier": 3
  },
  "storm_q_tour_dark_green": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-dark-green.png?itok=RFK5rTZ6",
@@ -23381,15 +23466,15 @@
   "model": "!Q Tour Dark Green",
   "source": "bowwwl.com",
   "title": "q-tour-dark-green",
-  "tier": 0
+  "tier": 3
  },
- "storm_q_tour_nano_purple": {
-  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
+ "storm_q_tour_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-purple.png?itok=kEMPAL5j",
   "brand": "Storm",
-  "model": "!Q Tour Nano Purple",
+  "model": "!Q Tour Purple",
   "source": "bowwwl.com",
-  "title": "q-tour-nano",
-  "tier": 0
+  "title": "q-tour-purple",
+  "tier": 3
  },
  "storm_q_tour_teal": {
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-teal.jpg?itok=r17dYIa0",
@@ -23397,6 +23482,22 @@
   "model": "!Q Tour Teal",
   "source": "bowwwl.com",
   "title": "q-tour-teal",
+  "tier": 3
+ },
+ "storm_blue_q": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-blue.png?itok=PTL6xN5J",
+  "brand": "Storm",
+  "model": "Blue !Q",
+  "source": "bowwwl.com",
+  "title": "q-tour-blue",
+  "tier": 1
+ },
+ "storm_q_tour_nano_purple": {
+  "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T",
+  "brand": "Storm",
+  "model": "!Q Tour Nano Purple",
+  "source": "bowwwl.com",
+  "title": "q-tour-nano",
   "tier": 0
  }
 }

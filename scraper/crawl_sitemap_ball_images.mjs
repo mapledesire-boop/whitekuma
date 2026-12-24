@@ -93,6 +93,29 @@ function tokenHit(kw, tokens) {
 }
 
 /* 型號分數：所有 token 都必須命中，不接受「少一個」 */
+/* 防護：來源站的 featured_image / sitemap image 可能配到「別的球」甚至「球包」的圖。
+ * （實例：Storm Fast 拿到 KR Strikeforce 球包圖、Swag Ace 拿到 ELITE 球包圖、
+ *   Columbia 300 World Beater 拿到 Wired 圖。）
+ * 因此候選圖必須自我證明是「這顆球」—— 圖片檔名（不是 sitemap 的 title）
+ * 必須含該球的型號詞。標題可以被來源站寫對，但檔名不會騙人。
+ */
+function imgFileName(u) {
+  let p = String(u || '').split(/[?#]/)[0];
+  try { p = decodeURIComponent(p); } catch {}
+  const segs = p.split('/').filter(Boolean);
+  return segs.length ? norm(segs[segs.length - 1]) : '';
+}
+function imgMatchesModel(imgUrl, model) {
+  const file = imgFileName(imgUrl);
+  if (!file) return false;
+  /* 官網常見的球照命名：<brand>-<model>-bowling-ball-<id>.jpg / <model>.png / <Model>_1600x1707.png */
+  const kws = keywords(model).filter(k => k.length > 2);
+  if (!kws.length) return true;          /* 沒有可判讀的型號詞 → 不擋 */
+  /* 檔名不可判讀（UUID / 短碼）→ 不擋，交由後續檢查器處理 */
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}/i.test(file) || /^(bbm[a-z]{3,5}|[0-9a-f]{16,})$/i.test(file)) return true;
+  return kws.some(k => file.includes(k));
+}
+
 function matchScore(model, title, brand) {
   const tt = norm(title).split(' ').filter(Boolean);
   const kws = keywords(model);
@@ -187,6 +210,11 @@ for (const b of missing) {
   }
   if (!best.img) {
     console.log(`  — ${b.brand} | ${b.model}：候選無圖`);
+    continue;
+  }
+  /* 圖片檔名必須自我證明是這顆球，否則不採用（防來源站配錯圖） */
+  if (!imgMatchesModel(best.img, b.model)) {
+    console.log(`  ⚠️ ${b.brand} | ${b.model}：候選圖檔名不含型號，跳過（${best.img.slice(-70)}）`);
     continue;
   }
   /* 同一張圖不可配給兩顆不同的球 */

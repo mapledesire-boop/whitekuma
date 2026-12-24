@@ -44,6 +44,12 @@ echo "=== [3/6] 抓真實球照 URL ==="
 # 抓不到不該讓整條流程失敗（圖片是加分項，規格才是主體）
 node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗，沿用既有資料"
 
+echo "=== [3a0/6] 抓 Swag 官網塑膠 spare 球 ==="
+# bowling.com 沒有 Swag 分類頁 → Swag 的塑膠球只能從官網抓。
+# 抓不到就沿用既有資料，不讓流程失敗。
+node $NODE_MEM scraper/crawl_swag_spare_balls.mjs || echo "⚠️ Swag spare 抓取失敗，沿用既有資料"
+node $NODE_MEM scraper/merge_swag_spare_balls.mjs || echo "⚠️ Swag spare 合併失敗，沿用既有資料"
+
 echo "=== [3a/6] 抓 bowling.com 球目錄（含 Plastic / Spare 球） ==="
 # ReRack 只提供「可訂做的正式球」，缺塑膠球 / spare 球
 # （例：Brunswick Paint Splatter Viz-A-Ball）。bowling.com 有全品牌目錄。
@@ -65,6 +71,23 @@ node $NODE_MEM scraper/crawl_sitemap_ball_images.mjs || echo "⚠️ sitemap 補
 echo "=== [3d/6] 從 Wayback 補圖（Storm 舊站等已改版官網） ==="
 # Storm 官網改版後只賣配件，球已下架 → 走 Internet Archive 的舊站存檔。
 node $NODE_MEM scraper/crawl_archived_ball_images.mjs || echo "⚠️ Wayback 補圖抓取失敗，沿用既有資料"
+
+echo "=== [3e/6] 建立可信圖源索引（自動修復錯配球圖用）==="
+# 背景（使用者回報「滑到不是球的圖片」）：
+#   來源站自己的 featured_image / sitemap image 就會配到別的球甚至球包的圖，
+#   爬蟲層級擋不掉 → 必須換來源重新取圖。
+#   這三個索引是可交叉比對的可信來源：
+#     .bowwwl_index_cache.json          bowwwl 球資料庫（型號 → 標準化檔名圖）
+#     .bowling_com_index_cache.json     bowling.com 全球目錄
+#     .brand_sitemap_index_cache.json    品牌官網 sitemap（<image:title> 精準比對）
+node $NODE_MEM scraper/build_bowwwl_index.mjs || echo "⚠️ bowwwl 索引建立失敗"
+node $NODE_MEM scraper/build_bowling_com_index.mjs || echo "⚠️ bowling.com 索引建立失敗"
+node $NODE_MEM scraper/build_brand_sitemap_index.mjs || echo "⚠️ 品牌 sitemap 索引建立失敗"
+
+echo "=== [3f/6] 自動修復錯配球圖（全自動，不需人工維護）==="
+# 只改「確定是錯圖」的球；找不到可靠替代就保留原圖並記錄到
+# ball_image_unresolved.json，隔天再試（來源可能已上線新頁）。
+node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 錯配球圖自動修復失敗，沿用既有資料"
 
 echo "=== [4/6] 下載縮圖 ==="
 # 先把 bowling.com 的圖片 URL 寫進 ball_images.json，下載器才知道要抓什麼。
@@ -145,6 +168,18 @@ fi
 # ═══════════════════════════════════════════════════════════════════
 node $NODE_MEM scraper/check_ball_images.mjs || {
   echo "=== 球圖完整性檢查失敗，中止 push ==="
+  exit 1
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 球圖錯配檢查：圖片必須真的是那顆球。
+# 2026-12-24 使用者回報「滑到不是球的圖片」—— 來源站的 featured_image
+# 會配到別顆球甚至保齡球包。自動修復跑完仍會有找不到替代的個案，
+# 這些要人工看過才能推 → 檢查不通過就中止 push。
+# ═══════════════════════════════════════════════════════════════════
+node $NODE_MEM scraper/check_ball_image_mismatch.mjs || {
+  echo "=== 球圖錯配檢查失敗（仍有錯圖或待解個案），中止 push ==="
+  node $NODE_MEM scraper/report_unresolved_images.mjs || true
   exit 1
 }
 

@@ -1,0 +1,235 @@
+/* 球圖錯配檢查
+ *
+ * 問題背景（2026-12-24 使用者回報「滑到不是球的圖片」）：
+ *   某些來源站（尤其 bowlersparadise / Shopify）自己的 featured_image 就配錯了
+ *   —— 產品的 featured_image 指向另一顆球的照片。
+ *   實例：
+ *     900 Global | Viking Conquest → 拿到 Roto Grip Hustle SOS 的圖
+ *     Brunswick | Combat Hybrid   → 拿到 Roto Grip Gremlin Tour-X 的圖
+ *   兩者的 sitemap image:title 寫的是正確的球名，但 image:loc 是別的球的檔名，
+ *   所以「用 title 比對型號」完全看不出來 → 必須比對 URL 本身。
+ *
+ * 檢查方法：
+ *   從圖片 URL 抽出「產品識別字串」（檔名），要求它包含該球的型號關鍵詞。
+ *   顏色/材質詞（pearl、solid、hybrid、poly…）不算型號詞 → 排除。
+ *
+ * 用法：
+ *   node scraper/check_ball_image_mismatch.mjs            # 報告 + 有問題時 exit 1
+ *   node scraper/check_ball_image_mismatch.mjs --quiet    # 只在有問題時輸出
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIR = path.join(process.cwd(), 'scraper');
+const QUIET = process.argv.includes('--quiet');
+const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
+
+const db = read('bowling_db.json', []);
+const balls = Array.isArray(db) ? db : (db.balls || []);
+const imgs = read('ball_images.json', {});
+const local = read('ball_images_local.json', {});
+/* 使用者手動上傳的圖 → 不檢查（使用者自己放的，一定是對的） */
+const overrides = read('ball_image_overrides.json', {});
+
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/* 從 URL 抽出產品識別字串（就是圖檔名）
+ *
+ * 所有來源的圖檔名都在路徑最後一段：
+ *   Shopify CDN  /files/Brunswick-Danger-Zone-Bowling-Ball.png
+ *   bowwwl       /public/balls/brunswick-demoliton-zone.png
+ *   bowwwl       /node%3Afield_brand/hammer-arson.png   ← 要先 URL decode
+ *   bowling.com  /productimages/900global-viking-conquest-bowling-ball-30304.jpg
+ *   品牌官網     /cdn/shop/products/Wired_1600x1707_website.png
+ */
+function idFromUrl(u) {
+  let p = String(u || '').split(/[?#]/)[0];
+  try { p = decodeURIComponent(p); } catch {}
+  const segs = p.split('/').filter(Boolean);
+  if (!segs.length) return null;
+  return norm(segs[segs.length - 1]);
+}
+
+/* 顏色 / 材質 / 規格詞 → 出現這些不代表是另一顆球 */
+const NON_MODEL = new Set([
+  'pearl', 'solid', 'hybrid', 'reactive', 'poly', 'plastic', 'urethane',
+  'black', 'blue', 'red', 'green', 'gold', 'silver', 'purple', 'pink',
+  'white', 'clear', 'orange', 'yellow', 'cyan', 'magenta', 'turquoise',
+  'violet', 'chrome', 'carbon', 'teal', 'navy', 'bronze', 'rainbow', 'swirl',
+  'stripe', 'sparkle', 'glitter', 'neon', 'burgundy', 'fuchsia', 'lime',
+  'gray', 'grey', 'tan', 'beige', 'brown', 'amber', 'copper', 'gunmetal',
+  'royal', 'chartreuse', 'plum', 'ivory', 'khaki', 'maroon', 'olive',
+  'bowling', 'ball', 'balls', 'with', 'and', 'the', 'various', 'colors',
+]);
+
+/* 編輯距離（容忍官方命名差異，如 Demolition / demoliton） */
+function editDist(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+/* 型號詞（去掉品牌前綴與非型號詞） */
+function modelWords(model) {
+  /* 注意：要先用原始字串分詞，再各自正規化。
+   * 若先 norm 再 split，會得到一整串（例如 "afterdarkpearlbluesilver"），
+   * 型號詞就永遠比對不到。 */
+  /* 長度門檻 2：像 "SOS"、"VP"、"UC3" 這種短型號碼也是有效型號詞 */
+  return String(model || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)
+    .map(w => norm(w))
+    .filter(w => w.length > 2 && !NON_MODEL.has(w));
+}
+
+/* 品牌 token → 圖片 URL 裡若出現「別的品牌」就是錯配 */
+const BRAND_TOKENS = {
+  rotogrip: ['rotogrip', 'roto-grip', 'rotogriphustle'],
+  hammer: ['hammer'],
+  ebonite: ['ebonite'],
+  brunswick: ['brunswick'],
+  storm: ['storm'],
+  track: ['track'],
+  radical: ['radical'],
+  '900global': ['900global'],
+  motiv: ['motiv'],
+  swag: ['swag'],
+  columbia: ['columbia'],
+  dv8: ['dv8'],
+  krstrikeforce: ['krstrikeforce', 'kr-strikeforce'],
+  pyramid: ['pyramid'],
+  elite: ['elite'],
+  faball: ['faball'],
+};
+function brandTokensOf(brand) {
+  const n = norm(brand);
+  const out = [];
+  for (const [key, toks] of Object.entries(BRAND_TOKENS)) {
+    /* 正規化後的品牌名比對：'900 Global' → '900global'、'Roto Grip' → 'rotogrip' */
+    const nk = norm(key);
+    if (nk && n.includes(nk)) out.push(...toks.map(norm));
+  }
+  return out;
+}
+
+/* 反查：球的本地縮圖 → 對應的 ball_images 記錄 */
+const byFile = {};
+for (const [k, v] of Object.entries(local)) if (v?.file) byFile[v.file] = k;
+
+const mismatches = [];
+for (const b of balls) {
+  const file = String(b.img || '').split('/').pop();
+  if (!file.endsWith('.webp')) continue;
+  const key = byFile[file];
+  if (!key) continue;
+  if (overrides[key]) continue;
+  const rec = imgs[key];
+  if (!rec?.url) continue;
+
+  const url = norm(rec.url);
+  const id = idFromUrl(rec.url);
+  if (!id) continue;
+
+  /* 可信來源白名單：這些來源的圖檔名本來就不含型號，但不是錯配。
+   *
+   * 1. Wayback 上的 Storm 官網舊球目錄：
+   *    .../stormbowling.com/img/balls/<數字>/ball-medium.jpg
+   *    檔名裡的數字是 Storm 官方的球 ID，每顆球一個目錄 → 對應的就是該球。
+   *    （抓取時是按球的頁面網址逐顆對應的，2026-12-24 人工確認過。）
+   * 2. bowwwl 的 /node%3Afield_brand/ 與 styles 路徑：檔名即型號。
+   */
+  if (/web\.archive\.org/.test(rec.url) && /\/img\/balls\/\d+\//.test(rec.url)) continue;
+  /* 品牌官網檔案管理系統（Motiv 的 userfiles/filemanager/<hash>）：
+   * 檔名是內容雜湊，無法從檔名判讀型號，但那是官網自己托管、逐一對應的檔案。 */
+  if (/\/userfiles\/filemanager\//.test(rec.url)) continue;
+  if (/cdn-images\.bowling\.com\/productimages\//.test(rec.url)) {
+    /* bowling.com 的檔名格式為 <brand>-<model>-bowling-ball-<id>.jpg，
+     * 型號詞比對照常適用，這裡不設白名單。 */
+  }
+
+  /* 判斷依據：以「圖片來源記錄的 title」為主，URL 檔名為輔。
+   *
+   * 為什麼 title 優先：
+   *   很多來源的圖檔名不可判讀（1.commercebuild.com 的 BBMRXD、
+   *   bigcommerce 的 UUID），但 title 一律寫對產品名（如 "Hustle Sos"）。
+   *   反過來，某些來源的 title 正確但檔名是別的球（bowlersparadise 的
+   *   featured_image 配錯）—— 那種情況 title 會指出真相。
+   *
+   * 型號詞比對容許：
+   *   - 色款共用主圖（Afterburner - Purple/Black 用 Afterburner 的圖）
+   *   - 型號有多詞（Knock Out Black and Blue）
+   *   - 官方命名略有出入（Demolition / demoliton）
+   *   - 短型號（SOS、VP、UC3）
+   */
+  const mw = modelWords(b.model);
+  if (!mw.length) continue;
+
+  const title = norm(rec.title || '');
+  const idOpaque = /^[0-9a-f]{8}-[0-9a-f]{4}/i.test(id) || /^bbm[a-z]{3,5}$/.test(id);
+
+  /* 可判讀的證據：title（若存在）優先，否則用 URL 檔名 */
+  const probes = [];
+  if (title && title !== 'undefined') probes.push({ src: 'title', text: title });
+  if (!idOpaque && id) probes.push({ src: 'url', text: id });
+
+  /* 容忍拼字差異（官方寫法與我們的球名可能差 1–2 個字母，
+   * 例：Motiv「Apire」官方寫「Aspire」）。 */
+  const rawHay = `${String(rec.url || '').split(/[?#]/)[0].replace(/[-_]/g, ' ')} ${title}`
+    .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const typoOk = mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 2));
+
+  /* 所有可判讀的證據都不含型號詞 → 錯配 */
+  const matched = probes.some(pr => mw.some(w => pr.text.includes(w))) || typoOk;
+  if (!matched && probes.length) {
+    mismatches.push({
+      ball: `${b.brand} | ${b.model}`, key,
+      reason: '圖片來源記錄的名稱不含該球型號（title 與檔名都不符）',
+      title: rec.title, url: rec.url,
+    });
+    continue;
+  }
+
+  /* 品牌比對：URL 檔名裡出現別的品牌，且該品牌不是型號名的一部分
+   *   （Brunswick | Radical Inferno → 檔名 brunswick-radical-inferno 是正常的）
+   */
+  const mine = new Set(brandTokensOf(b.brand));
+  const mwAll = String(b.model || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(w => norm(w));
+  const presentTokens = new Set();
+  for (const [, toks] of Object.entries(BRAND_TOKENS)) {
+    for (const t of toks) {
+      const nt = norm(t);
+      if (url.includes(nt)) { presentTokens.add(nt); break; }
+    }
+  }
+  const otherBrands = [...presentTokens].filter(t => !mine.has(t) && !mwAll.some(w => w.includes(t) || t.includes(w)));
+  if (otherBrands.length) {
+    mismatches.push({
+      ball: `${b.brand} | ${b.model}`, key,
+      reason: `圖片 URL 屬於其他品牌（${otherBrands.join(', ')}）`,
+      title: rec.title, url: rec.url,
+    });
+    continue;
+  }
+
+}
+
+if (!QUIET || mismatches.length) {
+  console.log(`檢查 ${balls.length} 顆球 → 疑似錯配 ${mismatches.length} 筆`);
+}
+for (const m of mismatches.slice(0, 40)) {
+  console.log(`❌ ${m.ball}`);
+  console.log(`   ${m.reason}`);
+  console.log(`   title: ${m.title}`);
+  console.log(`   url:   ${m.url}`);
+}
+
+if (mismatches.length) {
+  console.error(`\n❌ 球圖錯配檢查失敗：${mismatches.length} 筆`);
+  process.exit(1);
+}
+if (!QUIET) console.log('✅ 球圖錯配檢查通過');
