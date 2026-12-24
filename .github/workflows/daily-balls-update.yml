@@ -55,11 +55,20 @@ jobs:
             node $NODE_MEM scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗"
             node $NODE_MEM scraper/extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
             node $NODE_MEM scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗"
+            node $NODE_MEM scraper/crawl_swag_spare_balls.mjs || echo "⚠️ Swag spare 抓取失敗"
+            node $NODE_MEM scraper/merge_swag_spare_balls.mjs || echo "⚠️ Swag spare 合併失敗"
             node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗"
             node $NODE_MEM scraper/crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗"
             node $NODE_MEM scraper/crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗"
             node $NODE_MEM scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ bowwwl 進階抓取失敗"
             node $NODE_MEM scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗"
+            # 建立可信圖源索引 + 自動修復錯配球圖
+            # （背景：來源站自己的 featured_image 會配到別顆球甚至保齡球包，
+            #   使用者回報「滑到不是球的圖片」。必須換來源重新取圖。）
+            node $NODE_MEM scraper/build_bowwwl_index.mjs || echo "⚠️ bowwwl 索引失敗"
+            node $NODE_MEM scraper/build_bowling_com_index.mjs || echo "⚠️ bowling.com 索引失敗"
+            node $NODE_MEM scraper/build_brand_sitemap_index.mjs || echo "⚠️ 品牌 sitemap 索引失敗"
+            node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 錯配球圖自動修復失敗"
             node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗"
             node $NODE_MEM scraper/merge_bowling_balls.mjs
             node $NODE_MEM scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗"
@@ -97,6 +106,19 @@ jobs:
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
           node scraper/check_ball_images.mjs
+
+      # 球圖錯配檢查：圖片必須真的是那顆球（不是別顆球、不是保齡球包）。
+      # 2026-12-24 使用者回報「滑到不是球的圖片」。
+      # 自動修復跑完仍有找不到替代的個案 → 列出來並中止 push。
+      - name: 球圖錯配檢查（仍有錯圖則中止）
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          node scraper/check_ball_image_mismatch.mjs || {
+            node scraper/report_unresolved_images.mjs || true
+            echo "::error::仍有錯配球圖，中止 push"
+            exit 1
+          }
 
       - name: 有變更就 commit + push
         run: |
