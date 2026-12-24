@@ -95,7 +95,18 @@ async function worker() {
     }
     if (fs.existsSync(fp)) {
       const st = fs.statSync(fp);
-      if (st.size >= MIN_BYTES) { local[k] = { file, bytes: st.size }; skip++; continue; }
+      /* 來源 URL 換過了 → 縮圖必須重抓，否則線上仍顯示舊的錯圖。
+       * 判斷依據：local[k].url（上次抓這個 URL 的紀錄）與目前 imgs[k].url 不同，
+       * 或 local[k].stale 被自動修復流程標記。
+       * 舊資料沒有 url 欄位 → 視為未變更（避免整庫重抓）。 */
+      const prevUrl = local[k].url;
+      const stale = local[k].stale === true;
+      const changed = Boolean(prevUrl) && prevUrl !== v.url;
+      if (st.size >= MIN_BYTES && !stale && !changed) {
+        local[k] = { ...local[k], file, bytes: st.size };
+        skip++;
+        continue;
+      }
       fs.unlinkSync(fp);
     }
     try {
@@ -109,7 +120,7 @@ async function worker() {
       fs.unlinkSync(tmp);
       const st = fs.statSync(fp);
       if (st.size < MIN_BYTES) { fs.unlinkSync(fp); fail++; continue; }
-      local[k] = { file, bytes: st.size };
+      local[k] = { file, bytes: st.size, url: v.url };
       dl++;
     } catch (e) {
       fail++;

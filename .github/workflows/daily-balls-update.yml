@@ -78,6 +78,11 @@ jobs:
             node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗"
             node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗"
             node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗"
+            # 色款錯圖的第二輪修復：色款資料在這之前才更新，
+            # 而色款錯配的修正來源正是 ball_colourways.json（每個色款各自的圖）。
+            # 修完要重抓縮圖，否則線上仍是舊的錯圖。
+            node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 色款錯圖自動修復失敗"
+            node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖重抓失敗"
             node $NODE_MEM scraper/build_compare_html.mjs
           '
           cp scraper/bowling_compare.html balls/index.html

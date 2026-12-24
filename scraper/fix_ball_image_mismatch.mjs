@@ -51,6 +51,9 @@ const imgs = read('ball_images.json', {});
 /* 使用者手動上傳的圖 → 絕對不能被自動修復覆蓋 */
 const overrides = read('ball_image_overrides.json', {});
 const local = read('ball_images_local.json', {});
+/* 縮圖下載器會讀這個旗標：來源 URL 被換掉時必須重抓縮圖，
+ * 否則線上仍顯示舊的錯圖（使用者回報「滑到不是球的圖片」）。 */
+let localDirty = false;
 const unresolved = read('ball_image_unresolved.json', {});
 
 const byFile = {};
@@ -79,19 +82,64 @@ const NON_MODEL = new Set([
   'bowling', 'ball', 'balls', 'with', 'and', 'the', 'various', 'colors',
 ]);
 
-/* 編輯距離（容忍官方命名與我們球名的拼字差異）
- * 例：Motiv「Apire Black Red Gold」官方寫作「Aspire Black Red Gold」。 */
+/* Damerau-Levenshtein 距離（含相鄰字元換位）
+ * 純 Levenshtein 會把「world」vs「wired」算成 2 → 誤判成同一顆球的拼字差異。
+ * 換位在 Damerau 只算 1，所以收緊成 <=1 既能容忍「apire/aspire」「demoliton/demolition」，
+ * 又不會把不同型號當成同一個。 */
 function editDist(a, b) {
   const m = a.length, n = b.length;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  const d = [];
+  for (let i = 0; i <= m; i++) { d[i] = [i]; }
+  for (let j = 0; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     }
-    prev = cur;
   }
-  return prev[n];
+  return d[m][n];
+}
+
+/* 顏色詞 → 用來判斷「圖是不是別的色款」 */
+const COLOUR_WORDS = new Set([
+  'black', 'blue', 'red', 'green', 'gold', 'silver', 'purple', 'pink',
+  'white', 'clear', 'orange', 'yellow', 'cyan', 'magenta', 'turquoise',
+  'violet', 'chrome', 'carbon', 'teal', 'navy', 'bronze', 'rainbow',
+  'swirl', 'royal', 'plum', 'ivory', 'maroon', 'olive', 'lime', 'gray',
+  'grey', 'tan', 'beige', 'brown', 'amber', 'copper', 'gunmetal',
+  'burgundy', 'fuchsia', 'chartreuse', 'tangerine', 'scarlet', 'ice',
+  'emerald', 'lavender',
+]);
+
+function colourWords(s) {
+  return new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => COLOUR_WORDS.has(w)));
+}
+
+/* 圖檔名裡的原始字串（保留分隔符，才能切出單獨的顏色詞） */
+function rawFileName(u) {
+  let p = String(u || '').split(/[?#]/)[0];
+  try { p = decodeURIComponent(p); } catch {}
+  const segs = p.split('/').filter(Boolean);
+  return segs.length ? segs[segs.length - 1] : '';
+}
+
+/* 色款錯配：型號帶了顏色，但圖檔名的顏色跟型號完全沒有交集
+ * → 那張圖是別的色款。
+ * 例：Storm | Tropical Storm - Red / Black 的圖是 blue/yellow 那張。 */
+function colourMismatch(ball, rec) {
+  const mc = colourWords(ball.model);
+  if (!mc.size) return null;                 /* 型號沒帶顏色 → 無法判 */
+  const fc = colourWords(rawFileName(rec.url));
+  if (!fc.size) return null;                 /* 檔名沒有顏色 → 無法判 */
+  if ([...fc].some(t => mc.has(t))) return null;   /* 有交集 → 正常 */
+  return {
+    fileColours: [...fc].join('/'),
+    modelColours: [...mc].join('/'),
+  };
 }
 
 function modelWords(model) {
@@ -135,7 +183,7 @@ function imgAcceptable(url, ball, title) {
   /* 容忍 2 個字元的差異（官方寫法與我們的球名可能差兩個字母），
    * 但型號詞要夠長（>= 5）才套用，避免短詞誤判。
    * 實例：「Apire」vs「Aspire」差 2（p↔i 互換）。 */
-  return mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 2));
+  return mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 1));
 }
 
 /* ---------- 來源 0：bowling.com 全目錄索引（最可靠） ----------
@@ -200,6 +248,93 @@ const smIndex = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(DIR, '.brand_sitemap_index_cache.json'), 'utf8')).index || {}; }
   catch { return {}; }
 })();
+
+/* ---------- 來源 0e：bowwwl 的型號頁（抓同頁的其他色款圖）----------
+ * 實例：Motiv | Top Thrill Blue Green 的圖被配成 purple/red 那張，
+ * 但 bowwwl 的 /bowling-ball-database/motiv/top-thrill 頁上同時有
+ * motiv-top-thrill-blue-green.png → 直接從頁面抓正確色款的圖。 */
+const BOWWWL_MODEL_PAGE = {
+  'Motiv': 'https://www.bowwwl.com/bowling-ball-database/motiv/',
+  'Columbia 300': 'https://www.bowwwl.com/bowling-ball-database/columbia-300/',
+  'Storm': 'https://www.bowwwl.com/bowling-ball-database/storm/',
+  'Brunswick': 'https://www.bowwwl.com/bowling-ball-database/brunswick/',
+  'Ebonite': 'https://www.bowwwl.com/bowling-ball-database/ebonite/',
+  'Hammer': 'https://www.bowwwl.com/bowling-ball-database/hammer/',
+  'Dv8': 'https://www.bowwwl.com/bowling-ball-database/dv8/',
+  'Roto Grip': 'https://www.bowwwl.com/bowling-ball-database/roto-grip/',
+  'Track': 'https://www.bowwwl.com/bowling-ball-database/track/',
+  'Radical': 'https://www.bowwwl.com/bowling-ball-database/radical/',
+  'Pyramid': 'https://www.bowwwl.com/bowling-ball-database/pyramid/',
+  '900 Global': 'https://www.bowwwl.com/bowling-ball-database/900-global/',
+  'Swag': 'https://www.bowwwl.com/bowling-ball-database/swag/',
+};
+
+async function fromBowwwlModelPage(ball) {
+  const base = BOWWWL_MODEL_PAGE[ball.brand];
+  if (!base) return '';
+  const mc = colourWords(ball.model);
+  if (!mc.size) return '';
+  /* 型號頁 slug：拿掉顏色後綴（只留品牌後的第一段型號詞）
+   * 例：「Top Thrill Blue Green」→ 「top-thrill」 */
+  const coreWords = modelCoreWords(ball.model);
+  const slug = (coreWords.length ? coreWords : String(ball.model || '').toLowerCase().split(/[^a-z0-9]+/))
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!slug) return '';
+  const html = await get(`${base}${slug}`);
+  if (!html) return '';
+  const files = [...html.matchAll(/motiv-top-thrill[^"'?]*?\.(?:png|webp)(?:\?[^"']*)?/gi)].map(x => x[0]);
+  /* 通用做法：抓頁面上所有 balls/<brand>-<slug>-*.png，取顏色符合的 */
+  const all = [...html.matchAll(/(?:balls\/)?([a-z0-9-]+-[a-z0-9-]+)\.(png|webp)(?:\?[^"']*)?/gi)].map(x => x[1]);
+  for (const cand of [...new Set([...all])]) {
+    const fc = colourWords(cand);
+    if (!fc.size) continue;
+    if (![...mc].every(t => fc.has(t))) continue;
+    if (!cand.includes(slug)) continue;
+    const url = `https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/${cand}.png`;
+    if (imgAcceptable(url, ball, cand)) return url;
+  }
+  return '';
+}
+
+/* ---------- 來源 0d：colourways 色款圖（ball_colourways.json）----------
+ * bowwwl 的「<型號>-various-colors」頁只給一個色款的圖，
+ * 結果所有色款都共用那張 → 使用者滑到別的顏色。
+ * ball_colourways.json 是爬蟲另外抓到的「每個色款各自的圖」，
+ * 剛好可以補上這塊。
+ * 驗證：同品牌 + 型號核心詞重疊 + 顏色完全包含型號的顏色。 */
+const colourways = read('ball_colourways.json', {});
+
+function modelCoreWords(model) {
+  return String(model || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .filter(w => !COLOUR_WORDS.has(w))
+    .filter(w => !['pearl', 'solid', 'hybrid', 'urethane', 'reactive', 'polyester', 'poly', 'plastic', 'sanded', 'rubber'].includes(w));
+}
+
+function fromColourways(ball) {
+  const mc = colourWords(ball.model);
+  if (!mc.size) return '';
+  const core = modelCoreWords(ball.model);
+  if (!core.length) return '';
+  let best = null, bestScore = 0;
+  for (const [, v] of Object.entries(colourways)) {
+    if (!v || v.brand !== ball.brand || !v.image) continue;
+    const hc = colourWords(v.model || '');
+    if (!hc.size) continue;
+    /* 顏色必須完全包含型號的顏色（不能只沾到一個） */
+    if (![...mc].every(t => hc.has(t))) continue;
+    const vCore = new Set(modelCoreWords(v.baseModel || v.model));
+    let score = 0;
+    for (const w of core) if ([...vCore].some(x => x.includes(w) || w.includes(x))) score++;
+    if (score > bestScore) { bestScore = score; best = v; }
+  }
+  if (!best || bestScore <= 0) return '';
+  return best.image;
+}
 
 function fromBrandSitemap(ball) {
   const brand = String(ball.brand || '').toLowerCase().trim();
@@ -506,9 +641,24 @@ for (const b of balls) {
    * 例：Motiv「Apire」官方寫「Aspire」）。 */
   const rawHay = `${String(rec.url || '').split(/[?#]/)[0].replace(/[-_]/g, ' ')} ${title}`
     .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const typoOk = mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 2));
+  const typoOk = mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 1));
   if (probes.length && !typoOk && !probes.some(pr => mw.some(w => pr.includes(w)))) {
     suspects.push({ ball: b, key, rec, why: '圖片名稱不含該球型號' });
+    continue;
+  }
+
+  /* 規則 D：色款錯配 —— 型號帶了顏色，但圖檔名的顏色跟型號完全沒有交集
+   * → 那張圖是別的色款。
+   * 例：Storm | Tropical Storm - Red / Black 的圖是 blue/yellow 那張；
+   *     Columbia 300 | Jazz - Purple/Pink 的圖是 red/blue 那張。
+   * 這些通常來自 bowwwl 的「<型號>-various-colors」頁 → 該頁只有一個色款的圖。 */
+  const cm = colourMismatch(b, rec);
+  if (cm) {
+    suspects.push({
+      ball: b, key, rec,
+      why: `圖片是別的色款（檔名顏色 ${cm.fileColours}，該球顏色 ${cm.modelColours}）`,
+      colourMismatch: cm,
+    });
   }
 }
 
@@ -525,6 +675,8 @@ for (const s of suspects) {
   let newUrl = '';
   let from = '';
   for (const [name, fn] of [
+    ['colourways 色款圖', fromColourways],
+    ['bowwwl 型號頁', fromBowwwlModelPage],
     ['品牌官網 sitemap', fromBrandSitemap],
     ['bowwwl 索引', fromBowwwlIndex],
     ['bowling.com 目錄索引', fromBowlingComIndex],
@@ -542,6 +694,8 @@ for (const s of suspects) {
     if (!DRY) {
       imgs[key] = { ...rec, url: newUrl, title: `${ball.brand} ${ball.model} Bowling Ball`, source: 'auto-fix', fixedFrom: from };
       delete unresolved[key];
+      /* 標記縮圖過期 → 讓 download_ball_thumbs.mjs 重抓這張 */
+      if (local[key]) { local[key] = { ...local[key], stale: true }; localDirty = true; }
     }
     fixed++;
   } else {
@@ -558,5 +712,9 @@ for (const s of suspects) {
 if (!DRY) {
   writeAtomic(path.join(DIR, 'ball_images.json'), JSON.stringify(imgs, null, 2));
   writeAtomic(path.join(DIR, 'ball_image_unresolved.json'), JSON.stringify(unresolved, null, 2));
+  if (localDirty) {
+    writeAtomic(path.join(DIR, 'ball_images_local.json'), JSON.stringify(local, null, 1));
+    console.log('已標記變更球的縮圖為過期（下次縮圖下載會重抓）');
+  }
 }
 console.log(`\n✅ 修正 ${fixed} 顆、待解 ${failed} 顆${DRY ? '（dry-run，未寫檔）' : ''}`);

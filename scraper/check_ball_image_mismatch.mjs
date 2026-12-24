@@ -62,18 +62,64 @@ const NON_MODEL = new Set([
   'bowling', 'ball', 'balls', 'with', 'and', 'the', 'various', 'colors',
 ]);
 
-/* 編輯距離（容忍官方命名差異，如 Demolition / demoliton） */
+/* Damerau-Levenshtein 距離（含相鄰字元換位）
+ * 純 Levenshtein 會把「world」vs「wired」算成 2 → 誤判成同一顆球的拼字差異。
+ * 換位在 Damerau 只算 1，所以收緊成 <=1 既能容忍「apire/aspire」「demoliton/demolition」，
+ * 又不會把不同型號當成同一個。 */
 function editDist(a, b) {
   const m = a.length, n = b.length;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  const d = [];
+  for (let i = 0; i <= m; i++) { d[i] = [i]; }
+  for (let j = 0; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) {
-    const cur = [i];
     for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     }
-    prev = cur;
   }
-  return prev[n];
+  return d[m][n];
+}
+
+/* 顏色詞 → 用來判斷「圖是不是別的色款」 */
+const COLOUR_WORDS = new Set([
+  'black', 'blue', 'red', 'green', 'gold', 'silver', 'purple', 'pink',
+  'white', 'clear', 'orange', 'yellow', 'cyan', 'magenta', 'turquoise',
+  'violet', 'chrome', 'carbon', 'teal', 'navy', 'bronze', 'rainbow',
+  'swirl', 'royal', 'plum', 'ivory', 'maroon', 'olive', 'lime', 'gray',
+  'grey', 'tan', 'beige', 'brown', 'amber', 'copper', 'gunmetal',
+  'burgundy', 'fuchsia', 'chartreuse', 'tangerine', 'scarlet', 'ice',
+  'emerald', 'lavender',
+]);
+
+function colourWords(s) {
+  return new Set(String(s || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => COLOUR_WORDS.has(w)));
+}
+
+/* 圖檔名裡的原始字串（保留分隔符，才能切出單獨的顏色詞） */
+function rawFileName(u) {
+  let p = String(u || '').split(/[?#]/)[0];
+  try { p = decodeURIComponent(p); } catch {}
+  const segs = p.split('/').filter(Boolean);
+  return segs.length ? segs[segs.length - 1] : '';
+}
+
+/* 色款錯配：型號帶了顏色，但圖檔名的顏色跟型號完全沒有交集
+ * → 那張圖是別的色款。
+ * 例：Storm | Tropical Storm - Red / Black 的圖是 blue/yellow 那張。 */
+function colourMismatch(ball, rec) {
+  const mc = colourWords(ball.model);
+  if (!mc.size) return null;                 /* 型號沒帶顏色 → 無法判 */
+  const fc = colourWords(rawFileName(rec.url));
+  if (!fc.size) return null;                 /* 檔名沒有顏色 → 無法判 */
+  if ([...fc].some(t => mc.has(t))) return null;   /* 有交集 → 正常 */
+  return {
+    fileColours: [...fc].join('/'),
+    modelColours: [...mc].join('/'),
+  };
 }
 
 /* 型號詞（去掉品牌前綴與非型號詞） */
@@ -181,7 +227,20 @@ for (const b of balls) {
    * 例：Motiv「Apire」官方寫「Aspire」）。 */
   const rawHay = `${String(rec.url || '').split(/[?#]/)[0].replace(/[-_]/g, ' ')} ${title}`
     .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const typoOk = mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 2));
+  const typoOk = mw.some(w => w.length >= 5 && rawHay.some(h => h.length >= 5 && Math.abs(h.length - w.length) <= 2 && editDist(h, w) <= 1));
+
+  /* 色款比對：型號帶了顏色，但圖檔名的顏色跟型號完全沒有交集
+   * → 那張圖是別的色款（例：Tropical Storm - Red/Black 的圖是 blue/yellow 那張）。
+   * 先於型號比對判斷：型號詞往往會對上（「tropicalstorm」），但色款是錯的。 */
+  const cm = colourMismatch(b, rec);
+  if (cm) {
+    mismatches.push({
+      ball: `${b.brand} | ${b.model}`, key,
+      reason: `圖片是別的色款（檔名顏色 ${cm.fileColours}，該球顏色 ${cm.modelColours}）`,
+      title: rec.title, url: rec.url,
+    });
+    continue;
+  }
 
   /* 所有可判讀的證據都不含型號詞 → 錯配 */
   const matched = probes.some(pr => mw.some(w => pr.text.includes(w))) || typoOk;

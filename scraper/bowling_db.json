@@ -107857,7 +107857,18 @@
     "isSpare": true,
     "source": "swagbowling.com",
     "sourceUrl": "https://www.swagbowling.com/product/swag-dragon-cotton-candy-poly-bowling-ball/",
-    "weights": "16-12"
+    "weights": {
+      "12": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      }
+    }
   },
   {
     "slug": "swag-dragon-midnight-poly",
@@ -107879,7 +107890,18 @@
     "isSpare": true,
     "source": "swagbowling.com",
     "sourceUrl": "https://www.swagbowling.com/product/swag-dragon-midnight-poly-bowling-ball/",
-    "weights": "16-12"
+    "weights": {
+      "12": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      }
+    }
   },
   {
     "slug": "swag-dragon-stained-glass-poly",
@@ -107901,7 +107923,18 @@
     "isSpare": true,
     "source": "swagbowling.com",
     "sourceUrl": "https://www.swagbowling.com/product/swag-dragon-stained-glass-poly-bowling-ball/",
-    "weights": "16-10"
+    "weights": {
+      "10": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      },
+      "16": {
+        "rg": "2.68",
+        "diff": "0.006",
+        "mbDiff": ""
+      }
+    }
   },
   {
     "slug": "swag-dynamite",
