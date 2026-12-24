@@ -13803,5 +13803,33 @@
   "file": "storm_q_tour_nano_purple.webp",
   "bytes": 13430,
   "url": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/balls/storm-iq-tour-nano.png?itok=YtErQN1T"
+ },
+ "abs_absolution_beam": {
+  "file": "abs_absolution_beam.webp",
+  "bytes": 20232
+ },
+ "abs_archrival_gold": {
+  "file": "abs_archrival_gold.webp",
+  "bytes": 18736
+ },
+ "nanodesu_accu_roll": {
+  "file": "nanodesu_accu_roll.webp",
+  "bytes": 25040
+ },
+ "pro_am_lastinvader": {
+  "file": "pro_am_lastinvader.webp",
+  "bytes": 22994
+ },
+ "pro_am_purple_ranger": {
+  "file": "pro_am_purple_ranger.webp",
+  "bytes": 18238
+ },
+ "pro_am_red_ranger": {
+  "file": "pro_am_red_ranger.webp",
+  "bytes": 20786
+ },
+ "pro_am_conquest": {
+  "file": "pro_am_conquest.webp",
+  "bytes": 25908
  }
 }

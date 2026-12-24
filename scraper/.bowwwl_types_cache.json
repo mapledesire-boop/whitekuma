@@ -13991,5 +13991,75 @@
   "coreRaw": "",
   "coverstockRaw": "Polyester",
   "matchedModel": "clear-storm-pink-pwba"
+ },
+ "brunswick-twist-lavender-lime": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "twist"
+ },
+ "brunswick-twist-blue-silver": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "twist"
+ },
+ "brunswick-twist-pink-black": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "Symmetric",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "twist"
+ },
+ "motiv-jackal-blue-copper-spare": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
+ },
+ "motiv-jackal-pixel-black-purple": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
+ },
+ "motiv-jackal-pixel-black-aqua": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
+ },
+ "motiv-jackal-pixel-spare-crimson": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
+ },
+ "motiv-jackal-purple-grey-spare": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
+ },
+ "storm-iq-tour": {
+  "coreType": "Symmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "iq-tour-emerald"
+ },
+ "motiv-jackal-spare": {
+  "coreType": "Asymmetric",
+  "coverType": "Pearl",
+  "coreRaw": "",
+  "coverstockRaw": "Pearl Reactive",
+  "matchedModel": "jackal"
  }
 }
