@@ -30,6 +30,12 @@ const BALLS_INDEX = 'https://web.archive.org/web/20081218090406id_/http://stormb
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
+/* 檢查某個存檔圖檔是否真的存在（回 HTTP 狀態碼）。
+ * ⚠️ 舊站頁面的 <img src> 只是「當時網站想用哪個尺寸」，
+ * 不保證存檔裡真的有那個檔案。
+ * 實測：page 參照 ball-large.jpg，但存檔只有 ball-medium.jpg
+ * → 直接用 page 的 src 組網址會 404。
+ * 所以組網址前要實際探測一次，有哪個尺寸就用哪個。 */
 /* Wayback 對 Node fetch 回 429，curl 正常 → 用 curl */
 async function fetchText(u, timeout = 60000) {
   for (let a = 1; a <= 4; a++) {
@@ -66,16 +72,38 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').tr
 
 /* 從舊站頁面 HTML 抽出球照路徑 + 產品名 */
 function parseProductPage(html) {
-  /* 球照：/img/balls/<id>/ball-medium.jpg
-   * 同一頁可能有多張（不同尺寸），只取 medium 那個。 */
-  const imgM = html.match(/img\/balls\/(\d+)\/ball-medium\.jpg/i);
+  /* 球照：/img/balls/<id>/ball-<size>.jpg
+   * ⚠️ 舊站不是每頁都只放 ball-medium.jpg —— 有些頁面只參照 ball-large.jpg
+   * （實測：dimension / hy-road / street-rod / royal-lime / ice-storm 都是）。
+   * 舊版只認 ball-medium.jpg → 這批球被誤判成「存檔裡確實沒有」而永久跳過。
+   * 所以改成接受任何尺寸變體，並記下實際用的是哪一個，
+   * 組網址時用同一個檔名（存檔裡的檔名要對得上，否則抓不到）。 */
+  const imgM = html.match(/img\/balls\/(\d+)\/ball-([a-z]+)\.jpg/i);
   if (!imgM) return null;
-  const title = (html.match(/<title[^>]*>([^<]+)/i) || [, ''])[1]
+  /* 球名優先用 <h1>（舊站產品頁的 <h1> 就是球名，例如 <h1>Dimension™</h1>）。
+   * 用 <title> 當後備，但 <title> 的格式在不同頁面不一致：
+   *   "Dimension™ | Bowling Ball | Storm Products, Inc — The Bowler’s Company"
+   *   "Big Hit Blue/Red Pearl | Storm Bowling Balls"
+   * 舊版的剝除規則只處理後者 → 前者會把站名 "Storm Products, Inc — ..."
+   * 當成球名。改用 <h1> 後兩種格式都對。
+   *
+   * ⚠️ 頁面上有兩個 <h1>：第一個是站方 logo（<h1 id="logo">…<img…></h1>，
+   * 文字為空），第二個才是球名 → 要取第一個「剝掉標籤後有文字」的 h1。 */
+  const h1Blocks = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/gi) || [];
+  let titleRaw = '';
+  for (const b of h1Blocks) {
+    const clean = b.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    if (clean) { titleRaw = clean; break; }
+  }
+  if (!titleRaw) {
+    titleRaw = (html.match(/<title[^>]*>([^<]+)/i) || [, ''])[1];
+  }
+  const title = titleRaw
     .replace(/\s*\|\s*[^|]*Bowling Balls.*$/i, '')
     .replace(/^.*\|\s*/, '')
     .replace(/[™®]/g, '')
     .trim();
-  return { ballId: imgM[1], title };
+  return { ballId: imgM[1], size: imgM[2].toLowerCase(), title };
 }
 
 /* 色款詞：從舊站標題切出顏色（用於色款交叉比對） */
@@ -181,13 +209,22 @@ await pool(pending, async (slug) => {
     const html = await fetchText(url, 45000);
     const p = parseProductPage(html);
     if (!p) { missing.add(slug); miss++; done++; return; }
+    /* ⚠️ 不要在建索引時探測圖檔存在與否。
+     * Wayback 對請求量非常敏感：每顆球多打一個探測請求，
+     * 幾十顆之後就開始回 503 / Temporarily Offline，
+     * 整個建索引會卡住（實測卡在 38 筆不動）。
+     * 所以這裡只記錄候選尺寸（頁面 src 的那個 + 另一個常見尺寸），
+     * 真正哪個存在，交給下載時去試 —— 抓不到時自然會換下一個。 */
+    const alts = [p.size, ...['medium', 'large'].filter(x => x !== p.size)];
     index[slug] = {
-      url: `https://web.archive.org/web/${stamp}im_/http://www.stormbowling.com/img/balls/${p.ballId}/ball-medium.jpg`,
+      url: `https://web.archive.org/web/${stamp}im_/http://www.stormbowling.com/img/balls/${p.ballId}/ball-${p.size}.jpg`,
+      alts: alts.map(sz => `https://web.archive.org/web/${stamp}im_/http://www.stormbowling.com/img/balls/${p.ballId}/ball-${sz}.jpg`),
       page: url,
       brand: 'Storm',
       model: p.title,
       colours: [...colourWords(p.title)],
       ballId: p.ballId,
+      size: p.size,
       source: 'web.archive.org',
     };
     hit++; done++;

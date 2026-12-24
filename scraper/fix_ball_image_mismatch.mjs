@@ -30,6 +30,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execFileP = promisify(execFile);
 
 const DIR = path.join(process.cwd(), 'scraper');
 const DRY = process.argv.includes('--dry');
@@ -439,7 +443,7 @@ function waybackCandidates(ball) {
   return [...out].filter(Boolean);
 }
 
-function fromWayback(ball) {
+async function fromWayback(ball) {
   /* 這份索引的鍵是 slug（如 classic/big-hit-blue-red-pearl），
    * 值裡的 model 是舊站產品頁的標題。 */
   const brand = norm(ball.brand || '');
@@ -464,9 +468,35 @@ function fromWayback(ball) {
       const vc = colourWords(v.model);
       if (vc.size && ![...vc].some(t => mc.has(t))) continue;
     }
-    return v.url;
+    /* 舊站頁面參照的圖檔尺寸不一定有存檔
+     * （實測：page 的 src 是 ball-large.jpg，但存檔只有 ball-medium.jpg）。
+     * 索引裡的 alts 列出所有候選尺寸 → 挑一個真的抓得到的回傳。
+     * 這裡才做驗證：修正錯圖是罕見事件，請求量小，不會觸發 Wayback 限流。 */
+    const cands = [v.url, ...(v.alts || [])].filter(Boolean);
+    for (const c of cands) {
+      if (await waybackUrlWorks(c)) return c;
+    }
+    return cands[0] || '';
   }
   return '';
+}
+
+/* 檢查存檔圖是否真的抓得到（只抓 1 byte 的 Range request）。
+ * 200 = 完整回應；206 = partial content（Range 成功 → 檔案存在）。 */
+const waybackOkCache = new Map();
+async function waybackUrlWorks(url) {
+  if (waybackOkCache.has(url)) return waybackOkCache.get(url);
+  let ok = false;
+  try {
+    const { stdout } = await execFileP('curl', [
+      '-sL', '-r', '0-0', '-o', '/dev/null', '-w', '%{http_code}',
+      '--max-time', '30', '-A', UA, url,
+    ], { encoding: 'utf8' });
+    const code = String(stdout).trim();
+    ok = code === '200' || code === '206';
+  } catch { ok = false; }
+  waybackOkCache.set(url, ok);
+  return ok;
 }
 
 function fromBowwwlIndex(ball) {
