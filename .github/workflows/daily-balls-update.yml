@@ -23,9 +23,11 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # 從零全抓實測約 24 分鐘；有了快取後會更快，但保留 90 分鐘上限
+    # 從零全抓實測約 24 分鐘；有了快取後會更快，但保留上限
     # 避免來源站變慢時整條每日更新死掉。
-    timeout-minutes: 90
+    # 改成呼叫 daily_update.sh 後流程比原本完整（多了 bowling.com 合併、
+    # Wayback / 品牌 sitemap 索引、材質與對稱性補抓…）→ 上限調到 180 分鐘。
+    timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,88 +44,33 @@ jobs:
         env:
           # Node 記憶體上限（抓很多頁時避免 OOM）
           NODE_OPTIONS: '--max-old-space-size=2048'
+          # CI runner 記憶體比本機 pod 多，但還是要設上限，
+          # 避免單一爬蟲被 OOM killer 砍掉時留下半寫入的 JSON。
+          WHITEKUMA_NODE_MEM: '--max-old-space-size=2048'
         run: |
           set -euo pipefail
           # 注意：腳本的路徑是相對「repo 根目錄」算的（部分用 process.cwd() + 'scraper/'），
           # 所以一定要在 repo 根目錄執行，不能 cd scraper，否則路徑會變成 scraper/scraper/。
-          # 每日更新腳本 scraper/daily_update.sh 也是在根目錄執行的。
-          bash -c '
-            set -euo pipefail
-            NODE_MEM="--max-old-space-size=2048"
-            node $NODE_MEM scraper/crawl_bowling_balls.mjs
-            node $NODE_MEM scraper/crawl_bowlrevolution.mjs
-            node $NODE_MEM scraper/crawl_japan_balls.mjs || echo "⚠️ 日本球款抓取失敗"
-            node $NODE_MEM scraper/extract_japan_core_imgs.mjs || echo "⚠️ 日本核心圖擷取失敗"
-            node $NODE_MEM scraper/download_japan_thumbs.mjs || echo "⚠️ 日本球縮圖下載失敗"
-            node $NODE_MEM scraper/crawl_swag_spare_balls.mjs || echo "⚠️ Swag spare 抓取失敗"
-            node $NODE_MEM scraper/merge_swag_spare_balls.mjs || echo "⚠️ Swag spare 合併失敗"
-            node $NODE_MEM scraper/crawl_ball_images2.mjs || echo "⚠️ 球照 URL 抓取失敗"
-            node $NODE_MEM scraper/crawl_ball_images_bowwwl.mjs || echo "⚠️ bowwwl 抓取失敗"
-            node $NODE_MEM scraper/crawl_ball_images_bowwwl_rest.mjs || echo "⚠️ bowwwl 補充抓取失敗"
-            node $NODE_MEM scraper/crawl_ball_images_bowwwl_aggressive.mjs || echo "⚠️ bowwwl 進階抓取失敗"
-            node $NODE_MEM scraper/merge_bowwwl_images.mjs || echo "⚠️ bowwwl 合併失敗"
-            # 建立可信圖源索引 + 自動修復錯配球圖
-            # （背景：來源站自己的 featured_image 會配到別顆球甚至保齡球包，
-            #   使用者回報「滑到不是球的圖片」。必須換來源重新取圖。）
-            node $NODE_MEM scraper/build_bowwwl_index.mjs || echo "⚠️ bowwwl 索引失敗"
-            node $NODE_MEM scraper/build_bowling_com_index.mjs || echo "⚠️ bowling.com 索引失敗"
-            node $NODE_MEM scraper/build_brand_sitemap_index.mjs || echo "⚠️ 品牌 sitemap 索引失敗"
-            node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 錯配球圖自動修復失敗"
-            node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖下載失敗"
-            node $NODE_MEM scraper/merge_bowling_balls.mjs
-            node $NODE_MEM scraper/merge_japan_balls.mjs || echo "⚠️ 日本球款合併失敗"
-            node $NODE_MEM scraper/crawl_ball_weights.mjs || echo "⚠️ 分磅數規格抓取失敗"
-            node $NODE_MEM scraper/merge_ball_weights.mjs || echo "⚠️ 分磅數合併失敗"
-            node $NODE_MEM scraper/download_core_thumbs.mjs || echo "⚠️ 核心圖下載失敗"
-            node $NODE_MEM scraper/crawl_colourways.mjs || echo "⚠️ 色款抓取失敗"
-            node $NODE_MEM scraper/merge_colourways.mjs || echo "⚠️ 色款合併失敗"
-            node $NODE_MEM scraper/download_colourway_thumbs.mjs || echo "⚠️ 色款球照下載失敗"
-            # 色款錯圖的第二輪修復：色款資料在這之前才更新，
-            # 而色款錯配的修正來源正是 ball_colourways.json（每個色款各自的圖）。
-            # 修完要重抓縮圖，否則線上仍是舊的錯圖。
-            node $NODE_MEM scraper/fix_ball_image_mismatch.mjs || echo "⚠️ 色款錯圖自動修復失敗"
-            node $NODE_MEM scraper/download_ball_thumbs.mjs || echo "⚠️ 縮圖重抓失敗"
-            node $NODE_MEM scraper/build_compare_html.mjs
-          '
-          cp scraper/bowling_compare.html balls/index.html
+          #
+          # ⚠️ 這裡直接呼叫 scraper/daily_update.sh，不要再在這裡抄一份流程。
+          # 先前這裡是 inline 抄寫，結果與 daily_update.sh 漂移：
+          # 少了 merge_bowling_com 等 14 個步驟 → CI 跑出的球庫比正式版少 ~1300 顆，
+          # 剛好被 guard_ball_count 擋下並還原 → 每天的自動更新都在「跑完再丟掉」，
+          # 從來沒有真正更新過球庫。流程只保留一份（在 daily_update.sh）就不會再漂移。
+          #
+          # --no-push：這支腳本只負責跑資料流程 + 三道檢查（球數安全網、
+          # 球圖完整性、球圖錯配），commit + push 由下一個 step 用 CI 的
+          # git 設定與 origin 來做。
+          bash scraper/daily_update.sh --no-push
 
       # ═══════════════════════════════════════════════════════════════
       # 安全網：球數異常下滑 → 自動還原
       # 需求：每日掃描只新增新球並更新，不要刪掉既有的球。
       # 個別合併腳本已加保護，這裡是最後一道防線。
       # ═══════════════════════════════════════════════════════════════
-      - name: 球庫數量安全檢查（異常下滑則還原）
-        run: |
-          set -euo pipefail
-          cd "$GITHUB_WORKSPACE"
-          if ! node scraper/guard_ball_count.mjs; then
-            echo "::error::球庫數量異常下滑 → 還原 bowling_db.json 與比較頁"
-            git checkout -- scraper/bowling_db.json
-            node scraper/build_compare_html.mjs
-            cp scraper/bowling_compare.html balls/index.html
-          fi
-
-      # 球圖完整性檢查：DB 指向的圖必須真的存在。
-      # 2026-12-24 曾發生 368 張圖被誤刪（push 工具把「遠端有本地無」當刪除），
-      # 導致線上大量破圖。所以 push 前一定要先驗。
-      - name: 球圖完整性檢查（缺圖則中止）
-        run: |
-          set -euo pipefail
-          cd "$GITHUB_WORKSPACE"
-          node scraper/check_ball_images.mjs
-
-      # 球圖錯配檢查：圖片必須真的是那顆球（不是別顆球、不是保齡球包）。
-      # 2026-12-24 使用者回報「滑到不是球的圖片」。
-      # 自動修復跑完仍有找不到替代的個案 → 列出來並中止 push。
-      - name: 球圖錯配檢查（仍有錯圖則中止）
-        run: |
-          set -euo pipefail
-          cd "$GITHUB_WORKSPACE"
-          node scraper/check_ball_image_mismatch.mjs || {
-            node scraper/report_unresolved_images.mjs || true
-            echo "::error::仍有錯配球圖，中止 push"
-            exit 1
-          }
+      # 球數安全網 / 球圖完整性 / 球圖錯配三道檢查都已在
+      # scraper/daily_update.sh 裡跑（流程只有一份），
+      # 這裡不再重複一份 → 避免兩邊檢查規則漂移。
 
       - name: 有變更就 commit + push
         run: |
