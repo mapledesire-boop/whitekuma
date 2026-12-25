@@ -151,6 +151,14 @@ node $NODE_MEM scraper/backfill_abs_cover_tags.mjs || echo "⚠️ ABS 材質 ta
 node $NODE_MEM scraper/backfill_manual_types.mjs || echo "⚠️ 人工查證值寫入失敗，沿用既有資料"
 node $NODE_MEM scraper/enrich_cover_core_types.mjs || echo "⚠️ 材質/對稱性合併失敗，沿用既有資料"
 
+echo "=== [5e/6] 品牌名大小寫統一（DV8 / KR Strikeforce） ==="
+# 來源站寫法不一致（ReRack 用官方寫法，bowwwl 把 slug 標題化 → Dv8），
+# 兩種寫法混在資料庫裡會讓品牌篩選分裂成兩組 → 統一成正寫法。
+node $NODE_MEM scraper/fix_brand_casing.mjs || {
+  echo "=== 品牌名仍不一致，中止 ==="
+  exit 1
+}
+
 echo "=== [6/6] 產生比較圖 ==="
 node $NODE_MEM scraper/build_compare_html.mjs
 

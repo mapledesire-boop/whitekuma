@@ -13383,6 +13383,24 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         const BALL_CATALOG_URL = 'scraper/bowling_db.json';
         const BALL_OG_BASE = 'https://rerackbowling.com/og/ball/';
 
+        /* 品牌名的「唯一正寫法」
+         * 來源站寫法不一致（ReRack / bowling.com 用 DV8，
+         * bowwwl 把 URL slug 標題化 → Dv8），
+         * 舊資料庫裡因此同時存在兩種寫法 → 顯示成兩個品牌、篩選也分開。
+         * 這裡在讀取資料時一律正規化，
+         * 資料庫端（scraper/brand_canonical.mjs）也會在寫入時正規化。
+         * 比對忽略大小寫與空白。 */
+        const BALL_BRAND_CANONICAL = {
+            'dv8': 'DV8',
+            'kr strikeforce': 'KR Strikeforce',
+        };
+        function canonicalBallBrand(brand) {
+            const raw = String(brand == null ? '' : brand);
+            const key = raw.replace(/\s+/g, ' ').trim().toLowerCase();
+            const hit = BALL_BRAND_CANONICAL[key];
+            return hit !== undefined ? hit : raw.trim();
+        }
+
         function ballKeyOf(brand, model) {
             return String(brand + '|' + model)
                 .toLowerCase()
@@ -13546,7 +13564,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             /* 2./3. 本機縮圖 / 來源真實球照（ball.img 兩種都可能） */
             const cat = (state.bowlingBallCatalog || []).find(b =>
                 (ball.slug && b.slug === ball.slug) ||
-                (b.brand === ball.brand && b.model === ball.model));
+                (b.brand === canonicalBallBrand(ball.brand) && b.model === ball.model));
             const own = ball.img || '';
             const catImg = (cat && cat.img) || '';
             const localFirst = (u) => (u && u.indexOf('/ballimg/') >= 0);
@@ -13610,7 +13628,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 state.bowlingBallCatalog = data.map(b => ({
-                    brand: b.brand, model: b.model, slug: b.slug,
+                    brand: canonicalBallBrand(b.brand), model: b.model, slug: b.slug,
                     rg: b.rg, df: b.differential, core: b.core,
                     cover: b.coverstock, rel: b.released,
                     img: b.img || '',
@@ -13722,7 +13740,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     /* 舊資料沒有 weight → 視為 15 磅（需求：已加入者預設 15 磅） */
                     const weight = Number(o.weight) || BALL_DEFAULT_WEIGHT;
                     const hand = (o.hand === 'two' || o.hand === 'one' || o.hand === 'fly') ? o.hand : '';
-                    return { key, ...o, weight, hand };
+                    /* 品牌名正規化：舊資料可能是 "Dv8" / "Kr Strikeforce"
+                       → 顯示時統一成 "DV8" / "KR Strikeforce"。
+                       注意：myBallKeyOf 用的是小寫化 key，所以改名不會影響使用者已加入的球。 */
+                    return { key, ...o, brand: canonicalBallBrand(o.brand), model: o.model, weight, hand };
                 })
                 .sort((a, b) => {
                     /* 排序：品牌 → 型號 → 磅數（大→小）→ 單手/雙手 */
@@ -13756,14 +13777,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const f = myBallFilter();
             return !!(f.brands.length || f.hands.length || f.weights.length);
         }
-        /* 可選廠牌：資料庫名錄有的 + 自己球庫裡出現過的 */
+        /* 可選廠牌：資料庫名錄有的 + 自己球庫裡出現過的
+         * 一律經 canonicalBallBrand() → 不會同時出現 "DV8" 與 "Dv8" 兩個晶片 */
         function myBallFilterBrandOptions() {
             const set = new Set();
             for (const b of mergedBallCatalog()) {
-                if (b.brand) set.add(b.brand);
+                if (b.brand) set.add(canonicalBallBrand(b.brand));
             }
             for (const e of myBallEntries()) {
-                if (e.brand) set.add(e.brand);
+                if (e.brand) set.add(canonicalBallBrand(e.brand));
             }
             return Array.from(set).sort((a, b) => a.localeCompare(b));
         }
@@ -13882,7 +13904,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const f = myBallFilter();
             if (!f.brands.length && !f.hands.length && !f.weights.length) return myBallEntries();
             return myBallEntries().filter(e => {
-                if (f.brands.length && f.brands.indexOf(e.brand || '') < 0) return false;
+                /* 品牌比對忽略大小寫：舊的篩選條件存的是 "Dv8"，
+                   而球本身的品牌已正規化成 "DV8" → 不改大小寫就篩不到。 */
+                if (f.brands.length) {
+                    const eb = String(e.brand || '').toLowerCase();
+                    const hit = f.brands.some(b => String(b || '').toLowerCase() === eb);
+                    if (!hit) return false;
+                }
                 if (f.hands.length) {
                     /* 「打法未設定」的球不會誤植成任何一種球路 → 篩選時被排除 */
                     if (f.hands.indexOf(e.hand || '') < 0) return false;
@@ -14187,7 +14215,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
             /* 優先序：上傳圖 → 本機縮圖 → 來源真實球照 → OG 規格卡 → 找不到圖片 */
             const c = (state.bowlingBallCatalog || []).find(b =>
-                (b.brand === brand && b.model === model) ||
+                (b.brand === canonicalBallBrand(brand) && b.model === model) ||
                 (slug && b.slug === slug));
             const list = ballImageCandidates({ brand: brand, model: model, slug: slug || (c && c.slug) || '', img: (c && c.img) || '' });
             if (customUrl) list.unshift(customUrl);
@@ -14460,7 +14488,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return true;
             });
             return base.concat(added.map(m => ({
-                brand: m.brand, model: m.model, slug: m.slug || '',
+                /* 後台手動新增的型號 → 品牌名也正規化，
+                   不然管理員輸入 "Dv8" 就又多出一個品牌。 */
+                brand: canonicalBallBrand(m.brand), model: m.model, slug: m.slug || '',
                 rg: m.rg || '', df: m.df || '', core: m.core || '',
                 cover: m.cover || '', rel: m.rel || '', img: m.img || '',
                 weights: m.weights || {},
@@ -14596,7 +14626,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (!canManageBalls()) { showToast('沒有權限'); return; }
             const oldKey = window._ballModelEditKey;
             if (!oldKey) { showToast('請重新選擇型號'); return; }
-            const brand = (document.getElementById('ballModelEditBrand').value || '').trim();
+            const brand = canonicalBallBrand((document.getElementById('ballModelEditBrand').value || '').trim());
             const model = (document.getElementById('ballModelEditModel').value || '').trim();
             if (!brand || !model) { showToast('品牌與型號都要填'); return; }
             const newKey = ballKeyOf(brand, model);
@@ -14668,7 +14698,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         };
         window.saveBallModelAdd = async function() {
             if (!canManageBalls()) { showToast('沒有權限'); return; }
-            const brand = (document.getElementById('ballModelAddBrand').value || '').trim();
+            const brand = canonicalBallBrand((document.getElementById('ballModelAddBrand').value || '').trim());
             const model = (document.getElementById('ballModelAddModel').value || '').trim();
             if (!brand || !model) { showToast('品牌與型號都要填'); return; }
             const key = ballKeyOf(brand, model);

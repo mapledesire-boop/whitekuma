@@ -302,23 +302,24 @@ const smIndex = (() => {
  * 但 bowwwl 的 /bowling-ball-database/motiv/top-thrill 頁上同時有
  * motiv-top-thrill-blue-green.png → 直接從頁面抓正確色款的圖。 */
 const BOWWWL_MODEL_PAGE = {
-  'Motiv': 'https://www.bowwwl.com/bowling-ball-database/motiv/',
-  'Columbia 300': 'https://www.bowwwl.com/bowling-ball-database/columbia-300/',
-  'Storm': 'https://www.bowwwl.com/bowling-ball-database/storm/',
-  'Brunswick': 'https://www.bowwwl.com/bowling-ball-database/brunswick/',
-  'Ebonite': 'https://www.bowwwl.com/bowling-ball-database/ebonite/',
-  'Hammer': 'https://www.bowwwl.com/bowling-ball-database/hammer/',
-  'Dv8': 'https://www.bowwwl.com/bowling-ball-database/dv8/',
-  'Roto Grip': 'https://www.bowwwl.com/bowling-ball-database/roto-grip/',
-  'Track': 'https://www.bowwwl.com/bowling-ball-database/track/',
-  'Radical': 'https://www.bowwwl.com/bowling-ball-database/radical/',
-  'Pyramid': 'https://www.bowwwl.com/bowling-ball-database/pyramid/',
-  '900 Global': 'https://www.bowwwl.com/bowling-ball-database/900-global/',
-  'Swag': 'https://www.bowwwl.com/bowling-ball-database/swag/',
+  'motiv': 'https://www.bowwwl.com/bowling-ball-database/motiv/',
+  'columbia 300': 'https://www.bowwwl.com/bowling-ball-database/columbia-300/',
+  'storm': 'https://www.bowwwl.com/bowling-ball-database/storm/',
+  'brunswick': 'https://www.bowwwl.com/bowling-ball-database/brunswick/',
+  'ebonite': 'https://www.bowwwl.com/bowling-ball-database/ebonite/',
+  'hammer': 'https://www.bowwwl.com/bowling-ball-database/hammer/',
+  'dv8': 'https://www.bowwwl.com/bowling-ball-database/dv8/',
+  'roto grip': 'https://www.bowwwl.com/bowling-ball-database/roto-grip/',
+  'track': 'https://www.bowwwl.com/bowling-ball-database/track/',
+  'radical': 'https://www.bowwwl.com/bowling-ball-database/radical/',
+  'pyramid': 'https://www.bowwwl.com/bowling-ball-database/pyramid/',
+  '900 global': 'https://www.bowwwl.com/bowling-ball-database/900-global/',
+  'swag': 'https://www.bowwwl.com/bowling-ball-database/swag/',
 };
 
 async function fromBowwwlModelPage(ball) {
-  const base = BOWWWL_MODEL_PAGE[ball.brand];
+  /* 品牌名可能大小寫不一致 → 用小寫鍵查表 */
+  const base = BOWWWL_MODEL_PAGE[String(ball.brand || '').toLowerCase()];
   if (!base) return '';
   const mc = colourWords(ball.model);
   if (!mc.size) return '';
@@ -370,7 +371,9 @@ function fromColourways(ball) {
   if (!core.length) return '';
   let best = null, bestScore = 0;
   for (const [, v] of Object.entries(colourways)) {
-    if (!v || v.brand !== ball.brand || !v.image) continue;
+    /* 品牌比對忽略大小寫（Dv8 / DV8 是同一個品牌） */
+    if (!v || !v.image) continue;
+    if (String(v.brand || '').toLowerCase() !== String(ball.brand || '').toLowerCase()) continue;
     const hc = colourWords(v.model || '');
     if (!hc.size) continue;
     /* 顏色必須完全包含型號的顏色（不能只沾到一個） */
@@ -546,12 +549,14 @@ function fromBowlingComIndex(ball) {
 }
 
 /* ---------- 來源 1：bowling.com 商品頁 ---------- */
+/* 鍵一律小寫 → 查表時用 brand.toLowerCase()（大小寫不一致時才找得到） */
 const BC_BRAND = {
-  '900 Global': '900global', 'Roto Grip': 'rotogrip', 'KR Strikeforce': 'krstrikeforce',
-  'On The Ball Bowling': 'ontheballbowling', 'Columbia 300': 'columbia300',
+  '900 global': '900global', 'roto grip': 'rotogrip', 'kr strikeforce': 'krstrikeforce',
+  'on the ball bowling': 'ontheballbowling', 'columbia 300': 'columbia300',
 };
 async function fromBowlingCom(ball) {
-  const brand = BC_BRAND[ball.brand] || norm(ball.brand);
+  /* 品牌名可能大小寫不一致（Dv8 / DV8）→ 用小寫鍵查表 */
+  const brand = BC_BRAND[String(ball.brand || '').toLowerCase()] || norm(ball.brand);
   const model = norm(ball.model);
   /* bowling.com 的 slug：<brand>-<model 去掉顏色後綴>-bowling-ball */
   const m = model.match(/^(.*?)(?=(pearl|solid|hybrid|poly|black|blue|red|green|gold|silver|pink|purple|white|clear|orange|yellow|teal|navy|bronze|chrome|carbon)\b|$)/);
@@ -611,15 +616,16 @@ async function fromBowlingCom(ball) {
  *   Lightning Flash / Meteor Flash / Thunder Flash），
  * 而 bowling.com 與 bowwwl 都沒有這些。
  */
+/* 鍵一律小寫 → 查表時用 brand.toLowerCase()（大小寫不一致時才找得到） */
 const BC123_BRAND = {
-  '900 Global': '900-global', 'Roto Grip': 'roto-grip', 'KR Strikeforce': 'kr-strikeforce',
-  'On The Ball Bowling': 'ontheballbowling', 'Columbia 300': 'columbia-300',
-  'Storm': 'storm', 'Motiv': 'motiv', 'Brunswick': 'brunswick', 'Ebonite': 'ebonite',
-  'Hammer': 'hammer', 'Track': 'track', 'Radical': 'radical', 'Swag': 'swag',
-  'DV8': 'dv8', 'Pyramid': 'pyramid', 'Elite': 'elite',
+  '900 global': '900-global', 'roto grip': 'roto-grip', 'kr strikeforce': 'kr-strikeforce',
+  'on the ball bowling': 'ontheballbowling', 'columbia 300': 'columbia-300',
+  'storm': 'storm', 'motiv': 'motiv', 'brunswick': 'brunswick', 'ebonite': 'ebonite',
+  'hammer': 'hammer', 'track': 'track', 'radical': 'radical', 'swag': 'swag',
+  'dv8': 'dv8', 'pyramid': 'pyramid', 'elite': 'elite',
 };
 async function from123Bowl(ball) {
-  const brand = BC123_BRAND[ball.brand];
+  const brand = BC123_BRAND[String(ball.brand || '').toLowerCase()];
   if (!brand) return '';
   const model = String(ball.model || '').toLowerCase()
     .replace(/\s*[-–—]\s*/g, '-')

@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const NEW_DAYS = Number(process.argv[2] || 120);
@@ -83,7 +84,7 @@ for (const ball of a) {
     img: imgIndex.get(
       frontKeyOf(ball.brand, ball.model)
     ) || '',
-    brand: ball.brand || '',
+    brand: canonicalBrand(ball.brand),
     model: ball.model || '',
     rg: ball.rg || '',
     differential: ball.differential || '',
@@ -184,6 +185,36 @@ function mergeEntry(prev, next) {
   merged.length = 0;
   merged.push(...result);
   console.log(`既有資料合併: 更新 ${updated} 顆、保留 ${kept} 顆（來源未提供）、新增 ${added} 顆`);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * 品牌名正規化（最後一道防線）
+ *
+ * 來源站的品牌寫法不一致：ReRack / bowling.com 用官方寫法（DV8），
+ * bowwwl 系列爬蟲把 URL slug 標題化 → Dv8。
+ * 兩邊混在資料庫裡會讓比較頁與「我的球庫」的品牌篩選分裂成兩組。
+ *
+ * 這裡在寫檔前把所有條目的 brand 過一次 canonicalBrand()，
+ * 並把正規化後 brand+model 重複的條目合併（保留先出現的那筆）。
+ * 注意：比對鍵本來就忽略大小寫，所以重複只可能來自大小寫差異。
+ * ═══════════════════════════════════════════════════════════════════ */
+{
+  let renamed = 0;
+  for (const x of merged) {
+    const cb = canonicalBrand(x.brand);
+    if (cb !== x.brand) { x.brand = cb; renamed++; }
+  }
+  const dupSeen = new Set();
+  const before = merged.length;
+  const dedup = merged.filter(x => {
+    const k = keyOf(x.brand, x.model);
+    if (dupSeen.has(k)) return false;
+    dupSeen.add(k);
+    return true;
+  });
+  merged.length = 0;
+  merged.push(...dedup);
+  console.log(`品牌名正規化: 改名 ${renamed} 筆、合併重複 ${before - dedup.length} 筆`);
 }
 
 /* 排序：穩定排序（Array.sort 在 V8 是穩定的），

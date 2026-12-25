@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -158,7 +159,7 @@ for (const b of deduped) {
   added.push({
     slug: slugify(b.brand + '-' + model) || slugify(model),
     img: localImg || b.image || '',
-    brand: b.brand || '',
+    brand: canonicalBrand(b.brand),
     model,
     rg: b.rg || '',
     differential: b.differential || '',

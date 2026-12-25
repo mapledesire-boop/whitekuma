@@ -17,6 +17,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return null; } };
@@ -58,6 +59,8 @@ for (const item of bc) {
      處理方式：品牌未知 → 用模型名第一段當品牌（實務上這些系列的
      第一段就是系列名，例如 Exclusive / Bowling Ball）。 */
   let brand = BRAND_ALIAS[item.brand] || item.brand;
+  /* 品牌名一律過 canonicalBrand()（DV8 / KR Strikeforce 的唯一寫法） */
+  brand = canonicalBrand(brand);
   if (!brand) {
     const modelAll = String(item.model).trim();
     const first = modelAll.split(/\s+/)[0];

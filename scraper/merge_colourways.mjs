@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -73,7 +74,7 @@ for (const [key, c] of Object.entries(cols)) {
 
   /* 新增色款條目 */
   const entry = {
-    brand: c.brand,
+    brand: canonicalBrand(c.brand),
     model: c.model,
     /* slug 先用基底型號產生；若基底型號在資料庫中不存在（只有色款頁），
        沿用基底 slug 會變成空字串 → 改用色款自己的品牌+型號產生 */
@@ -125,6 +126,18 @@ for (const [key, c] of Object.entries(cols)) {
 }
 
 writeAtomic(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));
+
+/* ── 品牌名正規化（防線）──
+ * 既有資料庫裡可能已經有舊寫法（Dv8 / Kr Strikeforce），
+ * 這裡統一成正寫法，避免比較頁與品牌篩選分裂。 */
+{
+  let renamed = 0;
+  for (const b of db) {
+    const cb = canonicalBrand(b.brand);
+    if (cb !== b.brand) { b.brand = cb; renamed++; }
+  }
+  if (renamed) console.log(`品牌名正規化: 改名 ${renamed} 筆`);
+}
 
 /* ── 補上歷史條目的空 slug ──
  * 早期版本新增色款時直接沿用基底型號的 slug，

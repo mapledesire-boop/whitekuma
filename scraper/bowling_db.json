@@ -26205,7 +26205,7 @@
     "isNew": false
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Alley Cat - - Pink / Black",
     "slug": "dv8-alley-cat",
     "colourway": "- Pink / Black",
@@ -26246,7 +26246,7 @@
     "img": "/whitekuma/balls/ballimg/dv8_alley_cat_pink_black.webp"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Alley Cat - - Purple / Green",
     "slug": "dv8-alley-cat",
     "colourway": "- Purple / Green",
@@ -26287,7 +26287,7 @@
     "img": "/whitekuma/balls/ballimg/dv8_alley_cat_purple_green.webp"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Alley Cat - - Red / Electric Blue",
     "slug": "dv8-alley-cat",
     "colourway": "- Red / Electric Blue",
@@ -28315,7 +28315,7 @@
     }
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Misfit - Green/White",
     "slug": "dv8-misfit",
     "colourway": "Green/White",
@@ -28356,7 +28356,7 @@
     "img": "/whitekuma/balls/ballimg/dv8_misfit_green_white.webp"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Misfit - Magenta/Yellow",
     "slug": "dv8-misfit",
     "colourway": "Magenta/Yellow",
@@ -28397,7 +28397,7 @@
     "img": "/whitekuma/balls/ballimg/dv8_misfit_magenta_yellow.webp"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Misfit - Orange/Blue",
     "slug": "dv8-misfit",
     "colourway": "Orange/Blue",
@@ -28500,7 +28500,7 @@
     "isNew": false
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Misfit Pearl Neon Yellow",
     "slug": "dv8-misfit-pearl-neon-yellow",
     "colourway": "",
@@ -28540,7 +28540,7 @@
     "coreType": "Symmetric"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Misfit Red/Orange",
     "slug": "dv8-misfit-red-orange",
     "colourway": "",
@@ -28916,7 +28916,7 @@
     }
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Polyester - Fearless Fuchsia",
     "slug": "dv8-polyester",
     "colourway": "Fearless Fuchsia",
@@ -28951,7 +28951,7 @@
     "coreType": "Symmetric"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Polyester - Glitter Gold",
     "slug": "dv8-polyester",
     "colourway": "Glitter Gold",
@@ -28986,7 +28986,7 @@
     "coreType": "Symmetric"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Polyester - Just Black",
     "slug": "dv8-polyester",
     "colourway": "Just Black",
@@ -29021,7 +29021,7 @@
     "coreType": "Symmetric"
   },
   {
-    "brand": "Dv8",
+    "brand": "DV8",
     "model": "Polyester - Slime Green",
     "slug": "dv8-polyester",
     "colourway": "Slime Green",
@@ -52795,7 +52795,7 @@
     "coverType": "Pearl"
   },
   {
-    "brand": "Kr Strikeforce",
+    "brand": "KR Strikeforce",
     "model": "Rise Pearl",
     "slug": "kr-strikeforce-rise-pearl",
     "colourway": "",
@@ -117533,39 +117533,5 @@
     "img": "/whitekuma/balls/ballimg/visionary_warlock_xv_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
-  },
-  {
-    "slug": "abs-absolution-accel",
-    "img": "/whitekuma/balls/ballimg/abs_absolution_accel.webp",
-    "brand": "ABS",
-    "model": "ABSolution ACCEL",
-    "rg": "2.460",
-    "differential": "0.010",
-    "intDiff": "0.000",
-    "weights": {
-      "15": {
-        "rg": "2.460",
-        "diff": "0.010",
-        "mbDiff": "0.000"
-      }
-    },
-    "core": "NEW Premium Core with 衝撃コアシステムⅢ",
-    "coreType": "Symmetric",
-    "coverstock": "ACCEL REACTIVE",
-    "coverType": "Pearl",
-    "finish": "2000/3000/POLISH",
-    "massBias": "",
-    "usbcApproved": "",
-    "released": "2018-06",
-    "releaseTs": 1529020800000,
-    "status": null,
-    "isNew": false,
-    "hardness": "74～76°",
-    "color": "Red Pearl / Purple Pearl",
-    "weight": "11～16lbs",
-    "condition": "ライト〜ミディアムライト",
-    "origin": "Japan",
-    "sourceUrl": "https://www.absbowling.co.jp/product/absolution-accel/",
-    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_accel.png"
   }
 ]

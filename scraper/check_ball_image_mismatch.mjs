@@ -42,7 +42,9 @@ function colourwayImageFor(ball) {
   if (!core.length) return '';
   let best = '', bestScore = 0;
   for (const [, v] of Object.entries(colourways)) {
-    if (!v || v.brand !== ball.brand || !v.image) continue;
+    /* 品牌比對忽略大小寫（Dv8 / DV8 是同一個品牌） */
+    if (!v || !v.image) continue;
+    if (String(v.brand || '').toLowerCase() !== String(ball.brand || '').toLowerCase()) continue;
     const hc = colourWords(v.model || '');
     if (!hc.size) continue;
     if (![...mc].every(t => hc.has(t))) continue;

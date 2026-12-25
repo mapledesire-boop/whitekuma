@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
@@ -68,7 +69,7 @@ for (const s of swag) {
   /* 記錄球照 URL 給縮圖下載器（ball_images.json 是它的唯一來源） */
   if (s.imgUrl && !imgs[key]) {
     imgs[key] = {
-      url: s.imgUrl, brand: s.brand, model: s.model,
+      url: s.imgUrl, brand: canonicalBrand(s.brand), model: s.model,
       source: 'swagbowling.com', page: s.url, title: `${s.brand} ${s.model} Bowling Ball`,
     };
     imgAdded++;
@@ -94,7 +95,7 @@ for (const s of swag) {
   db.push({
     slug: slugify(s.brand + '-' + s.model),
     img: localPath || s.imgUrl || '',
-    brand: s.brand,
+    brand: canonicalBrand(s.brand),
     model: s.model,
     rg: s.spec.rg || '',
     differential: s.spec.diff || '',

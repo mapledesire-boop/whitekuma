@@ -18,6 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { canonicalBrand } from './brand_canonical.mjs';
 import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -94,8 +95,10 @@ function parseFields(html) {
 function parseBrandModel(html) {
   const brandBlock = html.match(/field--name-field-brand[\s\S]{0,900}?href="\/bowling-ball-database\/([^"/]+)"/);
   const brandSlug = brandBlock ? brandBlock[1] : '';
+  /* ⚠️ 標題化會把 dv8 變成 "Dv8"、kr-strikeforce 變成 "Kr Strikeforce"，
+   *    與官方寫法不一致 → 一律再過一次 canonicalBrand()。 */
   const brand = brandSlug
-    ? brandSlug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ')
+    ? canonicalBrand(brandSlug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' '))
     : '';
   const t = html.match(/<h1[^>]*>([\s\S]{0,250}?)<\/h1>/);
   let model = t ? stripTags(t[1]) : '';

@@ -12,13 +12,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const db = JSON.parse(fs.readFileSync(path.join(DIR, 'bowling_db.json'), 'utf8'));
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const brands = [...new Set(db.map(b => b.brand))].sort();
+/* 品牌名一律正規化（DV8 / KR Strikeforce 的唯一寫法）
+ * → 品牌下拉選單不會同時出現 "DV8" 與 "Dv8" */
+const brands = [...new Set(db.map(b => canonicalBrand(b.brand)))].sort();
 const coverTypes = [...new Set(db.map(b => b.coverType).filter(Boolean))].sort();
 
 /* 本機核心圖縮圖索引 */
@@ -54,7 +57,7 @@ const zhCoverstock = s => translateWords(s, COVER_ZH);
 
 /* 欄位縮寫以縮小 JSON（2165 顆塞進單一 HTML 檔） */
 const payload = JSON.stringify(db.map(b => ({
-  b: b.brand, m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
+  b: canonicalBrand(b.brand), m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
   core: b.core, ct: b.coreType, cs: b.coverstock, cv: b.coverType,
   fin: b.finish, us: b.usbcApproved, im: b.img || '',
   rel: b.released, nw: b.isNew ? 1 : 0,

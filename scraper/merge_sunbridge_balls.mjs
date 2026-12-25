@@ -14,6 +14,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { frontKeyOf } from './ball_key.mjs';
+import { canonicalBrand } from './brand_canonical.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -154,7 +155,7 @@ for (const b of balls) {
   added.push({
     slug: slugify(b.brand + '-' + model) || slugify(b.slug) || slugify(model),
     img: thumb ? '/whitekuma/balls/ballimg/' + thumb : (b.image || ogEntry.url || ''),
-    brand: b.brand || 'SUNBRIDGE',
+    brand: canonicalBrand(b.brand) || 'SUNBRIDGE',
     model,
     rg: b.rg || '',
     differential: b.differential || '',

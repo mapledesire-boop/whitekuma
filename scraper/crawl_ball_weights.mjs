@@ -15,6 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { canonicalBrand } from './brand_canonical.mjs';
 import { frontKeyOf } from './ball_key.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -92,10 +93,13 @@ function parseWeights(html) {
  */
 function parseNames(html, url) {
   const brandBlock = html.match(/field--name-field-brand[\s\S]{0,900}?href="\/bowling-ball-database\/([^"/]+)"/);
-  /* URL 裡是小寫（storm）→ 轉成顯示用名稱（Storm / 900 Global / Roto Grip） */
+  /* URL 裡是小寫（storm）→ 轉成顯示用名稱（Storm / 900 Global / Roto Grip）
+   * ⚠️ 標題化會把 dv8 變成 "Dv8"、kr-strikeforce 變成 "Kr Strikeforce"，
+   *    與官方寫法不一致 → 一律再過一次 canonicalBrand()。
+   */
   const brandSlug = brandBlock ? brandBlock[1] : '';
   const brand = brandSlug
-    ? brandSlug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' ')
+    ? canonicalBrand(brandSlug.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(' '))
     : '';
   const t = html.match(/<h1[^>]*>([\s\S]{0,200}?)<\/h1>/);
   let model = t ? t[1].replace(/<[^>]+>/g, '').trim() : '';
