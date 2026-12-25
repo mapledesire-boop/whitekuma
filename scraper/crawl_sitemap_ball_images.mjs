@@ -17,6 +17,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { frontKeyOf } from './ball_key.mjs';
+import { hasImg } from './ball_img.mjs';
 
 const execFileP = promisify(execFile);
 const DIR = path.join(process.cwd(), 'scraper');
@@ -185,7 +186,7 @@ fs.writeFileSync(CACHE, JSON.stringify(cache));
 
 console.log(`\n產品總數 ${products.length}\n`);
 
-const missing = db.filter(b => !b.img && !imgs[frontKeyOf(b.brand, b.model)]);
+const missing = db.filter(b => !hasImg(b.img) && !imgs[frontKeyOf(b.brand, b.model)]);
 console.log(`待補 ${missing.length} 顆\n`);
 
 const usedImgs = new Set(Object.values(imgs).map(v => v.url).filter(Boolean));

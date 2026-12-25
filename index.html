@@ -13567,9 +13567,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 (b.brand === canonicalBallBrand(ball.brand) && b.model === ball.model));
             const own = ball.img || '';
             const catImg = (cat && cat.img) || '';
+            /* img 欄位歷史上可能是字串或陣列（見 scraper/ball_img.mjs）→ 統一成字串陣列再處理。
+               否則 localFirst 的 u.indexOf('/ballimg/') 對陣列會失效，
+               本機縮圖不會排在來源網址前面（顯示優先序會錯）。 */
+            const toImgList = (v) => Array.isArray(v) ? v.filter(x => typeof x === 'string' && x)
+                : (typeof v === 'string' && v ? [v] : []);
+            const imgCands = [...toImgList(own), ...toImgList(catImg)];
             const localFirst = (u) => (u && u.indexOf('/ballimg/') >= 0);
-            const local = [own, catImg].filter(localFirst);
-            const remote = [own, catImg].filter(u => u && u.indexOf('/ballimg/') < 0);
+            const local = imgCands.filter(localFirst);
+            const remote = imgCands.filter(u => u && u.indexOf('/ballimg/') < 0);
             local.forEach(u => push(ballImgSrc(u)));
             remote.forEach(u => push(u));
             /* 4. ReRack OG 規格卡 */

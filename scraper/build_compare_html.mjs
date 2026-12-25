@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { primaryImg } from './ball_img.mjs';
 import { canonicalBrand } from './brand_canonical.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
@@ -59,7 +60,7 @@ const zhCoverstock = s => translateWords(s, COVER_ZH);
 const payload = JSON.stringify(db.map(b => ({
   b: canonicalBrand(b.brand), m: b.model, sl: b.slug, rg: b.rg, df: b.differential, id: b.intDiff,
   core: b.core, ct: b.coreType, cs: b.coverstock, cv: b.coverType,
-  fin: b.finish, us: b.usbcApproved, im: b.img || '',
+  fin: b.finish, us: b.usbcApproved, im: primaryImg(b.img),
   rel: b.released, nw: b.isNew ? 1 : 0,
   /* 分磅數規格：{ "16": {rg,diff,mbDiff}, ... } */
   w: b.weights || null,

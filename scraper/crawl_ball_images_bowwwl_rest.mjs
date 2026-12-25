@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { isLocalThumb } from './ball_img.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, p), 'utf8')); } catch { return d; } };
@@ -48,7 +49,7 @@ let hit = 0, multi = 0;
 for (const b of db) {
   const fk = frontKey(b.brand, b.model);
   if (local[fk]) continue;
-  if ((b.img || '').includes('/ballimg/')) continue;
+  if (isLocalThumb(b.img)) continue;
   const cands = byBrand[nb(b.brand)] || [];
   const mt = tok(b.model);
   if (!mt.length) continue;

@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { isLocalThumb } from './ball_img.mjs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
 const ROOT = path.resolve(DIR, '..');
@@ -138,7 +139,7 @@ async function main() {
   const missing = db.filter(b => {
     const k = `${b.brand} ${b.model}`.toLowerCase();
     if (local[k]) return false;
-    if ((b.img || '').includes('/ballimg/')) return false;
+    if (isLocalThumb(b.img)) return false;
     if (existing[k]) return false;
     return true;
   });

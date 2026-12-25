@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { canonicalBrand } from './brand_canonical.mjs';
+import { imgList, primaryImg } from './ball_img.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const read = (f) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return null; } };
@@ -103,10 +104,11 @@ for (const item of bc) {
   if (hit) {
     dup++;
     const fk = frontKeyOf(hit.brand, hit.model);
-    /* 既有球但沒圖 → 補 bowling.com 的圖 */
-    const hasImg = Array.isArray(hit.img) ? hit.img.length : !!hit.img;
+    /* 既有球但沒圖 → 補 bowling.com 的圖
+     * img 欄位一律寫成字串（統一形狀，見 scraper/ball_img.mjs） */
+    const hasImg = imgList(hit.img).length > 0;
     if (!hasImg && item.imageUrl) {
-      hit.img = [item.imageUrl];
+      hit.img = item.imageUrl;
       imgFilled++;
     }
     /* 既有球但 bowling.com 沒這款（停產款）→ 用 ball_images.json 裡
@@ -114,7 +116,7 @@ for (const item of bc) {
     if (!hasImg && !item.imageUrl) {
       const src = imgs[fk];
       if (src && src.url) {
-        hit.img = [src.url];
+        hit.img = src.url;
         hit.imgSource = src.source || 'brand-site';
         imgFilled++;
       }
@@ -123,10 +125,10 @@ for (const item of bc) {
        換成本機 420px WebP（優先序：RTDB > 本機縮圖 > 來源網址） */
     if (fk && imgLocal[fk] && imgLocal[fk].file) {
       const localPath = '/whitekuma/balls/ballimg/' + imgLocal[fk].file;
-      const cur = Array.isArray(hit.img) ? hit.img : (hit.img ? [hit.img] : []);
+      const cur = imgList(hit.img);
       if (cur.some(u => typeof u === 'string' && u.includes('cdn-images.bowling.com'))
           && !cur.includes(localPath)) {
-        hit.img = [localPath, ...cur.filter(u => !(typeof u === 'string' && u.includes('cdn-images.bowling.com')))];
+        hit.img = localPath;
         imgFilled++;
       }
     }
@@ -199,12 +201,12 @@ db.push(...kept);
 {
   let filled = 0;
   for (const b of db) {
-    const has = Array.isArray(b.img) ? b.img.length : !!b.img;
+    const has = imgList(b.img).length > 0;
     if (has) continue;
     const fk = frontKeyOf(b.brand, b.model);
     const src = imgs[fk];
     if (!src || !src.url) continue;
-    b.img = [src.url];
+    b.img = src.url;
     b.imgSource = src.source || 'brand-site';
     filled++;
   }
@@ -214,18 +216,41 @@ db.push(...kept);
    * （避免線上依賴來源站，來源站的圖檔名可能改或檔案被清掉） */
   let localized = 0;
   for (const b of db) {
-    const arr = Array.isArray(b.img) ? b.img : (b.img ? [b.img] : []);
+    const arr = imgList(b.img);
     if (!arr.length) continue;
-    const first = String(arr[0]);
+    const first = String(primaryImg(b.img));
     if (!first.startsWith('http')) continue;
     const fk = frontKeyOf(b.brand, b.model);
     const loc = imgLocal[fk];
     if (!loc || !loc.file) continue;
     const localPath = '/whitekuma/balls/ballimg/' + loc.file;
-    b.img = [localPath, ...arr.filter(u => u !== localPath)];
+    b.img = localPath;
     localized++;
   }
   if (localized) console.log(`   圖片換成本機縮圖 ${localized} 顆`);
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * 形狀統一：把舊資料裡的陣列形 img 收斂成字串。
+   *
+   * 為什麼需要：merge_bowling_com 早期版本寫入的是陣列
+   *   （hit.img = [localPath, ...]），其他 merge 腳本寫入的是字串
+   *   → 同一欄位兩種形狀並存（實測 757 顆是陣列）。
+   * 陣列會讓「字串專用」的守衛失效，例如
+   *   (b.img || '').includes('/ballimg/')
+   * 對陣列是「有沒有這個元素」，不是「字串有沒有包含」
+   * → 這 757 顆球全部被誤判成「還沒有本機縮圖」。
+   *
+   * 保留哪一個？優先留本機縮圖（/ballimg/），因為線上不依賴來源站，
+   * 來源站的圖檔名可能改或檔案被清掉。
+   * ───────────────────────────────────────────────────────────────────── */
+  let normalized = 0;
+  for (const b of db) {
+    if (!Array.isArray(b.img)) continue;
+    const p = primaryImg(b.img);
+    b.img = p;
+    normalized++;
+  }
+  if (normalized) console.log(`   img 欄位形狀統一（陣列 → 字串）${normalized} 顆`);
 }
 
 fs.writeFileSync(path.join(DIR, 'bowling_db.json'), JSON.stringify(db, null, 2));

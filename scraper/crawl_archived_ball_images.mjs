@@ -14,6 +14,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { frontKeyOf } from './ball_key.mjs';
+import { hasImg } from './ball_img.mjs';
 
 const execFileP = promisify(execFile);
 
@@ -51,7 +52,7 @@ const ARCHIVE_PATHS = [
   { brand: 'Columbia 300', hosts: ['www.columbia300.com', 'columbia300.com'], slug: (m) => `products/balls/retired-balls/${norm(m).replace(/[^a-z0-9]+/g, '-')}` },
 ];
 
-const targets = db.filter(b => !b.img);
+const targets = db.filter(b => !hasImg(b.img));
 console.log(`目標：${targets.length} 顆無圖球`);
 
 const found = new Map();

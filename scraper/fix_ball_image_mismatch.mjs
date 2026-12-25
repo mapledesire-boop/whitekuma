@@ -32,6 +32,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { primaryImg } from './ball_img.mjs';
 
 const execFileP = promisify(execFile);
 
@@ -700,7 +701,7 @@ function brandTokensOf(brand) {
 
 const suspects = [];
 for (const b of balls) {
-  const file = String(b.img || '').split('/').pop();
+  const file = primaryImg(b.img).split('/').pop();
   if (!file.endsWith('.webp')) continue;
   const key = byFile[file];
   if (!key) continue;

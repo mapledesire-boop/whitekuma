@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { frontKeyOf } from './ball_key.mjs';
+import { hasImg } from './ball_img.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const db = JSON.parse(fs.readFileSync(path.join(DIR, 'bowling_db.json'), 'utf8'));
@@ -46,7 +47,7 @@ const SOURCES = [
 ];
 
 /* 目標：沒圖的球 */
-const targets = db.filter(b => !b.img);
+const targets = db.filter(b => !hasImg(b.img));
 console.log(`目標：${targets.length} 顆無圖球`);
 
 /* 型號 → 官網 URL 片段（取型號最長的關鍵片段） */

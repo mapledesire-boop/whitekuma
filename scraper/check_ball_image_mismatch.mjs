@@ -19,6 +19,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { primaryImg } from './ball_img.mjs';
 
 const DIR = path.join(process.cwd(), 'scraper');
 const QUIET = process.argv.includes('--quiet');
@@ -245,7 +246,7 @@ for (const [k, v] of Object.entries(local)) if (v?.file) byFile[v.file] = k;
 
 const mismatches = [];
 for (const b of balls) {
-  const file = String(b.img || '').split('/').pop();
+  const file = primaryImg(b.img).split('/').pop();
   if (!file.endsWith('.webp')) continue;
   const key = byFile[file];
   if (!key) continue;
