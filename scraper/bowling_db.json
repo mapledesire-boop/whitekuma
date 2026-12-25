@@ -117533,5 +117533,39 @@
     "img": "/whitekuma/balls/ballimg/visionary_warlock_xv_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
+  },
+  {
+    "slug": "abs-absolution-accel",
+    "img": "/whitekuma/balls/ballimg/abs_absolution_accel.webp",
+    "brand": "ABS",
+    "model": "ABSolution ACCEL",
+    "rg": "2.460",
+    "differential": "0.010",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.460",
+        "diff": "0.010",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "NEW Premium Core with 衝撃コアシステムⅢ",
+    "coreType": "Symmetric",
+    "coverstock": "ACCEL REACTIVE",
+    "coverType": "Pearl",
+    "finish": "2000/3000/POLISH",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2018-06",
+    "releaseTs": 1529020800000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Red Pearl / Purple Pearl",
+    "weight": "11～16lbs",
+    "condition": "ライト〜ミディアムライト",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/absolution-accel/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_accel.png"
   }
 ]
