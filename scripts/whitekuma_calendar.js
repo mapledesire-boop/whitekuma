@@ -334,6 +334,14 @@ function renderCalendarDetail() {
     box.innerHTML = '<div class="cal-detail-empty">點月曆上的任一天，看這天的活動與標記</div>';
     return;
   }
+  /* 星座模式：明細區改成顯示「這一天」的星座運勢。
+     使用者要的：切換的是備註／明細區，而且要跟著選到的日期走。 */
+  if (typeof window.hzCurrentView === 'function' && window.hzCurrentView() === 'horoscope') {
+    if (typeof window.hzRenderForDate === 'function') {
+      window.hzRenderForDate(ds);
+      return;
+    }
+  }
   const d = fromYmd(ds);
   const l = lunarOf(d);
   const fest = festivalOf(d);
@@ -471,6 +479,16 @@ window.calDeleteMark = async function () {
 window.calPickDate = function (ds) {
   calState.selected = ds;
   renderCalendar();
+};
+
+/* 供星座模組查詢「目前選到的日期」 */
+window.calCurrentDate = function () {
+  return calState.selected || '';
+};
+
+/* 供星座模組要求重畫明細區（切換模式時用） */
+window.calRenderDetail = function () {
+  renderCalendarDetail();
 };
 
 /* 從日曆跳到報名流程。

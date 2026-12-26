@@ -1,35 +1,31 @@
 /*!
- * whitekuma_horoscope.js — 星座運勢（與農民曆可切換）
+ * whitekuma_horoscope.js — 星座運勢（切到日曆明細區，顯示「所選那一天」的運勢）
  *
- * 獨立 ES module，跟日曆模組一樣自己讀資料、自己管狀態。
+ * 使用者要的：
+ *   在日曆的「備註 / 明細」區切換成星座模式，
+ *   而且是**選擇日**的星座運勢，不是固定顯示最近日期。
  *
- * 功能
+ * 所以行為是：
+ *   月曆永遠可見（要能點日期）
+ *   切到「✨ 星座」→ 明細區改成顯示 calState.selected 那一天的星座運勢
+ *   點別的日期 → 立刻換成那天的運勢
+ *
+ * 資料
  * ────
- * - 12 星座快速切換（選錯了隨時改）
- * - 今日 / 明日 / 本週 / 本月 四種期間
- * - 各期間的綜合、愛情、事業、財運、健康 五項運勢（含星等）
- * - 幸運色、幸運數字、速配星座、健康／商談指數
- *
- * 資料來源
- * ────
- * scripts/horoscope.json（由 scripts/fetch_horoscope.mjs 每天抓一次後 commit）
- *   來源站是星座屋 xzw.com（沒有 CORS，所以不能在前端直接抓）。
+ * scripts/horoscope/daily/<YYYY-MM-DD>.json
+ *   每個日期一個檔案（由 scripts/fetch_horoscope_daily.mjs 每天增量抓、commit 上來）。
+ *   來源是星座屋 xzw.com 的日期頁 /fortune/<星座>/YYYYMMDD.html
+ *   （沒有 CORS，所以只能 server-side 抓成靜態 JSON）。
+ * scripts/horoscope/index.json
+ *   列出目前有哪些日期的資料（前端用來判斷「這天有沒有資料」）。
  *
  * 狀態
  * ────
- * 選的星座與期間存在 localStorage（純個人偏好，不需要綁帳號）。
+ * 選的星座與檢視模式存在 localStorage（純個人偏好，不需要綁帳號）。
  */
 
 const HZ_STATE_KEY = 'bw-horoscope-sign';
-const HZ_PERIOD_KEY = 'bw-horoscope-period';
 const HZ_VIEW_KEY = 'bw-horoscope-view';
-
-const HZ_PERIODS = [
-  ['today', '今日'],
-  ['tomorrow', '明日'],
-  ['week', '本週'],
-  ['month', '本月']
-];
 
 const HZ_SECTIONS = [
   ['overall', '綜合運勢', '🌈'],
@@ -56,11 +52,12 @@ const HZ_SIGNS = [
 ];
 
 const HZ_STATE = {
-  data: null,
-  loading: false,
-  error: '',
   sign: 'aries',
-  period: 'today'
+  view: 'almanac',
+  /* date → { data | error } */
+  cache: {},
+  loading: {},
+  index: null
 };
 
 const $ = id => document.getElementById(id);
@@ -76,7 +73,7 @@ function esc(str) {
     .split(AP).join(AMP + '#39;');
 }
 
-/* 依日期推斷「目前」的星座（給第一次進來的人一個合理的預設） */
+/* 依「那一天」推斷星座（給第一次進來的人一個合理的預設） */
 function guessSign(date) {
   const m = date.getMonth() + 1, d = date.getDate();
   const table = [
@@ -101,41 +98,78 @@ function guessSign(date) {
   return 'aries';
 }
 
+function parseYmd(s) {
+  const p = String(s || '').split('-');
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
 function loadState() {
   try {
     const s = localStorage.getItem(HZ_STATE_KEY);
     if (s && HZ_SIGNS.some(x => x[0] === s)) HZ_STATE.sign = s;
     else HZ_STATE.sign = guessSign(new Date());
-  } catch (e) { HZ_STATE.sign = guessSign(new Date()); }
+  } catch (e) {
+    HZ_STATE.sign = guessSign(new Date());
+  }
   try {
-    const p = localStorage.getItem(HZ_PERIOD_KEY);
-    if (p && HZ_PERIODS.some(x => x[0] === p)) HZ_STATE.period = p;
+    const v = localStorage.getItem(HZ_VIEW_KEY);
+    if (v === 'almanac' || v === 'horoscope') HZ_STATE.view = v;
   } catch (e) { /* 維持預設 */ }
 }
 
 function saveState() {
   try { localStorage.setItem(HZ_STATE_KEY, HZ_STATE.sign); } catch (e) { }
-  try { localStorage.setItem(HZ_PERIOD_KEY, HZ_STATE.period); } catch (e) { }
+  try { localStorage.setItem(HZ_VIEW_KEY, HZ_STATE.view); } catch (e) { }
 }
 
 /* ── 資料載入 ─────────────────────────────────────────────────── */
-async function loadData() {
-  if (HZ_STATE.data || HZ_STATE.loading) return;
-  HZ_STATE.loading = true;
-  HZ_STATE.error = '';
-  render();
+async function loadIndex() {
+  if (HZ_STATE.index) return HZ_STATE.index;
   try {
-    const res = await fetch('scripts/horoscope.json?t=' + Date.now(), { cache: 'no-cache' });
+    const res = await fetch('scripts/horoscope/index.json?t=' + Date.now(), { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    HZ_STATE.index = await res.json();
+  } catch (e) {
+    HZ_STATE.index = { dates: [], count: 0, first: '', last: '' };
+    console.error('[星座] 索引讀不到', e);
+  }
+  return HZ_STATE.index;
+}
+
+async function loadDay(ds) {
+  if (!ds) return null;
+  if (HZ_STATE.cache[ds]) return HZ_STATE.cache[ds];
+  if (HZ_STATE.loading[ds]) return null;
+
+  /* 先看索引：沒有這個日期就不用浪費一個 request */
+  const idx = await loadIndex();
+  if (idx && Array.isArray(idx.dates) && idx.dates.indexOf(ds) < 0) {
+    HZ_STATE.cache[ds] = { error: 'nodata' };
+    return HZ_STATE.cache[ds];
+  }
+
+  HZ_STATE.loading[ds] = true;
+  try {
+    /* 今天（或未來）的檔案內容可能被排程更新 → 不吃瀏覽器快取；
+       過去日期是定值 → 可以長快取。 */
+    const todayStr = (() => {
+      const n = new Date();
+      const p = n.getMonth() + 1, d = n.getDate();
+      return n.getFullYear() + '-' + (p < 10 ? '0' : '') + p + '-' + (d < 10 ? '0' : '') + d;
+    })();
+    const isRecent = ds >= todayStr;
+    const url = 'scripts/horoscope/daily/' + ds + '.json' + (isRecent ? '?t=' + Date.now() : '');
+    const res = await fetch(url, { cache: isRecent ? 'no-cache' : 'default' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if (!json || !json.signs) throw new Error('資料格式不正確');
-    HZ_STATE.data = json;
+    HZ_STATE.cache[ds] = { data: json };
   } catch (e) {
-    HZ_STATE.error = '目前讀不到星座資料，稍後再試一次。';
-    console.error('[星座]', e);
+    HZ_STATE.cache[ds] = { error: String(e && e.message || e) };
+    console.error('[星座]', ds, e);
   }
-  HZ_STATE.loading = false;
-  render();
+  delete HZ_STATE.loading[ds];
+  return HZ_STATE.cache[ds];
 }
 
 /* ── 渲染 ─────────────────────────────────────────────────────── */
@@ -180,134 +214,102 @@ function signPickerHtml(current) {
   ).join('') + '</div>';
 }
 
-function periodTabsHtml(current) {
-  return '<div class="hz-periods">' + HZ_PERIODS.map(p =>
-    '<button type="button" class="hz-period' + (p[0] === current ? ' on' : '') + '"' +
-    ' data-period="' + p[0] + '" onclick="hzPickPeriod(\'' + p[0] + '\')">' + esc(p[1]) + '</button>'
-  ).join('') + '</div>';
+function noDataHtml(ds, idx) {
+  const range = (idx && idx.first && idx.last)
+    ? '目前有 ' + idx.count + ' 天資料（' + idx.first + ' ～ ' + idx.last + '）'
+    : '目前還沒有可用的日期資料';
+  return '<div class="hz-empty">🔮 ' + esc(ds) + ' 還沒有星座運勢資料<br>' +
+    '<small>' + esc(range) + '</small></div>';
 }
 
-function render() {
-  const box = $('horoscopePanel');
-  if (!box) return;
-
-  if (HZ_STATE.error) {
-    box.innerHTML = '<div class="hz-empty">⚠️ ' + esc(HZ_STATE.error) +
+/* 產生「某一天的星座運勢」HTML（不含外框） */
+function dayHtml(ds, rec) {
+  if (!rec) return '<div class="hz-empty">載入中…</div>';
+  if (rec.error === 'nodata') return noDataHtml(ds, HZ_STATE.index);
+  if (rec.error) {
+    return '<div class="hz-empty">⚠️ 讀不到這天的運勢資料' +
       ' <button type="button" class="hz-retry" onclick="hzReload()">重新載入</button></div>';
-    return;
   }
-  if (!HZ_STATE.data) {
-    box.innerHTML = '<div class="hz-empty">載入星座資料中…</div>';
-    return;
-  }
-
-  const json = HZ_STATE.data;
+  const json = rec.data;
   const sign = json.signs[HZ_STATE.sign] || json.signs[HZ_SIGNS[0][0]] || {};
-  const v = sign[HZ_STATE.period] || sign.today || {};
-  const name = sign.name || HZ_SIGNS.find(s => s[0] === HZ_STATE.sign)[1];
-  const glyph = (HZ_SIGNS.find(s => s[0] === HZ_STATE.sign) || [])[2] || '✨';
+  if (!sign.overall) return noDataHtml(ds, HZ_STATE.index);
+  const meta = HZ_SIGNS.find(s => s[0] === HZ_STATE.sign) || HZ_SIGNS[0];
+  const name = sign.name || meta[1];
 
   const head = '<div class="hz-head">' +
-    '<div class="hz-title"><span class="hz-glyph">' + glyph + '</span>' +
+    '<div class="hz-title"><span class="hz-glyph">' + meta[2] + '</span>' +
     '<b>' + esc(name) + '</b>' +
-    (v.summary ? '<span class="hz-summary">' + esc(v.summary) + '</span>' : '') +
-    '</div>' +
-    (json.date ? '<div class="hz-date">運勢日期：' + esc(json.date) + '</div>' : '') +
-    '</div>';
+    (sign.summary ? '<span class="hz-summary">' + esc(sign.summary) + '</span>' : '') +
+    '</div></div>';
 
-  const secs = HZ_SECTIONS.map(s => sectionHtml(s[0], s[1], s[2], v[s[0]])).join('');
-
-  box.innerHTML =
-    signPickerHtml(HZ_STATE.sign) +
-    periodTabsHtml(HZ_STATE.period) +
-    head +
-    (secs || '<div class="hz-empty">這個期間暫時沒有資料</div>') +
-    luckyHtml(v) +
-    '<div class="hz-foot">資料來源：星座屋 xzw.com｜每日自動更新</div>';
+  const secs = HZ_SECTIONS.map(s => sectionHtml(s[0], s[1], s[2], sign[s[0]])).join('');
+  return signPickerHtml(HZ_STATE.sign) + head + secs + luckyHtml(sign);
 }
+
+/* 給日曆模組呼叫：把「某一天」的星座運勢畫進明細區 */
+window.hzRenderForDate = function (ds) {
+  const box = $('calendarDetail');
+  if (!box) return;
+  const rec = HZ_STATE.cache[ds];
+  box.innerHTML = '<div class="hz-detail-head">🔮 <b>' + esc(ds) + '</b> 的星座運勢</div>' +
+    dayHtml(ds, rec) +
+    '<div class="hz-foot">資料來源：星座屋 xzw.com｜每日自動更新</div>';
+  if (!rec && !HZ_STATE.loading[ds]) {
+    loadDay(ds).then(() => {
+      /* 載入完成 → 重畫（期間使用者可能已換日期，所以要再確認一次） */
+      const cur = window.calCurrentDate && window.calCurrentDate();
+      if (cur === ds) window.hzRenderForDate(ds);
+    });
+  }
+};
 
 /* ── 對外函式 ─────────────────────────────────────────────────── */
 window.hzPickSign = function (slug) {
   HZ_STATE.sign = slug;
   saveState();
-  render();
-};
-window.hzPickPeriod = function (period) {
-  HZ_STATE.period = period;
-  saveState();
-  render();
+  const ds = window.calCurrentDate && window.calCurrentDate();
+  if (ds) window.hzRenderForDate(ds);
 };
 window.hzReload = function () {
-  HZ_STATE.data = null;
-  loadData();
+  HZ_STATE.cache = {};
+  const ds = window.calCurrentDate && window.calCurrentDate();
+  if (ds) window.hzRenderForDate(ds);
 };
 
-/* ── 切換：農民曆 ↔ 星座 ──────────────────────────────────────
- * 兩種內容都在同一個日曆框裡，切換只是顯示／隱藏，
- * 不重新載入頁面，也不會動到 Firebase 的資料。 */
-const HZ_VIEWS = ['almanac', 'horoscope'];
-
-function currentView() {
-  try {
-    const v = localStorage.getItem(HZ_VIEW_KEY);
-    if (HZ_VIEWS.indexOf(v) >= 0) return v;
-  } catch (e) { }
-  return 'almanac';
-}
-
+/* ── 切換：農民曆 ↔ 星座（只切「明細區」，月曆一直可見）─────────
+ * 使用者的原話：「備註切換成星座模式，而且是選擇日的星座運勢」→
+ *   月曆不消失（要能點日期），切換的是下面那塊明細區的內容。 */
 function applyView(view) {
-  const v = HZ_VIEWS.indexOf(view) >= 0 ? view : 'almanac';
-  try { localStorage.setItem(HZ_VIEW_KEY, v); } catch (e) { }
-  const isHz = (v === 'horoscope');
-  /* 農民曆版：月曆格 + 日期明細（含宜忌沖煞）
-     星座版：星座面板
-     兩者都是同一個框裡切換，不重新載入頁面。 */
-  const grid = $('calendarGrid');
-  const detail = $('calendarDetail');
-  const hzBox = $('horoscopePanel');
-  if (grid) grid.style.display = isHz ? 'none' : '';
-  if (detail) detail.style.display = isHz ? 'none' : '';
-  if (hzBox) hzBox.style.display = isHz ? '' : 'none';
-  /* 星座模式下，月曆的月份標題與切月工具列沒有意義 → 收起來 */
-  const monthLabel = $('calendarMonthLabel');
-  if (monthLabel) monthLabel.style.display = isHz ? 'none' : '';
-  const toolbar = document.querySelector('#calendarBox .cal-toolbar');
-  if (toolbar) toolbar.style.display = isHz ? 'none' : '';
+  const v = (view === 'horoscope') ? 'horoscope' : 'almanac';
+  HZ_STATE.view = v;
+  saveState();
   document.querySelectorAll('[data-cal-view]').forEach(b => {
     const on = b.getAttribute('data-cal-view') === v;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  /* 切到星座版：資料還沒載入就去載入，已載入就直接重畫
-     （loadData 遇到已有資料會直接 return，不會呼叫 render，
-       所以這裡要自己補一次 render，否則切回來會是空白。） */
-  if (isHz) {
-    if (HZ_STATE.data) render();
-    else loadData();
-  }
+  /* 重畫明細區（農民曆模組提供 calRenderDetail） */
+  if (typeof window.calRenderDetail === 'function') window.calRenderDetail();
 }
 
 window.hzSwitchView = function (view) {
   applyView(view);
 };
-window.hzCurrentView = currentView;
+window.hzCurrentView = function () { return HZ_STATE.view; };
 
 /* ── 啟動 ─────────────────────────────────────────────────────── */
 (function init() {
   loadState();
   const boot = () => {
-    applyView(currentView());
-    /* 面板元素在 DOM 裡就緒後才綁事件（避免競態） */
-    const retry = () => { applyView(currentView()); };
-    if (document.readyState === 'complete') retry();
-    else document.addEventListener('DOMContentLoaded', retry);
+    applyView(HZ_STATE.view);
+    loadIndex();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
 
 window.whitekumaHoroscope = {
-  render,
+  renderForDate: window.hzRenderForDate,
   reload: window.hzReload,
   switchView: window.hzSwitchView,
   state: HZ_STATE

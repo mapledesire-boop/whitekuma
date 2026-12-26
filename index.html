@@ -381,9 +381,16 @@
         .cal-view-tab:active { transform: scale(0.98); }
         /* ===== 星座運勢面板 ===== */
         .hz-panel { margin-top: 4px; }
+        /* 星座模式的明細區標題 */
+        .hz-detail-head {
+            display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+            font-size: 0.92rem; color: var(--text-main); margin-bottom: 10px;
+        }
+        .hz-detail-head b { font-size: 1rem; font-weight: 900; }
         .hz-empty {
             font-size: 0.84rem; color: var(--text-faint); padding: 14px 4px; text-align: center;
         }
+        .hz-empty small { display: block; margin-top: 5px; font-size: 0.74rem; opacity: 0.85; }
         .hz-retry {
             margin-left: 6px; font-family: inherit; font-size: 0.82rem; font-weight: 800;
             border: 1.5px solid var(--border-soft); background: var(--surface-3);
@@ -3018,12 +3025,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <h3>📅 活動日曆</h3>
             <span class="signup-count" id="calendarMonthLabel"></span>
         </div>
-        <!-- 農民曆 ↔ 星座 切換 -->
-        <div class="cal-view-tabs" role="tablist" aria-label="日曆內容切換">
+        <!-- 農民曆 ↔ 星座 切換（只切下面的「明細／備註區」，月曆一直可見） -->
+        <div class="cal-view-tabs" role="tablist" aria-label="明細區內容切換">
             <button type="button" class="cal-view-tab on" data-cal-view="almanac" role="tab"
                 aria-selected="true" onclick="hzSwitchView('almanac')">🌾 農民曆</button>
             <button type="button" class="cal-view-tab" data-cal-view="horoscope" role="tab"
-                aria-selected="false" onclick="hzSwitchView('horoscope')">✨ 星座運勢</button>
+                aria-selected="false" onclick="hzSwitchView('horoscope')">🔮 星座運勢</button>
         </div>
         <div class="cal-toolbar">
             <button type="button" class="cal-nav-btn" onclick="calPrevMonth()" aria-label="上一個月">◀</button>
@@ -3032,8 +3039,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </div>
         <div class="cal-grid" id="calendarGrid"></div>
         <div class="cal-detail" id="calendarDetail"></div>
-        <!-- 星座版（與上面的月曆互斥顯示） -->
-        <div class="hz-panel" id="horoscopePanel" style="display:none;"></div>
     </div>
 
     <!-- 報名區 -->
@@ -15823,7 +15828,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         updateBallSpecCount().catch(() => {});
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
-    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226g"></script>
-    <script type="module" src="scripts/whitekuma_horoscope.js?v=20261226h"></script>
+    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226h"></script>
+    <script type="module" src="scripts/whitekuma_horoscope.js?v=20261226i"></script>
 </body>
 </html>

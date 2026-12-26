@@ -1,8 +1,12 @@
 name: 每日更新星座運勢
 
-# 網站本身可以自主更新：抓取星座屋（xzw.com）的每日／本週／本月運勢，
-# 轉成繁體後 commit 成 scripts/horoscope.json，前端只讀這份同源 JSON。
+# 網站本身可以自主更新：抓取星座屋（xzw.com）的運勢資料，
+# 轉成繁體後 commit 成 JSON，前端只讀這些同源 JSON。
 # 不依賴 OpenClaw / AI 端。
+#
+# 兩份資料：
+#   scripts/horoscope.json          今日／明日／本週／本月 四種期間
+#   scripts/horoscope/daily/*.json   指定日期（點日曆某一天就顯示那天的運勢）
 on:
   schedule:
     # 每天 07:10（台北時間）= 23:10 UTC（前一天）
@@ -11,6 +15,11 @@ on:
     - cron: '10 1 * * *'   # 09:10 台北
     - cron: '10 13 * * *'  # 21:10 台北
   workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: '額外往前補幾天的指定日期資料（0 = 不補）'
+        type: string
+        default: '0'
 
 concurrency:
   group: horoscope-update
@@ -27,7 +36,7 @@ jobs:
     #   error:0A000152:SSL routines::unsafe legacy renegotiation disabled
     # 結果每頁都是 HTTP 0。ubuntu-22.04 是 curl 7.81 + OpenSSL 3.0 → 正常。
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,7 +49,7 @@ jobs:
       - name: 安裝 opencc-js（簡→繁 轉換用）
         run: npm install --omit=dev --no-audit --no-fund
 
-      - name: 抓星座運勢
+      - name: 抓星座運勢（四種期間）
         run: |
           set -uo pipefail
           node scripts/fetch_horoscope.mjs
@@ -49,6 +58,18 @@ jobs:
             echo "::warning::抓取失敗，保留既有的 scripts/horoscope.json"
             exit 0
           fi
+
+      - name: 抓指定日期的運勢（日曆點日期用）
+        run: |
+          set -uo pipefail
+          BACKFILL="${{ inputs.backfill_days || '0' }}"
+          ARGS="--conc 6"
+          if [ "$BACKFILL" != "0" ] && [ -n "$BACKFILL" ]; then
+            ARGS="$ARGS --backfill $BACKFILL"
+          fi
+          # 抓不到就保留既有資料（每日檔案是定值，缺一天不影響其他天）
+          node scripts/fetch_horoscope_daily.mjs $ARGS || \
+            echo "::warning::指定日期抓取有失敗（保留既有資料）"
 
       - name: 檢查資料
         run: |
@@ -74,6 +95,28 @@ jobs:
             exit 0
           fi
           node scripts/test_horoscope.mjs
+          # 指定日期的資料也要檢查：每個檔案都要有 12 星座且綜合運勢完整
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const dir = './scripts/horoscope/daily';
+            if (!fs.existsSync(dir)) { console.log('（尚無指定日期資料）'); process.exit(0); }
+            const files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json\$/.test(f));
+            let n = 0;
+            for (const f of files) {
+              const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+              const signs = Object.keys(d.signs || {});
+              if (signs.length !== 12) throw new Error(f + ' 星座數量不對：' + signs.length);
+              for (const s of signs) {
+                const v = d.signs[s];
+                if (!v || !v.overall || !v.overall.text || v.overall.text.length < 10) {
+                  throw new Error(f + ' → ' + s + ' 資料不完整');
+                }
+              }
+              n++;
+            }
+            console.log('✓ 指定日期 ' + n + ' 天，每天 12 星座');
+          "
 
       - name: 有變更就 commit + push
         run: |
@@ -81,7 +124,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "whitekuma-bot"
           git config user.email "whitekuma-bot@users.noreply.github.com"
-          git add scripts/horoscope.json
+          git add scripts/horoscope.json scripts/horoscope/
           # .github/workflows/ 若在索引裡，push 會被 GitHub 拒絕（需要 workflow scope）
           git restore --staged .github/workflows 2>/dev/null || true
           if git diff --cached --quiet; then
