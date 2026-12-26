@@ -1750,23 +1750,39 @@
             --radius-lg: 26px;
             --radius-sm: 20px;
         }
-        /* 標題：最大、最粗、最清楚 */
+        /* 標題：最大、最粗、最清楚
+           ⚠️ 手機 390px 寬時，「白熊保齡球」五個大字加上圖示會斷成兩行，
+           副標「就決定是你了！...抽籤」也會被斷開。
+           解法：friendly 版型下標題盒與副標都改成直向堆疊、
+           標題不換行（縮小到剛好放得下），副標允許兩行但整句讀得完。 */
         html[data-layout="friendly"] .header-container {
             padding: 20px 18px 18px 18px;
             border-radius: var(--friendly-radius);
         }
-        html[data-layout="friendly"] .header-img { width: 108px; height: 108px; }
+        html[data-layout="friendly"] .header-title-box {
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px 20px;
+            border-radius: 26px;
+            width: 100%;
+            max-width: 100%;
+        }
+        html[data-layout="friendly"] .header-img { width: 96px; height: 96px; }
         html[data-layout="friendly"] .header-title {
-            font-size: 2.35rem;
+            font-size: 2.1rem;
             font-weight: 900;
             letter-spacing: 0.02em;
-            line-height: 1.25;
+            line-height: 1.2;
+            white-space: nowrap;
         }
         html[data-layout="friendly"] .subtitle {
-            font-size: 1.12rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-mid);
             line-height: 1.6;
+            text-align: center;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         /* 區塊：大卡、粗邊框、寬鬆間距 */
         html[data-layout="friendly"] .box {
@@ -1987,6 +2003,46 @@
             padding: 12px 22px;
             border-radius: 18px;
             border-width: 3px;
+        }
+        /* 對戰圖鑑卡片：活動日期不要被斷成「2026-12-」+「28 (一)」兩行，
+           標題、場次、行事曆連結各自成行，操作按鈕整列放下。 */
+        html[data-layout="friendly"] .history-date-title {
+            font-size: 1.06rem;
+            line-height: 1.5;
+            gap: 8px;
+        }
+        html[data-layout="friendly"] .history-date-title > span:first-child {
+            white-space: nowrap;
+        }
+        html[data-layout="friendly"] .history-header {
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        html[data-layout="friendly"] .history-card { padding: 16px 14px; }
+        html[data-layout="friendly"] .history-teams { font-size: 1rem; line-height: 1.7; }
+        /* 鍵盤／遙控操作時要看得見焦點在哪（長輩常接電視或用實體按鍵） */
+        html[data-layout="friendly"] :focus-visible {
+            outline: 3px solid var(--poke-blue);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+        /* 觸控回饋：按下去要明顯有反應，才知道有點到 */
+        html[data-layout="friendly"] button:active,
+        html[data-layout="friendly"] .sg-ev-card:active,
+        html[data-layout="friendly"] .cal-row:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+        /* 減少動態效果：尊重系統的「降低動畫」設定 */
+        @media (prefers-reduced-motion: reduce) {
+            html[data-layout="friendly"] *,
+            html[data-layout="friendly"] *::before,
+            html[data-layout="friendly"] *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
         /* ============================================================
