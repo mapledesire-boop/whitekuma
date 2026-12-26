@@ -96,16 +96,22 @@ function curlGet(url) {
     const p = spawn('curl', args);
     const chunks = [];
     let err = '';
+    let code = -1;
     p.stdout.on('data', c => chunks.push(c));
     p.stderr.on('data', c => { err += c.toString(); });
     p.on('error', reject);
-    p.on('close', () => {
+    p.on('close', (c) => {
+      code = c;
       const out = Buffer.concat(chunks).toString('utf8');
       const marker = out.lastIndexOf('__HTTP_STATUS__');
       if (marker < 0) { reject(new Error('curl 未回傳狀態碼：' + url + ' ' + err)); return; }
       const status = Number(out.slice(marker + 15).trim());
       const body = out.slice(0, marker);
-      if (status !== 200) { reject(new Error('HTTP ' + status)); return; }
+      if (status !== 200) {
+        /* 把 curl 的 stderr 也帶進去，否則 runner 上只會看到「HTTP 0」而查不出原因 */
+        reject(new Error('HTTP ' + status + ' (curl exit ' + code + ') ' + url + ' :: ' + err.trim().slice(0, 300)));
+        return;
+      }
       resolve(body);
     });
   });
