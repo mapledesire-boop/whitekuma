@@ -34,6 +34,11 @@ function makeEl(id) {
 }
 const document = {
   readyState: 'complete',
+  documentElement: {
+    _attrs: {},
+    getAttribute(k) { return this._attrs[k] === undefined ? null : this._attrs[k]; },
+    setAttribute(k, v) { this._attrs[k] = String(v); }
+  },
   getElementById(id) {
     if (!els[id]) els[id] = makeEl(id);
     return els[id];
@@ -227,7 +232,24 @@ windowObj.calNextMonth();
 const after = els['calendarMonthLabel'].innerHTML;
 check('下一個月標籤改變', before !== after, before + ' → ' + after);
 windowObj.calPrevMonth();
+console.log('\n=== 6. 切月 ===');
+check('calGoSignup 函式存在', typeof windowObj.calGoSignup === 'function');
 check('回到前一個月', els['calendarMonthLabel'].innerHTML === before);
+
+/* 長輩友善版型：格子改用顏色圓點 + 圖例（手機 7 欄放不下三字標籤） */
+console.log('\n=== 6b. 長輩友善版型 ===');
+document.documentElement.setAttribute('data-layout', 'friendly');
+windowObj.calPickDate('2026-12-26');
+const friendlyHtml = els['calendarGrid'].innerHTML;
+check('friendly 版型用圓點取代文字標籤', /cal-dot/.test(friendlyHtml));
+check('friendly 版型不再有「已結束」文字標籤', !/cal-badge past/.test(friendlyHtml));
+check('friendly 版型有狀態圖例', /cal-legend/.test(els['calendarGrid'].innerHTML));
+check('圖例說明三種狀態', /可報名/.test(els['calendarGrid'].innerHTML) && /待開始/.test(els['calendarGrid'].innerHTML) && /已結束/.test(els['calendarGrid'].innerHTML));
+/* 切回一般版型 → 文字標籤要回來 */
+document.documentElement.setAttribute('data-layout', 'classic');
+windowObj.calPickDate('2026-12-26');
+check('切回一般版型恢復文字標籤', /cal-badge/.test(els['calendarGrid'].innerHTML));
+check('一般版型沒有圖例', !/cal-legend/.test(els['calendarGrid'].innerHTML));
 
 console.log('\n=== 7. 開關 ===');
 /* isAdmin 是非同步讀 admins/<uid> 得來的，等它 resolve */

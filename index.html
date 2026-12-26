@@ -332,6 +332,21 @@
         .cal-badge.past { background: var(--surface-3); color: var(--text-faint); }
         .cal-badge.mark { background: var(--poke-purple-light); color: var(--poke-purple); }
         .cal-badge.more { background: transparent; color: var(--text-faint); }
+        /* 長輩友善版型用的狀態圓點（7 欄窄螢幕放不下三字標籤） */
+        .cal-dot {
+            display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+            border: 2px solid transparent; flex: 0 0 auto;
+        }
+        .cal-dot.open { background: var(--ok-text); border-color: var(--ok-text); }
+        .cal-dot.soon { background: var(--warn-text); border-color: var(--warn-text); }
+        .cal-dot.past { background: var(--text-faint); border-color: var(--text-faint); opacity: 0.55; }
+        .cal-legend {
+            display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+            margin: 6px 0 10px 0; font-size: 0.8rem; font-weight: 800;
+            color: var(--text-sub);
+        }
+        .cal-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .cal-legend-item .cal-dot { width: 14px; height: 14px; }
         .cal-detail {
             margin-top: 12px; border-top: 1.5px dashed var(--border-soft); padding-top: 10px;
         }
@@ -1770,13 +1785,32 @@
         html[data-layout="friendly"] .section-header { margin-bottom: 16px; }
         /* 列表文字與小標 */
         html[data-layout="friendly"] .empty-text { font-size: 1.08rem; }
-        /* 日曆在長輩友善版型下放大字級與格高 */
-        html[data-layout="friendly"] .cal-cell { min-height: 78px; }
-        html[data-layout="friendly"] .cal-solar { font-size: 1.24rem; }
-        html[data-layout="friendly"] .cal-lunar { font-size: 0.88rem; }
-        html[data-layout="friendly"] .cal-wd { font-size: 0.98rem; }
-        html[data-layout="friendly"] .cal-badge { font-size: 0.74rem; padding: 2px 6px; }
-        html[data-layout="friendly"] .cal-badge.past { font-size: 0.66rem; padding: 2px 4px; }
+        /* 日曆在長輩友善版型下放大字級與格高
+           ⚠️ 關鍵：格內元素（badge/圓點/農曆）必須允許縮，
+           否則 7 欄 × 50px 的手機寬度會撐爆 grid，右邊兩欄被裁掉。 */
+        html[data-layout="friendly"] .cal-grid {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 2px;
+        }
+        html[data-layout="friendly"] .cal-cell {
+            min-height: 74px;
+            padding: 5px 1px 4px 1px;
+            gap: 0;
+            overflow: hidden;
+        }
+        html[data-layout="friendly"] .cal-solar { font-size: 1.16rem; line-height: 1.25; }
+        html[data-layout="friendly"] .cal-lunar {
+            font-size: 0.8rem; line-height: 1.2;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        html[data-layout="friendly"] .cal-wd { font-size: 0.92rem; }
+        html[data-layout="friendly"] .cal-badge { font-size: 0.7rem; padding: 1px 4px; }
+        html[data-layout="friendly"] .cal-badge.past { font-size: 0.62rem; padding: 1px 3px; }
+        html[data-layout="friendly"] .cal-dot { width: 13px; height: 13px; border-width: 2.5px; }
+        html[data-layout="friendly"] .cal-badges { gap: 3px; }
+        html[data-layout="friendly"] .cal-legend { font-size: 0.98rem; gap: 16px; margin: 8px 0 12px 0; }
+        html[data-layout="friendly"] .cal-legend-item .cal-dot { width: 15px; height: 15px; }
         html[data-layout="friendly"] .cal-row-go { font-size: 0.94rem; padding: 7px 13px; }
         html[data-layout="friendly"] .cal-nav-btn { font-size: 1.04rem; min-height: 46px; padding: 8px 18px; }
         html[data-layout="friendly"] .cal-detail-head b { font-size: 1.12rem; }
@@ -1837,12 +1871,54 @@
             border-width: 2px;
             border-radius: 12px;
         }
-        /* 事件卡片（報名區主卡） */
+        /* 事件卡片（報名區主卡）
+           ⚠️ 長輩版型下手機 390px 寬放不下「日期+時間」一整行，
+           原本會被斷成「2027- / 01-06 / (三)」三行，而且右邊的
+           狀態標籤把左邊擠到只剩 200px。
+           解法：卡片改成上下堆疊（標籤整列放到最上面），
+           日期用不斷行的寫法，時間另外一行。 */
         html[data-layout="friendly"] .sg-ev-card {
-            min-height: 76px;
+            min-height: 96px;
             padding: 16px 14px;
-            border-width: 2px;
+            border-width: 2.5px;
             border-radius: 16px;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        html[data-layout="friendly"] .sg-ev-head {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 8px;
+            width: 100%;
+        }
+        html[data-layout="friendly"] .sg-ev-date {
+            font-size: 1.32rem;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            letter-spacing: 0.01em;
+        }
+        html[data-layout="friendly"] .sg-ev-sub {
+            font-size: 1rem;
+            gap: 6px 14px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        html[data-layout="friendly"] .sg-ev-dl {
+            font-size: 0.95rem;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        html[data-layout="friendly"] .sg-ev-badge {
+            font-size: 1rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+        html[data-layout="friendly"] .sg-ev-hint {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-top: 8px;
         }
         /* 事件卡本身沒有字級（內容都是子元素），但它要夠大很好按 */
         html[data-layout="friendly"] .sg-ev-head { font-size: 1.15rem; }
@@ -2700,9 +2776,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- 農民曆換算表（精簡版，約 20KB；由 scripts/build_compact_lunar.mjs 產生） -->
-    <script src="scripts/compact_lunar.js?v=20261226d" defer></script>
+    <script src="scripts/compact_lunar.js?v=20261226e" defer></script>
     <!-- 宜忌沖煞表（精簡版，gzip 約 19KB；由 scripts/build_almanac.mjs 產生） -->
-    <script src="scripts/compact_almanac.js?v=20261226d" defer></script>
+    <script src="scripts/compact_almanac.js?v=20261226e" defer></script>
 </head>
 <body>
     <!-- 全域 Toast 提示容器 -->
@@ -15549,6 +15625,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         updateBallSpecCount().catch(() => {});
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
-    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226d"></script>
+    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226e"></script>
 </body>
 </html>

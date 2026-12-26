@@ -250,7 +250,17 @@ function renderCalendar() {
     const isSel = ds === calState.selected;
 
     const badges = [];
+    const friendly = isFriendlyLayout();
     dayActs.slice(0, 2).forEach(a => {
+      /* 長輩友善版型：手機 7 欄每欄只有 50px 出頭，
+         「可報名」三字一定爆掉 → 改成顏色圓點，
+         完整文字放在標題（title）與下方明細面板。 */
+      if (friendly) {
+        const tip = a.kind === 'open' ? '可報名' : (a.kind === 'soon' ? '待開始' : '已結束');
+        const dotCls = a.kind === 'open' ? 'open' : (a.kind === 'soon' ? 'soon' : 'past');
+        badges.push('<span class="cal-dot ' + dotCls + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"></span>');
+        return;
+      }
       const cls = a.kind === 'open' ? 'cal-badge open'
         : (a.kind === 'soon' ? 'cal-badge soon'
           : 'cal-badge past');
@@ -283,8 +293,18 @@ function renderCalendar() {
     labelEl.innerHTML = esc(y + ' 年 ' + (m + 1) + ' 月') +
       (l ? '<small>' + esc('農曆 ' + l.yearName + '年 ' + l.monthName + '（' + l.zodiac + '年）') + '</small>' : '');
   }
-  box.innerHTML = head + body;
+  box.innerHTML = head + legendHtml() + body;
   renderCalendarDetail();
+}
+
+/* 長輩友善版型的狀態圖例（圓點看起來要有人教） */
+function legendHtml() {
+  if (!isFriendlyLayout()) return '';
+  return '<div class="cal-legend">' +
+    '<span class="cal-legend-item"><i class="cal-dot open"></i>可報名</span>' +
+    '<span class="cal-legend-item"><i class="cal-dot soon"></i>待開始</span>' +
+    '<span class="cal-legend-item"><i class="cal-dot past"></i>已結束</span>' +
+    '</div>';
 }
 
 /* ── 宜忌 / 沖煞 / 值神 / 建除（compact_almanac.js 以 UMD 掛到 window） ── */
@@ -293,6 +313,15 @@ function almanacOf(date) {
   try {
     return window.whitekumaAlmanac.almanac(date.getFullYear(), date.getMonth() + 1, date.getDate());
   } catch (e) { return null; }
+}
+
+/* 目前是不是長輩友善版型。
+   主程式有同名函式，但日曆是獨立 ES module，拿不到那邊的宣告，
+   所以這裡自己讀根元素的 data-layout（兩邊結果一致）。 */
+function isFriendlyLayout() {
+  try {
+    return document.documentElement.getAttribute('data-layout') === 'friendly';
+  } catch (e) { return false; }
 }
 
 function renderCalendarDetail() {
