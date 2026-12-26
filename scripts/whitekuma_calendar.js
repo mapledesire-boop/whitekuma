@@ -255,7 +255,7 @@ function renderCalendar() {
         : (a.kind === 'soon' ? 'cal-badge soon'
           : 'cal-badge past');
       const label = a.kind === 'open' ? '可報名'
-        : (a.kind === 'soon' ? '待開始' : '完');
+        : (a.kind === 'soon' ? '待開始' : '已結束');
       badges.push('<span class="' + cls + '">' + esc(label) + '</span>');
     });
     dayMarks.slice(0, 2).forEach(mk => {

@@ -324,6 +324,8 @@
             padding: 1px 4px; border-radius: 999px; white-space: nowrap;
             max-width: 100%; overflow: hidden; text-overflow: ellipsis;
         }
+        /* 「已結束」三字比較長，讓它可以獨佔一整列、縮成全形小字避免爆格 */
+        .cal-badge.past { font-size: 0.5rem; letter-spacing: -0.02em; padding: 1px 2px; }
         .cal-badge.open { background: var(--ok-bg); color: var(--ok-text); }
         .cal-badge.soon { background: var(--warn-bg); color: var(--warn-text); }
         .cal-badge.closed { background: var(--surface-3); color: var(--text-faint); }
@@ -1774,6 +1776,7 @@
         html[data-layout="friendly"] .cal-lunar { font-size: 0.88rem; }
         html[data-layout="friendly"] .cal-wd { font-size: 0.98rem; }
         html[data-layout="friendly"] .cal-badge { font-size: 0.74rem; padding: 2px 6px; }
+        html[data-layout="friendly"] .cal-badge.past { font-size: 0.66rem; padding: 2px 4px; }
         html[data-layout="friendly"] .cal-row-go { font-size: 0.94rem; padding: 7px 13px; }
         html[data-layout="friendly"] .cal-nav-btn { font-size: 1.04rem; min-height: 46px; padding: 8px 18px; }
         html[data-layout="friendly"] .cal-detail-head b { font-size: 1.12rem; }
@@ -2697,9 +2700,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- 農民曆換算表（精簡版，約 20KB；由 scripts/build_compact_lunar.mjs 產生） -->
-    <script src="scripts/compact_lunar.js?v=20261226c" defer></script>
+    <script src="scripts/compact_lunar.js?v=20261226d" defer></script>
     <!-- 宜忌沖煞表（精簡版，gzip 約 19KB；由 scripts/build_almanac.mjs 產生） -->
-    <script src="scripts/compact_almanac.js?v=20261226c" defer></script>
+    <script src="scripts/compact_almanac.js?v=20261226d" defer></script>
 </head>
 <body>
     <!-- 全域 Toast 提示容器 -->
@@ -15546,6 +15549,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         updateBallSpecCount().catch(() => {});
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
-    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226c"></script>
+    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226d"></script>
 </body>
 </html>

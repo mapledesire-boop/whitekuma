@@ -171,6 +171,7 @@ check('報名截止的有橘色標記', /cal-badge soon/.test(janHtml));
 check('顯示「待開始」', /待開始/.test(janHtml));
 windowObj.calPrevMonth();
 check('已結束的有灰色標記', /cal-badge past/.test(gridHtml));
+check('格子 badge 顯示「已結束」', />已結束</.test(gridHtml));
 check('管理員標記有紫色標記', /cal-badge mark/.test(gridHtml));
 check('標記文字「聚餐」出現', /聚餐/.test(gridHtml));
 check('個人標記文字出現', /我自己排練/.test(gridHtml));
