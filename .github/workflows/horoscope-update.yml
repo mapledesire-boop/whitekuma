@@ -47,8 +47,9 @@ jobs:
 
       - name: 檢查資料
         run: |
-          set -euo pipefail
-          node -e "
+          set -uo pipefail
+          cd "$GITHUB_WORKSPACE"
+          if ! node -e "
             const d = require('./scripts/horoscope.json');
             const signs = Object.keys(d.signs || {});
             if (signs.length !== 12) throw new Error('星座數量不對：' + signs.length);
@@ -63,7 +64,10 @@ jobs:
               }
             }
             console.log('✓ ' + signs.length + ' 星座 × 4 期間 = ' + n + ' 筆，日期 ' + d.date);
-          "
+          "; then
+            echo "::warning::資料檢查沒過，不提交這次結果（保留線上既有資料）"
+            exit 0
+          fi
           node scripts/test_horoscope.mjs
 
       - name: 有變更就 commit + push

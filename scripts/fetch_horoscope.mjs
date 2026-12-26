@@ -82,7 +82,12 @@ function curlGet(url) {
   return new Promise((resolve, reject) => {
     const args = [
       '-s', '--noproxy', '*', '--compressed',
-      '--max-time', '30', '-L',
+      /* ⚠️ 一定要 -4（強制 IPv4）。
+         www.xzw.com 有 IPv6 AAAA 記錄，但實際上 IPv6 連過去會失敗
+         （curl 回 HTTP 0），GitHub Actions runner 預設會先試 IPv6 →
+         全部頁面都抓不到。加 -4 之後就穩了。 */
+      '-4',
+      '--connect-timeout', '15', '--max-time', '30', '-L',
       '-A', UA,
       '-H', 'Accept-Language: zh-CN,zh;q=0.9',
       '-w', '\n__HTTP_STATUS__%{http_code}',
@@ -110,9 +115,9 @@ async function fetchHtml(url, attempt = 0) {
   try {
     return await curlGet(url);
   } catch (e) {
-    /* 星座屋對連續請求會回 502 → 退避重試（最多 4 次） */
-    if (attempt < 4) {
-      await sleep(1200 * (attempt + 1) + Math.floor(Math.random() * 600));
+    /* 星座屋對連續請求偶爾會回 502 → 退避重試（最多 3 次） */
+    if (attempt < 3) {
+      await sleep(1000 * (attempt + 1) + Math.floor(Math.random() * 600));
       return fetchHtml(url, attempt + 1);
     }
     throw new Error(e.message + ' ' + url);
@@ -217,6 +222,7 @@ function buildView(html) {
 
 async function main() {
   const out = { updatedAt: new Date().toISOString(), date: '', signs: {} };
+  const failed = [];
   for (const [slug, name] of SIGNS) {
     out.signs[slug] = { name, today: null, tomorrow: null, week: null, month: null };
     for (const [view, file] of VIEWS) {
@@ -226,6 +232,7 @@ async function main() {
         html = await fetchHtml(url);
       } catch (e) {
         console.error('✗', slug, view, e.message);
+        failed.push(slug + '.' + view);
         continue;
       }
       if (!out.date) {
@@ -248,6 +255,25 @@ async function main() {
     }
   }
   console.log('');
+
+  /* ⚠️ 抓不全就不寫檔。
+   * 寫出缺資料的 JSON 會讓網站顯示空白，比舊資料還糟。
+   * 所以這裡直接失敗，讓呼叫端保留既有的 scripts/horoscope.json。 */
+  if (failed.length) {
+    console.error('✗ 有 ' + failed.length + ' 頁抓不到：' + failed.join(' '));
+    console.error('  不覆寫既有的 ' + path.relative(ROOT, OUT_FILE) + '（保留舊資料）');
+    process.exit(1);
+  }
+  /* 完整性自我檢查：12 星座 × 4 期間，每一格都要有綜合運勢 */
+  for (const [slug] of SIGNS) {
+    for (const [view] of VIEWS) {
+      const v = out.signs[slug][view];
+      if (!v || !v.overall || !v.overall.text || v.overall.text.length < 10) {
+        console.error('✗ 資料不完整：' + slug + '.' + view + '（保留舊資料）');
+        process.exit(1);
+      }
+    }
+  }
 
   /* 轉繁體 */
   const walk = (o) => {
