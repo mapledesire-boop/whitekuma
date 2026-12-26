@@ -361,6 +361,26 @@
         .cal-detail-head b { font-size: 0.92rem; color: var(--text-main); }
         .cal-detail-head small { font-size: 0.74rem; color: var(--text-faint); font-weight: 700; }
         .cal-detail-empty { font-size: 0.8rem; color: var(--text-faint); padding: 6px 0; }
+        /* ===== 日曆收合／展開 ===== */
+        .cal-fold-bar {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .cal-fold-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: inherit; font-size: 0.82rem; font-weight: 800;
+            color: var(--text-mid); background: var(--surface-3);
+            border: 1.5px solid var(--border-soft); border-radius: 999px;
+            padding: 7px 14px; cursor: pointer; min-height: 38px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cal-fold-btn:hover { background: var(--border-soft); }
+        .cal-fold-btn:active { transform: scale(0.98); }
+        .cal-fold-hint { font-size: 0.72rem; color: var(--text-faint); }
+        /* 收合時把內容藏起來（用 hidden 而不是 display:none → 螢幕閱讀器也會跳過） */
+        #calendarFoldBody[hidden] { display: none; }
+        html[data-layout="friendly"] .cal-fold-btn { font-size: 0.98rem; padding: 10px 18px; min-height: 48px; }
+        html[data-layout="friendly"] .cal-fold-hint { font-size: 0.86rem; }
         /* ===== 農民曆 ↔ 星座 切換 ===== */
         .cal-view-tabs {
             display: flex; gap: 6px; margin-bottom: 10px;
@@ -3044,6 +3064,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <h3>📅 活動日曆</h3>
             <span class="signup-count" id="calendarMonthLabel"></span>
         </div>
+        <!-- 收合／展開：狀態綁在登入帳號（members/<uid>/calendarCollapsed） -->
+        <div class="cal-fold-bar">
+            <button type="button" class="cal-fold-btn" id="calendarFoldBtn"
+                onclick="toggleCalendarCollapsed()" aria-expanded="true">
+                <span id="calendarFoldIcon">🔽</span>
+                <span id="calendarFoldText">收合日曆</span>
+            </button>
+            <span class="cal-fold-hint" id="calendarFoldHint"></span>
+        </div>
+        <div id="calendarFoldBody">
         <!-- 農民曆 ↔ 星座 切換（只切下面的「明細／備註區」，月曆一直可見） -->
         <div class="cal-view-tabs" role="tablist" aria-label="明細區內容切換">
             <button type="button" class="cal-view-tab on" data-cal-view="almanac" role="tab"
@@ -3058,6 +3088,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </div>
         <div class="cal-grid" id="calendarGrid"></div>
         <div class="cal-detail" id="calendarDetail"></div>
+        </div>
     </div>
 
     <!-- 報名區 -->
@@ -4903,6 +4934,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
         const USE_TEST_DB = false;  // true = 測試庫，false = 正式庫
 
+        /* ===== 日曆收合狀態的 key =====
+         * 這裡要放在 module 最前面：後面有地方在啟動時就會用到
+         * （例：第一次套用本機記住的收合狀態），
+         * 如果等到後面才宣告，const 會在 TDZ 裡 → 直接拋錯。 */
+        const CAL_COLLAPSED_KEY = 'calendarCollapsed';
+        const CAL_COLLAPSED_LOCAL_KEY = 'bw-calendar-collapsed';
+
         const PROD_CONFIG = {
             apiKey: "AIzaSyCKmizSfVR7fJU4DnCkK51hxkxnCNsHg54",
             authDomain: "bowling-team.firebaseapp.com",
@@ -5828,6 +5866,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* 標記主程式已經跑起來（早期偵測腳本會看這個旗標判斷「有沒有載入成功」） */
         window.__appBooted = true;
 
+        /* 先套用本機記住的日曆收合狀態（登入狀態還沒回來，
+           等會登入／會員資料載入完會再套用帳號上的值）。 */
+        try {
+            applyCalendarCollapsed(localStorage.getItem(CAL_COLLAPSED_LOCAL_KEY) === '1');
+        } catch (e) { }
+
         onAuthStateChanged(auth, async (user) => {
             authState.user = user;
             authState.ready = false;
@@ -5857,6 +5901,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 applyFriendlyMode(false, friendlyBaseLayout());
                 renderFriendlyToggle();
             }
+            /* 日曆收合狀態：跟著帳號走 */
+            applyCalendarFoldBinding();
             document.dispatchEvent(new CustomEvent('authready', { detail: { user, isAdmin: authState.isAdmin } }));
         });
 
@@ -7751,6 +7797,79 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             return all[authState.user.uid] || null;
         }
 
+        /* ==================== 日曆收合（狀態跟著帳號走） ====================
+         * 使用者要求：「活動日曆可收納，收納習慣跟著帳號走」。
+         * 與長輩友善模式同一個做法：存自己的 members/<uid>/calendarCollapsed
+         * （規則 members/$uid 允許本人寫）。
+         * 沒登入的人也能收合，只是那個狀態存在本機（localStorage），
+         * 不會跨裝置同步。 */
+        const calFoldState = { collapsed: false, saving: false, ready: false };
+
+        function myCalendarCollapsed() {
+            /* 登入 → 以帳號上的值為準（跨裝置一致） */
+            if (authState.user && memberState.ready) {
+                const m = myMember();
+                if (m && typeof m[CAL_COLLAPSED_KEY] === 'boolean') {
+                    return m[CAL_COLLAPSED_KEY];
+                }
+                /* 帳號上還沒有這個欄位 → 看本機有沒有（第一次沿用本機習慣） */
+            }
+            try {
+                return localStorage.getItem(CAL_COLLAPSED_LOCAL_KEY) === '1';
+            } catch (e) { return false; }
+        }
+
+        function applyCalendarCollapsed(collapsed) {
+            const body = document.getElementById('calendarFoldBody');
+            const btn = document.getElementById('calendarFoldBtn');
+            const icon = document.getElementById('calendarFoldIcon');
+            const text = document.getElementById('calendarFoldText');
+            const hint = document.getElementById('calendarFoldHint');
+            calFoldState.collapsed = !!collapsed;
+            if (body) body.hidden = !!collapsed;
+            if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            if (icon) icon.textContent = collapsed ? '🔼' : '🔽';
+            if (text) text.textContent = collapsed ? '展開日曆' : '收合日曆';
+            if (hint) {
+                hint.textContent = collapsed
+                    ? '日曆已收合（點這裡展開）'
+                    : (authState.user ? '收合狀態會跟著你的帳號走' : '登入後收合狀態會跟著帳號走');
+            }
+        }
+
+        window.toggleCalendarCollapsed = async function () {
+            const next = !calFoldState.collapsed;
+            applyCalendarCollapsed(next);
+            /* 本機先記一份：沒登入時這就是唯一的儲存處 */
+            try {
+                localStorage.setItem(CAL_COLLAPSED_LOCAL_KEY, next ? '1' : '0');
+            } catch (e) { }
+            if (!authState.user) return;
+            if (calFoldState.saving) return;
+            calFoldState.saving = true;
+            try {
+                /* 只更新自己的欄位 → 既有欄位（生日、friendlyMode…）不會被洗掉 */
+                await update(ref(db, `members/${authState.user.uid}`), {
+                    [CAL_COLLAPSED_KEY]: next
+                });
+                /* 本地快取同步一份，不要等監聽器回來（那之前畫面會不一致） */
+                if (!memberState.members) memberState.members = {};
+                if (!memberState.members[authState.user.uid]) memberState.members[authState.user.uid] = {};
+                memberState.members[authState.user.uid][CAL_COLLAPSED_KEY] = next;
+                showToast(next ? '日曆已收合（下次登入還是收合的）' : '日曆已展開');
+            } catch (e) {
+                console.error('儲存日曆收合狀態失敗:', e);
+                showToast('儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            } finally {
+                calFoldState.saving = false;
+            }
+        };
+
+        /* 登入／會員資料更新 → 套用帳號上的收合狀態 */
+        function applyCalendarFoldBinding() {
+            applyCalendarCollapsed(myCalendarCollapsed());
+        }
+
         /* ==================== 生日（星座自動對應） ==================== */
         /* Google 帳號的生日拿不到（People API 未啟用，實測 403），
            所以由成員自己填一次，存到自己的 members/<uid>/birthday。
@@ -7953,6 +8072,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (cm && cm.style.display !== 'none') renderChildMemberList();
             /* 長輩友善模式：跟登入帳號綁定 → members/<uid>/friendlyMode */
             applyFriendlyBinding();
+            /* 日曆收合狀態：跟登入帳號綁定 → members/<uid>/calendarCollapsed */
+            applyCalendarFoldBinding();
             /* 成員資料更新 → 通知星座模組重新對應生日 */
             document.dispatchEvent(new CustomEvent('wk:members'));
             /* 開啟人數統計（管理員用） */
@@ -14769,7 +14890,11 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const ntIn = ((document.getElementById('ballEditNoteInput') || {}).value || '').trim();
             if (d.catalog) {
                 const spec = ballSpecAtWeight(d.catalog, d.weight);
-                rg = spec.rg || rg; df = spec.diff || df; mb = spec.mbDiff || mb;
+                /* ⚠️ ballSpecAtWeight() 回傳的欄位是 df，不是 diff。
+                   這裡原本寫成 spec.diff → 永遠是 undefined → 換磅數時
+                   Diff 會默默保留舊磅數的值（預覽顯示新值、存進去是舊值）。
+                   與上面的預覽 (_syncBallEditPreview) 用同一個 spec.df。 */
+                rg = spec.rg || rg; df = spec.df || df; mb = spec.mbDiff || mb;
             }
             const payload = {
                 ...old,

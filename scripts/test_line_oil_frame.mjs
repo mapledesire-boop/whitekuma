@@ -2,6 +2,7 @@
  * （直接重用腳本裡的函式，不複製一份，避免測試跟實作脫節） */
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { ensureAnimWebp } from './_oil_fixture.mjs';
 
 const ROOT = process.argv[2] || '/home/node/.openclaw/workspace/whitekuma';
 let pass = 0, fail = 0;
@@ -21,7 +22,9 @@ const mod = await import('data:text/javascript;base64,' +
 console.log('\n[測試 A] animated WebP 抽第一格');
 const out = '/tmp/verify_frame.webp';
 try { fs.unlinkSync(out); } catch (_) {}
-const got = mod.extractFirstFrame('/tmp/anim.webp', out);
+/* 測試素材現場產生（原本寫死 /tmp/anim.webp，換台機器就會 ENOENT） */
+const animWebp = ensureAnimWebp();
+const got = mod.extractFirstFrame(animWebp, out);
 check('抽出成功', !!got, String(got));
 if (got) {
   const b = fs.readFileSync(out);

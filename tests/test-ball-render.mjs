@@ -1,6 +1,4 @@
-import fs from 'fs';
-const html = fs.readFileSync(new URL('../index.html', import.meta.url).pathname,'utf8');
-const mod = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+import { grab, BALL_COMMON_DEPS } from './_ball_harness.mjs';
 
 // minimal DOM stub
 const els = {};
@@ -17,18 +15,13 @@ global.ballImgSrc = (s)=>s;
 global.loadBallCatalog = ()=>Promise.resolve();
 global.state.bowlingBallCatalogLoading = true;
 
-function grab(name){
-  const idx=mod.indexOf('function '+name+'(');
-  if(idx<0) throw new Error('nf '+name);
-  let i=mod.indexOf('{',idx),depth=0,started=false;
-  for(let j=i;j<mod.length;j++){const c=mod[j];if(c==='{'){depth++;started=true;}else if(c==='}'){depth--;if(started&&depth===0)return mod.slice(idx,j+1);}}
-}
 const src = [
  'const BALL_DEFAULT_WEIGHT = 15;',
  'const BALL_WEIGHT_OPTIONS = [16,15,14,13,12,11,10,8,6];',
  "const BALL_HAND_OPTIONS = [{v:'one',label:'單手',icon:'✋',color:'blue'},{v:'two',label:'雙手',icon:'🖐️',color:'purple'}];",
  grab('ballKeyOf'), grab('myBallKeyOf'), grab('myBallBaseKeyOf'), grab('myBallInstanceOf'), grab('myBallNextInstance'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
  grab('ballAvailableWeights'), grab('myBallEntries'), grab('renderMyBallList'),
+ ...BALL_COMMON_DEPS,
 ].join('\n');
 const api = new Function(src + `
  return { myBallEntries, renderMyBallList };`)();

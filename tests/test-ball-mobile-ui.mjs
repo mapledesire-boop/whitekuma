@@ -1,6 +1,4 @@
-import fs from 'fs';
-const html = fs.readFileSync(new URL('../index.html', import.meta.url).pathname,'utf8');
-const mod = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+import { grab, grabArrow, html, BALL_COMMON_DEPS } from './_ball_harness.mjs';
 
 // ---- minimal DOM stub ----
 const els = {};
@@ -32,27 +30,13 @@ global.ballImgSrc = (s)=>s;
 global.loadBallCatalog = ()=>Promise.resolve();
 global.state.bowlingBallCatalogLoading = true;
 
-/* 從 marker 開始抓取一個 { } 區塊（naive brace matching，與其他測試檔一致） */
-function block(marker){
-  const idx=mod.indexOf(marker);
-  if(idx<0) throw new Error('nf: '+marker);
-  const open=mod.indexOf('{', idx);
-  let depth=0, started=false;
-  for(let j=open;j<mod.length;j++){
-    const c=mod[j];
-    if(c==='{'){depth++;started=true;}
-    else if(c==='}'){depth--;if(started&&depth===0) return mod.slice(idx, j+1);}
-  }
-  throw new Error('unbalanced: '+marker);
-}
-const grab=(name)=>block('function '+name+'(');
-
 const PRELUDE = [
   'const BALL_DEFAULT_WEIGHT = 15;',
   'const BALL_WEIGHT_OPTIONS = [16,15,14,13,12,11,10,8,6];',
   "const BALL_HAND_OPTIONS = [{v:'one',label:'單手',icon:'✋',color:'blue'},{v:'two',label:'雙手',icon:'🖐️',color:'purple'}];",
   grab('ballKeyOf'), grab('myBallKeyOf'), grab('myBallBaseKeyOf'), grab('myBallInstanceOf'), grab('myBallNextInstance'), grab('ballHandInfo'), grab('ballSpecAtWeight'),
   grab('ballAvailableWeights'), grab('myBallEntries'), grab('renderMyBallList'),
+  ...BALL_COMMON_DEPS,
 ].join('\n');
 
 let pass=0,fail=0;
@@ -83,7 +67,8 @@ t('縮圖位保留（無圖時為佔位）', h2.includes('class="mb-thumb"') || 
 
 /* ── 搜尋結果面板：沒輸入時要隱藏（不要留一塊空白） ── */
 const api2 = new Function(PRELUDE +
-  block('window.renderBallSearchResults = function()') +
+  grabArrow('renderBallSearchResults') +
+  'window.renderBallSearchResults = renderBallSearchResults;' +
   '\nreturn { renderBallSearchResults: window.renderBallSearchResults };')();
 
 global.mergedBallCatalog = ()=>[];
@@ -104,7 +89,8 @@ t('「加入」鈕文案精簡', els.ballSearchResults.innerHTML.includes('＋ �
 t('磅數提示在名錄列內', els.ballSearchResults.innerHTML.includes('bs-spec'));
 
 /* ── 清除搜尋 ── */
-const api3 = new Function(block('window.clearBallSearch = function()') +
+const api3 = new Function(grabArrow('clearBallSearch') +
+  'window.clearBallSearch = clearBallSearch;' +
   '\nreturn { clearBallSearch: window.clearBallSearch };')();
 api3.clearBallSearch();
 t('清除搜尋 → 輸入框清空', els.ballSearchInput.value === '');

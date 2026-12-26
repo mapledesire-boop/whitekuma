@@ -6,11 +6,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { loadLunar } from './_lunar_pkg.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const LUNAR_PKG = process.env.LUNAR_PKG || '/tmp/lunarjs/package/lunar.js';
-const { Solar } = require(LUNAR_PKG);
+const { Solar } = loadLunar();
 const compact = require(path.join(ROOT, 'scripts', 'compact_lunar.js'));
 
 let pass = 0, fail = 0;

@@ -5,11 +5,11 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { loadLunar } from './_lunar_pkg.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LUNAR_PKG = process.env.LUNAR_PKG || '/tmp/lunarjs/package/lunar.js';
-const { Solar } = require(LUNAR_PKG);
+const { Solar } = loadLunar();
 const almanacMod = require(path.join(ROOT, 'scripts', 'compact_almanac.js'));
 const A = almanacMod.whitekumaAlmanac || almanacMod;
 

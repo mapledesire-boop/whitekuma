@@ -1,25 +1,5 @@
-import fs from 'fs';
-const html = fs.readFileSync(new URL('../index.html', import.meta.url),'utf8');
-const mod = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+import { grab, grabArrow, BALL_COMMON_DEPS } from './_ball_harness.mjs';
 
-function grab(name){
-  const idx=mod.indexOf('function '+name+'(');
-  if(idx<0) throw new Error('nf '+name);
-  let i=mod.indexOf('{',idx),depth=0,started=false;
-  for(let j=i;j<mod.length;j++){const c=mod[j];if(c==='{'){depth++;started=true;}else if(c==='}'){depth--;if(started&&depth===0)return mod.slice(idx,j+1);}}
-}
-function grabArrow(name){
-  let marker='window.'+name+' = async function';
-  let idx=mod.indexOf(marker);
-  let isAsync=false;
-  if(idx<0){ marker='window.'+name+' = function'; idx=mod.indexOf(marker); }
-  else isAsync=true;
-  if(idx<0) throw new Error('nf '+name);
-  let i=mod.indexOf('{',idx),depth=0,started=false;
-  for(let j=i;j<mod.length;j++){const c=mod[j];if(c==='{'){depth++;started=true;}else if(c==='}'){depth--;if(started&&depth===0){
-    const body=mod.slice(idx+marker.length, j+1);
-    return (isAsync?'async function ':'function ')+name+body;}}}
-}
 
 function El(id){
   return { id, innerHTML:'', textContent:'', value:'', style:{}, dataset:{}, disabled:false, onclick:null,
@@ -86,6 +66,7 @@ const parts=[
  grab('ballAvailableWeights'), grab('ballModelOverrides'), grab('mergedBallCatalog'),
  grabArrow('openBallEditModal'), grabArrow('closeBallEditModal'), grabArrow('pickBallEditWeight'),
  grabArrow('pickBallEditHand'), grabArrow('_syncBallEditPreview'), grabArrow('confirmEditMyBall'),
+ ...BALL_COMMON_DEPS,
 ].join('\n');
 const exportList=['openBallEditModal','closeBallEditModal','pickBallEditWeight','pickBallEditHand','_syncBallEditPreview','confirmEditMyBall','mergedBallCatalog'];
 const api = new Function(parts + '\nreturn {' + exportList.join(',') + '};')();

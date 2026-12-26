@@ -11,11 +11,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
+import { makeTwoDifferentWebps } from './_oil_fixture.mjs';
 
 const ROOT = process.argv[2] || '/home/node/.openclaw/workspace/whitekuma';
 const TMP = fs.mkdtempSync('/tmp/lineoil-');
 const SECRET = 'test-secret-abc';
-const IMG = fs.readFileSync('/tmp/test_anim.webp');
+/* 測試素材現場產生（原本寫死 /tmp/test_anim.webp 與 /tmp/anim.webp，
+   換台機器就會 ENOENT） */
+const { a: ANIM_A, b: ANIM_B } = makeTwoDifferentWebps();
+const IMG = fs.readFileSync(ANIM_A);
 
 const IMG_PATH = path.join(TMP, 'served.webp');
 fs.writeFileSync(IMG_PATH, IMG);
@@ -140,7 +144,7 @@ check('重複圖片沒有多產生歷史檔', fs.readdirSync(path.join(oilDir, '
 /* 5b. 期間提示 → 下一張「不同」的圖會套用該期間 */
 console.log('\n[測試 5b] 期間套用到下一張圖');
 /* 換一張不同的圖（改變 fake API 提供的位元組 → sha256 不同） */
-const alt = fs.readFileSync('/tmp/anim.webp');
+const alt = fs.readFileSync(ANIM_B);
 fs.writeFileSync(IMG_PATH, alt);
 r = await post({ events: [{ type: 'message', message: { type: 'text', id: 'm9', text: '油圖期間 12/22 - 1/5' }, source: { groupId: 'g1' } }] });
 await new Promise(r2 => setTimeout(r2, 800));

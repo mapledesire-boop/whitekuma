@@ -1,6 +1,4 @@
-import fs from 'fs';
-const html = fs.readFileSync(new URL('../index.html', import.meta.url).pathname,'utf8');
-const mod = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+import { grab, BALL_COMMON_DEPS } from './_ball_harness.mjs';
 
 // ---- minimal DOM stub ----
 const els = {};
@@ -52,19 +50,6 @@ global.state.myBowlingBalls = {
   'brunswick_rhino@15': { brand:'Brunswick', model:'Rhino', slug:'brunswick-rhino', weight:15, hand:'', rg:'2.49', df:'0.040' },
 };
 
-function block(marker){
-  const idx=mod.indexOf(marker);
-  if(idx<0) throw new Error('nf: '+marker);
-  const open=mod.indexOf('{', idx);
-  let depth=0, started=false;
-  for(let j=open;j<mod.length;j++){
-    const c=mod[j];
-    if(c==='{'){depth++;started=true;}
-    else if(c==='}'){depth--;if(started&&depth===0) return mod.slice(idx, j+1);}
-  }
-  throw new Error('unbalanced: '+marker);
-}
-const grab=(name)=>block('function '+name+'(');
 
 const PRELUDE = [
   'const BALL_DEFAULT_WEIGHT = 15;',
@@ -74,6 +59,7 @@ const PRELUDE = [
   grab('ballAvailableWeights'), grab('myBallEntries'),
   grab('myBallFilter'), grab('myBallFilterActive'), grab('myBallFilterBrandOptions'),
   grab('filteredMyBallEntries'),
+  ...BALL_COMMON_DEPS,
 ].join('\n');
 
 let pass=0, fail=0;
