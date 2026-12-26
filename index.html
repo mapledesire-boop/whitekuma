@@ -341,11 +341,18 @@
         .cal-dot.soon { background: var(--warn-text); border-color: var(--warn-text); }
         .cal-dot.past { background: var(--text-faint); border-color: var(--text-faint); opacity: 0.55; }
         .cal-legend {
+            /* ⚠️ 這個元件是塞在 .cal-grid（7 欄 grid）裡面的，
+               不指定 grid-column 的話會被當成第 1 欄的格子，
+               文字會被擠成直排。這裡要橫跨全部 7 欄。 */
+            grid-column: 1 / -1;
             display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
             margin: 6px 0 10px 0; font-size: 0.8rem; font-weight: 800;
             color: var(--text-sub);
         }
-        .cal-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .cal-legend-item {
+            display: inline-flex; align-items: center; gap: 6px;
+            white-space: nowrap; flex: 0 0 auto;
+        }
         .cal-legend-item .cal-dot { width: 14px; height: 14px; }
         .cal-detail {
             margin-top: 12px; border-top: 1.5px dashed var(--border-soft); padding-top: 10px;
@@ -2832,9 +2839,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- 農民曆換算表（精簡版，約 20KB；由 scripts/build_compact_lunar.mjs 產生） -->
-    <script src="scripts/compact_lunar.js?v=20261226e" defer></script>
+    <script src="scripts/compact_lunar.js?v=20261226f" defer></script>
     <!-- 宜忌沖煞表（精簡版，gzip 約 19KB；由 scripts/build_almanac.mjs 產生） -->
-    <script src="scripts/compact_almanac.js?v=20261226e" defer></script>
+    <script src="scripts/compact_almanac.js?v=20261226f" defer></script>
 </head>
 <body>
     <!-- 全域 Toast 提示容器 -->
@@ -15681,6 +15688,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         updateBallSpecCount().catch(() => {});
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
-    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226e"></script>
+    <script type="module" src="scripts/whitekuma_calendar.js?v=20261226f"></script>
 </body>
 </html>

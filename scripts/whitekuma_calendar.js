@@ -293,7 +293,9 @@ function renderCalendar() {
     labelEl.innerHTML = esc(y + ' 年 ' + (m + 1) + ' 月') +
       (l ? '<small>' + esc('農曆 ' + l.yearName + '年 ' + l.monthName + '（' + l.zodiac + '年）') + '</small>' : '');
   }
-  box.innerHTML = head + legendHtml() + body;
+  /* 圖例要擺在星期標頭「之前」：格子列是 7 欄的 grid，
+     圖例插在中間會被排成第 1 欄的內容。 */
+  box.innerHTML = legendHtml() + head + body;
   renderCalendarDetail();
 }
 
