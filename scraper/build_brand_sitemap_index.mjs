@@ -93,12 +93,46 @@ const NON_BALL_PHRASE = /\b(marble|graffiti|on\s*fire|engraved|helmet|swirl)\s+p
  * → 一律改用「片語」比對，只打那些明顯是行銷用語的組合。 */
 const NOT_A_BALL = /\b(performance\s*line|adhesion\s*(promotion\s*)?technology|resurfacing\s*technology|apparel\s*line|merch\s*line)\b/i;
 
+/* 導覽頁 / 分類頁名稱：不是球名。
+ * 品牌官網的 sitemap 會把分類頁也列出來，型號欄位會是
+ * 「balls」「current」「accessories」「tape」「poly」這種字。
+ * 它們的圖是 SEO 佔位圖（例如 DV8 / Radical 的
+ * production/general/_1200x630_crop_center-center_.../seo_image_dv8），
+ * 一旦被配給球 → 會顯示成官網的宣傳橫幅而不是球照。 */
+const NAV_PAGE_NAMES = new Set([
+  'balls', 'ball', 'current', 'current balls', 'all balls', 'accessories',
+  'accessory', 'tape', 'tapes', 'products', 'shop', 'sale', 'new',
+  'new arrivals', 'best sellers', 'clearance', 'gift cards', 'club',
+  'bowling balls', 'bowling ball', 'poly', 'plastic', 'spare', 'spares',
+  'retired swag bowling balls', 'balls and accessories', 'ball accessories',
+]);
+
 /* 判斷某筆索引條目是不是明顯的非球商品 */
 function isNonBall(model) {
+  const m = String(model || '').trim().toLowerCase();
+  if (NAV_PAGE_NAMES.has(m)) return true;
   return NON_BALL_PRODUCT.test(model)
     || NOT_A_BALL.test(model)
     || NON_BALL_PHRASE.test(model)
     || NON_BALL_ACCESSORY.test(model);
+}
+
+/* 同一張圖被 4 筆以上共用 → 那是佔位圖 / 導覽圖，不是個別球照。
+ * 實例：DV8 的 seo_image_dv8 同時掛在 balls / current / tape / accessories
+ * 等 10 個條目上；Storm 的 Storm_SpareBalls 同時掛在 2 個條目上。 */
+function dropSharedPlaceholderImages(index) {
+  const byUrl = new Map();
+  for (const [k, v] of Object.entries(index)) {
+    const u = v?.url || '';
+    if (!byUrl.has(u)) byUrl.set(u, []);
+    byUrl.get(u).push(k);
+  }
+  let removed = 0;
+  for (const [, keys] of byUrl) {
+    if (keys.length < 4) continue;
+    for (const k of keys) { delete index[k]; removed++; }
+  }
+  return removed;
 }
 
 const dayKey = new Date().toISOString().slice(0, 10);
@@ -124,6 +158,7 @@ if (doneBrands.size && allBrands.every(b => doneBrands.has(b))) {
   for (const [k, v] of Object.entries(hitIndex)) {
     if (isNonBall(v.model)) { delete hitIndex[k]; hitRemoved++; }
   }
+  hitRemoved += dropSharedPlaceholderImages(hitIndex);
   if (hitRemoved) {
     console.log(`🧹 快取命中：清掉 ${hitRemoved} 筆不符合規則的舊條目`);
     fs.writeFileSync(CACHE, JSON.stringify({ ...cache, index: hitIndex }, null, 1));
@@ -162,6 +197,8 @@ function addRecord(brand, title, url, page) {
   if (NON_BALL_PHRASE.test(title)) return;
   /* 配件片語（grip / support / ring / tape…） */
   if (NON_BALL_ACCESSORY.test(title)) return;
+  /* 導覽頁 / 分類頁名稱（balls / current / accessories…） */
+  if (NAV_PAGE_NAMES.has(String(title || '').trim().toLowerCase())) return;
   if (!index[key]) index[key] = { brand, model: title, url, page };
 }
 
@@ -317,6 +354,7 @@ for (const [k, v] of Object.entries(index)) {
     removed++;
   }
 }
+removed += dropSharedPlaceholderImages(index);
 if (removed) console.log(`🧹 清掉 ${removed} 筆不符合規則的舊條目（${beforeClean} → ${Object.keys(index).length}）`);
 
 fs.writeFileSync(CACHE, JSON.stringify({ day: dayKey, index, done: [...doneBrands] }, null, 1));

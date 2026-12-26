@@ -33,11 +33,24 @@ function writeAtomic(file, data) {
 }
 
 const db = JSON.parse(fs.readFileSync(path.join(DIR, 'bowling_db.json'), 'utf8'));
+/* 色款清單（ball_colourways.json）的鍵 → 用來認出「其實是色款」的條目。
+ *
+ * 為什麼需要這個：
+ *   有些色款球在資料庫裡的條目沒有 source:'bowwwl' 標記
+ *   （例：Motiv | Thrill Magenta Wine Pearl，型號寫法是
+ *   「Thrill Magenta Wine Pearl」而不是 colourways 裡的
+ *   「Thrill - - Magenta/Wine Pearl」→ 當初是以另一個來源建檔的）。
+ *   舊版只挑 source==='bowwwl' → 這種條目的圖永遠不會被下載成縮圖，
+ *   網站就一直吃遠端網址（來源站改版就破圖）。
+ *   用 colourways 的鍵比對 → 一樣認得出來。 */
+const colourways = JSON.parse(fs.readFileSync(path.join(DIR, 'ball_colourways.json'), 'utf8'));
+const colourwayKeys = new Set(Object.keys(colourways));
 fs.mkdirSync(IMG_DIR, { recursive: true });
 
-/* 目標：source='bowwwl' 且 img 是遠端網址的色款條目 */
+/* 目標：source='bowwwl' 或 屬於色款清單，且 img 是遠端網址的條目 */
 const targets = db.map((b, i) => ({ i, b }))
-  .filter(x => x.b.source === 'bowwwl' && /^https?:\/\//i.test(x.b.img || ''));
+  .filter(x => /^https?:\/\//i.test(x.b.img || '')
+    && (x.b.source === 'bowwwl' || colourwayKeys.has(frontKey(x.b.brand, x.b.model))));
 
 const from = Number(process.argv[2] || 0);
 const count = Number(process.argv[3] || targets.length);
