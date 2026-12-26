@@ -263,6 +263,14 @@ function renderCalendar() {
   renderCalendarDetail();
 }
 
+/* ── 宜忌 / 沖煞 / 值神 / 建除（compact_almanac.js 以 UMD 掛到 window） ── */
+function almanacOf(date) {
+  if (typeof window.whitekumaAlmanac === 'undefined') return null;
+  try {
+    return window.whitekumaAlmanac.almanac(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  } catch (e) { return null; }
+}
+
 function renderCalendarDetail() {
   const box = $('calendarDetail');
   if (!box) return;
@@ -297,8 +305,30 @@ function renderCalendarDetail() {
     '<small>' + (l ? esc(l.text) : '') + (fest ? ' · ' + esc(fest) : '') + '</small></div>';
 
   box.innerHTML = head +
+    almanacHtml(d) +
     (rows.length ? rows.join('') : '<div class="cal-detail-empty">這天沒有活動或標記</div>') +
     (canMark() ? '<button type="button" class="cal-add-btn" onclick="calOpenMarkDialog()">＋ 在這天加標記</button>' : '');
+}
+
+/* 宜忌沖煞區塊 */
+function almanacHtml(date) {
+  const a = almanacOf(date);
+  if (!a) return '';
+  const chips = [];
+  chips.push('<span class="cal-am-chip">日 ' + esc(a.dayGZ) + '</span>');
+  chips.push('<span class="cal-am-chip">月 ' + esc(a.monthGZ) + '</span>');
+  chips.push('<span class="cal-am-chip">值神 ' + esc(a.tianShen) + '（' + esc(a.tianShenType) + '·' + esc(a.tianShenLuck) + '）</span>');
+  chips.push('<span class="cal-am-chip">建除 ' + esc(a.zhiXing) + '</span>');
+  chips.push('<span class="cal-am-chip cal-am-chong">沖 ' + esc(a.chong) + '</span>');
+  chips.push('<span class="cal-am-chip cal-am-sha">煞 ' + esc(a.sha) + '</span>');
+
+  const yi = a.yi.length ? a.yi.join('、') : '诸事不宜';
+  const ji = a.ji.length ? a.ji.join('、') : '无';
+  return '<div class="cal-almanac">' +
+    '<div class="cal-am-chips">' + chips.join('') + '</div>' +
+    '<div class="cal-am-row cal-am-yi"><b>宜</b><span>' + esc(yi) + '</span></div>' +
+    '<div class="cal-am-row cal-am-ji"><b>忌</b><span>' + esc(ji) + '</span></div>' +
+    '</div>';
 }
 
 /* 誰可以加標記：總管理員或有「活動建立」權限者寫共用標記；

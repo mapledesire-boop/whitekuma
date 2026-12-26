@@ -16,6 +16,7 @@ import assert from 'node:assert';
 const ROOT = new URL('..', import.meta.url).pathname;
 const calSrc = readFileSync(ROOT + 'scripts/whitekuma_calendar.js', 'utf8');
 const lunarSrc = readFileSync(ROOT + 'scripts/compact_lunar.js', 'utf8');
+const almanacSrc = readFileSync(ROOT + 'scripts/compact_almanac.js', 'utf8');
 
 /* ── 假的 DOM ─────────────────────────────────────────────── */
 const els = {};
@@ -96,6 +97,13 @@ Object.assign(windowObj, {
   lunarFestival: lunarCtx.lunarFestival
 });
 
+/* ── 載入 almanac ────────────────────────────────────────── */
+const almanacCtx = vm.createContext({ module: undefined, define: undefined, console });
+vm.runInContext(almanacSrc, almanacCtx);
+Object.assign(windowObj, {
+  whitekumaAlmanac: almanacCtx.whitekumaAlmanac || (almanacCtx.window && almanacCtx.window.whitekumaAlmanac)
+});
+
 /* ── 載入 calendar（把 import 換成假的） ─────────────────── */
 const IMPORT_BLOCK = /^import \{[^}]*\} from "[^"]*";\n(?:import \{[^}]*\} from "[^"]*";\n)*/m;
 const patched = calSrc.replace(
@@ -171,7 +179,6 @@ check('明細顯示日期', /2026-12-30/.test(detail));
 check('明細顯示「報名中」', /報名中/.test(detail));
 check('明細顯示餐廳名', /台中金典酒店/.test(detail));
 check('明細顯示用餐時間', /18:30/.test(detail));
-
 windowObj.calPickDate('2026-12-20');
 const detail2 = els['calendarDetail'].innerHTML;
 check('已結束活動明細', /已結束/.test(detail2) && /大雅平價快炒/.test(detail2));
@@ -203,6 +210,37 @@ const sl = windowObj.solarToLunar;
 check('2026-12-26 是冬月十八', sl(new Date(2026, 11, 26)).text === '二〇二六年冬月十八', sl(new Date(2026, 11, 26)).text);
 check('2024-02-10 是正月初一', sl(new Date(2024, 1, 10)).text === '二〇二四年正月初一');
 check('2025-01-29 是正月初一', sl(new Date(2025, 0, 29)).text === '二〇二五年正月初一');
+
+console.log('\n=== 9. 宜忌沖煞 ===');
+windowObj.calPickDate('2026-12-26');
+const detail4 = els['calendarDetail'].innerHTML;
+check('明細有 cal-almanac 區塊', /class="cal-almanac"/.test(detail4));
+check('顯示「宜」', /cal-am-yi/.test(detail4));
+check('顯示「忌」', /cal-am-ji/.test(detail4));
+check('顯示沖', /cal-am-chong/.test(detail4));
+check('顯示煞', /cal-am-sha/.test(detail4));
+check('顯示值神', /值神/.test(detail4));
+check('顯示建除', /建除/.test(detail4));
+/* 已知值：2026-12-26 宜納採、忌嫁娶、沖(戊辰)龍、煞北、值神天刑黑道凶、建除開 */
+check('宜包含納採', /納採/.test(detail4));
+check('忌包含嫁娶', /嫁娶/.test(detail4));
+check('沖為戊辰龍', /戊辰/.test(detail4) && /龍/.test(detail4));
+check('煞為北', /煞北/.test(detail4) || /煞 北/.test(detail4));
+check('值神為天刑', /天刑/.test(detail4));
+check('建除為開', /建除 開/.test(detail4) || /建除開/.test(detail4));
+
+console.log('\n=== 10. 宜忌資料直接抽查 ===');
+const A = windowObj.whitekumaAlmanac;
+const am = A.almanac(2026, 12, 26);
+check('日干支甲戌', am.dayGZ === '甲戌', am.dayGZ);
+check('月干支庚子', am.monthGZ === '庚子', am.monthGZ);
+check('沖(戊辰)龍', am.chong === '(戊辰)龍', am.chong);
+check('煞北', am.sha === '北', am.sha);
+check('值神天刑', am.tianShen === '天刑', am.tianShen);
+check('黑道凶', am.tianShenType === '黑道' && am.tianShenLuck === '凶');
+check('建除開', am.zhiXing === '開', am.zhiXing);
+check('宜包含納採', am.yi.includes('納採'), am.yi.join(','));
+check('忌包含嫁娶', am.ji.includes('嫁娶'), am.ji.join(','));
 
 console.log('\n' + (fails === 0 ? '=== 全部通過 ✅ ===' : '=== 有 ' + fails + ' 項失敗 ❌ ==='));
 process.exit(fails === 0 ? 0 : 1);
