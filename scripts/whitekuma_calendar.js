@@ -134,11 +134,17 @@ function collectActivities() {
     if (!date) return;
     const deadline = Number(ev.drawDeadline || 0);
     const expired = deadline > 0 && deadline < Date.now();
+    /* 活動當天（或當天時間已過）→ 已結束 */
+    const isPast = eventHasPassed(date, time);
+    let kind, status;
+    if (isPast) { kind = 'closed'; status = '已結束'; }
+    else if (expired) { kind = 'soon'; status = '待開始'; }
+    else { kind = 'open'; status = '可報名'; }
     push(date, {
       time: time,
       title: (ev.restaurant ? stripUrl(ev.restaurant) + ' 聚餐' : '保齡球活動'),
-      kind: expired ? 'closed' : 'open',
-      status: expired ? '報名截止' : '報名中',
+      kind: kind,
+      status: status,
       eventKey: key,
       mealTime: ev.mealTime || ''
     });
@@ -173,6 +179,19 @@ function stripUrl(s) {
     const seg = u.pathname.split('/').filter(Boolean).pop();
     return seg ? decodeURIComponent(seg) : u.hostname;
   } catch (e) { return t; }
+}
+
+/* 活動是否已經過去（活動日已過，或當天但活動時間已到） */
+function eventHasPassed(date, time) {
+  const now = new Date();
+  const today = ymd(now);
+  if (date < today) return true;
+  if (date > today) return false;
+  /* 同一天：看活動時間。沒給時間就當還沒到（當天）。 */
+  if (!time) return false;
+  const hhmm = String(time).slice(0, 5);
+  const nowHHMM = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  return hhmm <= nowHHMM;
 }
 
 function collectMarks() {
@@ -230,8 +249,11 @@ function renderCalendar() {
     const badges = [];
     dayActs.slice(0, 2).forEach(a => {
       const cls = a.kind === 'open' ? 'cal-badge open'
-        : (a.kind === 'past' ? 'cal-badge past' : 'cal-badge closed');
-      const label = a.time ? a.time.slice(0, 5) : (a.kind === 'past' ? '完' : '活');
+        : (a.kind === 'soon' ? 'cal-badge soon'
+          : (a.kind === 'past' ? 'cal-badge past' : 'cal-badge closed'));
+      const label = a.kind === 'open' ? '可報名'
+        : (a.kind === 'soon' ? '待開始'
+          : (a.kind === 'past' ? '完' : '過'));
       badges.push('<span class="' + cls + '">' + esc(label) + '</span>');
     });
     dayMarks.slice(0, 2).forEach(mk => {
@@ -287,12 +309,22 @@ function renderCalendarDetail() {
 
   const rows = [];
   acts.forEach(a => {
-    rows.push('<div class="cal-row act ' + a.kind + '">' +
+    /* 可報名的活動 → 整列可點，直接開報名流程 */
+    const clickable = a.kind === 'open' && a.eventKey;
+    const cls = 'cal-row act ' + a.kind + (clickable ? ' clickable' : '');
+    const onclick = clickable
+      ? ' onclick="calGoSignup(\'' + a.eventKey.replace(/'/g, "\\'") + '\')"'
+      : '';
+    const goBtn = clickable
+      ? '<span class="cal-row-go">去報名 ▸</span>'
+      : '';
+    rows.push('<div class="' + cls + '"' + onclick + ' role="button" tabindex="0"' +
+      (clickable ? ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){calGoSignup(\'' + a.eventKey.replace(/'/g, "\\'") + '\')}"' : '') + '>' +
       '<span class="cal-row-time">' + esc(a.time ? a.time.slice(0, 5) : '—') + '</span>' +
       '<span class="cal-row-body"><b>' + esc(a.title) + '</b>' +
       '<small>' + esc(a.status || '') +
       (a.mealTime ? ' · 用餐 ' + esc(a.mealTime) : '') +
-      (a.teams ? ' · ' + a.teams + ' 隊' : '') + '</small></span></div>');
+      (a.teams ? ' · ' + a.teams + ' 隊' : '') + '</small></span>' + goBtn + '</div>');
   });
   marks.forEach(mk => {
     rows.push('<div class="cal-row mark">' +
@@ -406,6 +438,41 @@ window.calDeleteMark = async function () {
 window.calPickDate = function (ds) {
   calState.selected = ds;
   renderCalendar();
+};
+
+/* 從日曆跳到報名流程。
+   優先走主程式的報名卡點擊（signupCardAction），它會處理：
+     - 未登入 → 導向 Google 登入
+     - 已報名 → 彈取消確認
+     - 未報名 → 開「報名與用餐」視窗
+   若主程式還沒掛上 function（載入順序），就退回到捲動到報名區。 */
+window.calGoSignup = function (eventKey) {
+  const box = $('signupBox');
+  if (box) {
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+  }
+  if (typeof window.signupCardAction === 'function') {
+    try {
+      window.signupCardAction(eventKey);
+      return;
+    } catch (e) { console.error(e); }
+  }
+  /* 退路：主程式有 renderSignup 時先重畫，再定位到對應的卡片 */
+  if (typeof window.whitekumaRenderSignup === 'function') {
+    try { window.whitekumaRenderSignup(); } catch (e) { }
+  }
+  const key = String(eventKey || '');
+  if (key) {
+    setTimeout(() => {
+      const card = document.querySelector('.sg-ev-card[data-evkey="' + key.replace(/"/g, '\\"') + '"]');
+      if (card) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+        card.classList.add('cal-flash');
+        setTimeout(() => card.classList.remove('cal-flash'), 1600);
+      }
+    }, 260);
+  }
+  toast('請在下方「活動報名處」完成報名');
 };
 window.calPrevMonth = function () {
   const cur = calState.month || new Date();

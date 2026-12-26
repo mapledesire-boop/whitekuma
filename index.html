@@ -325,7 +325,8 @@
             max-width: 100%; overflow: hidden; text-overflow: ellipsis;
         }
         .cal-badge.open { background: var(--ok-bg); color: var(--ok-text); }
-        .cal-badge.closed { background: var(--warn-bg); color: var(--warn-text); }
+        .cal-badge.soon { background: var(--warn-bg); color: var(--warn-text); }
+        .cal-badge.closed { background: var(--surface-3); color: var(--text-faint); }
         .cal-badge.past { background: var(--surface-3); color: var(--text-faint); }
         .cal-badge.mark { background: var(--poke-purple-light); color: var(--poke-purple); }
         .cal-badge.more { background: transparent; color: var(--text-faint); }
@@ -367,6 +368,22 @@
         .cal-row.closed { border-left-color: var(--warn-text); background: var(--warn-bg); }
         .cal-row.past { border-left-color: var(--text-faint); }
         .cal-row.mark { border-left-color: var(--poke-purple); background: var(--poke-purple-light); }
+        /* 可報名的活動 → 可點擊的卡片 */
+        .cal-row.clickable { cursor: pointer; position: relative; }
+        .cal-row.clickable:hover { border-left-color: var(--ok-text); background: var(--ok-bg); }
+        .cal-row.clickable:focus-visible { outline: 2px solid var(--ok-text); outline-offset: 2px; }
+        .cal-row-go {
+            margin-left: auto; align-self: center; flex-shrink: 0;
+            font-size: 0.74rem; font-weight: 900; color: var(--ok-text);
+            background: var(--ok-bg); border-radius: 999px; padding: 4px 9px;
+        }
+        .cal-row.clickable:hover .cal-row-go { background: var(--ok-text); color: #fff; }
+        /* 從日曆跳過來時讓報名卡閃一下 */
+        .sg-ev-card.cal-flash { animation: calFlash 1.5s ease; }
+        @keyframes calFlash {
+            0%, 100% { box-shadow: none; }
+            20%, 60% { box-shadow: 0 0 0 3px var(--ok-text); }
+        }
         .cal-row-time {
             font-size: 0.78rem; font-weight: 900; color: var(--text-mid);
             min-width: 42px; flex-shrink: 0;
@@ -1757,6 +1774,7 @@
         html[data-layout="friendly"] .cal-lunar { font-size: 0.88rem; }
         html[data-layout="friendly"] .cal-wd { font-size: 0.98rem; }
         html[data-layout="friendly"] .cal-badge { font-size: 0.74rem; padding: 2px 6px; }
+        html[data-layout="friendly"] .cal-row-go { font-size: 0.94rem; padding: 7px 13px; }
         html[data-layout="friendly"] .cal-nav-btn { font-size: 1.04rem; min-height: 46px; padding: 8px 18px; }
         html[data-layout="friendly"] .cal-detail-head b { font-size: 1.12rem; }
         html[data-layout="friendly"] .cal-detail-head small { font-size: 0.94rem; }
@@ -8033,6 +8051,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
              未報名 → 彈出「報名與用餐」視窗，讓本人選活動／用餐
              已報名 → 維持原本的流程：跳警示視窗確認後取消報名
            截止後的名單已定案，任何情況都只提示找管理員。 */
+        /* 報名區的按鈕高度依內容變動 → 固定高度會讓長文字被切掉 */
+        /* 日曆模組的退路：從日曆跳過來時需要重畫報名區 */
+        window.whitekumaRenderSignup = function () { try { renderSignup(); } catch (e) { } };
+
         window.signupCardAction = function(key) {
             if (!authState.user) { signInWithGoogle(); return; }
             if (isSignupLocked(key)) {

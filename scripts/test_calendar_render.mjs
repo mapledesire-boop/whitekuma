@@ -165,7 +165,8 @@ check('報名中的活動有綠色標記', /cal-badge open/.test(gridHtml));
 /* 報名截止的那場在 2027-01-05 → 要切到一月才看得到 */
 windowObj.calNextMonth();
 const janHtml = els['calendarGrid'].innerHTML;
-check('報名截止的有橘色標記', /cal-badge closed/.test(janHtml));
+check('報名截止的有橘色標記', /cal-badge soon/.test(janHtml));
+check('顯示「待開始」', /待開始/.test(janHtml));
 windowObj.calPrevMonth();
 check('已結束的有灰色標記', /cal-badge past/.test(gridHtml));
 check('管理員標記有紫色標記', /cal-badge mark/.test(gridHtml));
@@ -176,19 +177,34 @@ console.log('\n=== 5. 明細 ===');
 windowObj.calPickDate('2026-12-30');
 const detail = els['calendarDetail'].innerHTML;
 check('明細顯示日期', /2026-12-30/.test(detail));
-check('明細顯示「報名中」', /報名中/.test(detail));
+check('明細顯示「可報名」', /可報名/.test(detail));
 check('明細顯示餐廳名', /台中金典酒店/.test(detail));
 check('明細顯示用餐時間', /18:30/.test(detail));
+/* 可報名的活動 → 可點擊、有「去報名」按鈕 */
+check('可報名活動可點擊', /cal-row act open clickable/.test(detail));
+check('有「去報名」按鈕', /去報名/.test(detail));
+check('帶上 eventKey', /calGoSignup\('2026-12-30T14:00'\)/.test(detail));
 windowObj.calPickDate('2026-12-20');
 const detail2 = els['calendarDetail'].innerHTML;
 check('已結束活動明細', /已結束/.test(detail2) && /大雅平價快炒/.test(detail2));
 check('隊伍數量顯示', /2 隊/.test(detail2));
+check('已結束的不可點擊', !/calGoSignup/.test(detail2));
 
 windowObj.calPickDate('2026-12-26');
 const detail3 = els['calendarDetail'].innerHTML;
 check('管理員標記明細', /管理員標記|獅子會聚會/.test(detail3));
 
+/* 報名已截止但活動還沒到 → 「待開始」，不可點擊報名 */
+windowObj.calNextMonth();
+windowObj.calPickDate('2027-01-05');
+const detailSoon = els['calendarDetail'].innerHTML;
+check('待開始狀態顯示', /待開始/.test(detailSoon));
+check('待開始不可點擊報名', !/calGoSignup/.test(detailSoon));
+windowObj.calPrevMonth();
+windowObj.calPickDate('2026-12-26');
+
 console.log('\n=== 6. 切月 ===');
+check('calGoSignup 函式存在', typeof windowObj.calGoSignup === 'function');
 const before = els['calendarMonthLabel'].innerHTML;
 windowObj.calNextMonth();
 const after = els['calendarMonthLabel'].innerHTML;
