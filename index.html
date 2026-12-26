@@ -276,6 +276,90 @@
         .perm-hidden { display: none !important; }
         body:not(.is-admin) #currentResultSection:has(#currentResult .empty-text) { display: none; }
 
+        /* ===== 活動日曆（含農民曆） ===== */
+        .cal-toolbar {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-bottom: 10px;
+        }
+        .cal-nav-btn {
+            border: 1.5px solid var(--border-soft); background: var(--surface-2); color: var(--text-mid);
+            border-radius: 999px; padding: 6px 14px; font-size: 0.84rem; font-weight: 800;
+            cursor: pointer; transition: var(--transition); min-height: 36px;
+        }
+        .cal-nav-btn:active { transform: scale(0.96); }
+        .cal-today-btn { color: var(--poke-purple); border-color: var(--border-soft); }
+        #calendarMonthLabel {
+            display: flex; flex-direction: column; align-items: flex-end; line-height: 1.35;
+        }
+        #calendarMonthLabel small { font-size: 0.72rem; color: var(--text-faint); font-weight: 700; }
+        .cal-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
+            background: var(--border-soft); border: 1.5px solid var(--border-soft);
+            border-radius: 12px; overflow: hidden;
+        }
+        .cal-wd {
+            background: var(--surface-3); color: var(--text-sub); text-align: center;
+            font-size: 0.74rem; font-weight: 900; padding: 6px 2px;
+        }
+        .cal-cell {
+            background: var(--card-bg); border: none; cursor: pointer;
+            min-height: 58px; padding: 4px 2px 3px;
+            display: flex; flex-direction: column; align-items: center; gap: 1px;
+            font-family: inherit; transition: var(--transition); position: relative;
+        }
+        .cal-cell:active { transform: scale(0.96); }
+        .cal-cell.out { background: var(--surface-2); opacity: 0.5; }
+        .cal-cell.today .cal-solar {
+            background: var(--poke-red); color: var(--on-accent);
+            border-radius: 999px; width: 22px; height: 22px;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .cal-cell.sel { background: var(--poke-purple-light); box-shadow: inset 0 0 0 2px var(--poke-purple); }
+        .cal-solar { font-size: 0.92rem; font-weight: 800; color: var(--text-main); line-height: 1.5; }
+        .cal-lunar { font-size: 0.66rem; color: var(--text-faint); font-weight: 700; line-height: 1.3; }
+        .cal-fest { color: var(--danger-text); font-weight: 900; }
+        .cal-badges { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; margin-top: 1px; }
+        .cal-badge {
+            font-size: 0.56rem; font-weight: 800; line-height: 1.4;
+            padding: 1px 4px; border-radius: 999px; white-space: nowrap;
+            max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+        }
+        .cal-badge.open { background: var(--ok-bg); color: var(--ok-text); }
+        .cal-badge.closed { background: var(--warn-bg); color: var(--warn-text); }
+        .cal-badge.past { background: var(--surface-3); color: var(--text-faint); }
+        .cal-badge.mark { background: var(--poke-purple-light); color: var(--poke-purple); }
+        .cal-badge.more { background: transparent; color: var(--text-faint); }
+        .cal-detail {
+            margin-top: 12px; border-top: 1.5px dashed var(--border-soft); padding-top: 10px;
+        }
+        .cal-detail-head { display: flex; flex-direction: column; margin-bottom: 8px; }
+        .cal-detail-head b { font-size: 0.92rem; color: var(--text-main); }
+        .cal-detail-head small { font-size: 0.74rem; color: var(--text-faint); font-weight: 700; }
+        .cal-detail-empty { font-size: 0.8rem; color: var(--text-faint); padding: 6px 0; }
+        .cal-row {
+            display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px;
+            border-radius: 10px; margin-bottom: 6px; background: var(--surface-2);
+            border-left: 3px solid var(--border-soft);
+        }
+        .cal-row.open { border-left-color: var(--ok-text); background: var(--ok-bg); }
+        .cal-row.closed { border-left-color: var(--warn-text); background: var(--warn-bg); }
+        .cal-row.past { border-left-color: var(--text-faint); }
+        .cal-row.mark { border-left-color: var(--poke-purple); background: var(--poke-purple-light); }
+        .cal-row-time {
+            font-size: 0.78rem; font-weight: 900; color: var(--text-mid);
+            min-width: 42px; flex-shrink: 0;
+        }
+        .cal-row-body { display: flex; flex-direction: column; gap: 2px; }
+        .cal-row-body b { font-size: 0.86rem; color: var(--text-main); }
+        .cal-row-body small { font-size: 0.72rem; color: var(--text-sub); font-weight: 700; }
+        .cal-add-btn {
+            margin-top: 6px; width: 100%; border: 1.5px dashed var(--border-soft);
+            background: var(--surface-2); color: var(--text-mid); border-radius: 10px;
+            padding: 9px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+            min-height: 40px; font-family: inherit;
+        }
+        .cal-add-btn:active { transform: scale(0.98); }
+
         /* ===== 報名區 ===== */
         .signup-meta { font-size: 0.82rem; color: var(--text-sub); margin-top: 4px; }
         .signup-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -1645,6 +1729,19 @@
         html[data-layout="friendly"] .section-header { margin-bottom: 16px; }
         /* 列表文字與小標 */
         html[data-layout="friendly"] .empty-text { font-size: 1.08rem; }
+        /* 日曆在長輩友善版型下放大字級與格高 */
+        html[data-layout="friendly"] .cal-cell { min-height: 78px; }
+        html[data-layout="friendly"] .cal-solar { font-size: 1.24rem; }
+        html[data-layout="friendly"] .cal-lunar { font-size: 0.88rem; }
+        html[data-layout="friendly"] .cal-wd { font-size: 0.98rem; }
+        html[data-layout="friendly"] .cal-badge { font-size: 0.74rem; padding: 2px 6px; }
+        html[data-layout="friendly"] .cal-nav-btn { font-size: 1.04rem; min-height: 46px; padding: 8px 18px; }
+        html[data-layout="friendly"] .cal-detail-head b { font-size: 1.12rem; }
+        html[data-layout="friendly"] .cal-detail-head small { font-size: 0.94rem; }
+        html[data-layout="friendly"] .cal-row-body b { font-size: 1.06rem; }
+        html[data-layout="friendly"] .cal-row-body small { font-size: 0.9rem; }
+        html[data-layout="friendly"] .cal-row-time { font-size: 0.98rem; }
+        html[data-layout="friendly"] .cal-add-btn { font-size: 1.02rem; min-height: 50px; }
         html[data-layout="friendly"] .hub-title { font-size: 1.24rem; font-weight: 900; }
         html[data-layout="friendly"] .hub-sub { font-size: 1rem; line-height: 1.7; }
         /* 表單標籤 */
@@ -1675,7 +1772,7 @@
             font-size: 0.98rem;
         }
         /* 次要按鈕（編輯、篩選、取消…）也要夠大不好按錯
-           ⚠️ 這些按鈕��多都帶 inline style（例如 style="font-size:0.78rem"），
+           ⚠️ 這些按鈕大多都帶 inline style（例如 style="font-size:0.78rem"），
            inline style 的優先度比一般規則高，所以這裡必須 !important 才贏得過。 */
         html[data-layout="friendly"] .btn-edit,
         html[data-layout="friendly"] .btn-danger,
@@ -2556,6 +2653,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 </style>
     <!-- Google Identity Services：iOS Safari 登入用（不依賴第三方儲存空間） -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- 農民曆換算表（精簡版，約 20KB；由 scripts/build_compact_lunar.mjs 產生） -->
+    <script src="scripts/compact_lunar.js" defer></script>
 </head>
 <body>
     <!-- 全域 Toast 提示容器 -->
@@ -2598,6 +2697,21 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         <div id="upcomingHistoryContent">
             <div class="empty-text">載入預訂對戰紀錄中...</div>
         </div>
+    </div>
+
+    <!-- 活動日曆（含農民曆）—— 放在「活動報名處」上方 -->
+    <div class="box" id="calendarBox" style="display:none;">
+        <div class="section-header">
+            <h3>📅 活動日曆</h3>
+            <span class="signup-count" id="calendarMonthLabel"></span>
+        </div>
+        <div class="cal-toolbar">
+            <button type="button" class="cal-nav-btn" onclick="calPrevMonth()" aria-label="上一個月">◀</button>
+            <button type="button" class="cal-nav-btn cal-today-btn" onclick="calToday()">今天</button>
+            <button type="button" class="cal-nav-btn" onclick="calNextMonth()" aria-label="下一個月">▶</button>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+        <div class="cal-detail" id="calendarDetail"></div>
     </div>
 
     <!-- 報名區 -->
@@ -2811,6 +2925,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openFriendlyAdminModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemCalendar" data-perm="admin" style="border-color:var(--poke-blue);background:var(--poke-blue-light);">
+                <div class="hub-title" style="color:var(--poke-blue);">📅 活動日曆</div>
+                <div class="hub-sub">含農民曆的月曆，自動標記所有活動（含報名中）</div>
+                <button type="button" class="hub-btn" style="background:var(--poke-blue);" onclick="closeAdminHub(); openCalendarAdminModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemTheme" data-perm="theme" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
                 <div class="hub-title" style="color:var(--poke-purple);">🎨 版面風格</div>
                 <div class="hub-sub">十種主題任選，立即切換全站外觀</div>
@@ -2841,6 +2961,77 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <div class="btn-action" style="margin-top: 14px;">
                 <button type="button" class="action-btn btn-secondary" onclick="closeDataCheckModal()">關閉</button>
                 <button type="button" class="action-btn btn-primary" onclick="renderDataCheckList()">🔄 重新檢查</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 活動日曆：後台開關（僅總管理員） -->
+    <div id="calendarAdminModal" class="modal-backdrop" style="display: none; z-index: 2500;">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>📅 活動日曆設定</h3>
+                <button type="button" class="modal-close" onclick="closeCalendarAdminModal()">✖</button>
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.75;">
+                首頁「活動報名處」上方有一個<strong>含農民曆</strong>的月曆，<br>
+                會自動標記所有活動：<strong>報名中的</strong>（綠色）、
+                <strong>報名截止的</strong>（橘色）、<strong>已結束的</strong>（灰色）。<br><br>
+                關閉後，全站所有人都看不到這個日曆（報名功能本身不受影響）。<br>
+                管理員還可以自己加標記（例如「聚餐」「停賽」「活動日」），會顯示在月曆上。
+            </p>
+
+            <div class="ms-diet-card" style="margin-bottom:16px;">
+                <div class="ms-diet-card-head">
+                    <span class="ms-diet-code">全站開關</span>
+                    <span>是否顯示日曆</span>
+                </div>
+                <div class="ms-diet-card-text" style="margin-bottom:12px;">
+                    關閉後日曆區塊會從首頁消失；重新開啟時原本的活動標記會全部回來。
+                </div>
+                <button type="button" class="action-btn" id="calendarAdminToggleBtn" onclick="toggleCalendarEnabled()"
+                        style="min-height:52px;font-size:1rem;font-weight:900;">讀取中…</button>
+            </div>
+
+            <div class="btn-action" style="margin-top:16px;">
+                <button type="button" class="action-btn btn-secondary" onclick="closeCalendarAdminModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 日曆：自訂標記編輯 -->
+    <div id="calendarMarkModal" class="modal-backdrop" style="display: none; z-index: 2600;">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3>🏷️ 日曆標記</h3>
+                <button type="button" class="modal-close" onclick="closeCalMarkModal()">✖</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <label style="font-size:0.84rem;font-weight:800;color:var(--text-sub);">
+                    日期
+                    <input type="date" id="calMarkDate" style="width:100%;margin-top:4px;">
+                </label>
+                <label style="font-size:0.84rem;font-weight:800;color:var(--text-sub);">
+                    標記文字（會顯示在月曆格子上）
+                    <input type="text" id="calMarkText" maxlength="12" placeholder="例：聚餐、停賽、活動日"
+                           style="width:100%;margin-top:4px;">
+                </label>
+                <label style="font-size:0.84rem;font-weight:800;color:var(--text-sub);">
+                    類型
+                    <select id="calMarkKind" style="width:100%;margin-top:4px;">
+                        <option value="custom">一般標記</option>
+                        <option value="meal">聚餐</option>
+                        <option value="stop">停賽</option>
+                        <option value="special">特別活動</option>
+                    </select>
+                </label>
+                <label style="font-size:0.84rem;font-weight:800;color:var(--text-sub);">
+                    備註（選填，只在點開那天時顯示）
+                    <input type="text" id="calMarkNote" maxlength="60" style="width:100%;margin-top:4px;">
+                </label>
+            </div>
+            <div class="btn-action" style="margin-top:16px;">
+                <button type="button" class="action-btn btn-secondary" onclick="calDeleteMark()">🗑️ 刪除標記</button>
+                <button type="button" class="action-btn btn-primary" onclick="calSaveMark()">💾 儲存</button>
             </div>
         </div>
     </div>
@@ -15305,5 +15496,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* 規格數字（從資料庫算，資料更新會跟著變） */
         updateBallSpecCount().catch(() => {});
     </script>
+    <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
+    <script type="module" src="scripts/whitekuma_calendar.js"></script>
 </body>
 </html>
