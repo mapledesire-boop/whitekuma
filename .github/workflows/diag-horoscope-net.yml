@@ -1,0 +1,26 @@
+name: 診斷：runner 抓 xzw.com
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: curl 基本檢查
+        run: |
+          echo "--- curl version"
+          curl -V
+          echo "--- DNS"
+          getent ahosts www.xzw.com | head -10
+          echo "--- default"
+          curl -s -o /dev/null -w "code=%{http_code} ip=%{remote_ip}\n" --max-time 30 https://www.xzw.com/fortune/aries/ || echo "exit=$?"
+          echo "--- forced ipv4"
+          curl -s -4 -o /dev/null -w "code=%{http_code} ip=%{remote_ip}\n" --max-time 30 https://www.xzw.com/fortune/aries/ || echo "exit=$?"
+          echo "--- verbose ipv4"
+          curl -sv -4 --max-time 30 https://www.xzw.com/fortune/aries/ -o /dev/null 2>&1 | tail -30
+          echo "--- plain http"
+          curl -s -o /dev/null -w "code=%{http_code} ip=%{remote_ip}\n" --max-time 30 http://www.xzw.com/fortune/aries/ || echo "exit=$?"
+          echo "--- other site sanity"
+          curl -s -o /dev/null -w "code=%{http_code}\n" --max-time 20 https://example.com || echo "exit=$?"
