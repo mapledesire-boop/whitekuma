@@ -21,7 +21,12 @@ permissions:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # ⚠️ 固定用 ubuntu-22.04，不要用 ubuntu-latest。
+    # ubuntu-latest（24.04）的 curl 是 8.18 + OpenSSL 3.5，
+    # 會直接拒絕 www.xzw.com 的舊式 TLS renegotiation：
+    #   error:0A000152:SSL routines::unsafe legacy renegotiation disabled
+    # 結果每頁都是 HTTP 0。ubuntu-22.04 是 curl 7.81 + OpenSSL 3.0 → 正常。
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
       - name: Checkout
