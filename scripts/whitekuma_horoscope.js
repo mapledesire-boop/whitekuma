@@ -26,6 +26,8 @@
 
 const HZ_STATE_KEY = 'bw-horoscope-sign';
 const HZ_VIEW_KEY = 'bw-horoscope-view';
+/* 使用者手動切過檢視模式 → 登入時不再強制切回星座（尊重使用者的選擇） */
+const HZ_VIEW_SET_KEY = 'bw-horoscope-view-manual';
 
 const HZ_SECTIONS = [
   ['overall', '綜合運勢', '🌈'],
@@ -136,6 +138,17 @@ function loadState() {
 function saveState() {
   try { localStorage.setItem(HZ_STATE_KEY, HZ_STATE.sign); } catch (e) { }
   try { localStorage.setItem(HZ_VIEW_KEY, HZ_STATE.view); } catch (e) { }
+}
+
+/* 使用者主動點了 tab → 記住，不要在下次登入時被覆蓋
+   （只有已登入時才算數：還沒登入就隨手點一下，不代表登入後不要看星座） */
+function markViewManual() {
+  if (!hzIsLoggedIn()) return;
+  try { localStorage.setItem(HZ_VIEW_SET_KEY, '1'); } catch (e) { }
+}
+
+function viewIsManual() {
+  try { return localStorage.getItem(HZ_VIEW_SET_KEY) === '1'; } catch (e) { return false; }
 }
 
 /* ── 資料載入 ─────────────────────────────────────────────────── */
@@ -396,6 +409,9 @@ function applyView(view) {
 }
 
 window.hzSwitchView = function (view) {
+  /* 由按鈕點進來的才視為「手動選擇」；
+     程式內部呼叫（例如登入時自動切換）不要打這個旗標。 */
+  markViewManual();
   applyView(view);
 };
 window.hzCurrentView = function () { return HZ_STATE.view; };
@@ -410,9 +426,21 @@ window.hzCurrentView = function () { return HZ_STATE.view; };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  /* 登入／會員資料載入完成 → 若在星座模式且有生日，重畫一次
-     （init 時通常還沒登入，會員資料也還沒到，所以要再補一次） */
-  const syncBirthday = () => {
+  /* 登入／會員資料載入完成 → 自動切到星座運勢，並套用生日對應的星座
+     （使用者的需求：「一登入就看到這個專案」）
+     init 時通常還沒登入，會員資料也還沒到，所以要再補一次。 */
+  const syncBirthday = (ev) => {
+    /* 登入事件：直接切到星座模式（使用者一登入就看得到） */
+    if (ev && ev.detail && 'user' in ev.detail) {
+      if (!ev.detail.user) return;      /* 登出 → 不動，讓他保留最後看的模式 */
+      /* 使用者自己手動切過 → 尊重他的選擇，不要強制切回來 */
+      if (viewIsManual()) return;
+      if (HZ_STATE.view !== 'horoscope') {
+        HZ_STATE.view = 'horoscope';
+        saveState();
+        applyView('horoscope');
+      }
+    }
     if (HZ_STATE.view !== 'horoscope') return;
     applyBirthdaySign();
     const ds = window.calCurrentDate && window.calCurrentDate();

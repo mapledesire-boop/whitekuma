@@ -148,6 +148,9 @@ function makeEl(id) {
     setAttribute() { }, getAttribute() { return null; }
   };
 }
+/* 記錄 document 監聽器，才能測「登入後自動切到星座」 */
+const docListeners = {};
+
 const document = {
   readyState: 'complete',
   documentElement: { getAttribute() { return null; }, setAttribute() { } },
@@ -157,7 +160,7 @@ const document = {
   },
   querySelectorAll() { return []; },
   querySelector() { return null; },
-  addEventListener() { }
+  addEventListener(type, fn) { (docListeners[type] = docListeners[type] || []).push(fn); }
 };
 
 const localStore = {};
@@ -384,6 +387,47 @@ await ok('生日格式不正確不會覆蓋', async () => {
   const before = profile.saved;
   await W.hzSaveBirthday('abc');
   assert.strictEqual(profile.saved, before, '不正確的生日被存進去了');
+});
+
+/* ── 登入後自動切到星座 ──────────────────────────────────────── */
+function fireDoc(type, detail) {
+  (docListeners[type] || []).forEach(fn => {
+    try { fn({ detail }); } catch (e) { /* 測試中忽略單一監聽器例外 */ }
+  });
+}
+
+await ok('登入後自動切到星座運勢', () => {
+  /* 清除「手動選過」旗標，模擬首次登入 */
+  delete localStore['bw-horoscope-view-manual'];
+  W.hzSwitchView('almanac');
+  delete localStore['bw-horoscope-view-manual'];
+  assert.strictEqual(state().view, 'almanac');
+
+  profile.loggedIn = true;
+  profile.bday = '1990-05-20';
+  fireDoc('authready', { user: { uid: 'u1' } });
+  assert.strictEqual(state().view, 'horoscope', '登入後沒有自動切到星座');
+});
+
+await ok('登入後同時套用生日對應的星座', () => {
+  assert.strictEqual(state().sign, 'taurus', '登入後沒有套用生日星座');
+});
+
+await ok('手動切過模式後，之後登入不會被強制蓋掉', () => {
+  /* 已登入狀態下點農民曆 → 記住手動選擇 */
+  W.hzSwitchView('almanac');
+  assert.strictEqual(state().view, 'almanac');
+  assert.strictEqual(localStore['bw-horoscope-view-manual'], '1', '手動選擇沒有記下來');
+
+  fireDoc('authready', { user: { uid: 'u1' } });
+  assert.strictEqual(state().view, 'almanac', '手動選的農民曆被強制蓋掉了');
+});
+
+await ok('登出不會動目前的檢視模式', () => {
+  W.hzSwitchView('horoscope');
+  delete localStore['bw-horoscope-view-manual'];
+  fireDoc('authready', { user: null });
+  assert.strictEqual(state().view, 'horoscope', '登出後模式被改了');
 });
 
 console.log('\n' + (failed ? '❌ 有 ' + failed + ' 個測試失敗' : '✅ 全部通過'));
