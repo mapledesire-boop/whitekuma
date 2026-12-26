@@ -361,6 +361,106 @@
         .cal-detail-head b { font-size: 0.92rem; color: var(--text-main); }
         .cal-detail-head small { font-size: 0.74rem; color: var(--text-faint); font-weight: 700; }
         .cal-detail-empty { font-size: 0.8rem; color: var(--text-faint); padding: 6px 0; }
+        /* ===== 農民曆 ↔ 星座 切換 ===== */
+        .cal-view-tabs {
+            display: flex; gap: 6px; margin-bottom: 10px;
+            background: var(--surface-3); border-radius: 999px; padding: 4px;
+        }
+        .cal-view-tab {
+            flex: 1 1 0; min-width: 0;
+            border: none; background: transparent; color: var(--text-sub);
+            font-family: inherit; font-size: 0.86rem; font-weight: 900;
+            padding: 9px 8px; border-radius: 999px; cursor: pointer;
+            transition: var(--transition); min-height: 40px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .cal-view-tab.on {
+            background: var(--poke-purple); color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+        }
+        .cal-view-tab:active { transform: scale(0.98); }
+        /* ===== 星座運勢面板 ===== */
+        .hz-panel { margin-top: 4px; }
+        .hz-empty {
+            font-size: 0.84rem; color: var(--text-faint); padding: 14px 4px; text-align: center;
+        }
+        .hz-retry {
+            margin-left: 6px; font-family: inherit; font-size: 0.82rem; font-weight: 800;
+            border: 1.5px solid var(--border-soft); background: var(--surface-3);
+            color: var(--text-main); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+        }
+        .hz-signs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+        }
+        .hz-sign {
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            border: 1.5px solid var(--border-soft); background: var(--surface-2);
+            color: var(--text-sub); border-radius: 12px; padding: 7px 2px;
+            font-family: inherit; font-size: 0.68rem; font-weight: 800; line-height: 1.2;
+            cursor: pointer; transition: var(--transition); min-height: 52px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hz-sign i { font-style: normal; font-size: 1.15rem; line-height: 1.1; }
+        .hz-sign.on {
+            border-color: var(--poke-purple); background: var(--poke-purple-light);
+            color: var(--poke-purple);
+        }
+        .hz-sign:active { transform: scale(0.96); }
+        .hz-periods {
+            display: flex; gap: 5px; margin-bottom: 12px;
+            background: var(--surface-3); border-radius: 999px; padding: 4px;
+        }
+        .hz-period {
+            flex: 1 1 0; min-width: 0; border: none; background: transparent;
+            color: var(--text-sub); font-family: inherit; font-size: 0.8rem; font-weight: 900;
+            padding: 7px 4px; border-radius: 999px; cursor: pointer;
+            transition: var(--transition); min-height: 36px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hz-period.on { background: var(--card-bg); color: var(--poke-purple); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+        .hz-head { margin-bottom: 10px; }
+        .hz-title {
+            display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+            font-size: 1rem; font-weight: 900; color: var(--text-main);
+        }
+        .hz-glyph { font-size: 1.35rem; line-height: 1; }
+        .hz-summary {
+            font-size: 0.78rem; font-weight: 800; color: var(--poke-purple);
+            background: var(--poke-purple-light); border-radius: 999px; padding: 2px 9px;
+        }
+        .hz-date { font-size: 0.72rem; color: var(--text-faint); font-weight: 700; margin-top: 3px; }
+        .hz-sec {
+            margin-bottom: 9px; padding: 10px 12px;
+            background: var(--surface-2); border: 1px solid var(--border-soft);
+            border-radius: 12px;
+        }
+        .hz-sec-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; margin-bottom: 5px;
+        }
+        .hz-sec-label {
+            font-size: 0.84rem; font-weight: 900; color: var(--text-main);
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .hz-sec-label i { font-style: normal; }
+        .hz-stars { font-size: 0.9rem; color: var(--warn-text); letter-spacing: 1px; white-space: nowrap; }
+        .hz-stars-none { color: var(--text-faint); }
+        .hz-sec-text {
+            margin: 0; font-size: 0.83rem; line-height: 1.72; color: var(--text-sub);
+            word-break: break-word;
+        }
+        .hz-lucky { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .hz-lucky-chip {
+            display: inline-flex; align-items: baseline; gap: 5px;
+            background: var(--surface-2); border: 1px solid var(--border-soft);
+            border-radius: 999px; padding: 4px 11px;
+            font-size: 0.78rem; font-weight: 800; color: var(--text-main);
+        }
+        .hz-lucky-chip b { font-size: 0.68rem; color: var(--text-faint); font-weight: 800; }
+        .hz-foot {
+            margin-top: 12px; text-align: center;
+            font-size: 0.68rem; color: var(--text-faint); font-weight: 700;
+        }
         /* ===== 宜忌 / 沖煞 ===== */
         .cal-almanac {
             margin: 8px 0 10px; padding: 10px 12px;
@@ -1854,6 +1954,22 @@
         html[data-layout="friendly"] .cal-am-chip { font-size: 0.9rem; padding: 5px 11px; }
         html[data-layout="friendly"] .cal-am-row b { font-size: 1rem; width: 34px; }
         html[data-layout="friendly"] .cal-am-row span { font-size: 1rem; line-height: 1.7; }
+        /* 星座版在友善版型下也要放大 */
+        html[data-layout="friendly"] .cal-view-tab { font-size: 1rem; min-height: 50px; }
+        html[data-layout="friendly"] .hz-signs { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        html[data-layout="friendly"] .hz-sign { font-size: 0.82rem; min-height: 66px; padding: 9px 2px; }
+        html[data-layout="friendly"] .hz-sign i { font-size: 1.5rem; }
+        html[data-layout="friendly"] .hz-period { font-size: 1rem; min-height: 46px; }
+        html[data-layout="friendly"] .hz-title { font-size: 1.2rem; }
+        html[data-layout="friendly"] .hz-summary { font-size: 0.94rem; padding: 4px 12px; }
+        html[data-layout="friendly"] .hz-date { font-size: 0.86rem; }
+        html[data-layout="friendly"] .hz-sec-label { font-size: 1rem; }
+        html[data-layout="friendly"] .hz-stars { font-size: 1.05rem; }
+        html[data-layout="friendly"] .hz-sec-text { font-size: 1rem; line-height: 1.85; }
+        html[data-layout="friendly"] .hz-lucky-chip { font-size: 0.94rem; padding: 6px 14px; }
+        html[data-layout="friendly"] .hz-lucky-chip b { font-size: 0.8rem; }
+        html[data-layout="friendly"] .hz-foot { font-size: 0.8rem; }
+        html[data-layout="friendly"] .hz-empty { font-size: 1rem; }
         html[data-layout="friendly"] .hub-title { font-size: 1.24rem; font-weight: 900; }
         html[data-layout="friendly"] .hub-sub { font-size: 1rem; line-height: 1.7; }
         /* 表單標籤 */
@@ -2902,6 +3018,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <h3>📅 活動日曆</h3>
             <span class="signup-count" id="calendarMonthLabel"></span>
         </div>
+        <!-- 農民曆 ↔ 星座 切換 -->
+        <div class="cal-view-tabs" role="tablist" aria-label="日曆內容切換">
+            <button type="button" class="cal-view-tab on" data-cal-view="almanac" role="tab"
+                aria-selected="true" onclick="hzSwitchView('almanac')">🌾 農民曆</button>
+            <button type="button" class="cal-view-tab" data-cal-view="horoscope" role="tab"
+                aria-selected="false" onclick="hzSwitchView('horoscope')">✨ 星座運勢</button>
+        </div>
         <div class="cal-toolbar">
             <button type="button" class="cal-nav-btn" onclick="calPrevMonth()" aria-label="上一個月">◀</button>
             <button type="button" class="cal-nav-btn cal-today-btn" onclick="calToday()">今天</button>
@@ -2909,6 +3032,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </div>
         <div class="cal-grid" id="calendarGrid"></div>
         <div class="cal-detail" id="calendarDetail"></div>
+        <!-- 星座版（與上面的月曆互斥顯示） -->
+        <div class="hz-panel" id="horoscopePanel" style="display:none;"></div>
     </div>
 
     <!-- 報名區 -->
@@ -15699,5 +15824,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
     <script type="module" src="scripts/whitekuma_calendar.js?v=20261226g"></script>
+    <script type="module" src="scripts/whitekuma_horoscope.js?v=20261226h"></script>
 </body>
 </html>

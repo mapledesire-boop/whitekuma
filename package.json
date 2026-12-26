@@ -1,0 +1,14 @@
+{
+  "name": "whitekuma",
+  "private": true,
+  "version": "1.0.0",
+  "description": "白熊保齡球隊網站（靜態站 + 每日自動更新的資料腳本）",
+  "scripts": {
+    "horoscope": "node scripts/fetch_horoscope.mjs",
+    "test:calendar": "node scripts/test_calendar_render.mjs",
+    "test:almanac": "node scripts/test_almanac.mjs"
+  },
+  "dependencies": {
+    "opencc-js": "^1.0.5"
+  }
+}

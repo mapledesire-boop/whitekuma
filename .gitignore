@@ -15,3 +15,8 @@ scraper/.bowwwl_index_cache.json
 scraper/.brand_sitemap_index_cache.json
 scraper/.wayback_storm_index_cache.json
 scraper/.wayback_storm_slugs.json
+
+# npm 套件（只有 scripts/fetch_horoscope.mjs 需要 opencc-js 來做簡→繁轉換；
+# 正式網站不需要 node_modules，Actions 會自己 npm install）
+node_modules/
+package-lock.json
