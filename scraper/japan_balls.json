@@ -450,6 +450,1043 @@
   "listText": "ABS"
  },
  {
+  "brand": "ABS",
+  "model": "ABSolution PLATINUM",
+  "url": "https://www.absbowling.co.jp/product/absolution-platinum/",
+  "title": "ABSolution PLATINUM",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/ABSolution_platinum.png",
+  "rg": "2.460",
+  "differential": "0.049",
+  "intDiff": "0.012",
+  "coreType": "Asymmetric",
+  "coverstock": "Platinum Reactive",
+  "core": "Modified Premium Core with 衝撃コアシステムⅢ",
+  "finish": "1000/3000/Diamond Compound Polish",
+  "hardness": "74～76°",
+  "color": "Platinum",
+  "weight": "11～16lbs",
+  "condition": "ミディアム",
+  "released": "2018-06",
+  "weights": {
+   "15": {
+    "rg": "2.460",
+    "diff": "0.049",
+    "mbDiff": "0.012"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Platinum Reactive",
+   "core": "Modified Premium Core with 衝撃コアシステムⅢ",
+   "rg": "15P 2.460",
+   "deltaRg": "15P 0.049",
+   "interDiff": "15P 0.012",
+   "finish": "1000/3000/Diamond Compound Polish",
+   "hardness": "74～76°",
+   "color": "Platinum",
+   "weight": "11～16lbs",
+   "condition": "ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/absolution-platinum/",
+  "source": "absbowling.co.jp",
+  "listText": "ABS"
+ },
+ {
+  "brand": "ABS",
+  "model": "ABSolution ACCEL",
+  "url": "https://www.absbowling.co.jp/product/absolution-accel/",
+  "title": "ABSolution ACCEL",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/absolution_accel.png",
+  "rg": "2.460",
+  "differential": "0.010",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "ACCEL REACTIVE",
+  "core": "NEW Premium Core with 衝撃コアシステムⅢ",
+  "finish": "2000/3000/POLISH",
+  "hardness": "74～76°",
+  "color": "Red Pearl / Purple Pearl",
+  "weight": "11～16lbs",
+  "condition": "ライト〜ミディアムライト",
+  "released": "2018-06",
+  "weights": {
+   "15": {
+    "rg": "2.460",
+    "diff": "0.010",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "ACCEL REACTIVE",
+   "core": "NEW Premium Core with 衝撃コアシステムⅢ",
+   "rg": "15P 2.460",
+   "deltaRg": "15P 0.010",
+   "interDiff": "対象コア（0.000）",
+   "finish": "2000/3000/POLISH",
+   "hardness": "74～76°",
+   "color": "Red Pearl / Purple Pearl",
+   "weight": "11～16lbs",
+   "condition": "ライト〜ミディアムライト"
+  },
+  "page": "https://www.absbowling.co.jp/product/absolution-accel/",
+  "source": "absbowling.co.jp",
+  "listText": "ABS"
+ },
+ {
+  "brand": "ABS",
+  "model": "GALAXY",
+  "url": "https://www.absbowling.co.jp/product/galaxy/",
+  "title": "GALAXY",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/galaxy_neptune.png",
+  "rg": "2.480",
+  "differential": "0.046",
+  "intDiff": "0.011",
+  "coreType": "Asymmetric",
+  "coverstock": "【NEPTUNE】GX8.5 / 【MERCURY】GX8.0 / 【JUPITER】GX7.5 / 【VENUS】GX7.0 / 【MARS】GX6.5",
+  "core": "Modified Premium Core 衝撃吸収コアシステムⅢ",
+  "finish": "【NEPTUNE】500Polish / 【MERCURY】600Polish / 【JUPITER】1,000Polish / 【VENUS】3,000Polish / 【MARS】10,000Polish",
+  "hardness": "74～76°",
+  "color": "【NEPTUNE】NEPTUNE GREEN / 【MERCURY】MERCURY BLACK / 【JUPITER】JUPITER BLUE / 【VENUS】VENUS PURPLE / 【MARS】MARS RED",
+  "weight": "10～16lbs",
+  "condition": "ライト〜ミディアムライト",
+  "released": "2016-05",
+  "weights": {
+   "15": {
+    "rg": "2.480",
+    "diff": "0.046",
+    "mbDiff": "0.011"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "【NEPTUNE】GX8.5 / 【MERCURY】GX8.0 / 【JUPITER】GX7.5 / 【VENUS】GX7.0 / 【MARS】GX6.5",
+   "core": "Modified Premium Core 衝撃吸収コアシステムⅢ",
+   "rg": "15P 2.480",
+   "deltaRg": "15P 0.046",
+   "interDiff": "15P 0.011",
+   "finish": "【NEPTUNE】500Polish / 【MERCURY】600Polish / 【JUPITER】1,000Polish / 【VENUS】3,000Polish / 【MARS】10,000Polish",
+   "hardness": "74～76°",
+   "color": "【NEPTUNE】NEPTUNE GREEN / 【MERCURY】MERCURY BLACK / 【JUPITER】JUPITER BLUE / 【VENUS】VENUS PURPLE / 【MARS】MARS RED",
+   "weight": "10～16lbs",
+   "condition": "ライト〜ミディアムライト"
+  },
+  "page": "https://www.absbowling.co.jp/product/galaxy/",
+  "source": "absbowling.co.jp",
+  "listText": "ABS"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Line TOUR PREMIUM INTEL Ⅲ",
+  "url": "https://www.absbowling.co.jp/product/accu-line-tour-premium-intel3/",
+  "title": "Accu Line TOUR PREMIUM INTEL Ⅲ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/10/acculine_tour_premium_intel3.png",
+  "rg": "2.523",
+  "differential": "0.040",
+  "intDiff": "0.012",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 2.0 Solid(LEVEL 2.0)",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Purple Solid",
+  "weight": "11～16lbs",
+  "condition": "ミディアム",
+  "released": "2026-11",
+  "weights": {
+   "11": {
+    "rg": "2.688",
+    "diff": "0.021",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.633",
+    "diff": "0.028",
+    "mbDiff": "0.008"
+   },
+   "13": {
+    "rg": "2.585",
+    "diff": "0.034",
+    "mbDiff": "0.010"
+   },
+   "14": {
+    "rg": "2.544",
+    "diff": "0.040",
+    "mbDiff": "0.011"
+   },
+   "15": {
+    "rg": "2.523",
+    "diff": "0.040",
+    "mbDiff": "0.012"
+   },
+   "16": {
+    "rg": "2.531",
+    "diff": "0.036",
+    "mbDiff": "0.010"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 2.0 Solid(LEVEL 2.0)",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.688 / 12P 2.633 / 13P 2.585 / 14P 2.544 / 15P 2.523 / 16P 2.531",
+   "deltaRg": "11P 0.021 / 12P 0.028 / 13P 0.034 / 14P 0.040 / 15P 0.040 / 16P 0.036",
+   "interDiff": "11P 0.006 / 12P 0.008 / 13P 0.010 / 14P 0.011 / 15P 0.012 / 16P 0.010",
+   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Purple Solid",
+   "weight": "11～16lbs",
+   "condition": "ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/accu-line-tour-premium-intel3/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "MEGA GRASP",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-mega-grasp/",
+  "title": "NANODESU MEGA GRASP",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/nanodesu_mega_grasp.png",
+  "rg": "2.501",
+  "differential": "0.045",
+  "intDiff": "0.014",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 6.0 Solid (LEVEL.6.0)",
+  "core": "Modified BIG Drum Core with 衝撃吸収コアシステムⅣ",
+  "finish": "#1000 Abralon",
+  "hardness": "74～76°",
+  "color": "Solid Black",
+  "weight": "11～16lbs",
+  "condition": "ミディアムヘビー～ヘビー",
+  "released": "2026-10",
+  "weights": {
+   "11": {
+    "rg": "2.717",
+    "diff": "0.015",
+    "mbDiff": "0.003"
+   },
+   "12": {
+    "rg": "2.656",
+    "diff": "0.022",
+    "mbDiff": "0.006"
+   },
+   "13": {
+    "rg": "2.584",
+    "diff": "0.034",
+    "mbDiff": "0.010"
+   },
+   "14": {
+    "rg": "2.521",
+    "diff": "0.044",
+    "mbDiff": "0.014"
+   },
+   "15": {
+    "rg": "2.501",
+    "diff": "0.045",
+    "mbDiff": "0.014"
+   },
+   "16": {
+    "rg": "2.497",
+    "diff": "0.043",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 6.0 Solid (LEVEL.6.0)",
+   "core": "Modified BIG Drum Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.717 / 12P 2.656 / 13P 2.584 / 14P 2.521 / 15P 2.501 / 16P 2.497",
+   "deltaRg": "11P 0.015 / 12P 0.022 / 13P 0.034 / 14P 0.044 / 15P 0.045 / 16P 0.043",
+   "interDiff": "11P 0.003 / 12P 0.006 / 13P 0.010 / 14P 0.014 / 15P 0.014 / 16P 0.014",
+   "finish": "#1000 Abralon",
+   "hardness": "74～76°",
+   "color": "Solid Black",
+   "weight": "11～16lbs",
+   "condition": "ミディアムヘビー～ヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-mega-grasp/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Drive Ⅶ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive7/",
+  "title": "NANODESU Accu Drive Ⅶ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/accu_dreive7.png",
+  "rg": "2.494",
+  "differential": "0.052",
+  "intDiff": "0.017",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 5.5 Pearl (LEVEL.5.5)",
+  "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "2 Tone Wine Red Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2026-07",
+  "weights": {
+   "11": {
+    "rg": "2.715",
+    "diff": "0.018",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.639",
+    "diff": "0.029",
+    "mbDiff": "0.010"
+   },
+   "13": {
+    "rg": "2.573",
+    "diff": "0.040",
+    "mbDiff": "0.014"
+   },
+   "14": {
+    "rg": "2.515",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   },
+   "15": {
+    "rg": "2.494",
+    "diff": "0.052",
+    "mbDiff": "0.017"
+   },
+   "16": {
+    "rg": "2.490",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 5.5 Pearl (LEVEL.5.5)",
+   "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.715 / 12P 2.639 / 13P 2.573 / 14P 2.515 / 15P 2.494 / 16P 2.490",
+   "deltaRg": "11P 0.018 / 12P 0.029 / 13P 0.040 / 14P 0.050 / 15P 0.052 / 16P 0.050",
+   "interDiff": "11P 0.006 / 12P 0.010 / 13P 0.014 / 14P 0.017 / 15P 0.017 / 16P 0.017",
+   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "2 Tone Wine Red Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-drive7/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Line TOUR PREMIUM Ⅸ",
+  "url": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b8/",
+  "title": "Accu Line TOUR PREMIUM Ⅸ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/acculine_tour_premium9.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 4.0 Pearl (LEVEL.4.0)",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Navy Pearl / Blue Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム〜ミディアムヘビー",
+  "released": "2026-03",
+  "weights": {
+   "11": {
+    "rg": "2.694",
+    "diff": "0.019",
+    "mbDiff": "0.005"
+   },
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.058",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 4.0 Pearl (LEVEL.4.0)",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.058",
+   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Navy Pearl / Blue Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム〜ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b8/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Drive Ⅵ",
+  "url": "https://www.absbowling.co.jp/product/product-584/",
+  "title": "NANODESU Accu Drive Ⅵ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/accu_drive6.png",
+  "rg": "2.464",
+  "differential": "0.050",
+  "intDiff": "0.021",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+  "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "2 Tone Pink Purple Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2025-10",
+  "weights": {
+   "11": {
+    "rg": "2.695",
+    "diff": "0.019",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.616",
+    "diff": "0.031",
+    "mbDiff": "0.011"
+   },
+   "13": {
+    "rg": "2.547",
+    "diff": "0.042",
+    "mbDiff": "0.015"
+   },
+   "14": {
+    "rg": "2.488",
+    "diff": "0.047",
+    "mbDiff": "0.020"
+   },
+   "15": {
+    "rg": "2.464",
+    "diff": "0.050",
+    "mbDiff": "0.021"
+   },
+   "16": {
+    "rg": "2.462",
+    "diff": "0.047",
+    "mbDiff": "0.019"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+   "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.695 / 12P 2.616 / 13P 2.547 / 14P 2.488 / 15P 2.464 / 16P 2.462",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.047 / 15P 0.050 / 16P 0.047",
+   "interDiff": "11P 0.006 / 12P 0.011 / 13P 0.015 / 14P 0.020 / 15P 0.021 / 16P 0.019",
+   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "2 Tone Pink Purple Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-584/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Line TOUR PREMIUM INTEL Ⅱ",
+  "url": "https://www.absbowling.co.jp/product/product-792/",
+  "title": "Accu Line TOUR PREMIUM INTEL Ⅱ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/acculine_tour_premium_intel2.png",
+  "rg": "2.523",
+  "differential": "0.040",
+  "intDiff": "0.012",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 3.0 Pearl (LEVEL.3.0)",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Red Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム",
+  "released": "2025-07",
+  "weights": {
+   "11": {
+    "rg": "2.688",
+    "diff": "0.021",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.633",
+    "diff": "0.028",
+    "mbDiff": "0.008"
+   },
+   "13": {
+    "rg": "2.585",
+    "diff": "0.034",
+    "mbDiff": "0.010"
+   },
+   "14": {
+    "rg": "2.544",
+    "diff": "0.040",
+    "mbDiff": "0.011"
+   },
+   "15": {
+    "rg": "2.523",
+    "diff": "0.040",
+    "mbDiff": "0.012"
+   },
+   "16": {
+    "rg": "2.531",
+    "diff": "0.036",
+    "mbDiff": "0.010"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 3.0 Pearl (LEVEL.3.0)",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.688 / 12P 2.633 / 13P 2.585 / 14P 2.544 / 15P 2.523 / 16P 2.531",
+   "deltaRg": "11P 0.021 / 12P 0.028 / 13P 0.034 / 14P 0.040 / 15P 0.040 / 16P 0.036",
+   "interDiff": "11P 0.006 / 12P 0.008 / 13P 0.010 / 14P 0.011 / 15P 0.012 / 16P 0.010",
+   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Red Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-792/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "AccuLine TOUR PREMIUM U 78 PEARL",
+  "url": "https://www.absbowling.co.jp/product/product-995/",
+  "title": "AccuLine TOUR PREMIUM U 78 PEARL",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/tour_premium_u78_pearl.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "#1000 Abralon",
+  "hardness": "78°",
+  "color": "Purple Pearl",
+  "weight": "12～16lbs",
+  "condition": "ライト～ミディアム",
+  "released": "2025-05",
+  "weights": {
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.048",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
+   "interDiff": "12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "#1000 Abralon",
+   "hardness": "78°",
+   "color": "Purple Pearl",
+   "weight": "12～16lbs",
+   "condition": "ライト～ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-995/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "AccuLine TOUR PREMIUM U 78 SOLID",
+  "url": "https://www.absbowling.co.jp/product/product-989/",
+  "title": "AccuLine TOUR PREMIUM U 78 SOLID",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/tour_premium_u78_solid.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "#4000 Abralon",
+  "hardness": "78°",
+  "color": "Black Solid",
+  "weight": "12～16lbs",
+  "condition": "ライト～ミディアム",
+  "released": "2025-05",
+  "weights": {
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.048",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
+   "interDiff": "12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "#4000 Abralon",
+   "hardness": "78°",
+   "color": "Black Solid",
+   "weight": "12～16lbs",
+   "condition": "ライト～ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-989/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Drive Ⅴ",
+  "url": "https://www.absbowling.co.jp/product/product-1000/",
+  "title": "NANODESU Accu Drive Ⅴ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/accu_drive5.png",
+  "rg": "2.494",
+  "differential": "0.052",
+  "intDiff": "0.017",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+  "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "2 Tone Violet Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2025-04",
+  "weights": {
+   "11": {
+    "rg": "2.715",
+    "diff": "0.018",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.639",
+    "diff": "0.029",
+    "mbDiff": "0.010"
+   },
+   "13": {
+    "rg": "2.573",
+    "diff": "0.040",
+    "mbDiff": "0.014"
+   },
+   "14": {
+    "rg": "2.515",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   },
+   "15": {
+    "rg": "2.494",
+    "diff": "0.052",
+    "mbDiff": "0.017"
+   },
+   "16": {
+    "rg": "2.490",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+   "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.715 / 12P 2.639 / 13P 2.573 / 14P 2.515 / 15P 2.494 / 16P 2.490",
+   "deltaRg": "11P 0.018 / 12P 0.029 / 13P 0.040 / 14P 0.050 / 15P 0.052 / 16P 0.050",
+   "interDiff": "11P 0.006 / 12P 0.010 / 13P 0.014 / 14P 0.017 / 15P 0.017 / 16P 0.017",
+   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "2 Tone Violet Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-1000/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Line TOUR PREMIUM Ⅷ",
+  "url": "https://www.absbowling.co.jp/product/product-1062/",
+  "title": "Accu Line TOUR PREMIUM Ⅷ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/acculine_tour_premium8.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Black Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2024-10",
+  "weights": {
+   "11": {
+    "rg": "2.694",
+    "diff": "0.019",
+    "mbDiff": "0.005"
+   },
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.048",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
+   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Black Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-1062/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Drive Ⅳ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b3/",
+  "title": "NANODESU Accu Drive Ⅳ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/05/accu_drive4.png",
+  "rg": "2.464",
+  "differential": "0.050",
+  "intDiff": "0.021",
+  "coreType": "Asymmetric",
+  "coverstock": "UG Nano-Thane 3.0 Pearl (Level 3.0)",
+  "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "3 Tone Blue Purple Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2024-06",
+  "weights": {
+   "11": {
+    "rg": "2.695",
+    "diff": "0.019",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.616",
+    "diff": "0.031",
+    "mbDiff": "0.011"
+   },
+   "13": {
+    "rg": "2.547",
+    "diff": "0.042",
+    "mbDiff": "0.015"
+   },
+   "14": {
+    "rg": "2.488",
+    "diff": "0.047",
+    "mbDiff": "0.020"
+   },
+   "15": {
+    "rg": "2.464",
+    "diff": "0.050",
+    "mbDiff": "0.021"
+   },
+   "16": {
+    "rg": "2.462",
+    "diff": "0.047",
+    "mbDiff": "0.019"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "UG Nano-Thane 3.0 Pearl (Level 3.0)",
+   "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.695 / 12P 2.616 / 13P 2.547 / 14P 2.488 / 15P 2.464 / 16P 2.462",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.047 / 15P 0.050 / 16P 0.047",
+   "interDiff": "11P 0.006 / 12P 0.011 / 13P 0.015 / 14P 0.020 / 15P 0.021 / 16P 0.019",
+   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "3 Tone Blue Purple Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b3/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "MAX GRASP",
+  "url": "https://www.absbowling.co.jp/product/product-1091/",
+  "title": "NANODESU MAX GRASP",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/nanodesu_max_grasp.png",
+  "rg": "2.464",
+  "differential": "0.056",
+  "intDiff": "0.017",
+  "coreType": "Asymmetric",
+  "coverstock": "UG Nano-thane 4.5 Solid (LEVEL.4.5)",
+  "core": "MAX BIG Drum Core with 衝撃吸収コアシステムⅣ",
+  "finish": "#1000 Abralon",
+  "hardness": "74～76°",
+  "color": "3 Tone Red Purple Solid",
+  "weight": "11～16lbs",
+  "condition": "ミディアムヘビー～ヘビー",
+  "released": "2024-04",
+  "weights": {
+   "11": {
+    "rg": "2.722",
+    "diff": "0.013",
+    "mbDiff": "0.002"
+   },
+   "12": {
+    "rg": "2.640",
+    "diff": "0.026",
+    "mbDiff": "0.007"
+   },
+   "13": {
+    "rg": "2.577",
+    "diff": "0.037",
+    "mbDiff": "0.011"
+   },
+   "14": {
+    "rg": "2.516",
+    "diff": "0.047",
+    "mbDiff": "0.014"
+   },
+   "15": {
+    "rg": "2.464",
+    "diff": "0.056",
+    "mbDiff": "0.017"
+   },
+   "16": {
+    "rg": "2.463",
+    "diff": "0.053",
+    "mbDiff": "0.017"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "UG Nano-thane 4.5 Solid (LEVEL.4.5)",
+   "core": "MAX BIG Drum Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.722 / 12P 2.640 / 13P 2.577 / 14P 2.516 / 15P 2.464 / 16P 2.463",
+   "deltaRg": "11P 0.013 / 12P 0.026 / 13P 0.037 / 14P 0.047 / 15P 0.056 / 16P 0.053",
+   "interDiff": "11P 0.002 / 12P 0.007 / 13P 0.011 / 14P 0.014 / 15P 0.017 / 16P 0.017",
+   "finish": "#1000 Abralon",
+   "hardness": "74～76°",
+   "color": "3 Tone Red Purple Solid",
+   "weight": "11～16lbs",
+   "condition": "ミディアムヘビー～ヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/product-1091/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Line TOUR PREMIUM Ⅶ",
+  "url": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b6/",
+  "title": "Accu Line TOUR PREMIUM Ⅶ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/acculine_tour_premium7.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "UG Nano-Thane 2.0 Active-Pearl (LEVEL.2.0)",
+  "core": "Modified Premium Core with 衝撃吸収コアシステムⅢ",
+  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Black Pearl / Red Pearl / Blue Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2023-12",
+  "weights": {
+   "11": {
+    "rg": "2.694",
+    "diff": "0.019",
+    "mbDiff": "0.005"
+   },
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.048",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "UG Nano-Thane 2.0 Active-Pearl (LEVEL.2.0)",
+   "core": "Modified Premium Core with 衝撃吸収コアシステムⅢ",
+   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
+   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Black Pearl / Red Pearl / Blue Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b6/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Drive Ⅲ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b2/",
+  "title": "NANODESU Accu Drive Ⅲ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/accu_drive3.png",
+  "rg": "2.494",
+  "differential": "0.052",
+  "intDiff": "0.017",
+  "coreType": "Asymmetric",
+  "coverstock": "UG Nano-Thane 2.5 Hybrid (Level2.5)",
+  "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "hardness": "74～76°",
+  "color": "Black Solid / Gunmetallic Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "2023-10",
+  "weights": {
+   "11": {
+    "rg": "2.715",
+    "diff": "0.018",
+    "mbDiff": "0.006"
+   },
+   "12": {
+    "rg": "2.639",
+    "diff": "0.029",
+    "mbDiff": "0.010"
+   },
+   "13": {
+    "rg": "2.573",
+    "diff": "0.040",
+    "mbDiff": "0.014"
+   },
+   "14": {
+    "rg": "2.515",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   },
+   "15": {
+    "rg": "2.494",
+    "diff": "0.052",
+    "mbDiff": "0.017"
+   },
+   "16": {
+    "rg": "2.490",
+    "diff": "0.050",
+    "mbDiff": "0.017"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "UG Nano-Thane 2.5 Hybrid (Level2.5)",
+   "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
+   "rg": "11P 2.715 / 12P 2.639 / 13P 2.573 / 14P 2.515 / 15P 2.494 / 16P 2.490",
+   "deltaRg": "11P 0.018 / 12P 0.029 / 13P 0.040 / 14P 0.050 / 15P 0.052 / 16P 0.050",
+   "interDiff": "11P 0.006 / 12P 0.010 / 13P 0.014 / 14P 0.017 / 15P 0.017 / 16P 0.017",
+   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+   "hardness": "74～76°",
+   "color": "Black Solid / Gunmetallic Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム～ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b2/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
   "brand": "NANODESU",
   "model": "Accu Drive Ⅱ",
   "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b1/",
@@ -2647,6 +3684,195 @@
   "listText": "NANODESU"
  },
  {
+  "brand": "NANODESU",
+  "model": "NANODESUSUPERIOR’17",
+  "url": "https://www.absbowling.co.jp/product/nanodesusuperior17/",
+  "title": "NANODESUSUPERIOR’17",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/nanodesu_superior17.png",
+  "rg": "2.463",
+  "differential": "0.054",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "NanoFlex SUPERIOR Solid With Fullerene C60",
+  "core": "Modified Foxhole Core",
+  "finish": "1000/3000/Diamond Polish",
+  "hardness": "74～76°",
+  "color": "Black/Blue Violet/Dark Liac",
+  "weight": "11～16lbs",
+  "condition": "ミディアム〜ミディアムヘビー",
+  "released": "2017-04",
+  "weights": {
+   "15": {
+    "rg": "2.463",
+    "diff": "0.054",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "NanoFlex SUPERIOR Solid With Fullerene C60",
+   "core": "Modified Foxhole Core",
+   "rg": "15P 2.463",
+   "deltaRg": "15P 0.054",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1000/3000/Diamond Polish",
+   "hardness": "74～76°",
+   "color": "Black/Blue Violet/Dark Liac",
+   "weight": "11～16lbs",
+   "condition": "ミディアム〜ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesusuperior17/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "PureRoll NANODESU",
+  "url": "https://www.absbowling.co.jp/product/pureroll-nanodesu/",
+  "title": "PureRoll NANODESU",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/pure_roll.png",
+  "rg": "2.460",
+  "differential": "0.060",
+  "intDiff": "0.020",
+  "coreType": "Asymmetric",
+  "coverstock": "Premium Pure Urethane With Nano/fullereneC60",
+  "core": "Modified VVI core With Magnet",
+  "finish": "1000.3000 Diamond Polish",
+  "hardness": "74～76°",
+  "color": "WINE RED",
+  "weight": "12～16lbs",
+  "condition": "ドライ～ライト",
+  "released": "2017-03",
+  "weights": {
+   "15": {
+    "rg": "2.460",
+    "diff": "0.060",
+    "mbDiff": "0.020"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Premium Pure Urethane With Nano/fullereneC60",
+   "core": "Modified VVI core With Magnet",
+   "rg": "15P 2.460",
+   "deltaRg": "15P 0.060",
+   "interDiff": "15P 0.020",
+   "finish": "1000.3000 Diamond Polish",
+   "hardness": "74～76°",
+   "color": "WINE RED",
+   "weight": "12～16lbs",
+   "condition": "ドライ～ライト"
+  },
+  "page": "https://www.absbowling.co.jp/product/pureroll-nanodesu/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Roll Ⅵ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b5/",
+  "title": "NANODESU Accu Roll Ⅵ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/accu_roll6.png",
+  "rg": "2.462",
+  "differential": "0.056",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "NanoFlex 83 Pearl With Fullerene C60",
+  "core": "Dia Symmetry Core",
+  "finish": "1000/3000/Diamond Compound Polish",
+  "hardness": "74～76°",
+  "color": "Cobalt Blue Pearl/Blue Pearl/Turquoise Pearl",
+  "weight": "11～16lbs",
+  "condition": "ミディアム〜ミディアムヘビー",
+  "released": "2017-02",
+  "weights": {
+   "15": {
+    "rg": "2.462",
+    "diff": "0.056",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "NanoFlex 83 Pearl With Fullerene C60",
+   "core": "Dia Symmetry Core",
+   "rg": "15P 2.462",
+   "deltaRg": "15P 0.056",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1000/3000/Diamond Compound Polish",
+   "hardness": "74～76°",
+   "color": "Cobalt Blue Pearl/Blue Pearl/Turquoise Pearl",
+   "weight": "11～16lbs",
+   "condition": "ミディアム〜ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b5/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "AccuLine PREMIUM2017",
+  "url": "https://www.absbowling.co.jp/product/acculine-premium2017/",
+  "title": "AccuLine PREMIUM2017",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/accu_line_premium2017.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.016",
+  "coreType": "Asymmetric",
+  "coverstock": "AVEX Premium β",
+  "core": "Modified Premium Core",
+  "finish": "1,000/3,000/10,000 Diamond POLISH",
+  "hardness": "74～76°",
+  "color": "L Green/L Blue/Blue",
+  "weight": "11～16lbs",
+  "condition": "ミディアム",
+  "released": "2016-12",
+  "weights": {
+   "11": {
+    "rg": "2.694",
+    "diff": "0.019",
+    "mbDiff": "0.005"
+   },
+   "12": {
+    "rg": "2.619",
+    "diff": "0.031",
+    "mbDiff": "0.009"
+   },
+   "13": {
+    "rg": "2.553",
+    "diff": "0.042",
+    "mbDiff": "0.012"
+   },
+   "14": {
+    "rg": "2.496",
+    "diff": "0.051",
+    "mbDiff": "0.015"
+   },
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.016"
+   },
+   "16": {
+    "rg": "2.471",
+    "diff": "0.048",
+    "mbDiff": "0.014"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "AVEX Premium β",
+   "core": "Modified Premium Core",
+   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
+   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
+   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
+   "finish": "1,000/3,000/10,000 Diamond POLISH",
+   "hardness": "74～76°",
+   "color": "L Green/L Blue/Blue",
+   "weight": "11～16lbs",
+   "condition": "ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/acculine-premium2017/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
   "brand": "PRO-am",
   "model": "ELITE PERFORMER SOLID",
   "url": "https://www.absbowling.co.jp/product/elite-performer-solid/",
@@ -4397,9 +5623,9 @@
  },
  {
   "brand": "PRO-am",
-  "model": "LASTINVADER",
+  "model": "LAST INVADER",
   "url": "https://www.absbowling.co.jp/product/lastinvader/",
-  "title": "LASTINVADER",
+  "title": "LAST INVADER",
   "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/last_invader.png",
   "rg": "2.500",
   "differential": "0.049",
@@ -4580,653 +5806,85 @@
   "listText": "PRO-am"
  },
  {
-  "brand": "NANODESU",
-  "model": "Accu Drive Ⅵ",
-  "url": "https://www.absbowling.co.jp/product/product-584/",
-  "title": "NANODESU Accu Drive Ⅵ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/accu_drive6.png",
-  "rg": "2.464",
-  "differential": "0.050",
-  "intDiff": "0.021",
-  "coreType": "Asymmetric",
-  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-  "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
+  "brand": "PRO-am",
+  "model": "BLUE RANGER",
+  "url": "https://www.absbowling.co.jp/product/blue-ranger/",
+  "title": "BLUE RANGER",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/blue_ranger.png",
+  "rg": "2.550",
+  "differential": "0.038",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "HYPER X PEARL REACTIVE",
+  "core": "EVER-TRUE SYMMETRICAL CORE",
+  "finish": "1500 Grit Polished",
   "hardness": "74～76°",
-  "color": "2 Tone Pink Purple Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2025-10",
-  "weights": {
-   "11": {
-    "rg": "2.695",
-    "diff": "0.019",
-    "mbDiff": "0.006"
-   },
-   "12": {
-    "rg": "2.616",
-    "diff": "0.031",
-    "mbDiff": "0.011"
-   },
-   "13": {
-    "rg": "2.547",
-    "diff": "0.042",
-    "mbDiff": "0.015"
-   },
-   "14": {
-    "rg": "2.488",
-    "diff": "0.047",
-    "mbDiff": "0.020"
-   },
-   "15": {
-    "rg": "2.464",
-    "diff": "0.050",
-    "mbDiff": "0.021"
-   },
-   "16": {
-    "rg": "2.462",
-    "diff": "0.047",
-    "mbDiff": "0.019"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-   "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.695 / 12P 2.616 / 13P 2.547 / 14P 2.488 / 15P 2.464 / 16P 2.462",
-   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.047 / 15P 0.050 / 16P 0.047",
-   "interDiff": "11P 0.006 / 12P 0.011 / 13P 0.015 / 14P 0.020 / 15P 0.021 / 16P 0.019",
-   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "2 Tone Pink Purple Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム～ミディアムヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-584/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Line TOUR PREMIUM INTEL Ⅱ",
-  "url": "https://www.absbowling.co.jp/product/product-792/",
-  "title": "Accu Line TOUR PREMIUM INTEL Ⅱ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/acculine_tour_premium_intel2.png",
-  "rg": "2.523",
-  "differential": "0.040",
-  "intDiff": "0.012",
-  "coreType": "Asymmetric",
-  "coverstock": "Nano-Bond 3.0 Pearl (LEVEL.3.0)",
-  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "Red Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム",
-  "released": "2025-07",
-  "weights": {
-   "11": {
-    "rg": "2.688",
-    "diff": "0.021",
-    "mbDiff": "0.006"
-   },
-   "12": {
-    "rg": "2.633",
-    "diff": "0.028",
-    "mbDiff": "0.008"
-   },
-   "13": {
-    "rg": "2.585",
-    "diff": "0.034",
-    "mbDiff": "0.010"
-   },
-   "14": {
-    "rg": "2.544",
-    "diff": "0.040",
-    "mbDiff": "0.011"
-   },
-   "15": {
-    "rg": "2.523",
-    "diff": "0.040",
-    "mbDiff": "0.012"
-   },
-   "16": {
-    "rg": "2.531",
-    "diff": "0.036",
-    "mbDiff": "0.010"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "Nano-Bond 3.0 Pearl (LEVEL.3.0)",
-   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.688 / 12P 2.633 / 13P 2.585 / 14P 2.544 / 15P 2.523 / 16P 2.531",
-   "deltaRg": "11P 0.021 / 12P 0.028 / 13P 0.034 / 14P 0.040 / 15P 0.040 / 16P 0.036",
-   "interDiff": "11P 0.006 / 12P 0.008 / 13P 0.010 / 14P 0.011 / 15P 0.012 / 16P 0.010",
-   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "Red Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-792/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "AccuLine TOUR PREMIUM U 78 PEARL",
-  "url": "https://www.absbowling.co.jp/product/product-995/",
-  "title": "AccuLine TOUR PREMIUM U 78 PEARL",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/tour_premium_u78_pearl.png",
-  "rg": "2.460",
-  "differential": "0.055",
-  "intDiff": "0.016",
-  "coreType": "Asymmetric",
-  "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
-  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-  "finish": "#1000 Abralon",
-  "hardness": "78°",
-  "color": "Purple Pearl",
-  "weight": "12～16lbs",
+  "color": "Cobalt/Sky Blue",
+  "weight": "10～16lbs",
   "condition": "ライト～ミディアム",
-  "released": "2025-05",
+  "released": "",
   "weights": {
-   "12": {
-    "rg": "2.619",
-    "diff": "0.031",
-    "mbDiff": "0.009"
-   },
-   "13": {
-    "rg": "2.553",
-    "diff": "0.042",
-    "mbDiff": "0.012"
-   },
-   "14": {
-    "rg": "2.496",
-    "diff": "0.051",
-    "mbDiff": "0.015"
-   },
    "15": {
-    "rg": "2.460",
-    "diff": "0.055",
-    "mbDiff": "0.016"
-   },
-   "16": {
-    "rg": "2.471",
-    "diff": "0.048",
-    "mbDiff": "0.014"
+    "rg": "2.550",
+    "diff": "0.038",
+    "mbDiff": "0.000"
    }
   },
   "specsRaw": {
-   "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
-   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-   "rg": "12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
-   "deltaRg": "12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
-   "interDiff": "12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
-   "finish": "#1000 Abralon",
-   "hardness": "78°",
-   "color": "Purple Pearl",
-   "weight": "12～16lbs",
+   "coverstock": "HYPER X PEARL REACTIVE",
+   "core": "EVER-TRUE SYMMETRICAL CORE",
+   "rg": "15P 2.550",
+   "deltaRg": "15P 0.038",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1500 Grit Polished",
+   "hardness": "74～76°",
+   "color": "Cobalt/Sky Blue",
+   "weight": "10～16lbs",
    "condition": "ライト～ミディアム"
   },
-  "page": "https://www.absbowling.co.jp/product/product-995/",
+  "page": "https://www.absbowling.co.jp/product/blue-ranger/",
   "source": "absbowling.co.jp",
-  "listText": ""
+  "listText": "PRO-am"
  },
  {
-  "brand": "NANODESU",
-  "model": "AccuLine TOUR PREMIUM U 78 SOLID",
-  "url": "https://www.absbowling.co.jp/product/product-989/",
-  "title": "AccuLine TOUR PREMIUM U 78 SOLID",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/tour_premium_u78_solid.png",
-  "rg": "2.460",
+  "brand": "PRO-am",
+  "model": "INVADER NEO",
+  "url": "https://www.absbowling.co.jp/product/invader-neo/",
+  "title": "INVADER NEO",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/inveder_neo.png",
+  "rg": "2.470",
   "differential": "0.055",
-  "intDiff": "0.016",
-  "coreType": "Asymmetric",
-  "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
-  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-  "finish": "#4000 Abralon",
-  "hardness": "78°",
-  "color": "Black Solid",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "XG77 SOLID REACTIVE",
+  "core": "TRAILBLAZERTM SYMMETRICAL CORE",
+  "finish": "1500 Grit Polished",
+  "hardness": "74～76°",
+  "color": "RED/BLACK/ORANGE",
   "weight": "12～16lbs",
-  "condition": "ライト～ミディアム",
-  "released": "2025-05",
+  "condition": "ミディアム～ミディアムヘビー",
+  "released": "",
   "weights": {
-   "12": {
-    "rg": "2.619",
-    "diff": "0.031",
-    "mbDiff": "0.009"
-   },
-   "13": {
-    "rg": "2.553",
-    "diff": "0.042",
-    "mbDiff": "0.012"
-   },
-   "14": {
-    "rg": "2.496",
-    "diff": "0.051",
-    "mbDiff": "0.015"
-   },
    "15": {
-    "rg": "2.460",
+    "rg": "2.470",
     "diff": "0.055",
-    "mbDiff": "0.016"
-   },
-   "16": {
-    "rg": "2.471",
-    "diff": "0.048",
-    "mbDiff": "0.014"
+    "mbDiff": "0.000"
    }
   },
   "specsRaw": {
-   "coverstock": "78D UG Low Crosslink Urethane With Nano /fullerene C60",
-   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-   "rg": "12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
-   "deltaRg": "12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
-   "interDiff": "12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
-   "finish": "#4000 Abralon",
-   "hardness": "78°",
-   "color": "Black Solid",
+   "coverstock": "XG77 SOLID REACTIVE",
+   "core": "TRAILBLAZERTM SYMMETRICAL CORE",
+   "rg": "15P 2.470",
+   "deltaRg": "15P 0.055",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1500 Grit Polished",
+   "hardness": "74～76°",
+   "color": "RED/BLACK/ORANGE",
    "weight": "12～16lbs",
-   "condition": "ライト～ミディアム"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-989/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Drive Ⅴ",
-  "url": "https://www.absbowling.co.jp/product/product-1000/",
-  "title": "NANODESU Accu Drive Ⅴ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/accu_drive5.png",
-  "rg": "2.494",
-  "differential": "0.052",
-  "intDiff": "0.017",
-  "coreType": "Asymmetric",
-  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-  "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "2 Tone Violet Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2025-04",
-  "weights": {
-   "11": {
-    "rg": "2.715",
-    "diff": "0.018",
-    "mbDiff": "0.006"
-   },
-   "12": {
-    "rg": "2.639",
-    "diff": "0.029",
-    "mbDiff": "0.010"
-   },
-   "13": {
-    "rg": "2.573",
-    "diff": "0.040",
-    "mbDiff": "0.014"
-   },
-   "14": {
-    "rg": "2.515",
-    "diff": "0.050",
-    "mbDiff": "0.017"
-   },
-   "15": {
-    "rg": "2.494",
-    "diff": "0.052",
-    "mbDiff": "0.017"
-   },
-   "16": {
-    "rg": "2.490",
-    "diff": "0.050",
-    "mbDiff": "0.017"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-   "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.715 / 12P 2.639 / 13P 2.573 / 14P 2.515 / 15P 2.494 / 16P 2.490",
-   "deltaRg": "11P 0.018 / 12P 0.029 / 13P 0.040 / 14P 0.050 / 15P 0.052 / 16P 0.050",
-   "interDiff": "11P 0.006 / 12P 0.010 / 13P 0.014 / 14P 0.017 / 15P 0.017 / 16P 0.017",
-   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "2 Tone Violet Pearl",
-   "weight": "11～16lbs",
    "condition": "ミディアム～ミディアムヘビー"
   },
-  "page": "https://www.absbowling.co.jp/product/product-1000/",
+  "page": "https://www.absbowling.co.jp/product/invader-neo/",
   "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Line TOUR PREMIUM Ⅷ",
-  "url": "https://www.absbowling.co.jp/product/product-1062/",
-  "title": "Accu Line TOUR PREMIUM Ⅷ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/acculine_tour_premium8.png",
-  "rg": "2.460",
-  "differential": "0.055",
-  "intDiff": "0.016",
-  "coreType": "Asymmetric",
-  "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-  "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "Black Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2024-10",
-  "weights": {
-   "11": {
-    "rg": "2.694",
-    "diff": "0.019",
-    "mbDiff": "0.005"
-   },
-   "12": {
-    "rg": "2.619",
-    "diff": "0.031",
-    "mbDiff": "0.009"
-   },
-   "13": {
-    "rg": "2.553",
-    "diff": "0.042",
-    "mbDiff": "0.012"
-   },
-   "14": {
-    "rg": "2.496",
-    "diff": "0.051",
-    "mbDiff": "0.015"
-   },
-   "15": {
-    "rg": "2.460",
-    "diff": "0.055",
-    "mbDiff": "0.016"
-   },
-   "16": {
-    "rg": "2.471",
-    "diff": "0.048",
-    "mbDiff": "0.014"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "Nano-Bond 5.0 Pearl (LEVEL.5.0)",
-   "core": "Modified Premium Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
-   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
-   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
-   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "Black Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム～ミディアムヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-1062/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Drive Ⅳ",
-  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b3/",
-  "title": "NANODESU Accu Drive Ⅳ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/05/accu_drive4.png",
-  "rg": "2.464",
-  "differential": "0.050",
-  "intDiff": "0.021",
-  "coreType": "Asymmetric",
-  "coverstock": "UG Nano-Thane 3.0 Pearl (Level 3.0)",
-  "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "3 Tone Blue Purple Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2024-06",
-  "weights": {
-   "11": {
-    "rg": "2.695",
-    "diff": "0.019",
-    "mbDiff": "0.006"
-   },
-   "12": {
-    "rg": "2.616",
-    "diff": "0.031",
-    "mbDiff": "0.011"
-   },
-   "13": {
-    "rg": "2.547",
-    "diff": "0.042",
-    "mbDiff": "0.015"
-   },
-   "14": {
-    "rg": "2.488",
-    "diff": "0.047",
-    "mbDiff": "0.020"
-   },
-   "15": {
-    "rg": "2.464",
-    "diff": "0.050",
-    "mbDiff": "0.021"
-   },
-   "16": {
-    "rg": "2.462",
-    "diff": "0.047",
-    "mbDiff": "0.019"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "UG Nano-Thane 3.0 Pearl (Level 3.0)",
-   "core": "Infinity Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.695 / 12P 2.616 / 13P 2.547 / 14P 2.488 / 15P 2.464 / 16P 2.462",
-   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.047 / 15P 0.050 / 16P 0.047",
-   "interDiff": "11P 0.006 / 12P 0.011 / 13P 0.015 / 14P 0.020 / 15P 0.021 / 16P 0.019",
-   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "3 Tone Blue Purple Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム～ミディアムヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b3/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "MAX GRASP",
-  "url": "https://www.absbowling.co.jp/product/product-1091/",
-  "title": "NANODESU MAX GRASP",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/nanodesu_max_grasp.png",
-  "rg": "2.464",
-  "differential": "0.056",
-  "intDiff": "0.017",
-  "coreType": "Asymmetric",
-  "coverstock": "UG Nano-thane 4.5 Solid (LEVEL.4.5)",
-  "core": "MAX BIG Drum Core with 衝撃吸収コアシステムⅣ",
-  "finish": "#1000 Abralon",
-  "hardness": "74～76°",
-  "color": "3 Tone Red Purple Solid",
-  "weight": "11～16lbs",
-  "condition": "ミディアムヘビー～ヘビー",
-  "released": "2024-04",
-  "weights": {
-   "11": {
-    "rg": "2.722",
-    "diff": "0.013",
-    "mbDiff": "0.002"
-   },
-   "12": {
-    "rg": "2.640",
-    "diff": "0.026",
-    "mbDiff": "0.007"
-   },
-   "13": {
-    "rg": "2.577",
-    "diff": "0.037",
-    "mbDiff": "0.011"
-   },
-   "14": {
-    "rg": "2.516",
-    "diff": "0.047",
-    "mbDiff": "0.014"
-   },
-   "15": {
-    "rg": "2.464",
-    "diff": "0.056",
-    "mbDiff": "0.017"
-   },
-   "16": {
-    "rg": "2.463",
-    "diff": "0.053",
-    "mbDiff": "0.017"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "UG Nano-thane 4.5 Solid (LEVEL.4.5)",
-   "core": "MAX BIG Drum Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.722 / 12P 2.640 / 13P 2.577 / 14P 2.516 / 15P 2.464 / 16P 2.463",
-   "deltaRg": "11P 0.013 / 12P 0.026 / 13P 0.037 / 14P 0.047 / 15P 0.056 / 16P 0.053",
-   "interDiff": "11P 0.002 / 12P 0.007 / 13P 0.011 / 14P 0.014 / 15P 0.017 / 16P 0.017",
-   "finish": "#1000 Abralon",
-   "hardness": "74～76°",
-   "color": "3 Tone Red Purple Solid",
-   "weight": "11～16lbs",
-   "condition": "ミディアムヘビー～ヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-1091/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Line TOUR PREMIUM Ⅶ",
-  "url": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b6/",
-  "title": "Accu Line TOUR PREMIUM Ⅶ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/acculine_tour_premium7.png",
-  "rg": "2.460",
-  "differential": "0.055",
-  "intDiff": "0.016",
-  "coreType": "Asymmetric",
-  "coverstock": "UG Nano-Thane 2.0 Active-Pearl (LEVEL.2.0)",
-  "core": "Modified Premium Core with 衝撃吸収コアシステムⅢ",
-  "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "Black Pearl / Red Pearl / Blue Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2023-12",
-  "weights": {
-   "11": {
-    "rg": "2.694",
-    "diff": "0.019",
-    "mbDiff": "0.005"
-   },
-   "12": {
-    "rg": "2.619",
-    "diff": "0.031",
-    "mbDiff": "0.009"
-   },
-   "13": {
-    "rg": "2.553",
-    "diff": "0.042",
-    "mbDiff": "0.012"
-   },
-   "14": {
-    "rg": "2.496",
-    "diff": "0.051",
-    "mbDiff": "0.015"
-   },
-   "15": {
-    "rg": "2.460",
-    "diff": "0.055",
-    "mbDiff": "0.016"
-   },
-   "16": {
-    "rg": "2.471",
-    "diff": "0.048",
-    "mbDiff": "0.014"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "UG Nano-Thane 2.0 Active-Pearl (LEVEL.2.0)",
-   "core": "Modified Premium Core with 衝撃吸収コアシステムⅢ",
-   "rg": "11P 2.694 / 12P 2.619 / 13P 2.553 / 14P 2.496 / 15P 2.460 / 16P 2.471",
-   "deltaRg": "11P 0.019 / 12P 0.031 / 13P 0.042 / 14P 0.051 / 15P 0.055 / 16P 0.048",
-   "interDiff": "11P 0.005 / 12P 0.009 / 13P 0.012 / 14P 0.015 / 15P 0.016 / 16P 0.014",
-   "finish": "800 AbralonダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "Black Pearl / Red Pearl / Blue Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム～ミディアムヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/accu-line-tour-premium-%e2%85%b6/",
-  "source": "absbowling.co.jp",
-  "listText": ""
- },
- {
-  "brand": "NANODESU",
-  "model": "Accu Drive Ⅲ",
-  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b2/",
-  "title": "NANODESU Accu Drive Ⅲ",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/accu_drive3.png",
-  "rg": "2.494",
-  "differential": "0.052",
-  "intDiff": "0.017",
-  "coreType": "Asymmetric",
-  "coverstock": "UG Nano-Thane 2.5 Hybrid (Level2.5)",
-  "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
-  "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-  "hardness": "74～76°",
-  "color": "Black Solid / Gunmetallic Pearl",
-  "weight": "11～16lbs",
-  "condition": "ミディアム～ミディアムヘビー",
-  "released": "2023-10",
-  "weights": {
-   "11": {
-    "rg": "2.715",
-    "diff": "0.018",
-    "mbDiff": "0.006"
-   },
-   "12": {
-    "rg": "2.639",
-    "diff": "0.029",
-    "mbDiff": "0.010"
-   },
-   "13": {
-    "rg": "2.573",
-    "diff": "0.040",
-    "mbDiff": "0.014"
-   },
-   "14": {
-    "rg": "2.515",
-    "diff": "0.050",
-    "mbDiff": "0.017"
-   },
-   "15": {
-    "rg": "2.494",
-    "diff": "0.052",
-    "mbDiff": "0.017"
-   },
-   "16": {
-    "rg": "2.490",
-    "diff": "0.050",
-    "mbDiff": "0.017"
-   }
-  },
-  "specsRaw": {
-   "coverstock": "UG Nano-Thane 2.5 Hybrid (Level2.5)",
-   "core": "Super Edge Core with 衝撃吸収コアシステムⅣ",
-   "rg": "11P 2.715 / 12P 2.639 / 13P 2.573 / 14P 2.515 / 15P 2.494 / 16P 2.490",
-   "deltaRg": "11P 0.018 / 12P 0.029 / 13P 0.040 / 14P 0.050 / 15P 0.052 / 16P 0.050",
-   "interDiff": "11P 0.006 / 12P 0.010 / 13P 0.014 / 14P 0.017 / 15P 0.017 / 16P 0.017",
-   "finish": "800 Abralon ダイヤモンドコンパウンドⅡポリッシュ",
-   "hardness": "74～76°",
-   "color": "Black Solid / Gunmetallic Pearl",
-   "weight": "11～16lbs",
-   "condition": "ミディアム～ミディアムヘビー"
-  },
-  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-drive-%e2%85%b2/",
-  "source": "absbowling.co.jp",
-  "listText": ""
+  "listText": "PRO-am"
  }
 ]

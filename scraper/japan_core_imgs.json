@@ -1,4 +1,9 @@
 {
+ "abs_absolution_accel": {
+  "brand": "ABS",
+  "model": "ABSolution ACCEL",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_accel.png"
+ },
  "abs_absolution_beam_plus": {
   "brand": "ABS",
   "model": "ABSolution BEAM PLUS",
@@ -19,6 +24,11 @@
   "model": "ABSolution EIGHT",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/07/core_absolution8.png"
  },
+ "abs_absolution_platinum": {
+  "brand": "ABS",
+  "model": "ABSolution PLATINUM",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_galaxy.png"
+ },
  "nanodesu_accu_line_tour_premium": {
   "brand": "NANODESU",
   "model": "Accu Line TOUR PREMIUM",
@@ -32,6 +42,11 @@
  "nanodesu_accu_line_tour_premium_2020復刻版": {
   "brand": "NANODESU",
   "model": "Accu Line TOUR PREMIUM（2020復刻版）",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/07/core_acculinepremum.png"
+ },
+ "nanodesu_acculine_premium2017": {
+  "brand": "NANODESU",
+  "model": "AccuLine PREMIUM2017",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/07/core_acculinepremum.png"
  },
  "nanodesu_acculine_tour_premium_u": {
@@ -94,6 +109,11 @@
   "model": "BLUE CORAL VENOM",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/07/core_blue_coral_venom.png"
  },
+ "pro_am_blue_ranger": {
+  "brand": "PRO-am",
+  "model": "BLUE RANGER",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_ranger-1.png"
+ },
  "motiv_blue_tank": {
   "brand": "MOTIV",
   "model": "BLUE TANK",
@@ -108,6 +128,11 @@
   "brand": "MOTIV",
   "model": "CARBIDE TANK",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/core_carbide_tank.png"
+ },
+ "motiv_chronic_paranoia": {
+  "brand": "MOTIV",
+  "model": "CHRONIC PARANOIA",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_chronic_paranoia.png"
  },
  "motiv_combat_tank": {
   "brand": "MOTIV",
@@ -329,6 +354,11 @@
   "model": "FRENZY",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/05/core_frenzy_blue.png"
  },
+ "abs_galaxy": {
+  "brand": "ABS",
+  "model": "GALAXY",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_galaxy.png"
+ },
  "900global_gear_300_formula": {
   "brand": "900GLOBAL",
   "model": "GEAR 300 FORMULA",
@@ -337,6 +367,11 @@
  "900global_gear_goliath": {
   "brand": "900GLOBAL",
   "model": "GEAR GOLIATH",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_gear_sss.png"
+ },
+ "900global_gear_s": {
+  "brand": "900GLOBAL",
+  "model": "GEAR S",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_gear_sss.png"
  },
  "900global_gear_ss": {
@@ -348,6 +383,11 @@
   "brand": "900GLOBAL",
   "model": "GEAR SSS",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_gear_sss.png"
+ },
+ "motiv_gold_revolt": {
+  "brand": "MOTIV",
+  "model": "GOLD REVOLT",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_revolt.png"
  },
  "motiv_golden_jackal": {
   "brand": "MOTIV",
@@ -449,10 +489,25 @@
   "model": "INCEPTION DCT",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_inception_dct_pearl.png"
  },
+ "900global_inception_pearl": {
+  "brand": "900GLOBAL",
+  "model": "INCEPTION PEARL",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_inception_pearl.png"
+ },
+ "900global_infrared": {
+  "brand": "900GLOBAL",
+  "model": "INFRARED",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_infrared.png"
+ },
  "pro_am_invader_encore": {
   "brand": "PRO-am",
   "model": "INVADER ENCORE",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/core_inv.png"
+ },
+ "pro_am_invader_neo": {
+  "brand": "PRO-am",
+  "model": "INVADER NEO",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_inveder_neo.png"
  },
  "pro_am_invader_phoenix": {
   "brand": "PRO-am",
@@ -479,6 +534,16 @@
   "model": "JACKAL GHOST V2",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_jackal_ghost_v2.png"
  },
+ "motiv_jackal_ghost": {
+  "brand": "MOTIV",
+  "model": "JACKAL GHOST",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_jackal_ghost.png"
+ },
+ "motiv_jackal_le": {
+  "brand": "MOTIV",
+  "model": "JACKAL LE",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_jakcal_le.png"
+ },
  "motiv_jackal_legacy": {
   "brand": "MOTIV",
   "model": "JACKAL LEGACY",
@@ -494,9 +559,9 @@
   "model": "JACKAL RISING",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_jackal_rising.png"
  },
- "pro_am_lastinvader": {
+ "pro_am_last_invader": {
   "brand": "PRO-am",
-  "model": "LASTINVADER",
+  "model": "LAST INVADER",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/09/core_inv.png"
  },
  "motiv_lethal_paranoia": {
@@ -614,10 +679,20 @@
   "model": "SUPER GRASP",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/core_super_grasp.png"
  },
+ "nanodesu_nanodesusuperior_8217_17": {
+  "brand": "NANODESU",
+  "model": "NANODESUSUPERIOR&#8217;17",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_accuroll5.png"
+ },
  "motiv_nuclear_forge": {
   "brand": "MOTIV",
   "model": "NUCLEAR FORGE",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/06/core_nuclear_forge.png"
+ },
+ "motiv_octane_carbon": {
+  "brand": "MOTIV",
+  "model": "OCTANE CARBON",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_octane_carbon.png"
  },
  "900global_ordnance_c4": {
   "brand": "900GLOBAL",
@@ -663,6 +738,11 @@
   "brand": "MOTIV",
   "model": "PRIDE",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/08/core_pride.png"
+ },
+ "motiv_primal_fear": {
+  "brand": "MOTIV",
+  "model": "PRIMAL FEAR",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_primal_rage50y_le.png"
  },
  "motiv_primal_rage_5_year_anniversary": {
   "brand": "MOTIV",
@@ -899,6 +979,11 @@
   "model": "PureRise NANODESU",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_pure_rise.png"
  },
+ "nanodesu_pureroll_nanodesu": {
+  "brand": "NANODESU",
+  "model": "PureRoll NANODESU",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_pure_roll.png"
+ },
  "pro_am_purple_ranger": {
   "brand": "PRO-am",
   "model": "PURPLE RANGER",
@@ -1094,6 +1179,11 @@
   "model": "TANK RAMPAGE PEARL",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/05/core_tank_rampage_pearl.png"
  },
+ "motiv_tank_rampage": {
+  "brand": "MOTIV",
+  "model": "TANK RAMPAGE",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_tank_rampage.png"
+ },
  "motiv_tank_yellowjacket": {
   "brand": "MOTIV",
   "model": "TANK YELLOWJACKET",
@@ -1159,10 +1249,20 @@
   "model": "TRIDENT QUEST",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_trident_quest.png"
  },
+ "900global_truth_pearl": {
+  "brand": "900GLOBAL",
+  "model": "TRUTH PEARL",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_truth_tour.png"
+ },
  "900global_truth_tour": {
   "brand": "900GLOBAL",
   "model": "TRUTH TOUR",
   "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_truth_tour.png"
+ },
+ "motiv_united_revolt": {
+  "brand": "MOTIV",
+  "model": "UNITED REVOLT",
+  "url": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_revolt.png"
  },
  "900global_vengeance_returns": {
   "brand": "900GLOBAL",

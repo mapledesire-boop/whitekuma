@@ -13849,5 +13849,41 @@
  "pro_am_conquest": {
   "file": "pro_am_conquest.webp",
   "bytes": 25908
+ },
+ "abs_absolution_platinum": {
+  "file": "abs_absolution_platinum.webp",
+  "bytes": 16108
+ },
+ "abs_absolution_accel": {
+  "file": "abs_absolution_accel.webp",
+  "bytes": 15970
+ },
+ "abs_galaxy": {
+  "file": "abs_galaxy.webp",
+  "bytes": 26978
+ },
+ "nanodesu_nanodesusuperior_17": {
+  "file": "nanodesu_nanodesusuperior_17.webp",
+  "bytes": 25000
+ },
+ "nanodesu_pureroll_nanodesu": {
+  "file": "nanodesu_pureroll_nanodesu.webp",
+  "bytes": 15356
+ },
+ "nanodesu_acculine_premium2017": {
+  "file": "nanodesu_acculine_premium2017.webp",
+  "bytes": 23076
+ },
+ "pro_am_last_invader": {
+  "file": "pro_am_last_invader.webp",
+  "bytes": 22994
+ },
+ "pro_am_blue_ranger": {
+  "file": "pro_am_blue_ranger.webp",
+  "bytes": 22516
+ },
+ "pro_am_invader_neo": {
+  "file": "pro_am_invader_neo.webp",
+  "bytes": 18752
  }
 }

@@ -7090,5 +7090,29 @@
  "track_theorem_purple_black": {
   "file": "core_track_theorem_purple_black.webp",
   "bytes": 11844
+ },
+ "abs_absolution_platinum": {
+  "file": "core_abs_absolution_platinum.webp",
+  "bytes": 10362
+ },
+ "abs_absolution_accel": {
+  "file": "core_abs_absolution_accel.webp",
+  "bytes": 11632
+ },
+ "nanodesu_pureroll_nanodesu": {
+  "file": "core_nanodesu_pureroll_nanodesu.webp",
+  "bytes": 11360
+ },
+ "nanodesu_acculine_premium2017": {
+  "file": "core_nanodesu_acculine_premium2017.webp",
+  "bytes": 10362
+ },
+ "abs_galaxy": {
+  "file": "core_abs_galaxy.webp",
+  "bytes": 10362
+ },
+ "pro_am_invader_neo": {
+  "file": "core_pro_am_invader_neo.webp",
+  "bytes": 15476
  }
 }
