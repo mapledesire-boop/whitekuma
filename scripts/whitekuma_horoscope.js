@@ -252,8 +252,7 @@ window.hzRenderForDate = function (ds) {
   if (!box) return;
   const rec = HZ_STATE.cache[ds];
   box.innerHTML = '<div class="hz-detail-head">🔮 <b>' + esc(ds) + '</b> 的星座運勢</div>' +
-    dayHtml(ds, rec) +
-    '<div class="hz-foot">資料來源：星座屋 xzw.com｜每日自動更新</div>';
+    dayHtml(ds, rec);
   if (!rec && !HZ_STATE.loading[ds]) {
     loadDay(ds).then(() => {
       /* 載入完成 → 重畫（期間使用者可能已換日期，所以要再確認一次） */
