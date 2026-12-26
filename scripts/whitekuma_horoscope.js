@@ -76,6 +76,11 @@ function esc(str) {
 /* 依「那一天」推斷星座（給第一次進來的人一個合理的預設） */
 function guessSign(date) {
   const m = date.getMonth() + 1, d = date.getDate();
+  return signFromMd(m, d);
+}
+
+/* 依月份＋日推星座（生日與日期推斷共用，避免兩份規則不一致） */
+function signFromMd(m, d) {
   const table = [
     ['capricorn', 12, 22, 1, 19],
     ['aquarius', 1, 20, 2, 18],
@@ -96,6 +101,17 @@ function guessSign(date) {
     else if (m === em && d <= ed) return slug;
   }
   return 'aries';
+}
+
+/* 依生日字串（YYYY-MM-DD）推星座 */
+function signFromBirthday(bday) {
+  const s = String(bday || '').trim();
+  const p = s.split('-');
+  if (p.length !== 3) return null;
+  const mo = Number(p[1]), d = Number(p[2]);
+  if (!mo || !d || mo > 12 || d > 31) return null;
+  const slug = signFromMd(mo, d);
+  return HZ_SIGNS.some(x => x[0] === slug) ? slug : null;
 }
 
 function parseYmd(s) {
@@ -214,6 +230,92 @@ function signPickerHtml(current) {
   ).join('') + '</div>';
 }
 
+/* ── 生日（星座自動對應）─────────────────────────────────────────
+ * Google 帳號的生日拿不到（People API 未啟用，403），
+ * 所以由會員自己填一次，存到 members/<uid>/birthday。
+ * 填完之後，切到星座模式會自動選到對應的星座。 */
+function hzBirthday() {
+  const p = window.wkProfile;
+  if (!p || typeof p.birthday !== 'function') return '';
+  try { return p.birthday() || ''; } catch (e) { return ''; }
+}
+
+function hzIsLoggedIn() {
+  const p = window.wkProfile;
+  if (!p || typeof p.isLoggedIn !== 'function') return false;
+  try { return !!p.isLoggedIn(); } catch (e) { return false; }
+}
+
+/* 生日列：已填 → 顯示日期＋對應星座；未填且已登入 → 給輸入框 */
+function birthdayHtml() {
+  if (!hzIsLoggedIn()) return '';
+  const b = hzBirthday();
+  if (b) {
+    const slug = signFromBirthday(b);
+    const meta = slug ? HZ_SIGNS.find(s => s[0] === slug) : null;
+    return '<div class="hz-bday">' +
+      '<span class="hz-bday-label">🎂 生日 ' + esc(b) + '</span>' +
+      (meta ? '<span class="hz-bday-sign">' + meta[2] + ' ' + esc(meta[1]) + '</span>' : '') +
+      '<button type="button" class="hz-bday-edit" onclick="hzEditBirthday()">更改</button>' +
+      '</div>';
+  }
+  return '<div class="hz-bday">' +
+    '<label class="hz-bday-label" for="hzBdayInput">🎂 填生日</label>' +
+    '<input type="date" id="hzBdayInput" class="hz-bday-input" max="' + todayStr() + '"' +
+    ' onchange="hzSaveBirthday(this.value)">' +
+    '<span class="hz-bday-hint">填了就會自動選對星座</span>' +
+    '</div>';
+}
+
+function todayStr() {
+  const n = new Date();
+  const p = n.getMonth() + 1, d = n.getDate();
+  return n.getFullYear() + '-' + (p < 10 ? '0' : '') + p + '-' + (d < 10 ? '0' : '') + d;
+}
+
+/* 儲存生日 → 立刻把星座切到對應的那一個 */
+window.hzSaveBirthday = async function (val) {
+  const p = window.wkProfile;
+  if (!p || typeof p.saveBirthday !== 'function') return;
+  const s = String(val == null ? '' : val).trim();
+  /* 格式先驗一次：不合規的生日不進資料庫（避免把壞值寫成權威值） */
+  if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    if (typeof window.alert === 'function') window.alert('格式不正確，請用 1990-05-20');
+    return;
+  }
+  await p.saveBirthday(s);
+  const b = hzBirthday();
+  const slug = signFromBirthday(b);
+  if (slug) {
+    HZ_STATE.sign = slug;
+    saveState();
+  }
+  const ds = window.calCurrentDate && window.calCurrentDate();
+  if (ds) window.hzRenderForDate(ds);
+};
+
+window.hzEditBirthday = function () {
+  const p = window.wkProfile;
+  if (!p || typeof p.saveBirthday !== 'function') return;
+  const cur = hzBirthday();
+  const v = window.prompt('請輸入生日（格式 1990-05-20），留空則清除：', cur);
+  if (v === null) return;
+  const s = String(v).trim();
+  if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) { window.alert('格式不正確，請用 1990-05-20'); return; }
+  window.hzSaveBirthday(s);
+};
+
+/* 切到星座模式時：有生日就用生日的星座 */
+function applyBirthdaySign() {
+  const b = hzBirthday();
+  if (!b) return false;
+  const slug = signFromBirthday(b);
+  if (!slug) return false;
+  HZ_STATE.sign = slug;
+  saveState();
+  return true;
+}
+
 function noDataHtml(ds, idx) {
   const range = (idx && idx.first && idx.last)
     ? '目前有 ' + idx.count + ' 天資料（' + idx.first + ' ～ ' + idx.last + '）'
@@ -243,7 +345,7 @@ function dayHtml(ds, rec) {
     '</div></div>';
 
   const secs = HZ_SECTIONS.map(s => sectionHtml(s[0], s[1], s[2], sign[s[0]])).join('');
-  return signPickerHtml(HZ_STATE.sign) + head + secs + luckyHtml(sign);
+  return signPickerHtml(HZ_STATE.sign) + birthdayHtml() + head + secs + luckyHtml(sign);
 }
 
 /* 給日曆模組呼叫：把「某一天」的星座運勢畫進明細區 */
@@ -282,6 +384,8 @@ function applyView(view) {
   const v = (view === 'horoscope') ? 'horoscope' : 'almanac';
   HZ_STATE.view = v;
   saveState();
+  /* 切到星座模式 → 有生日就自動選到生日對應的星座 */
+  if (v === 'horoscope') applyBirthdaySign();
   document.querySelectorAll('[data-cal-view]').forEach(b => {
     const on = b.getAttribute('data-cal-view') === v;
     b.classList.toggle('on', on);
@@ -305,6 +409,18 @@ window.hzCurrentView = function () { return HZ_STATE.view; };
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* 登入／會員資料載入完成 → 若在星座模式且有生日，重畫一次
+     （init 時通常還沒登入，會員資料也還沒到，所以要再補一次） */
+  const syncBirthday = () => {
+    if (HZ_STATE.view !== 'horoscope') return;
+    applyBirthdaySign();
+    const ds = window.calCurrentDate && window.calCurrentDate();
+    if (ds) window.hzRenderForDate(ds);
+  };
+  document.addEventListener('authready', syncBirthday);
+  document.addEventListener('wk:members', syncBirthday);
+  document.addEventListener('wk:birthday', syncBirthday);
 })();
 
 window.whitekumaHoroscope = {

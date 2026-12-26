@@ -311,4 +311,79 @@ await ok('選擇會存進 localStorage', () => {
   assert.strictEqual(localStore['bw-horoscope-view'], 'almanac');
 });
 
+/* ── 生日 → 星座自動對應 ──────────────────────────────────────── */
+const profile = {
+  loggedIn: false,
+  bday: '',
+  saved: null
+};
+windowObj.wkProfile = {
+  isLoggedIn: () => profile.loggedIn,
+  birthday: () => profile.bday,
+  saveBirthday: async (v) => { profile.saved = v; profile.bday = String(v || ''); }
+};
+
+await ok('未登入時不顯示生日輸入列', () => {
+  profile.loggedIn = false;
+  profile.bday = '';
+  W.hzSwitchView('horoscope');
+  const ds = dailyFiles[0].replace(/\.json$/, '');
+  windowObj.__selectedDate = ds;
+  W.hzRenderForDate(ds);
+  const html = els.calendarDetail.innerHTML;
+  assert.ok(html.indexOf('hz-bday') < 0, '未登入卻顯示生日列');
+});
+
+await ok('已登入但未填生日 → 顯示輸入框', () => {
+  profile.loggedIn = true;
+  profile.bday = '';
+  const ds = dailyFiles[0].replace(/\.json$/, '');
+  windowObj.__selectedDate = ds;
+  W.hzRenderForDate(ds);
+  const html = els.calendarDetail.innerHTML;
+  assert.ok(html.indexOf('hz-bday-input') >= 0, '沒有生日輸入框');
+  assert.ok(html.indexOf('填生日') >= 0, '沒有提示填生日');
+});
+
+await ok('填生日後會自動選到對應星座', async () => {
+  /* 1990-05-20 → 金牛座 */
+  await W.hzSaveBirthday('1990-05-20');
+  assert.strictEqual(profile.saved, '1990-05-20', '生日沒有存起來');
+  assert.strictEqual(state().sign, 'taurus', '星座沒有自動切到金牛座');
+  const html = els.calendarDetail.innerHTML;
+  assert.ok(html.indexOf('金牛座') >= 0, '沒渲染金牛座');
+  assert.ok(html.indexOf('hz-sign on') >= 0, '選取的星座沒有標示');
+  assert.ok(html.indexOf('1990-05-20') >= 0, '沒有顯示生日');
+});
+
+await ok('切到星座模式時會用生日的星座', () => {
+  W.hzPickSign('libra');
+  assert.strictEqual(state().sign, 'libra');
+  W.hzSwitchView('almanac');
+  W.hzSwitchView('horoscope');
+  assert.strictEqual(state().sign, 'taurus', '切回星座沒有套用生日星座');
+});
+
+await ok('生日對應表與日期推斷一致（邊界日）', () => {
+  /* 邊界：3/21 牡羊、4/19 牡羊；4/20 金牛 */
+  const cases = [
+    ['1990-03-21', 'aries'], ['1990-04-19', 'aries'],
+    ['1990-04-20', 'taurus'], ['1990-12-22', 'capricorn'],
+    ['1990-01-19', 'capricorn'], ['1990-01-20', 'aquarius']
+  ];
+  for (const [b, want] of cases) {
+    profile.bday = b;
+    W.hzSwitchView('almanac');
+    W.hzSwitchView('horoscope');
+    assert.strictEqual(state().sign, want, b + ' 應該是 ' + want);
+  }
+});
+
+await ok('生日格式不正確不會覆蓋', async () => {
+  profile.bday = '1990-05-20';
+  const before = profile.saved;
+  await W.hzSaveBirthday('abc');
+  assert.strictEqual(profile.saved, before, '不正確的生日被存進去了');
+});
+
 console.log('\n' + (failed ? '❌ 有 ' + failed + ' 個測試失敗' : '✅ 全部通過'));

@@ -464,6 +464,27 @@
             font-size: 0.78rem; font-weight: 800; color: var(--text-main);
         }
         .hz-lucky-chip b { font-size: 0.68rem; color: var(--text-faint); font-weight: 800; }
+        .hz-bday {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+            margin: 10px 0 2px; padding: 8px 12px;
+            background: var(--surface-2); border: 1px solid var(--border-soft);
+            border-radius: 12px; font-size: 0.82rem; color: var(--text-mid);
+        }
+        .hz-bday-label { font-weight: 800; color: var(--text-main); }
+        .hz-bday-sign { font-weight: 800; color: var(--poke-purple); }
+        .hz-bday-hint { font-size: 0.72rem; color: var(--text-faint); }
+        .hz-bday-input {
+            font-size: 0.9rem; padding: 5px 9px; border-radius: 9px;
+            border: 1.5px solid var(--border-soft); background: var(--surface-1);
+            color: var(--text-main); font-family: inherit;
+        }
+        .hz-bday-edit {
+            margin-left: auto; font-size: 0.72rem; font-weight: 800;
+            background: var(--surface-3); color: var(--text-mid);
+            border: 1.5px solid var(--border-soft); border-radius: 999px;
+            padding: 4px 11px; cursor: pointer;
+        }
+        .hz-bday-edit:hover { background: var(--border-soft); }
         /* ===== 宜忌 / 沖煞 ===== */
         .cal-almanac {
             margin: 8px 0 10px; padding: 10px 12px;
@@ -1971,6 +1992,9 @@
         html[data-layout="friendly"] .hz-sec-text { font-size: 1rem; line-height: 1.85; }
         html[data-layout="friendly"] .hz-lucky-chip { font-size: 0.94rem; padding: 6px 14px; }
         html[data-layout="friendly"] .hz-lucky-chip b { font-size: 0.8rem; }
+        html[data-layout="friendly"] .hz-bday { font-size: 0.96rem; padding: 10px 14px; }
+        html[data-layout="friendly"] .hz-bday-input { font-size: 1rem; padding: 7px 11px; }
+        html[data-layout="friendly"] .hz-bday-edit { font-size: 0.84rem; padding: 6px 14px; }
         html[data-layout="friendly"] .hz-empty { font-size: 1rem; }
         html[data-layout="friendly"] .hub-title { font-size: 1.24rem; font-weight: 900; }
         html[data-layout="friendly"] .hub-sub { font-size: 1rem; line-height: 1.7; }
@@ -7727,6 +7751,52 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             return all[authState.user.uid] || null;
         }
 
+        /* ==================== 生日（星座自動對應） ==================== */
+        /* Google 帳號的生日拿不到（People API 未啟用，實測 403），
+           所以由成員自己填一次，存到自己的 members/<uid>/birthday。
+           規則：members/$uid 的 .write 允許 auth.uid === $uid，
+           所以本人可寫；update() 不會洗掉同層既有的欄位。 */
+        function myBirthday() {
+            const m = myMember();
+            const b = m && m.birthday ? String(m.birthday).trim() : '';
+            return /^\d{4}-\d{2}-\d{2}$/.test(b) ? b : '';
+        }
+
+        window.wkSaveBirthday = async function(ds) {
+            const u = authState.user;
+            if (!u) { showToast('請先登入'); return; }
+            const s = String(ds || '').trim();
+            if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+                showToast('生日格式不正確');
+                return;
+            }
+            try {
+                if (s) {
+                    await update(ref(db, `members/${u.uid}`), { birthday: s });
+                } else {
+                    await remove(ref(db, `members/${u.uid}/birthday`));
+                }
+                /* 本地先同步一份，不要等監聽器回來
+                   （監聽器回來前星座模組會讀到舊值，會以為沒存成功）。 */
+                if (!memberState.members) memberState.members = {};
+                if (!memberState.members[u.uid]) memberState.members[u.uid] = {};
+                if (s) memberState.members[u.uid].birthday = s;
+                else delete memberState.members[u.uid].birthday;
+                document.dispatchEvent(new CustomEvent('wk:birthday', { detail: { birthday: s } }));
+                showToast(s ? '生日已儲存' : '已清除生日');
+            } catch (e) {
+                console.error('儲存生日失敗:', e);
+                showToast('儲存失敗：' + (e && e.code ? e.code : '未知錯誤'));
+            }
+        };
+
+        /* 給星座模組用的唯讀介面（跨 module 溝通用） */
+        window.wkProfile = {
+            isLoggedIn: () => !!(authState.user && authState.user.uid),
+            birthday: () => myBirthday(),
+            saveBirthday: window.wkSaveBirthday
+        };
+
         /* 顯示名稱：管理員對應的暱稱優先，否則用 Google 名稱 */
         function myNickname() {
             const m = myMember();
@@ -7809,7 +7879,11 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return;
             }
             try {
-                await set(ref(db, `members/${u.uid}`), {
+                /* ⚠️ 用 update() 而不是 set()：
+                   set() 會整個覆蓋 members/<uid>，
+                   會把「生日」birthday 與「長輩友善模式」friendlyMode 洗掉。
+                   update() 只補上缺的欄位，既有欄位保留。 */
+                await update(ref(db, `members/${u.uid}`), {
                     nickname: nickname,
                     email: u.email || '',
                     realName: u.displayName || '',
@@ -7879,6 +7953,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (cm && cm.style.display !== 'none') renderChildMemberList();
             /* 長輩友善模式：跟登入帳號綁定 → members/<uid>/friendlyMode */
             applyFriendlyBinding();
+            /* 成員資料更新 → 通知星座模組重新對應生日 */
+            document.dispatchEvent(new CustomEvent('wk:members'));
             /* 開啟人數統計（管理員用） */
             renderFriendlyAdminUsers();
         }
@@ -15824,6 +15900,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
     <script type="module" src="scripts/whitekuma_calendar.js?v=20261226h"></script>
-    <script type="module" src="scripts/whitekuma_horoscope.js?v=20261226j"></script>
+    <script type="module" src="scripts/whitekuma_horoscope.js?v=20261226k"></script>
 </body>
 </html>
