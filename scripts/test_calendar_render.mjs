@@ -54,7 +54,9 @@ const dbData = {
   },
   'historyRounds': [
     { eventDate: '2026-12-20T14:00', restaurantName: '大雅平價快炒', teams: [['A', 'B'], ['C', 'D']] },
-    { eventDate: '2026-12-02T14:00', restaurantName: '老地方', teams: [['E', 'F']] }
+    { eventDate: '2026-12-02T14:00', restaurantName: '老地方', teams: [['E', 'F']] },
+    /* 已抽籤確定、但日期還沒到 → 應該是「待開始」而不是「已結束」 */
+    { eventDate: '2027-01-20T14:00', restaurantName: '法森', teams: [['A', 'B'], ['C', 'D'], ['E', 'F']] }
   ],
   'members/u1/calendarMarks': {
     '2026-12-27': { text: '我自己排練', kind: 'custom' }
@@ -200,6 +202,20 @@ windowObj.calPickDate('2027-01-05');
 const detailSoon = els['calendarDetail'].innerHTML;
 check('待開始狀態顯示', /待開始/.test(detailSoon));
 check('待開始不可點擊報名', !/calGoSignup/.test(detailSoon));
+windowObj.calPrevMonth();
+windowObj.calPickDate('2026-12-26');
+
+/* 已抽籤確定但日期還沒到 → 「待開始」，不可點擊報名 */
+windowObj.calNextMonth();
+windowObj.calPickDate('2027-01-20');
+const detailFixed = els['calendarDetail'].innerHTML;
+check('已確定的未來活動顯示「待開始」', /待開始/.test(detailFixed));
+check('已確定的未來活動不是「已結束」', !/已結束/.test(detailFixed));
+check('已確定的未來活動不可點擊報名', !/calGoSignup/.test(detailFixed));
+check('已確定的未來活動顯示隊伍數', /3 隊/.test(detailFixed));
+/* 格子上的 badge 也要是橘色「待開始」 */
+const janHtml2 = els['calendarGrid'].innerHTML;
+check('已確定的未來活動格子顯示橘色 soon', /cal-badge soon/.test(janHtml2));
 windowObj.calPrevMonth();
 windowObj.calPickDate('2026-12-26');
 

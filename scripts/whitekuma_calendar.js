@@ -137,7 +137,7 @@ function collectActivities() {
     /* 活動當天（或當天時間已過）→ 已結束 */
     const isPast = eventHasPassed(date, time);
     let kind, status;
-    if (isPast) { kind = 'closed'; status = '已結束'; }
+    if (isPast) { kind = 'past'; status = '已結束'; }
     else if (expired) { kind = 'soon'; status = '待開始'; }
     else { kind = 'open'; status = '可報名'; }
     push(date, {
@@ -159,11 +159,14 @@ function collectActivities() {
     if (!date) return;
     /* 同一場若仍在 openEvents（還沒抽籤）就不重複列 */
     if ((out[date] || []).some(x => x.eventKey === rk)) return;
+    /* 活動已確定、但日期還沒到 → 待開始（不是已結束）
+       已確定 = 已經抽籤完成並歸檔到 historyRounds（也就是「未來對戰圖鑑」） */
+    const rPast = eventHasPassed(date, parts[1] || '');
     push(date, {
       time: parts[1] || '',
       title: (r.restaurantName ? r.restaurantName + ' 聚餐' : '保齡球活動'),
-      kind: 'past',
-      status: '已結束',
+      kind: (rPast ? 'past' : 'soon'),
+      status: (rPast ? '已結束' : '待開始'),
       eventKey: rk,
       teams: (r.teams || []).length
     });
@@ -250,10 +253,9 @@ function renderCalendar() {
     dayActs.slice(0, 2).forEach(a => {
       const cls = a.kind === 'open' ? 'cal-badge open'
         : (a.kind === 'soon' ? 'cal-badge soon'
-          : (a.kind === 'past' ? 'cal-badge past' : 'cal-badge closed'));
+          : 'cal-badge past');
       const label = a.kind === 'open' ? '可報名'
-        : (a.kind === 'soon' ? '待開始'
-          : (a.kind === 'past' ? '完' : '過'));
+        : (a.kind === 'soon' ? '待開始' : '完');
       badges.push('<span class="' + cls + '">' + esc(label) + '</span>');
     });
     dayMarks.slice(0, 2).forEach(mk => {
