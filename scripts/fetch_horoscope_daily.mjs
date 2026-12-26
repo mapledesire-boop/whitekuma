@@ -30,6 +30,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildView, parseDateLabel, tradWalk } from './horoscope_parse.mjs';
+import { taipeiToday, addDays, pad2, resolveMonthDay } from './_tz.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'scripts', 'horoscope', 'daily');
@@ -49,16 +50,7 @@ const FUTURE_DAYS = 7;
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-function pad2(n) { return (n < 10 ? '0' : '') + n; }
-function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 function ymdCompact(ds) { return ds.replace(/-/g, ''); }
-function parseYmd(s) {
-  const p = String(s || '').split('-');
-  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-}
-function addDays(d, n) {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-}
 
 /* 用 curl 抓，不用 fetch / node:https。
  * 原因：
@@ -122,6 +114,7 @@ function writeAtomic(file, data) {
 async function fetchDay(ds) {
   const compact = ymdCompact(ds);
   const out = { date: ds, signs: {} };
+  const today = taipeiToday();
   const results = await Promise.all(SIGNS.map(async ([slug, name]) => {
     const url = `https://www.xzw.com/fortune/${slug}/${compact}.html`;
     try {
@@ -130,7 +123,16 @@ async function fetchDay(ds) {
       if (!view.overall || !view.overall.text || view.overall.text.length < 10) {
         return { slug, name, ok: false, reason: '內容不完整' };
       }
-      return { slug, name, ok: true, view, label: parseDateLabel(html) };
+      /* ⚠️ 檢查頁面上的日期真的���我們要的那一天。
+       * 來源站有時會對不存在的日期回傳「今日」的頁面（而不是 404），
+       * 那時候資料看起來完整、實際上是另一天的運勢，
+       * 存進去會讓使用者看到錯的日期。把這種情況當成抓取失敗。 */
+      const label = parseDateLabel(html);
+      const labelDs = resolveMonthDay(label, today);
+      if (labelDs && labelDs !== ds) {
+        return { slug, name, ok: false, reason: '日期不符（頁面顯示 ' + label + ' → ' + labelDs + '）' };
+      }
+      return { slug, name, ok: true, view, label };
     } catch (e) {
       return { slug, name, ok: false, reason: e.message };
     }
@@ -142,6 +144,14 @@ async function fetchDay(ds) {
   }
   if (failed.length) {
     /* 這一天不完整 → 不寫檔（寧可缺一天，也不要顯示半套資料） */
+    /* ⚠️ 但要區分「來源站還沒publish」跟「真的抓失敗」：
+     *   來源站只預測到未來 7 天，再往後的日期是 HTTP 404（正常的、預期的）。
+     *   早期版本沒有區分 → 每天排程都會因為「最後一天 404」而 exit 1，
+     *   結果整條更新流程天天都是紅色的（但資料其實有抓到）。
+     *   404 → 視為「還沒發布」，不算失敗（其他星座也都是 404 才算）。
+     *   其他錯誤（502／內容不完整／日期不符）→ 才是真的失敗。 */
+    const all404 = failed.every(f => /HTTP 404/.test(f));
+    if (all404) return { ok: false, notPublished: true, failed };
     return { ok: false, failed };
   }
   return { ok: true, data: tradWalk(out) };
@@ -167,37 +177,50 @@ async function main() {
   const opt = parseArgs();
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  /* ⚠️ 用台北時間的「今天」，不是 runner 的系統時區。
+   * 來源站（星座屋）是台北時區的站點，它頁面上的「今日」＝台北的今天。
+   * Actions runner 是 UTC → 16:00 UTC 之後（台北已隔天）會整整差一天，
+   * 跨年時更會組出「2026-01-01」這種差一年的日期。 */
+  const today = taipeiToday();
 
   /* 要處理的日期清單 */
   let dates = [];
   if (opt.start && opt.days) {
-    let d = parseYmd(opt.start);
-    for (let i = 0; i < opt.days; i++) { dates.push(ymd(d)); d = addDays(d, 1); }
+    for (let i = 0; i < opt.days; i++) dates.push(addDays(opt.start, i));
   } else {
     /* 預設：今天起未來 7 天（來源站只預測到 7 天）+ 昨天 */
-    for (let i = -1; i <= FUTURE_DAYS; i++) dates.push(ymd(addDays(today, i)));
+    for (let i = -1; i <= FUTURE_DAYS; i++) dates.push(addDays(today, i));
     /* 往前補 opt.backfill 天（缺的才抓） */
     if (opt.backfill > 0) {
       const past = [];
-      for (let i = 1; i <= opt.backfill; i++) past.push(ymd(addDays(today, -i)));
+      for (let i = 1; i <= opt.backfill; i++) past.push(addDays(today, -i));
       dates = past.concat(dates);
     }
   }
 
-  /* 已存在且不 force → 跳過 */
+  /* 已存在且不 force → 跳過
+   * ⚠️ 但「未來的日期」要重抓。
+   * 原因：來源站會修正未來的預測（今天寫「明日運勢」，明天可能就改掉）。
+   * 早期版本是「檔案存在就跳過」→ 一旦寫進去就永遠不會更新，
+   * 使用者看到的是幾天前的舊預測，卻以為是新的。
+   * 過去的日期是定值 → 不需要重抓（省流量也避免改動歷史資料）。
+   */
   const todo = [];
+  const refresh = [];
   let skipped = 0;
   for (const ds of dates) {
     const f = path.join(OUT_DIR, ds + '.json');
-    if (!opt.force && fs.existsSync(f)) { skipped++; continue; }
+    if (!opt.force && fs.existsSync(f)) {
+      if (ds >= today) refresh.push(ds);   /* 未來 → 重抓以拿到修正版 */
+      else { skipped++; continue; }       /* 過去 → 定值，跳過 */
+    }
     todo.push(ds);
   }
+  todo.push(...refresh);
 
-  console.log(`日期 ${dates.length} 天（已有 ${skipped} 天，跳過）→ 本次抓 ${todo.length} 天`);
+  console.log(`日期 ${dates.length} 天（過去已定值 ${skipped} 天跳過、未來重抓 ${refresh.length} 天）→ 本次抓 ${todo.length} 天`);
 
-  let done = 0, okCount = 0, failCount = 0;
+  let done = 0, okCount = 0, failCount = 0, skippedFuture = 0;
   const failures = [];
 
   async function worker() {
@@ -209,6 +232,10 @@ async function main() {
       if (r.ok) {
         writeAtomic(path.join(OUT_DIR, ds + '.json'), JSON.stringify(r.data, null, 1));
         okCount++;
+      } else if (r.notPublished) {
+        /* 來源站還沒發布這一天（HTTP 404）→ 正常，不算失敗 */
+        skippedFuture++;
+        console.log('\n· ' + ds + ' 來源站還沒發布（404），跳過');
       } else {
         failCount++;
         failures.push(ds + ': ' + r.failed.join(','));
@@ -235,7 +262,7 @@ async function main() {
   };
   writeAtomic(INDEX_FILE, JSON.stringify(index, null, 1));
 
-  console.log(`✓ 完成：成功 ${okCount} 天、失敗 ${failCount} 天`);
+  console.log(`✓ 完成：成功 ${okCount} 天、尚未發布 ${skippedFuture} 天、失敗 ${failCount} 天`);
   console.log(`  索引 ${datesAvail.length} 天（${index.first} ～ ${index.last}）→ ${path.relative(ROOT, INDEX_FILE)}`);
 
   if (failCount) {

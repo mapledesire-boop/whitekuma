@@ -39,6 +39,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildView, parseDateLabel, tradWalk } from './horoscope_parse.mjs';
+import { taipeiToday, resolveMonthDay } from './_tz.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_FILE = path.join(ROOT, 'scripts', 'horoscope.json');
 
@@ -137,13 +138,13 @@ async function main() {
       if (!out.date) {
         const raw = parseDateLabel(html);
         if (raw) {
-          const md = raw.match(/(\d{1,2})月(\d{1,2})日/);
-          if (md) {
-            const y = new Date().getFullYear();
-            out.date = `${y}-${String(md[1]).padStart(2, '0')}-${String(md[2]).padStart(2, '0')}`;
-          } else {
-            out.date = raw;
-          }
+          /* ⚠️ 年份不能直接用 new Date().getFullYear()。
+           * 來源站是台北時區，runner 是 UTC → 跨年時會差整整一年。
+           * 例：UTC 2026-12-31 23:10 = 台北 2027-01-01，
+           *     頁面寫「1月1日」，但 getFullYear() 回 2026 → 組出「2026-01-01」。
+           * 改用 resolveMonthDay：從前一年／今年／明年裡選離台北今天最近的那個。 */
+          const resolved = resolveMonthDay(raw, taipeiToday());
+          out.date = resolved || raw;
         }
       }
       out.signs[slug][view] = buildView(html);

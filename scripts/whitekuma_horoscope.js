@@ -180,11 +180,23 @@ async function loadDay(ds) {
   HZ_STATE.loading[ds] = true;
   try {
     /* 今天（或未來）的檔案內容可能被排程更新 → 不吃瀏覽器快取；
-       過去日期是定值 → 可以長快取。 */
+       過去日期是定值 → 可以長快取。
+       ⚠️ 「今天」要用台北時間算，不要用瀏覽器的系統時區。
+       使用者在台北（或台灣其他縣市）時兩者相同，但資料來源與排程
+       都是以台北時間為準 → 若使用者裝置時區不同，判斷會差一天，
+       導致未來日期吃到長快取（拿到舊的預測）。 */
     const todayStr = (() => {
-      const n = new Date();
-      const p = n.getMonth() + 1, d = n.getDate();
-      return n.getFullYear() + '-' + (p < 10 ? '0' : '') + p + '-' + (d < 10 ? '0' : '') + d;
+      try {
+        const p = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(new Date());
+        const get = t => p.find(x => x.type === t).value;
+        return get('year') + '-' + get('month') + '-' + get('day');
+      } catch (e) {
+        const n = new Date();
+        const mm = n.getMonth() + 1, dd = n.getDate();
+        return n.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+      }
     })();
     const isRecent = ds >= todayStr;
     const url = 'scripts/horoscope/daily/' + ds + '.json' + (isRecent ? '?t=' + Date.now() : '');

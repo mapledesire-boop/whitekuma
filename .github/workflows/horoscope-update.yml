@@ -41,6 +41,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # ⚠️ 明確設定 runner 時區為台北。
+      # 來源站（星座屋）是台北時區的站點，它頁面上的「今日」＝台北的今天。
+      # GitHub runner 預設是 UTC → 16:00 UTC 之後（台北已隔天）就會差一天，
+      # 跨年時更會差一整年。
+      # 腳本本身也用 Asia/Taipei 算日期（見 scripts/_tz.mjs），
+      # 這裡設 TZ 是多一層保險（讓 node 的 new Date() 相關行為也一致）。
+      - name: 設定時區為台北
+        run: |
+          echo "TZ=Asia/Taipei" >> "$GITHUB_ENV"
+          echo "::notice::runner 時區已設為 Asia/Taipei"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -95,6 +106,9 @@ jobs:
             exit 0
           fi
           node scripts/test_horoscope.mjs
+          # 時區測試：確保「今天」在 UTC／台北跨日時都算對
+          # （跨年時會差一整年，這是實際發生過的 bug）
+          node scripts/test_horoscope_tz.mjs
           # 指定日期的資料也要檢查：每個檔案都要有 12 星座且綜合運勢完整
           node -e "
             const fs = require('fs');
