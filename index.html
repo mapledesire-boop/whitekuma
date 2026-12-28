@@ -6164,6 +6164,25 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             autoFixDeadlines();
         });
 
+        /* ⚠️ openEvents 與 registrations 是兩個獨立的監聽，
+         * 先回來的可能是 openEvents → 那時候 regState.events 還是 null，
+         * renderEventAdminList() 就會把「報名 0 人」畫進管理清單。
+         * 結果：使用者打開「活動開放管理」看到所有人數都少了報名的那幾個，
+         *       直到下一次 openEvents 變動才會更正。
+         * 這就是使用者回報的「人數不含一開始預選的人、導致人數錯誤」。
+         *
+         * 解法：報名資料一到位就重畫一次管理清單（不管視窗開不開），
+         *       讓畫面永遠反映最新的兩份資料。 */
+        function refreshAdminCounts() {
+            try {
+                renderEventAdminList();
+                const m = document.getElementById('regAdminModal');
+                if (m && m.style.display !== 'none') renderRegAdminList();
+            } catch (e) {
+                console.warn('重算活動人數失敗:', e);
+            }
+        }
+
         /* 舊資料的截止日可能沿用過去規則算錯。有活動權限的人進來時，
            把「已設截止但與規則不符」的場次校正成活動前三天（不足三天則前一天）。
            判斷基準是該場的 openedAt（建立時間），所以同一場永遠算出同一個答案，
@@ -8664,9 +8683,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
             if (countLabel) {
                 const baseN = baseNamesOf(ev).length;
+                /* ⚠️ 用「去重後的額外報名數」，不要用原始報名紀錄數。
+                 * 基本隊員若自己也按了報名，原始報名紀錄會把他算一次，
+                 * 那這裡就會顯示「基本 1・報名 1」= 2 人，
+                 * 但實際上只有 1 個人 → 跟下面的卡片（👥 1 人）對不上。
+                 * 卡片那條路用的是去重後的 extraRegs，這裡也要用同一個。 */
+                const baseSetForLabel = new Set(baseNamesOf(ev).map(n => String(n).trim()));
+                const extraForLabel = list.filter(r => !baseSetForLabel.has(String((r.name || '').trim())));
                 countLabel.textContent = baseN
-                    ? `基本 ${baseN} 人 ・ 報名 ${list.length} 人`
-                    : `${list.length} 人已報名`;
+                    ? `基本 ${baseN} 人 ・ 報名 ${extraForLabel.length} 人`
+                    : `${extraForLabel.length} 人已報名`;
             }
 
             const picker = '';
@@ -10507,32 +10533,82 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const keys = (window.regAdminFocusKey && all[window.regAdminFocusKey])
                 ? [window.regAdminFocusKey]
                 : Object.keys(all).sort().reverse();
-            if (keys.length === 0) {
+            /* ⚠️ 場次清單要以 openEvents 為準，不是 registrations。
+             * 原因：只有預選名單、還沒有人自己報名的場次，
+             * 在 registrations 裡根本不存在這個 key →
+             * 從「活動開放管理」點進來時會看到「目前沒有任何報名紀錄」，
+             * 而那場明明有預選的人。 */
+            const evAll = eventState.open || {};
+            const keysAll = Array.from(new Set([...Object.keys(evAll), ...keys]));
+            if (keysAll.length === 0) {
                 box.innerHTML = '<div class="empty-text">目前沒有任何報名紀錄</div>';
                 return;
             }
-            box.innerHTML = keys.map(k => {
-                const list = regListOf(k);
-                const rows = list.length
-                    ? list.map(r => `
-                        <div class="reg-row">
-                            <div>
-                                <div class="reg-row-name">${escapeHtml(r.name || '匿名')}</div>
-                                <div class="reg-row-mail">${escapeHtml(r.email || '')}</div>
-                            </div>
-                            <button class="reg-del" onclick="removeRegistration('${escapeJsStr(k)}','${escapeJsStr(r.uid)}')">移除</button>
-                        </div>`).join('')
+            box.innerHTML = keysAll.map(k => {
+                /* 名單＝預選（基本隊員）＋ 自行報名（同名去重）。
+                   預選的人也算「這一場的人」，不能只顯示自己報名的那幾個，
+                   否則管理者看到的人數會比實際少。 */
+                const ev = evAll[k] || {};
+                const base = baseNamesOf(ev).map(n => String(n).trim()).filter(Boolean);
+                const baseSet = new Set(base);
+                const regs = regListOf(k);
+                const extra = regs.filter(r => !baseSet.has(String((r.name || '').trim())));
+
+                const rows = (base.length + extra.length)
+                    ? [
+                        ...base.map(n => `
+                            <div class="reg-row">
+                                <div>
+                                    <div class="reg-row-name">${escapeHtml(n)}</div>
+                                    <div class="reg-row-mail">管理員預選</div>
+                                </div>
+                                <button class="reg-del" onclick="removeBaseMember('${escapeJsStr(k)}','${escapeJsStr(n)}')">移除</button>
+                            </div>`),
+                        ...extra.map(r => `
+                            <div class="reg-row">
+                                <div>
+                                    <div class="reg-row-name">${escapeHtml(r.name || '匿名')}</div>
+                                    <div class="reg-row-mail">${escapeHtml(r.email || '')}</div>
+                                </div>
+                                <button class="reg-del" onclick="removeRegistration('${escapeJsStr(k)}','${escapeJsStr(r.uid)}')">移除</button>
+                            </div>`)
+                    ].join('')
                     : '<div class="signup-empty">尚無人報名</div>';
+                const total = base.length + extra.length;
+                const countText = base.length
+                    ? `共 ${total} 人（預選 ${base.length}・報名 ${extra.length}）`
+                    : `共 ${total} 人`;
                 return `<div class="reg-event-block">
                     <div class="reg-event-head">
                         <span class="reg-event-date">${escapeHtml(fmtEventKey(k))}</span>
-                        <span class="signup-count">${list.length} 人</span>
+                        <span class="signup-count">${countText}</span>
                     </div>
                     <div style="font-size:0.78rem;color:var(--text-faint);margin-top:4px;">${escapeHtml(k)}</div>
                     ${rows}
                 </div>`;
             }).join('');
         }
+
+        /* 從報名名單移除「管理員預選」的人：
+           預選名單存在 openEvents/<key>/baseMembers/<名字>，
+           要刪那裡（不是 registrations，那邊根本沒有這個人的紀錄）。 */
+        window.removeBaseMember = async function(eventKey, name) {
+            if (!requirePerm('activity', '活動建立')) return;
+            const nm = String(name || '').trim();
+            window.showConfirm(`確定要移除預選的「${nm}」嗎？`, async () => {
+                try {
+                    if (/[.#$\[\]\/]/.test(nm)) {
+                        showToast('名字含特殊字元，請用「調整名單」移除');
+                        return;
+                    }
+                    await remove(ref(db, `openEvents/${eventKey}/baseMembers/${nm}`));
+                    showToast('已移除');
+                } catch (e) {
+                    console.error('移除預選名單失敗:', e && e.code ? e.code : e);
+                    showToast('移除失敗');
+                }
+            });
+        };
 
         /* 從「活動開放管理」按「📋 報名名單」進來：只看那一場的報名者。
            這個視窗原本就存在但沒有入口，管理者因此無法移除
@@ -10547,8 +10623,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 ? '📋 報名名單　' + fmtEventKey(eventKey)
                 : '📋 報名名單管理';
             if (hintEl) hintEl.textContent = eventKey
-                ? '這一場目前報名的人。按「移除」可請對方退出這場（對方會看到自己不在名單裡）。'
-                : '所有場次的報名名單。';
+                ? '這一場的全部出席者（管理員預選 ＋ 自己報名）。<br>按「移除」可請對方退出這場（對方會看到自己不在名單裡）。'
+                : '所有場次的出席名單（管理員預選 ＋ 自己報名）。';
             document.getElementById('regAdminModal').style.display = 'flex';
             renderRegAdminList();
         };
@@ -10559,6 +10635,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             renderSignup();
             const _sel = document.getElementById('drawEventSelect');
             if (_sel && _sel.value) renderDrawRosterPreview(_sel.value);
+            /* 報名資料到位 → 重算所有顯示人數的地方（不管視窗開不開）。
+               openEvents 的 snapshot 常常比 registrations 先到，
+               不重算的話管理清單會停在「報名 0 人」的舊畫面。 */
+            refreshAdminCounts();
             const m = document.getElementById('regAdminModal');
             if (m && m.style.display !== 'none') renderRegAdminList();
             /* 活動管理視窗開著時，已開放活動的人數也要跟著更新 */
