@@ -23618,5 +23618,33 @@
     "model": "Misfit - Magenta/Yellow",
     "source": "DV8 官網",
     "title": "Misfit - Magenta / Yellow"
+  },
+  "columbia_300_white_dot_lava_fire": {
+    "url": "https://www.bowlersparadise.com/cdn/shop/files/Columbia_300_White_Dot_Lava_Fire_Bowling_Ball_-_BowlersParadise.com-1994968_600x.jpg?v=1722466288",
+    "brand": "Columbia 300",
+    "model": "White Dot - Lava/Fire",
+    "source": "www.bowlingballs.com 官網",
+    "title": "Columbia 300 White Dot Lava Fire Bowling Ball"
+  },
+  "columbia_300_white_dot_peek_a_boo_berry": {
+    "url": "https://www.bowlersparadise.com/cdn/shop/files/Columbia_300_White_Dot_Peek_A_Boo_Berry_Bowling_Ball_-_BowlersParadise.com-1994996_600x.png?v=1722466313",
+    "brand": "Columbia 300",
+    "model": "White Dot - Peek A Boo Berry",
+    "source": "www.bowlingballs.com 官網",
+    "title": "Columbia 300 White Dot Peek A Boo Berry Bowling Ball"
+  },
+  "columbia_300_white_dot_lime_swirl": {
+    "url": "https://www.bowlersparadise.com/cdn/shop/files/Columbia_300_White_Dot_Lime_Swirl_Bowling_Ball_-_BowlersParadise.com-1994974_600x.png?v=1722466293",
+    "brand": "Columbia 300",
+    "model": "White Dot - Lime Swirl",
+    "source": "www.bowlingballs.com 官網",
+    "title": "Columbia 300 White Dot Lime Swirl Bowling Ball"
+  },
+  "columbia_300_white_dot_wild_orchid": {
+    "url": "https://www.bowlersparadise.com/cdn/shop/files/Columbia_300_White_Dot_Wild_Orchid_Bowling_Ball_-_BowlersParadise.com-1995069_600x.png?v=1722466375",
+    "brand": "Columbia 300",
+    "model": "White Dot - Wild Orchid",
+    "source": "www.bowlingballs.com 官網",
+    "title": "Columbia 300 White Dot Wild Orchid Bowling Ball"
   }
 }
