@@ -66,11 +66,14 @@ const $ = id => document.getElementById(id);
 
 function esc(str) {
   const s = String(str == null ? '' : str);
+  // entity 的開頭 & 用 String.fromCharCode(38) 組，避免原始碼裡的 &lt; 之類
+  // 字串在某些處理流程中被改寫；重點是「被替換掉的字元」跟「替換成的字串」
+  // 都要用 AMP 開頭，不能用 LT/GT 開頭（否則會變成 <lt; 而沒有真的轉義）。
   const AMP = String.fromCharCode(38), LT = String.fromCharCode(60), GT = String.fromCharCode(62);
   const Q = String.fromCharCode(34), AP = String.fromCharCode(39);
   return s.split(AMP).join(AMP + 'amp;')
-    .split(LT).join(LT + 'lt;')
-    .split(GT).join(GT + 'gt;')
+    .split(LT).join(AMP + 'lt;')
+    .split(GT).join(AMP + 'gt;')
     .split(Q).join(AMP + 'quot;')
     .split(AP).join(AMP + '#39;');
 }
