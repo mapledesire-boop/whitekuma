@@ -48,6 +48,23 @@ const document = {
 };
 
 /* ── 假的 Firebase ───────────────────────────────────────── */
+/* 「今天」相對的測試資料（不能寫死日期，否則測試會隨時間失效）：
+   - todayT14:00  → 就是今天、時間已經過了（14:00）
+   - yesterdayT14 → 昨天
+   - tomorrowT14  → 明天
+   測的是「當天過去才變已結束」這條規則。 */
+function pad2n(n) { return (n < 10 ? '0' : '') + n; }
+const _now = new Date();
+const TODAY = _now.getFullYear() + '-' + pad2n(_now.getMonth() + 1) + '-' + pad2n(_now.getDate());
+const YESTERDAY = (() => {
+  const d = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate() - 1);
+  return d.getFullYear() + '-' + pad2n(d.getMonth() + 1) + '-' + pad2n(d.getDate());
+})();
+const TOMORROW = (() => {
+  const d = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate() + 1);
+  return d.getFullYear() + '-' + pad2n(d.getMonth() + 1) + '-' + pad2n(d.getDate());
+})();
+
 const dbData = {
   'settings/calendarEnabled': true,
   'settings/calendarMarks': {
@@ -55,7 +72,13 @@ const dbData = {
   },
   'openEvents': {
     '2026-12-30T14:00': { restaurant: '台中金典酒店', drawDeadline: Date.now() + 86400000, mealTime: '18:30' },
-    '2027-01-05T14:00': { restaurant: 'https://maps.google.com/?q=逢甲夜市', drawDeadline: Date.now() - 86400000 }
+    '2027-01-05T14:00': { restaurant: 'https://maps.google.com/?q=逢甲夜市', drawDeadline: Date.now() - 86400000 },
+    /* 今天、時間已經過了 → 依新規則應為「待開始」（要等當天過去才結束） */
+    [TODAY + 'T14:00']: { restaurant: '今天那場', drawDeadline: Date.now() - 86400000, mealTime: '18:00' },
+    /* 昨天 → 已結束 */
+    [YESTERDAY + 'T14:00']: { restaurant: '昨天那場', drawDeadline: Date.now() - 86400000, mealTime: '18:00' },
+    /* 明天 → 待開始 */
+    [TOMORROW + 'T14:00']: { restaurant: '明天那場', drawDeadline: Date.now() - 86400000, mealTime: '18:00' }
   },
   'historyRounds': [
     { eventDate: '2026-12-20T14:00', restaurantName: '大雅平價快炒', teams: [['A', 'B'], ['C', 'D']] },
@@ -201,6 +224,30 @@ check('已結束的不可點擊', !/calGoSignup/.test(detail2));
 windowObj.calPickDate('2026-12-26');
 const detail3 = els['calendarDetail'].innerHTML;
 check('管理員標記明細', /管理員標記|獅子會聚會/.test(detail3));
+
+/* ═══ 4b. 「已結束」的判定：當天過去才變已結束 ═══
+   使用者要求：「活動日曆 已結束 請到當天過去再改成已結束」
+   所以：昨天 → 已結束；今天（就算活動時間已經過了）→ 還是待開始；明天 → 待開始。 */
+console.log('\n=== 4b. 已結束判定：當天過去才結束 ===');
+windowObj.calPickDate(TODAY);
+const detailToday = els['calendarDetail'].innerHTML;
+check('當天的活動不是「已結束」', !/已結束/.test(detailToday), detailToday.slice(0, 160));
+check('當天的活動是「待開始」', /待開始/.test(detailToday));
+
+windowObj.calPickDate(YESTERDAY);
+const detailYesterday = els['calendarDetail'].innerHTML;
+check('昨天的活動是「已結束」', /已結束/.test(detailYesterday) && /昨天那場/.test(detailYesterday));
+
+windowObj.calPickDate(TOMORROW);
+const detailTomorrow = els['calendarDetail'].innerHTML;
+check('明天的活動是「待開始」', /待開始/.test(detailTomorrow) && !/已結束/.test(detailTomorrow));
+
+/* 直接測 eventHasPassed 的判定 */
+const acts = windowObj.whitekumaCalendar.collectActivities();
+check('collectActivities：今天的場次 kind 不是 past', !(acts[TODAY] || []).some(a => a.kind === 'past'), JSON.stringify(acts[TODAY] || []));
+check('collectActivities：昨天的場次 kind 是 past', (acts[YESTERDAY] || []).some(a => a.kind === 'past'));
+check('collectActivities：明天的場次 kind 不是 past', !(acts[TOMORROW] || []).some(a => a.kind === 'past'));
+windowObj.calPickDate('2026-12-26');
 
 /* 報名已截止但活動還沒到 → 「待開始」，不可點擊報名 */
 windowObj.calNextMonth();

@@ -184,17 +184,15 @@ function stripUrl(s) {
   } catch (e) { return t; }
 }
 
-/* 活動是否已經過去（活動日已過，或當天但活動時間已到） */
+/* 活動是否已經過去。
+   規則：當天都還是「待開始」，要等「當天過去」才變「已結束」。
+   （使用者的要求：「活動日曆 已結束 請到當天過去再改成已結束」）
+   所以只要活動日期 < 今天 → 已結束；日期 >= 今天（含當天）都還沒結束。 */
 function eventHasPassed(date, time) {
   const now = new Date();
   const today = ymd(now);
-  if (date < today) return true;
-  if (date > today) return false;
-  /* 同一天：看活動時間。沒給時間就當還沒到（當天）。 */
-  if (!time) return false;
-  const hhmm = String(time).slice(0, 5);
-  const nowHHMM = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
-  return hhmm <= nowHHMM;
+  /* 只有「日期已經過去」才算結束；當天（含活動時間已過）都還是未結束。 */
+  return date < today;
 }
 
 function collectMarks() {
@@ -678,6 +676,27 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0));
 } else {
   setTimeout(init, 0);
+}
+
+/* 跨日自動重畫：日曆的「已結束 / 待開始」是依「今天」算的，
+   到了午夜日期一換，狀態就要跟著變。
+   否則使用者把頁面開著不放，隔天看到的還是昨天的狀態。 */
+function scheduleMidnightRefresh() {
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+  const delay = nextMidnight.getTime() - now.getTime();
+  setTimeout(() => {
+    const n = new Date();
+    calState.month = new Date(n.getFullYear(), n.getMonth(), 1);
+    renderCalendar();
+    renderCalendarDetail();
+    scheduleMidnightRefresh();
+  }, delay);
+}
+/* 只在真的瀏覽器裡掛這個計時器。
+   測試環境的 setTimeout 是同步執行的，掛上去會無限遞迴。 */
+if (typeof window !== 'undefined' && window.setTimeout && window.document) {
+  setTimeout(scheduleMidnightRefresh, 0);
 }
 
 window.whitekumaCalendar = {
