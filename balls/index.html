@@ -51,6 +51,8 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 .wt-row .wt-lb{font-size:.72rem;font-weight:800;color:var(--ink)}
 .wt-row .wt-v{font-size:.74rem;font-weight:700}
 .wt-row .wt-v.na{color:#c9bcc6;font-weight:400}
+/* 沒有各磅數規格的球 → 一列「通用」（不分磅數的頂層值） */
+.wt-row.wt-generic .wt-lb{color:var(--soft);font-weight:700;font-style:italic}
 /* 圖片輪播（球 + 核心，可滑動切換） */
 .car{position:relative;width:100%;overflow:hidden}
 .car-track{display:flex;--i:0;transform:translateX(calc(-1 * var(--i) * 100%));transition:transform .3s ease;touch-action:pan-y}
@@ -149,6 +151,85 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
   .wt-row .wt-v{font-size:.72rem}
   .car-slide img{max-height:46vh}
 }
+
+/* ============================================================
+   長輩友善模式（與主站 index.html 同一套）
+   ------------------------------------------------------------
+   版型軸線：html[data-layout="friendly"]
+   - 根字級 16px → 20px。這一頁的 rem 只用在字級，
+     所以拉高根字級就能一次把全頁（含 inline style）放大。
+   - 高對比配色、按鈕與觸控目標加大、表格行距變寬。
+   - 開關與綁定完全共用主站那套：
+       settings/friendlyModeEnabled（後台開關）
+       members/<uid>/friendlyMode（跟登入帳號走）
+     → 主站開了，這一頁也一起變；這裡開了，主站也一起變。
+   ============================================================ */
+html[data-layout="friendly"]{
+  font-size:20px;
+  --bg:#FFFFFF;--card:#FFFFFF;--ink:#0A0F1A;--soft:#3D4858;
+  --line:#C6CFDC;--accent:#A8104A;--accent2:#6A178F;--radius:20px;
+}
+html[data-layout="friendly"] body{line-height:1.8}
+html[data-layout="friendly"] h1{font-size:1.6rem}
+html[data-layout="friendly"] .sub{font-size:1.02rem}
+html[data-layout="friendly"] .bar label{font-size:.95rem}
+html[data-layout="friendly"] select,
+html[data-layout="friendly"] input[type=search]{font-size:1.05rem;min-height:52px;padding:10px 12px}
+html[data-layout="friendly"] .chk{font-size:1.02rem;min-height:52px}
+html[data-layout="friendly"] .btn{font-size:1.05rem;min-height:52px;padding:10px 18px}
+html[data-layout="friendly"] .count{font-size:1rem}
+html[data-layout="friendly"] th{font-size:.95rem;padding:12px 10px}
+html[data-layout="friendly"] td{font-size:1.02rem;padding:12px 10px}
+html[data-layout="friendly"] .badge{font-size:.9rem;padding:3px 9px}
+html[data-layout="friendly"] .badge.type{font-size:.85rem;padding:2px 8px}
+html[data-layout="friendly"] .cmp h3{font-size:1.15rem}
+html[data-layout="friendly"] .cmpcard{font-size:1rem;min-width:190px;padding:12px}
+html[data-layout="friendly"] .cmpcard b{font-size:1.05rem}
+html[data-layout="friendly"] .cmpcard .k{font-size:.9rem}
+html[data-layout="friendly"] .wt-hd{font-size:.9rem}
+html[data-layout="friendly"] .wt-row .wt-lb{font-size:1rem;width:64px}
+html[data-layout="friendly"] .wt-row .wt-v{font-size:1.02rem}
+html[data-layout="friendly"] .wt-hd .wt-lb{width:64px}
+html[data-layout="friendly"] .pick{width:28px;height:28px}
+html[data-layout="friendly"] .car-btn{width:56px;height:56px;font-size:1.5rem}
+html[data-layout="friendly"] .car-dot{width:16px;height:16px}
+html[data-layout="friendly"] .car-hint{font-size:.92rem}
+html[data-layout="friendly"] .car-slide figcaption{font-size:.98rem}
+html[data-layout="friendly"] .imgclose{width:44px;height:44px;font-size:1.35rem}
+html[data-layout="friendly"] .imgnote{font-size:.95rem}
+html[data-layout="friendly"] .myhead h2{font-size:1.25rem}
+html[data-layout="friendly"] .mychip{font-size:1rem;min-height:48px;padding:9px 14px}
+html[data-layout="friendly"] .mine-badge{font-size:.88rem}
+html[data-layout="friendly"] .myempty{font-size:1rem}
+html[data-layout="friendly"] .add-sec{font-size:1.05rem}
+html[data-layout="friendly"] .add-hint{font-size:.95rem}
+html[data-layout="friendly"] .ball-section-title{font-size:1.1rem}
+html[data-layout="friendly"] .older-toggle{font-size:1.05rem;min-height:60px}
+html[data-layout="friendly"] .btn-mine{font-size:1rem;min-height:48px}
+/* 切換卡（頁面最下方） */
+.friendly-toggle-card{
+  margin:34px 0 8px;padding:20px 18px;text-align:center;
+  border:2px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+.friendly-toggle-title{font-size:1.05rem;font-weight:900;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.friendly-toggle-desc{font-size:.9rem;color:var(--soft);line-height:1.6;margin-bottom:12px}
+.friendly-toggle-btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 24px;
+  border-radius:14px;border:2px solid var(--accent2);background:var(--accent2);color:#fff;
+  font-size:1.05rem;font-weight:800;cursor:pointer;
+}
+.friendly-toggle-btn:disabled{opacity:.45;cursor:not-allowed}
+.friendly-toggle-state{font-size:.9rem;color:var(--soft);margin-top:10px;font-weight:700}
+.friendly-toggle-state.on{color:var(--ok)}
+.friendly-toggle-locked{display:none;font-size:.95rem;color:var(--soft);margin-top:10px;line-height:1.6}
+.friendly-toggle-locked.show{display:block}
+@media (max-width:720px){
+  html[data-layout="friendly"] .wt-hd .wt-lb,
+  html[data-layout="friendly"] .wt-row .wt-lb{width:74px}
+  html[data-layout="friendly"] td::before{font-size:.92rem;min-width:92px}
+  html[data-layout="friendly"] td.mine-td .btn-mine{width:100%;min-height:52px;font-size:1.05rem}
+  html[data-layout="friendly"] .car-slide img{max-height:46vh}
+}
 </style>
 </head>
 <body>
@@ -237,6 +318,25 @@ td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospac
 
 <div id="tblwrap"></div>
 
+<!-- 長輩友善模式切換（頁面最下方）
+     與主站同一套開關與綁定：
+       - settings/friendlyModeEnabled：後台有開放才切得進來
+       - members/<uid>/friendlyMode：跟登入帳號走，所有裝置一致
+     所以主站開了，這一頁也一起變；這裡開了，主站也一起變。 -->
+<div class="friendly-toggle-card" id="friendlyToggleCard">
+  <div class="friendly-toggle-title">👓 長輩友善模式</div>
+  <div class="friendly-toggle-desc">
+    字體放大、對比提高、按鈕加大，專為看不清楚螢幕的使用者設計。<br>
+    開啟後會跟著你的登入帳號走，所有裝置都一樣。
+  </div>
+  <button type="button" class="friendly-toggle-btn" id="friendlyToggleBtn" onclick="toggleFriendlyMode()">
+    <span id="friendlyToggleBtnIcon">🔍</span>
+    <span id="friendlyToggleBtnText">開啟友善模式</span>
+  </button>
+  <div class="friendly-toggle-state" id="friendlyToggleState"></div>
+  <div class="friendly-toggle-locked" id="friendlyToggleLocked"></div>
+</div>
+
 <!-- 球 + 核心 輪播彈窗（可滑動切換） -->
 <div class="imgov" id="imgOverlay" onclick="if(event.target===this)closeBallImage()">
   <div class="imgbox" style="max-width:560px">
@@ -321,6 +421,38 @@ function zhDate(s){
   return v;
 }
 function num(v){ return v ? parseFloat(v) : NaN; }
+/* ===== 篩選／排序用的 RG 與 Diff =====
+ * 表格裡 RG / Diff 只以「各磅數規格」呈現（不再單獨一欄），
+ * 所以篩選與排序也要用「看得到的數字」，否則會出現
+ * 「篩 2.50 以下 → 結果裡看不到任何 2.50 的數字」的不一致。
+ *
+ * 優先取 15 磅（主站「我的球庫」的預設磅數），
+ * 沒有 15 磅就取其他有值的磅數（取最大的那個），
+ * 整顆球都沒有分磅數資料時才退回頂層的 rg / df。
+ */
+const DISPLAY_WT_ORDER = ['15','16','14','13'];
+function displayRg(x){
+  const w = (x && x.w) || null;
+  if(w){
+    for(const lb of DISPLAY_WT_ORDER){
+      if(w[lb] && w[lb].rg) return w[lb].rg;
+    }
+    const ks = Object.keys(w).sort((a,b)=>Number(b)-Number(a));
+    for(const lb of ks){ if(w[lb] && w[lb].rg) return w[lb].rg; }
+  }
+  return (x && x.rg) || '';
+}
+function displayDf(x){
+  const w = (x && x.w) || null;
+  if(w){
+    for(const lb of DISPLAY_WT_ORDER){
+      if(w[lb] && w[lb].diff) return w[lb].diff;
+    }
+    const ks = Object.keys(w).sort((a,b)=>Number(b)-Number(a));
+    for(const lb of ks){ if(w[lb] && w[lb].diff) return w[lb].diff; }
+  }
+  return (x && x.df) || '';
+}
 const MONTH_MS = 30 * 86400000;
 const HALF_YEAR_MS = 183 * 86400000;
 function releaseRank(x){
@@ -346,21 +478,47 @@ function releaseGroupLabel(rank, count){
  *   14 磅   2.518   0.048   0.015
  */
 const WT_LBS = ['16','15','14','13'];
-function weightCell(w){
-  if(!w || !Object.keys(w).length) return '<span style="color:var(--soft)">—</span>';
-  const lbs = WT_LBS.filter(lb => w[lb]);
-  if(!lbs.length) return '<span style="color:var(--soft)">—</span>';
+/* ===== 分磅數規格：RG / Diff / MB Diff 只在這裡出現 =====
+ * 需求（使用者）：RG 與 Diff 不再單獨一欄，
+ * 只要保留下面「各磅數」的規格就好。
+ *
+ * 所以表格不再有獨立的 RG / Diff 欄位（避免同一組數字出現兩次、
+ * 而且頂層那組通常是 16 磅的數值，跟分磅數表對不上）。
+ *
+ * ⚠️ 沒有分磅數資料的球（约 983 顆）不能就這樣變成一片空白，
+ *   否則那顆球的 RG / Diff / Int Diff 會整組消失。
+ *   → 這類球在這裡補一列「通用」，把頂層的值帶進來。
+ *     資料上標示是「不分磅數的通用值」，不會跟分磅數的數字混淆。
+ */
+function weightCell(x){
+  const w = (x && x.w) || null;
+  const lbs = (w && Object.keys(w).length) ? WT_LBS.filter(lb => w[lb]) : [];
   const rows = [['RG','rg'],['Diff','diff'],['MB','mbDiff']];
+
+  /* 完全沒有任何規格 → 沒有東西可顯示 */
+  const hasTop = !!(x && ((x.rg||'') || (x.df||'') || (x.id||'')));
+  if(!lbs.length && !hasTop) return '<span style="color:var(--soft)">—</span>';
 
   let h = '<div class="wt-list">';
   /* 表頭：欄位名（只出現一次） */
   h += '<div class="wt-hd"><span class="wt-lb">磅數</span>'
      + rows.map(r => '<span>'+r[0]+'</span>').join('') + '</div>';
-  /* 每個磅數一列 */
-  for(const lb of lbs){
-    h += '<div class="wt-row"><span class="wt-lb">'+lb+' 磅</span>';
-    for(const [, key] of rows){
-      const v = (w[lb] && w[lb][key]) || '';
+
+  if(lbs.length){
+    /* 每個磅數一列 */
+    for(const lb of lbs){
+      h += '<div class="wt-row"><span class="wt-lb">'+lb+' 磅</span>';
+      for(const [, key] of rows){
+        const v = (w[lb] && w[lb][key]) || '';
+        h += '<span class="wt-v'+(v?'':' na')+'">'+(v?esc(v):'—')+'</span>';
+      }
+      h += '</div>';
+    }
+  }else{
+    /* 沒有分磅數資料 → 一列「通用」，帶入頂層的 RG / Diff / Int Diff */
+    h += '<div class="wt-row wt-generic"><span class="wt-lb" title="這顆球沒有各磅數規格，以下是不分磅數的通用值">通用</span>';
+    const vals = [(x.rg||''), (x.df||''), (x.id||'')];
+    for(const v of vals){
       h += '<span class="wt-v'+(v?'':' na')+'">'+(v?esc(v):'—')+'</span>';
     }
     h += '</div>';
@@ -389,6 +547,142 @@ let fbApp=null, fbAuth=null, fbDb=null;
 let me=null;        // 目前登入者 uid
 let myBalls={};     // 我擁有的球 {ballKey: {...}}
 let customImgs={};  // 上傳的球圖（公開可讀）
+
+/* ============================================================
+   長輩友善模式（與主站 index.html 同一套）
+   ------------------------------------------------------------
+   三層，彼此獨立（與主站的設計完全一致）：
+     1. 版型軸線：html[data-layout="friendly"]
+        → 只是外觀與字級，功能與資料流不動
+     2. 全域開關：settings/friendlyModeEnabled
+        → 後台可開可關。關掉時任何人都切不進友善模式
+     3. 個人綁定：members/<uid>/friendlyMode
+        → 綁在登入帳號上，同一帳號所有裝置一致
+   為什麼放 members/<uid> 而不是 settings？
+   規則：members/$uid 的 .write 允許 auth.uid === $uid
+   （rules 已允許），所以個人狀態不需要改規則就能寫。
+   settings/$key 只有管理員能寫 → 適合放全域開關。
+   ============================================================ */
+const FRIENDLY_KEY = 'friendly';
+const FRIENDLY_TOGGLE_KEY = 'friendlyMode';
+
+const friendlyState = {
+  enabled:false,   // 後台有沒有開放
+  active:false,    // 這個人現在是不是在友善模式
+  ready:false,     // 開關狀態載入了沒
+  saving:false
+};
+
+/* 套用友善版型（只是換掉 html 的 data-layout，不動任何資料流） */
+function applyFriendlyMode(on){
+  if(on){
+    document.documentElement.setAttribute('data-layout','friendly');
+    try{ localStorage.setItem('bw-friendly','1'); }catch(e){}
+  }else{
+    document.documentElement.removeAttribute('data-layout');
+    try{ localStorage.setItem('bw-friendly','0'); }catch(e){}
+  }
+}
+function isFriendlyLayout(){
+  return document.documentElement.getAttribute('data-layout') === 'friendly';
+}
+
+/* 切換鈕的畫面 */
+function renderFriendlyToggle(){
+  const btn = document.getElementById('friendlyToggleBtn');
+  const icon = document.getElementById('friendlyToggleBtnIcon');
+  const text = document.getElementById('friendlyToggleBtnText');
+  const state = document.getElementById('friendlyToggleState');
+  const locked = document.getElementById('friendlyToggleLocked');
+  if(!btn) return;
+
+  /* 後台還沒開放 → 說明清楚為什麼不能切 */
+  if(!friendlyState.enabled){
+    btn.setAttribute('disabled','disabled');
+    btn.style.display='none';
+    if(locked){
+      locked.classList.add('show');
+      locked.innerHTML = '👓 長輩友善模式目前<strong>尚未開放</strong>。<br>請聯絡管理員在後台開啟後再使用。';
+    }
+    if(state){ state.textContent=''; state.classList.remove('on'); }
+    return;
+  }
+
+  btn.removeAttribute('disabled');
+  btn.style.display='';
+  if(locked){ locked.classList.remove('show'); locked.innerHTML=''; }
+
+  if(friendlyState.active){
+    icon.textContent='👁️';
+    text.textContent='關閉友善模式';
+    if(state){
+      state.textContent='✅ 已開啟友善模式（跟著你的帳號，所有裝置都一樣）';
+      state.classList.add('on');
+    }
+  }else{
+    icon.textContent='🔍';
+    text.textContent='開啟友善模式';
+    if(state){
+      state.textContent = friendlyState.ready && !me
+        ? '登入後可開啟（狀態會綁在帳號上）'
+        : '目前是標準版型';
+      state.classList.remove('on');
+    }
+  }
+}
+
+/* 切換友善模式 */
+window.toggleFriendlyMode = async function(){
+  if(friendlyState.saving) return;
+  if(!friendlyState.enabled){
+    alert('友善模式尚未開放，請聯絡管理員');
+    return;
+  }
+  if(!me){ $('mylogin').click(); return; }
+
+  friendlyState.saving = true;
+  const next = !friendlyState.active;
+  try{
+    const { ref, set } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
+    await set(ref(fbDb, 'members/'+me+'/'+FRIENDLY_TOGGLE_KEY), next);
+    friendlyState.active = next;
+    applyFriendlyMode(next);
+    renderFriendlyToggle();
+  }catch(e){
+    console.error(e);
+    alert('切換失敗：'+(e && e.message || e));
+  }finally{
+    friendlyState.saving = false;
+  }
+};
+
+/* 從 RTDB 讀出全域開關 + 個人綁定 */
+function onFriendlyEnabledSnap(val){
+  friendlyState.enabled = val === true;
+  friendlyState.ready = true;
+  if(!friendlyState.enabled){
+    /* 後台關了 → 這個人當下要退回標準版型，
+       但不清掉他的個人綁定（後台再開時會自動恢復）。 */
+    friendlyState.active = false;
+    applyFriendlyMode(false);
+  }else{
+    applyFriendlyMode(friendlyState.active);
+  }
+  renderFriendlyToggle();
+}
+function onFriendlyBindingSnap(val){
+  friendlyState.active = val === true;
+  const effective = friendlyState.active && friendlyState.enabled;
+  applyFriendlyMode(effective);
+  renderFriendlyToggle();
+}
+
+/* 啟動時先套用本機記住的（避免閃爍），再由 RTDB 校正 */
+(function initFriendlyLocal(){
+  let on = false;
+  try{ on = localStorage.getItem('bw-friendly') === '1'; }catch(e){}
+  if(on) applyFriendlyMode(true);
+})();
 
 /* 與主站 ballKeyOf() 相同規則 */
 function ballKeyOf(brand, model){
@@ -439,10 +733,20 @@ async function initFirebase(){
           renderMyBalls();
           render();
         });
+        /* 長輩友善模式的個人綁定：members/<uid>/friendlyMode */
+        dbMod.onValue(dbMod.ref(fbDb,'members/'+me+'/'+FRIENDLY_TOGGLE_KEY), s=>{
+          onFriendlyBindingSnap(s.val() === true);
+        });
       } else {
         renderMyBalls();
+        /* 登出 → 退回標準版型（個人綁定還在 RTDB，只是這台目前不套用） */
+        onFriendlyBindingSnap(false);
       }
       render();
+    });
+    /* 長輩友善模式的後台開關：settings/friendlyModeEnabled（公開可讀） */
+    dbMod.onValue(dbMod.ref(fbDb,'settings/friendlyModeEnabled'), s=>{
+      onFriendlyEnabledSnap(s.val() === true);
     });
   }catch(e){
     console.error('Firebase 初始化失敗', e);
@@ -705,8 +1009,8 @@ function filtered(){
     if(brand && x.b!==brand) return false;
     if(cover && x.cv!==cover) return false;
     if(core && x.ct!==core) return false;
-    if(!isNaN(rgmax) && !(num(x.rg)<=rgmax)) return false;
-    if(!isNaN(dfmax) && !(num(x.df)<=dfmax)) return false;
+    if(!isNaN(rgmax) && !(num(displayRg(x))<=rgmax)) return false;
+    if(!isNaN(dfmax) && !(num(displayDf(x))<=dfmax)) return false;
     if(newonly && !x.nw) return false;
     if(mineonly && me && ownedWeightKeys(ballKeyOf(x.b,x.m)).length===0) return false;
     return true;
@@ -716,10 +1020,10 @@ function filtered(){
     smart:(a,b)=>releaseRank(a)-releaseRank(b) || relTs(b.rel)-relTs(a.rel),
     rel:(a,b)=>relTs(b.rel)-relTs(a.rel),
     relAsc:(a,b)=>relTs(a.rel)-relTs(b.rel),
-    rg:(a,b)=>num(a.rg)-num(b.rg),
-    rgDesc:(a,b)=>num(b.rg)-num(a.rg),
-    df:(a,b)=>num(a.df)-num(b.df),
-    dfDesc:(a,b)=>num(b.df)-num(a.df),
+    rg:(a,b)=>num(displayRg(a))-num(displayRg(b)),
+    rgDesc:(a,b)=>num(displayRg(b))-num(displayRg(a)),
+    df:(a,b)=>num(displayDf(a))-num(displayDf(b)),
+    dfDesc:(a,b)=>num(displayDf(b))-num(displayDf(a)),
     brand:(a,b)=>(a.b+a.m).localeCompare(b.b+b.m),
   }[s];
   out.sort(cmp);
@@ -815,7 +1119,8 @@ function render(){
   const isSmart = $('sort').value === 'smart';
   const view = isSmart ? rows : rows.slice(0, shown);
   const buildTable = (items, cls) => {
-    let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>RG</th><th>Diff</th><th>核心</th><th>外殼</th><th>Finish</th><th>分磅數規格</th><th>我的球</th></tr></thead><tbody>';
+    /* RG / Diff 不再單獨一欄 → 只留在「分磅數規格」裡 */
+    let h = '<table><thead><tr><th></th><th>品牌</th><th>型號</th><th>上市</th><th>核心</th><th>外殼</th><th>Finish</th><th>分磅數規格</th><th>我的球</th></tr></thead><tbody>';
     for(const x of items){
       const key = x.b+'|'+x.m;
       const bkey = ballKeyOf(x.b, x.m);
@@ -827,12 +1132,10 @@ function render(){
         + '<td data-l="品牌">'+esc(x.b)+(x.nw?' <span class="badge nw">🔥 新</span>':'')+'</td>'
         + '<td data-l="型號">'+ballLink(x)+(owned?'<span class="mine-badge">我有</span>':'')+'</td>'
         + '<td class="num" data-l="上市">'+esc(zhDate(x.rel))+'</td>'
-        + '<td class="num" data-l="RG">'+esc(x.rg||'')+'</td>'
-        + '<td class="num" data-l="Diff">'+esc(x.df||'')+'</td>'
         + '<td data-l="核心">'+esc(x.core||'')+(x.ct?' <span class="badge type">'+esc(zhCoreType(x.ct))+'</span>':'')+'</td>'
         + '<td data-l="外殼">'+coverCell(x.cs, x.cv)+'</td>'
         + '<td data-l="Finish">'+esc(x.fin||'')+'</td>'
-        + '<td data-l="分磅數">'+weightCell(x.w)+'</td>'
+        + '<td data-l="分磅數">'+weightCell(x)+'</td>'
         + '<td class="mine-td" data-l=""><button type="button" class="btn btn-mine" style="padding:4px 10px;font-size:.78rem" '
         + 'title="'+(owned?'已擁有，可再加入第 '+(ownedKeys.length+1)+' 顆（自訂參數與備註）':'加入我的球庫（選擇磅數與球路）')+'" '
         + 'data-mine="'+esc(bkey)+'" data-owned="'+(owned?'1':'0')+'">'+ownedLabel+'</button></td>'
@@ -919,15 +1222,13 @@ function renderCmp(){
   const arr = DATA.filter(x=>picked.has(x.b+'|'+x.m));
   $('cmpgrid').innerHTML = arr.map(x=>
     '<div class="cmpcard"><b>'+esc(x.b)+'<br>'+esc(x.m)+'</b>'
-    + '<div><span class="k">RG</span> <span class="v">'+esc(x.rg||'—')+'</span></div>'
-    + '<div><span class="k">Diff</span> <span class="v">'+esc(x.df||'—')+'</span></div>'
-    + '<div><span class="k">Int Diff</span> <span class="v">'+esc(x.id||'—')+'</span></div>'
+    /* RG / Diff / Int Diff 只以「各磅數規格」呈現，與表格一致 */
+    + '<div style="margin-top:6px"><span class="k">分磅數規格</span>'+weightCell(x)+'</div>'
     + '<div><span class="k">核心</span> '+esc(x.core||'—')+(x.ct?'（'+esc(zhCoreType(x.ct))+'）':'')+'</div>'
     + '<div><span class="k">外殼</span> '+coverCell(x.cs, x.cv)+'</div>'
     + '<div><span class="k">Finish</span> '+esc(x.fin||'—')+'</div>'
     + '<div><span class="k">上市</span> '+esc(zhDate(x.rel)||'—')+'</div>'
     + (x.us?'<div><span class="k">USBC</span> '+esc(x.us)+'</div>':'')
-    + (x.w?'<div style="margin-top:6px"><span class="k">分磅數</span>'+weightCell(x.w)+'</div>':'')
     + (x.ci?'<div style="margin-top:6px"><span class="k">核心圖</span><br>'
         +'<a href="#" class="core-open" data-b="'+esc(x.b)+'" data-m="'+esc(x.m)+'" data-sl="'+esc(x.sl||'')+'" '
         +'data-core="'+esc(x.ci)+'"><img class="core-img" loading="lazy" src="'+esc(x.ci)+'" '
