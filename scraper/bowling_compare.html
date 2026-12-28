@@ -509,7 +509,13 @@ function weightCell(x){
     for(const lb of lbs){
       h += '<div class="wt-row"><span class="wt-lb">'+lb+' 磅</span>';
       for(const [, key] of rows){
-        const v = (w[lb] && w[lb][key]) || '';
+        let v = (w[lb] && w[lb][key]) || '';
+        /* ⚠️ MB Diff 的退路：
+           有 18 顆球（DV8 Diva 系列、Ebonite Choice 系列…）
+           頂層有 Int Diff，但各磅數的 mbDiff 全是空的。
+           拿掉獨立的 Int Diff 欄位後，這個值就會整組消失 →
+           所以這裡用頂層的 Int Diff 補上（該磅數自己沒值時才用）。 */
+        if(!v && key === 'mbDiff' && x.id) v = x.id;
         h += '<span class="wt-v'+(v?'':' na')+'">'+(v?esc(v):'—')+'</span>';
       }
       h += '</div>';
