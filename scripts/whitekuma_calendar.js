@@ -117,6 +117,19 @@ function festivalOf(date) {
   return solarFest[m + '-' + d] || '';
 }
 
+/* 我在這一場的報名狀態。
+   由主程式（index.html）發布到 window.whitekumaMyRegStatus，
+   因為只有主程式有登入身分、暱稱對應、報名資料與管理員預選名單，
+   日曆是獨立 ES module，拿不到那些內部狀態。
+   格式：{ [eventKey]: { joined: true, byAdmin: true|false } } */
+function myRegStatus(eventKey) {
+  let m = null;
+  try { m = (typeof window !== 'undefined') ? window.whitekumaMyRegStatus : null; } catch (e) { m = null; }
+  if (!m || typeof m !== 'object') return null;
+  const s = m[eventKey];
+  return (s && s.joined) ? s : null;
+}
+
 /* ── 活動彙整 ───────────────────────────────────────────────────
    回傳 { 'YYYY-MM-DD': [{ time, title, kind, status, eventKey, mealTime, teams }] } */
 function collectActivities() {
@@ -139,8 +152,16 @@ function collectActivities() {
     const expired = deadline > 0 && deadline < Date.now();
     /* 活動當天（或當天時間已過）→ 已結束 */
     const isPast = eventHasPassed(date, time);
+    /* 我在這一場的報名狀態（自己報名 or 管理員預選） */
+    const mine = myRegStatus(key);
     let kind, status;
     if (isPast) { kind = 'past'; status = '已結束'; }
+    else if (mine) {
+      /* 已報名 → 不再顯示「可報名」。
+         （已報名優先於「待開始」：就算報名截止了，我已報名就是已報名。） */
+      kind = 'joined';
+      status = mine.byAdmin ? '已報名（管理員預選）' : '已報名';
+    }
     else if (expired) { kind = 'soon'; status = '待開始'; }
     else { kind = 'open'; status = '可報名'; }
     push(date, {
@@ -257,16 +278,22 @@ function renderCalendar() {
          「可報名」三字一定爆掉 → 改成顏色圓點，
          完整文字放在標題（title）與下方明細面板。 */
       if (friendly) {
-        const tip = a.kind === 'open' ? '可報名' : (a.kind === 'soon' ? '待開始' : '已結束');
-        const dotCls = a.kind === 'open' ? 'open' : (a.kind === 'soon' ? 'soon' : 'past');
+        const tip = a.kind === 'open' ? '可報名'
+          : (a.kind === 'joined' ? '已報名'
+            : (a.kind === 'soon' ? '待開始' : '已結束'));
+        const dotCls = a.kind === 'open' ? 'open'
+          : (a.kind === 'joined' ? 'joined'
+            : (a.kind === 'soon' ? 'soon' : 'past'));
         badges.push('<span class="cal-dot ' + dotCls + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"></span>');
         return;
       }
       const cls = a.kind === 'open' ? 'cal-badge open'
-        : (a.kind === 'soon' ? 'cal-badge soon'
-          : 'cal-badge past');
+        : (a.kind === 'joined' ? 'cal-badge joined'
+          : (a.kind === 'soon' ? 'cal-badge soon'
+            : 'cal-badge past'));
       const label = a.kind === 'open' ? '可報名'
-        : (a.kind === 'soon' ? '待開始' : '已結束');
+        : (a.kind === 'joined' ? '已報名'
+          : (a.kind === 'soon' ? '待開始' : '已結束'));
       badges.push('<span class="' + cls + '">' + esc(label) + '</span>');
     });
     dayMarks.slice(0, 2).forEach(mk => {
@@ -305,6 +332,7 @@ function legendHtml() {
   if (!isFriendlyLayout()) return '';
   return '<div class="cal-legend">' +
     '<span class="cal-legend-item"><i class="cal-dot open"></i>可報名</span>' +
+    '<span class="cal-legend-item"><i class="cal-dot joined"></i>已報名</span>' +
     '<span class="cal-legend-item"><i class="cal-dot soon"></i>待開始</span>' +
     '<span class="cal-legend-item"><i class="cal-dot past"></i>已結束</span>' +
     '</div>';
@@ -351,14 +379,15 @@ function renderCalendarDetail() {
 
   const rows = [];
   acts.forEach(a => {
-    /* 可報名的活動 → 整列可點，直接開報名流程 */
-    const clickable = a.kind === 'open' && a.eventKey;
+    /* 可報名 / 已報名的活動 → 整列可點，直接開報名流程
+       （已報名點下去是走取消報名的確認流程） */
+    const clickable = (a.kind === 'open' || a.kind === 'joined') && a.eventKey;
     const cls = 'cal-row act ' + a.kind + (clickable ? ' clickable' : '');
     const onclick = clickable
       ? ' onclick="calGoSignup(\'' + a.eventKey.replace(/'/g, "\\'") + '\')"'
       : '';
     const goBtn = clickable
-      ? '<span class="cal-row-go">去報名 ▸</span>'
+      ? '<span class="cal-row-go">' + (a.kind === 'joined' ? '取消報名 ▸' : '去報名 ▸') + '</span>'
       : '';
     rows.push('<div class="' + cls + '"' + onclick + ' role="button" tabindex="0"' +
       (clickable ? ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){calGoSignup(\'' + a.eventKey.replace(/'/g, "\\'") + '\')}"' : '') + '>' +

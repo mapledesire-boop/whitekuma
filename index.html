@@ -64,6 +64,9 @@
             --ok-bg: #ECFDF5;
             --ok-border: #A7F3D0;
             --ok-text: #047857;
+            /* 活動日曆狀態 badge（已報名 / 已結束）專用 */
+            --cal-joined-bg: #E9F0FA; --cal-joined-fg: #1A4F86;
+            --cal-past-bg: #F1F3F6; --cal-past-fg: #5A6472;
             --warn-bg: #FFFBEB;
             --warn-border: #FDE68A;
             --warn-text: #B45309;
@@ -327,9 +330,10 @@
         /* 「已結束」三字比較長，讓它可以獨佔一整列、縮成全形小字避免爆格 */
         .cal-badge.past { font-size: 0.5rem; letter-spacing: -0.02em; padding: 1px 2px; }
         .cal-badge.open { background: var(--ok-bg); color: var(--ok-text); }
+        .cal-badge.joined { background: var(--cal-joined-bg); color: var(--cal-joined-fg); }
         .cal-badge.soon { background: var(--warn-bg); color: var(--warn-text); }
-        .cal-badge.closed { background: var(--surface-3); color: var(--text-faint); }
-        .cal-badge.past { background: var(--surface-3); color: var(--text-faint); }
+        .cal-badge.closed { background: var(--cal-past-bg); color: var(--cal-past-fg); }
+        .cal-badge.past { background: var(--cal-past-bg); color: var(--cal-past-fg); }
         .cal-badge.mark { background: var(--poke-purple-light); color: var(--poke-purple); }
         .cal-badge.more { background: transparent; color: var(--text-faint); }
         /* 長輩友善版型用的狀態圓點（7 欄窄螢幕放不下三字標籤） */
@@ -338,8 +342,9 @@
             border: 2px solid transparent; flex: 0 0 auto;
         }
         .cal-dot.open { background: var(--ok-text); border-color: var(--ok-text); }
+        .cal-dot.joined { background: var(--cal-joined-fg); border-color: var(--cal-joined-fg); }
         .cal-dot.soon { background: var(--warn-text); border-color: var(--warn-text); }
-        .cal-dot.past { background: var(--text-faint); border-color: var(--text-faint); opacity: 0.55; }
+        .cal-dot.past { background: var(--cal-past-fg); border-color: var(--cal-past-fg); opacity: 0.55; }
         .cal-legend {
             /* ⚠️ 這個元件是塞在 .cal-grid（7 欄 grid）裡面的，
                不指定 grid-column 的話會被當成第 1 欄的格子，
@@ -533,8 +538,9 @@
             border-left: 3px solid var(--border-soft);
         }
         .cal-row.open { border-left-color: var(--ok-text); background: var(--ok-bg); }
+        .cal-row.joined { border-left-color: var(--cal-joined-fg); background: var(--cal-joined-bg); }
         .cal-row.closed { border-left-color: var(--warn-text); background: var(--warn-bg); }
-        .cal-row.past { border-left-color: var(--text-faint); }
+        .cal-row.past { border-left-color: var(--cal-past-fg); }
         .cal-row.mark { border-left-color: var(--poke-purple); background: var(--poke-purple-light); }
         /* 可報名的活動 → 可點擊的卡片 */
         .cal-row.clickable { cursor: pointer; position: relative; }
@@ -1537,6 +1543,7 @@
             --shadow-accent: 0 8px 24px rgba(255,61,113,0.35);
             --page-bg-image: radial-gradient(circle at 15% 0%, rgba(77,163,255,0.18), transparent 45%), radial-gradient(circle at 85% 10%, rgba(167,139,250,0.16), transparent 45%);
             --page-bg-size: cover;
+            --cal-joined-bg: #16233D; --cal-joined-fg: #7CC0FF; --cal-past-bg: #1B2440; --cal-past-fg: #A9B4CC;
         }
         html[data-theme="neon"] body { background-image: var(--page-bg-image); background-attachment: fixed; }
 
@@ -1559,6 +1566,7 @@
             --shadow-poke: 0 6px 22px -8px rgba(74,96,58,0.18);
             --shadow-accent: 0 6px 18px rgba(123,160,91,0.22);
             --font-ui: 'M PLUS Rounded 1c', "Noto Serif TC", -apple-system, serif;
+            --cal-joined-bg: #EFEDF9; --cal-joined-fg: #4A3C9E; --cal-past-bg: #E8EFE0; --cal-past-fg: #5B6553;
         }
 
         /* 3. 昭和復古 */
@@ -1579,6 +1587,7 @@
             --radius: 6px; --radius-lg: 10px; --radius-sm: 6px;
             --shadow-poke: 0 3px 0 #D6C29C, 0 8px 18px -10px rgba(59,42,26,0.35);
             --shadow-accent: 0 4px 0 #A83724;
+            --cal-joined-bg: #E7EFFA; --cal-joined-fg: #1C5C93; --cal-past-bg: #EBDFC3; --cal-past-fg: #6E5C46;
         }
 
         /* 4. 海洋微光 */
@@ -1592,13 +1601,14 @@
             --poke-yellow: #FFC94D; --poke-yellow-hover: #E8B336;
             --poke-purple: #3F7387; --poke-purple-light: #E8F2F6;
             --ok: #17A673; --ok-bg: #E3F6EF; --ok-border: #A9DCC8; --ok-text: #0E7A54;
-            --warn-bg: #FFF8E5; --warn-border: #F0DCA8; --warn-text: #906D29;
+            --warn-bg: #FFF8E5; --warn-border: #F0DCA8; --warn-text: #8A6624;
             --danger: #E05A5A; --danger-bg: #FDEDED; --danger-border: #F2BEBE; --danger-text: #A63B3B;
             --orange: #E8813F; --orange-bg: #FDF0E6; --orange-border: #F0C6A5; --orange-text: #A85A25;
             --pink: #E77A9E; --pink-bg: #FDECF2; --pink-border: #F3C2D3; --pink-text: #B3496C;
             --radius: 18px; --radius-lg: 24px;
             --shadow-poke: 0 8px 26px -10px rgba(14,154,167,0.28);
             --shadow-accent: 0 6px 18px rgba(14,154,167,0.28);
+            --cal-joined-bg: #EFEDF9; --cal-joined-fg: #4A3C9E; --cal-past-bg: #DCEEF2; --cal-past-fg: #4E646D;
         }
 
         /* 5. 櫻花物語 */
@@ -1621,6 +1631,7 @@
             --shadow-accent: 0 6px 18px rgba(229,106,151,0.32);
             --page-bg-image: radial-gradient(circle at 10% 0%, rgba(229,106,151,0.10), transparent 40%), radial-gradient(circle at 90% 5%, rgba(180,123,214,0.10), transparent 40%);
             --page-bg-size: cover;
+            --cal-joined-bg: #EBF1F8; --cal-joined-fg: #2A4E8C; --cal-past-bg: #FAE7EC; --cal-past-fg: #6E5560;
         }
         html[data-theme="sakura"] body { background-image: var(--page-bg-image); background-attachment: fixed; }
 
@@ -1642,6 +1653,7 @@
             --radius: 2px; --radius-lg: 4px; --radius-sm: 2px;
             --shadow-poke: 0 1px 0 #E3E3E3;
             --shadow-accent: 0 2px 0 #000000;
+            --cal-joined-bg: #EFEDF9; --cal-joined-fg: #4A3C9E; --cal-past-bg: #F0F0F0; --cal-past-fg: #5E5E5E;
         }
 
         /* 7. 電子競技 */
@@ -1663,6 +1675,7 @@
             --shadow-poke: 0 0 0 1px rgba(0,229,255,0.10), 0 10px 30px -12px rgba(0,229,255,0.35);
             --shadow-accent: 0 0 18px rgba(255,46,99,0.55);
             --font-ui: "Rajdhani", 'M PLUS Rounded 1c', -apple-system, sans-serif;
+            --cal-joined-bg: #16233D; --cal-joined-fg: #7CC0FF; --cal-past-bg: #232338; --cal-past-fg: #A0A0B8;
         }
 
         /* 8. 暖陽奶茶 */
@@ -1683,6 +1696,7 @@
             --radius: 20px; --radius-lg: 26px;
             --shadow-poke: 0 8px 26px -10px rgba(140,100,70,0.22);
             --shadow-accent: 0 6px 16px rgba(192,132,87,0.30);
+            --cal-joined-bg: #E7EFFA; --cal-joined-fg: #1C5C93; --cal-past-bg: #F5EAE0; --cal-past-fg: #6B5C4E;
         }
 
         /* 9. 森林炭黑 */
@@ -1703,6 +1717,7 @@
             --radius: 14px; --radius-lg: 20px;
             --shadow-poke: 0 0 0 1px rgba(111,227,154,0.07), 0 12px 30px -12px rgba(0,0,0,0.8);
             --shadow-accent: 0 8px 22px rgba(111,227,154,0.3);
+            --cal-joined-bg: #102433; --cal-joined-fg: #6FD2FF; --cal-past-bg: #1E3128; --cal-past-fg: #9AB4A6;
         }
 
         /* 10. 微光柔霧 */
@@ -1725,6 +1740,7 @@
             --shadow-accent: 0 10px 26px rgba(107,123,247,0.28);
             --page-bg-image: radial-gradient(circle at 20% 10%, rgba(107,123,247,0.14), transparent 45%), radial-gradient(circle at 80% 0%, rgba(155,123,240,0.12), transparent 45%);
             --page-bg-size: cover;
+            --cal-joined-bg: #E7EFFA; --cal-joined-fg: #1C5C93; --cal-past-bg: #E6EAF2; --cal-past-fg: #5C6470;
         }
         html[data-theme="mist"] body { background-image: var(--page-bg-image); background-attachment: fixed; }
         html[data-theme="mist"] .box, html[data-theme="mist"] .sg-card, html[data-theme="mist"] .modal-content {
@@ -5903,6 +5919,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
             /* 日曆收合狀態：跟著帳號走 */
             applyCalendarFoldBinding();
+            /* 日曆的「已報名」狀態也要跟著登入／登出更新。
+               登出時 publishMyRegStatus 會清空（沒登入 → 沒有已報名），
+               避免把別人的狀態留在畫面上。 */
+            publishMyRegStatus();
             document.dispatchEvent(new CustomEvent('authready', { detail: { user, isAdmin: authState.isAdmin } }));
         });
 
@@ -8357,6 +8377,46 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <div class="sg-ev-list" id="sgEvList">${cards}</div>${mgmtBlock}`;
         }
 
+        /* ===== 把我每一場的報名狀態發布給日曆 =====================
+           日曆（scripts/whitekuma_calendar.js）是獨立的 ES module，
+           拿不到這邊的 authState / memberState / regState / eventState，
+           所以由這邊主動把「我在哪幾場已報名」發布到 window。
+           日曆收到就會把該場的狀態從「可報名」改成「已報名」。
+           寫法與長輩友善模式共用 settings/members 的做法一致。 */
+        function publishMyRegStatus() {
+            const out = {};
+            try {
+                if (!authState.user) {
+                    window.whitekumaMyRegStatus = out;
+                    return out;
+                }
+                const open = eventState.open || {};
+                Object.keys(open).forEach(key => {
+                    const ev = open[key] || {};
+                    /* 自己報的名 → 已報名 */
+                    if (amIRegistered(key)) {
+                        out[key] = { joined: true, byAdmin: false };
+                        return;
+                    }
+                    /* 被管理員預選 → 也是已報名（但標註出來） */
+                    const baseSet = new Set(baseNamesOf(ev).map(n => String(n).trim()));
+                    const nick = myNickname();
+                    if (nick && baseSet.has(String(nick).trim())) {
+                        out[key] = { joined: true, byAdmin: true };
+                    }
+                });
+            } catch (e) {
+                console.warn('發布報名狀態失敗', e);
+            }
+            window.whitekumaMyRegStatus = out;
+            try {
+                if (window.whitekumaCalendar && typeof window.whitekumaCalendar.render === 'function') {
+                    window.whitekumaCalendar.render();
+                }
+            } catch (e) { }
+            return out;
+        }
+
         /* 單張場次卡的狀態計算（渲染與就地更新共用，避免兩套邏輯走鐘） */
         function signupCardState(ev) {
             const key = ev.key;
@@ -8627,6 +8687,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         };
 
         function renderSignup() {
+            /* 先把「我在哪幾場已報名」發布給日曆（要在所有 early return 之前，
+               避免某些路徑沒發布 → 日曆停在舊狀態）。
+               renderSignup 會在 openEvents / registrations / members / 登入狀態
+               改變時被呼叫，所以這裡就是最完整的發布點。 */
+            publishMyRegStatus();
+
             const box = document.getElementById('signupBox');
             const content = document.getElementById('signupContent');
             const countLabel = document.getElementById('signupCountLabel');
@@ -16104,7 +16170,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         updateBallSpecCount().catch(() => {});
     </script>
     <!-- 活動日曆（含農民曆）：獨立 module，自己連 Firebase -->
-    <script type="module" src="scripts/whitekuma_calendar.js?v=20261228b"></script>
+    <script type="module" src="scripts/whitekuma_calendar.js?v=20261228c"></script>
     <script type="module" src="scripts/whitekuma_horoscope.js?v=20261228b"></script>
 </body>
 </html>
