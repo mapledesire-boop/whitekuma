@@ -56153,7 +56153,8 @@
     "released": "Jun 2016",
     "releaseTs": 1464739200000,
     "status": null,
-    "isNew": false
+    "isNew": false,
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_freestyle.png"
   },
   {
     "slug": "motiv-forza-redline",
@@ -64281,8 +64282,8 @@
     "brand": "NANODESU",
     "model": "Accu Roll Ⅶ",
     "rg": "2.490",
-    "differential": "0.056",
-    "intDiff": "0.000",
+    "differential": "0.054",
+    "intDiff": "0.012",
     "weights": {
       "15": {
         "rg": "2.490",
@@ -116281,5 +116282,107 @@
     "img": "/whitekuma/balls/ballimg/visionary_warlock_xv_pearl.webp",
     "coverType": "Pearl",
     "coreType": "Symmetric"
+  },
+  {
+    "slug": "nanodesu-nanodesusuperior",
+    "img": "/whitekuma/balls/ballimg/nanodesu_nanodesusuperior.webp",
+    "brand": "NANODESU",
+    "model": "NANODESUSUPERIOR",
+    "rg": "2.460",
+    "differential": "0.055",
+    "intDiff": "0.018",
+    "weights": {
+      "15": {
+        "rg": "2.460",
+        "diff": "0.055",
+        "mbDiff": "0.018"
+      }
+    },
+    "core": "BIG Drum With衝撃吸収コアシステムⅣ",
+    "coreType": "Asymmetric",
+    "coverstock": "NanoFlex SUPERIOR",
+    "coverType": "Pearl",
+    "finish": "#360、#600、#1000、#2000、#3000、ダイヤモンドコンパウンド ポリッシュ",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "2016-06",
+    "releaseTs": 1465948800000,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Pink/Light Pink/Pastel Pink",
+    "weight": "11～16lbs",
+    "condition": "ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/nanodesusuperior/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_nanodesu_superior.png"
+  },
+  {
+    "slug": "pro-am-ranger",
+    "img": "/whitekuma/balls/ballimg/pro_am_ranger.webp",
+    "brand": "PRO-am",
+    "model": "RANGER",
+    "rg": "2.550",
+    "differential": "0.038",
+    "intDiff": "0.000",
+    "weights": {
+      "15": {
+        "rg": "2.550",
+        "diff": "0.038",
+        "mbDiff": "0.000"
+      }
+    },
+    "core": "EVER-TRUE SYMMETRICAL CORE",
+    "coreType": "Symmetric",
+    "coverstock": "HYPER X HYBRID REACTIVE",
+    "coverType": "Hybrid",
+    "finish": "1500 Grit Polished",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "NAVY SOLID/GOLD PEARL",
+    "weight": "12～16lbs",
+    "condition": "ライト～ミディアム",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/ranger/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_ranger-1.png"
+  },
+  {
+    "slug": "pro-am-commander-chief",
+    "img": "/whitekuma/balls/ballimg/pro_am_commander_chief.webp",
+    "brand": "PRO-am",
+    "model": "COMMANDER CHIEF",
+    "rg": "2.500",
+    "differential": "0.048",
+    "intDiff": "0.011",
+    "weights": {
+      "15": {
+        "rg": "2.500",
+        "diff": "0.048",
+        "mbDiff": "0.011"
+      }
+    },
+    "core": "Command Dual Density Core",
+    "coreType": "Symmetric",
+    "coverstock": "Premium Pearl Reactive",
+    "coverType": "Pearl",
+    "finish": "4000-grit Abralon",
+    "massBias": "",
+    "usbcApproved": "",
+    "released": "",
+    "releaseTs": null,
+    "status": null,
+    "isNew": false,
+    "hardness": "74～76°",
+    "color": "Black/Wine/Gold",
+    "weight": "12～16lbs",
+    "condition": "ミディアムヘビー～ヘビー",
+    "origin": "Japan",
+    "sourceUrl": "https://www.absbowling.co.jp/product/commanderchief/",
+    "coreImg": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/core_commander_chief.png"
   }
 ]

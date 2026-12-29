@@ -1,38 +1,6 @@
 [
  {
   "brand": "ABS",
-  "model": "ULTRA BEND LV1.0/LV2.0/LV3.0/LV4.0/LV5.0/LV6.0",
-  "url": "https://www.absbowling.co.jp/product/product-751/",
-  "title": "ULTRA BEND LV1.0/LV2.0/LV3.0/LV4.0/LV5.0/LV6.0",
-  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/02/ultra_bend_all.png",
-  "rg": "",
-  "differential": "",
-  "intDiff": "",
-  "coreType": "",
-  "coverstock": "【LV1.0】Reacthane LV1.0 / 【LV2.0】Reacthane LV2.0 / 【LV3.0】Reacthane LV3.0 / 【LV4.0】Reacthane LV4.0 / 【LV5.0】Reacthane LV5.0 / 【LV6.0】Reacthane LV6.0",
-  "core": "Battle Core",
-  "finish": "【LV1.0】#10000 Polish / 【LV2.0】#10000 Polish / 【LV3.0】#4000 Polish / 【LV4.0】#2000 Polish / 【LV5.0】#1000 Polish / 【LV6.0】#800 Polish",
-  "hardness": "74～76°",
-  "color": "【LV1.0】Black Pearl/Blue Pearl/Purple Pearl / 【LV2.0】Blue Pearl/Green Pearl/Yellow Pearl / 【LV3.0】Red Pearl / 【LV4.0】Pink Pearl/Deep Pink Pearl/Light Pink Pearl / 【LV5.0】Purple Pearl / 【LV6.0】Black Solid",
-  "weight": "10～15lbs",
-  "condition": "ミディアム",
-  "released": "2025-08",
-  "weights": {},
-  "specsRaw": {
-   "coverstock": "【LV1.0】Reacthane LV1.0 / 【LV2.0】Reacthane LV2.0 / 【LV3.0】Reacthane LV3.0 / 【LV4.0】Reacthane LV4.0 / 【LV5.0】Reacthane LV5.0 / 【LV6.0】Reacthane LV6.0",
-   "core": "Battle Core",
-   "finish": "【LV1.0】#10000 Polish / 【LV2.0】#10000 Polish / 【LV3.0】#4000 Polish / 【LV4.0】#2000 Polish / 【LV5.0】#1000 Polish / 【LV6.0】#800 Polish",
-   "hardness": "74～76°",
-   "color": "【LV1.0】Black Pearl/Blue Pearl/Purple Pearl / 【LV2.0】Blue Pearl/Green Pearl/Yellow Pearl / 【LV3.0】Red Pearl / 【LV4.0】Pink Pearl/Deep Pink Pearl/Light Pink Pearl / 【LV5.0】Purple Pearl / 【LV6.0】Black Solid",
-   "weight": "10～15lbs",
-   "condition": "ミディアム"
-  },
-  "page": "https://www.absbowling.co.jp/product/product-751/",
-  "source": "absbowling.co.jp",
-  "listText": "ABS"
- },
- {
-  "brand": "ABS",
   "model": "60th Anniversary",
   "url": "https://www.absbowling.co.jp/product/abs-60th-anniversary/",
   "title": "ABS 60th Anniversary",
@@ -3873,6 +3841,129 @@
   "listText": "NANODESU"
  },
  {
+  "brand": "NANODESU",
+  "model": "Accu Roll Ⅴ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b4/",
+  "title": "NANODESU Accu Roll Ⅴ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/accu_roll5.png",
+  "rg": "2.463",
+  "differential": "0.054",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "NanoFlex 85 Solid With Fullerene C60",
+  "core": "Foxhole Core",
+  "finish": "500.1000.2000 Polish",
+  "hardness": "74～76°",
+  "color": "Black Solid",
+  "weight": "11～16lbs",
+  "condition": "ミディアム〜ミディアムヘビー",
+  "released": "2016-09",
+  "weights": {
+   "15": {
+    "rg": "2.463",
+    "diff": "0.054",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "NanoFlex 85 Solid With Fullerene C60",
+   "core": "Foxhole Core",
+   "rg": "15P 2.463",
+   "deltaRg": "15P 0.054",
+   "interDiff": "対象コア（0.000）",
+   "finish": "500.1000.2000 Polish",
+   "hardness": "74～76°",
+   "color": "Black Solid",
+   "weight": "11～16lbs",
+   "condition": "ミディアム〜ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b4/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "NANODESUSUPERIOR",
+  "url": "https://www.absbowling.co.jp/product/nanodesusuperior/",
+  "title": "NANODESUSUPERIOR",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/nanodesu_superior.png",
+  "rg": "2.460",
+  "differential": "0.055",
+  "intDiff": "0.018",
+  "coreType": "Asymmetric",
+  "coverstock": "NanoFlex SUPERIOR",
+  "core": "BIG Drum With衝撃吸収コアシステムⅣ",
+  "finish": "#360、#600、#1000、#2000、#3000、ダイヤモンドコンパウンド ポリッシュ",
+  "hardness": "74～76°",
+  "color": "Pink/Light Pink/Pastel Pink",
+  "weight": "11～16lbs",
+  "condition": "ミディアム",
+  "released": "2016-06",
+  "weights": {
+   "15": {
+    "rg": "2.460",
+    "diff": "0.055",
+    "mbDiff": "0.018"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "NanoFlex SUPERIOR",
+   "core": "BIG Drum With衝撃吸収コアシステムⅣ",
+   "rg": "15P 2.460",
+   "deltaRg": "15P 0.055",
+   "interDiff": "15P 0.018",
+   "finish": "#360、#600、#1000、#2000、#3000、ダイヤモンドコンパウンド ポリッシュ",
+   "hardness": "74～76°",
+   "color": "Pink/Light Pink/Pastel Pink",
+   "weight": "11～16lbs",
+   "condition": "ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesusuperior/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
+  "brand": "NANODESU",
+  "model": "Accu Roll Ⅳ",
+  "url": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b3/",
+  "title": "NANODESU Accu Roll Ⅳ",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/accu_roll4.png",
+  "rg": "2.460",
+  "differential": "0.054",
+  "intDiff": "0.012",
+  "coreType": "Asymmetric",
+  "coverstock": "NanoFlex 84 Hybrid With Fullerene C60",
+  "core": "SPIN SHUTTLE With 衝撃吸収コアシステムⅢ",
+  "finish": "360/600/1000 Diamond Compound Polish",
+  "hardness": "74～76°",
+  "color": "Dark Green/Mos Green/Light Green",
+  "weight": "11～16lbs",
+  "condition": "ミディアム〜ミディアムヘビー",
+  "released": "2016-04",
+  "weights": {
+   "15": {
+    "rg": "2.460",
+    "diff": "0.054",
+    "mbDiff": "0.012"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "NanoFlex 84 Hybrid With Fullerene C60",
+   "core": "SPIN SHUTTLE With 衝撃吸収コアシステムⅢ",
+   "rg": "15P 2.460",
+   "deltaRg": "15P 0.054",
+   "interDiff": "15P 0.012",
+   "finish": "360/600/1000 Diamond Compound Polish",
+   "hardness": "74～76°",
+   "color": "Dark Green/Mos Green/Light Green",
+   "weight": "11～16lbs",
+   "condition": "ミディアム〜ミディアムヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/nanodesu-accu-roll-%e2%85%b3/",
+  "source": "absbowling.co.jp",
+  "listText": "NANODESU"
+ },
+ {
   "brand": "PRO-am",
   "model": "ELITE PERFORMER SOLID",
   "url": "https://www.absbowling.co.jp/product/elite-performer-solid/",
@@ -5884,6 +5975,88 @@
    "condition": "ミディアム～ミディアムヘビー"
   },
   "page": "https://www.absbowling.co.jp/product/invader-neo/",
+  "source": "absbowling.co.jp",
+  "listText": "PRO-am"
+ },
+ {
+  "brand": "PRO-am",
+  "model": "RANGER",
+  "url": "https://www.absbowling.co.jp/product/ranger/",
+  "title": "RANGER",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/ranger.png",
+  "rg": "2.550",
+  "differential": "0.038",
+  "intDiff": "0.000",
+  "coreType": "Symmetric",
+  "coverstock": "HYPER X HYBRID REACTIVE",
+  "core": "EVER-TRUE SYMMETRICAL CORE",
+  "finish": "1500 Grit Polished",
+  "hardness": "74～76°",
+  "color": "NAVY SOLID/GOLD PEARL",
+  "weight": "12～16lbs",
+  "condition": "ライト～ミディアム",
+  "released": "",
+  "weights": {
+   "15": {
+    "rg": "2.550",
+    "diff": "0.038",
+    "mbDiff": "0.000"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "HYPER X HYBRID REACTIVE",
+   "core": "EVER-TRUE SYMMETRICAL CORE",
+   "rg": "15P 2.550",
+   "deltaRg": "15P 0.038",
+   "interDiff": "対象コア（0.000）",
+   "finish": "1500 Grit Polished",
+   "hardness": "74～76°",
+   "color": "NAVY SOLID/GOLD PEARL",
+   "weight": "12～16lbs",
+   "condition": "ライト～ミディアム"
+  },
+  "page": "https://www.absbowling.co.jp/product/ranger/",
+  "source": "absbowling.co.jp",
+  "listText": "PRO-am"
+ },
+ {
+  "brand": "PRO-am",
+  "model": "COMMANDER CHIEF",
+  "url": "https://www.absbowling.co.jp/product/commanderchief/",
+  "title": "COMMANDER CHIEF",
+  "image": "https://www.absbowling.co.jp/wabsp/wp-content/uploads/2026/12/commander_chief.png",
+  "rg": "2.500",
+  "differential": "0.048",
+  "intDiff": "0.011",
+  "coreType": "Asymmetric",
+  "coverstock": "Premium Pearl Reactive",
+  "core": "Command Dual Density Core",
+  "finish": "4000-grit Abralon",
+  "hardness": "74～76°",
+  "color": "Black/Wine/Gold",
+  "weight": "12～16lbs",
+  "condition": "ミディアムヘビー～ヘビー",
+  "released": "",
+  "weights": {
+   "15": {
+    "rg": "2.500",
+    "diff": "0.048",
+    "mbDiff": "0.011"
+   }
+  },
+  "specsRaw": {
+   "coverstock": "Premium Pearl Reactive",
+   "core": "Command Dual Density Core",
+   "rg": "15P 2.500",
+   "deltaRg": "15P 0.048",
+   "interDiff": "15P 0.011",
+   "finish": "4000-grit Abralon",
+   "hardness": "74～76°",
+   "color": "Black/Wine/Gold",
+   "weight": "12～16lbs",
+   "condition": "ミディアムヘビー～ヘビー"
+  },
+  "page": "https://www.absbowling.co.jp/product/commanderchief/",
   "source": "absbowling.co.jp",
   "listText": "PRO-am"
  }

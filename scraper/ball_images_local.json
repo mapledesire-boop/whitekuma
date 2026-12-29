@@ -13885,5 +13885,17 @@
  "pro_am_invader_neo": {
   "file": "pro_am_invader_neo.webp",
   "bytes": 18752
+ },
+ "nanodesu_nanodesusuperior": {
+  "file": "nanodesu_nanodesusuperior.webp",
+  "bytes": 25572
+ },
+ "pro_am_ranger": {
+  "file": "pro_am_ranger.webp",
+  "bytes": 27634
+ },
+ "pro_am_commander_chief": {
+  "file": "pro_am_commander_chief.webp",
+  "bytes": 27874
  }
 }
