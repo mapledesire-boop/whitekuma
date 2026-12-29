@@ -50,21 +50,26 @@ const document = {
 };
 
 /* ── 假的 Firebase ───────────────────────────────────────── */
+/* 用可控的假時鐘（釘在 2026-06-15 上午 09:00），
+   這樣測試不會因為一天中的時間不同而有不同結果，
+   也不會因為真實日期漂移而失效。 */
 function pad2n(n) { return (n < 10 ? '0' : '') + n; }
-const _now = new Date();
-const TODAY = _now.getFullYear() + '-' + pad2n(_now.getMonth() + 1) + '-' + pad2n(_now.getDate());
+const MOCK_NOW = new Date(2026, 5, 15, 9, 0, 0);
+const TODAY = '2026-06-15';
 
-const KEY_OPEN = '2026-12-30T14:00';   /* 未截止 → 可報名 */
-const KEY_DEADLINE = '2027-01-05T14:00'; /* 已過截止 → 待開始 */
-const KEY_PAST = '2026-12-10T14:00';   /* 過去 → 已結束 */
+const KEY_OPEN = '2026-06-20T14:00';   /* 未截止 → 可報名 */
+const KEY_DEADLINE = '2026-07-05T14:00'; /* 已過截止 → 待開始 */
+const KEY_PAST = '2026-06-10T14:00';   /* 過去 → 已結束 */
+
+const MOCK_MS = MOCK_NOW.getTime();
 
 const dbData = {
   'settings/calendarEnabled': true,
   'settings/calendarMarks': {},
   'openEvents': {
-    [KEY_OPEN]: { restaurant: '台中金典酒店', drawDeadline: Date.now() + 86400000, mealTime: '18:30' },
-    [KEY_DEADLINE]: { restaurant: '逢甲夜市', drawDeadline: Date.now() - 86400000 },
-    [KEY_PAST]: { restaurant: '老地方', drawDeadline: Date.now() - 86400000 }
+    [KEY_OPEN]: { restaurant: '台中金典酒店', drawDeadline: MOCK_MS + 86400000, mealTime: '18:30' },
+    [KEY_DEADLINE]: { restaurant: '逢甲夜市', drawDeadline: MOCK_MS - 86400000 },
+    [KEY_PAST]: { restaurant: '老地方', drawDeadline: MOCK_MS - 86400000 }
   },
   'historyRounds': [],
   'members/u1/calendarMarks': {},
@@ -119,12 +124,20 @@ const patched = calSrc.replace(IMPORT_BLOCK, [
 if (patched === calSrc) { console.error('❌ import 區塊沒有被取代'); process.exit(1); }
 
 let authStateCb = null;
+/* 假的 Date：new Date() 回傳固定的 MOCK_NOW，讓測試不受一天中的時間影響 */
+class MockDate extends Date {
+  constructor(...args) {
+    if (args.length === 0) super(MOCK_NOW.getTime());
+    else super(...args);
+  }
+  static now() { return MOCK_NOW.getTime(); }
+}
 const ctx = vm.createContext({
   console, window: windowObj, document,
   setImpl, removeImpl, getImpl, onValueImpl,
   onAuthStateChangedImpl: (auth, cb) => { authStateCb = cb; },
   setTimeout: (fn) => fn(),
-  Date, Math, String, Number, Array, Object, URL, console
+  Date: MockDate, Math, String, Number, Array, Object, URL, console
 });
 vm.runInContext(patched, ctx);
 if (authStateCb) authStateCb({ uid: 'u1' });
@@ -154,25 +167,25 @@ check('那場不再顯示「可報名」', !/cal-badge open[^>]*>可報名/.test
 console.log('\n=== 3. byAdmin → 「已報名（管理員預選）」 ===');
 windowObj.whitekumaMyRegStatus = { [KEY_OPEN]: { joined: true, byAdmin: true } };
 windowObj.whitekumaCalendar.render();
-const d3 = detailOf('2026-12-30');
+const d3 = detailOf('2026-06-20');
 check('明細顯示「已報名（管理員預選）」', /已報名（管理員預選）/.test(d3), d3.slice(0, 400));
 
 console.log('\n=== 4. 已報名優先於「待開始」 ===');
 windowObj.whitekumaMyRegStatus = { [KEY_DEADLINE]: { joined: true, byAdmin: false } };
 windowObj.whitekumaCalendar.render();
-const d4 = detailOf('2027-01-05');
+const d4 = detailOf('2026-07-05');
 check('已截止但已報名 → 顯示「已報名」', /已報名/.test(d4) && !/待開始/.test(d4), d4.slice(0, 400));
 
 console.log('\n=== 5. 已結束的場次維持「已結束」 ===');
 windowObj.whitekumaMyRegStatus = { [KEY_PAST]: { joined: true, byAdmin: false } };
 windowObj.whitekumaCalendar.render();
-const d5 = detailOf('2026-12-10');
+const d5 = detailOf('2026-06-10');
 check('過去的場次仍是「已結束」', /已結束/.test(d5) && !/已報名/.test(d5), d5.slice(0, 400));
 
 console.log('\n=== 6. 明細列：已報名可點擊、按鈕是「取消報名」 ===');
 windowObj.whitekumaMyRegStatus = { [KEY_OPEN]: { joined: true, byAdmin: false } };
 windowObj.whitekumaCalendar.render();
-const d6 = detailOf('2026-12-30');
+const d6 = detailOf('2026-06-20');
 check('已報名的列可點擊', /cal-row act joined clickable/.test(d6), d6.slice(0, 400));
 check('按鈕寫「取消報名」', /取消報名 ▸/.test(d6));
 check('帶上 eventKey', new RegExp('calGoSignup\\(\'' + KEY_OPEN + '\'\\)').test(d6));

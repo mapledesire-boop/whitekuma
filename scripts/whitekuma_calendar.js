@@ -208,15 +208,26 @@ function stripUrl(s) {
   } catch (e) { return t; }
 }
 
-/* 活動是否已經過去。
-   規則：當天都還是「待開始」，要等「當天過去」才變「已結束」。
-   （使用者的要求：「活動日曆 已結束 請到當天過去再改成已結束」）
-   所以只要活動日期 < 今天 → 已結束；日期 >= 今天（含當天）都還沒結束。 */
+/* 活動結束的界線：當天中午 12:00。
+   （使用者的要求：「已結束請到活動當日12點 跨日再結束」）
+   意即：活動當天上午（含 12:00 之前）都還是未結束；
+   過了當天 12:00 才算「已結束」，並一直維持到隔天。
+   所以：
+     - 活動日期 < 今天            → 已結束（隔天也還是已結束）
+     - 活動日期 == 今天 且 12:00 前 → 未結束（上午的場還能報）
+     - 活動日期 == 今天 且 12:00 後 → 已結束
+     - 活動日期 > 今天            → 未結束
+   為什麼是 12:00：活動時間多數是 13:00 / 14:00，
+   12:00 前一律視為還沒開始，12:00 後當天就結束。 */
+const EVENT_END_HOUR = 12;
+
 function eventHasPassed(date, time) {
   const now = new Date();
   const today = ymd(now);
-  /* 只有「日期已經過去」才算結束；當天（含活動時間已過）都還是未結束。 */
-  return date < today;
+  if (date < today) return true;      /* 已經是昨天（或更早）→ 已結束 */
+  if (date > today) return false;     /* 還沒到 → 未結束 */
+  /* 當天：過了中午才算結束 */
+  return now.getHours() >= EVENT_END_HOUR;
 }
 
 function collectMarks() {
@@ -710,16 +721,26 @@ if (document.readyState === 'loading') {
   setTimeout(init, 0);
 }
 
-/* 跨日自動重畫：日曆的「已結束 / 待開始」是依「今天」算的，
-   到了午夜日期一換，狀態就要跟著變。
-   否則使用者把頁面開著不放，隔天看到的還是昨天的狀態。 */
+/* 自動重畫：日曆的「已結束 / 待開始」是依「現在的時間」算的，
+   所以在兩個時間點會變：
+     1. 當天中午 12:00 → 當天的活動變「已結束」
+     2. 午夜 00:00 → 日期換了，昨天那場維持「已結束」、今天那場變未結束
+   使用者把頁面開著不放，就會看到舊狀態卡住不變，所以兩個時間點都要自動重畫。 */
 function scheduleMidnightRefresh() {
   const now = new Date();
-  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
-  const delay = nextMidnight.getTime() - now.getTime();
+  /* 下一次重畫：中午 12:00:05 或午夜 00:00:05，取較早的那個 */
+  const noonToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), EVENT_END_HOUR, 0, 5);
+  const midnightToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+  const isNoon = now.getTime() < noonToday.getTime();
+  const next = isNoon ? noonToday : midnightToday;
+  const delay = next.getTime() - now.getTime();
   setTimeout(() => {
     const n = new Date();
-    calState.month = new Date(n.getFullYear(), n.getMonth(), 1);
+    /* 跨日才把月份拉回本月（使用者若在看別的月份就不打擾）；
+       中午重畫只是更新狀態，不動他正在看的月份。 */
+    if (!isNoon) {
+      calState.month = new Date(n.getFullYear(), n.getMonth(), 1);
+    }
     renderCalendar();
     renderCalendarDetail();
     scheduleMidnightRefresh();
