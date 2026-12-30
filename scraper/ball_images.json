@@ -23646,5 +23646,29 @@
     "model": "White Dot - Wild Orchid",
     "source": "www.bowlingballs.com 官網",
     "title": "Columbia 300 White Dot Wild Orchid Bowling Ball"
+  },
+  "ebonite_cyclone_blue_red_sparkle": {
+    "url": "https://ebonite.com/cdn/shop/products/Cyclone_Blue_Red_Sparkle_1600x1600_a65e5b9f-ab14-49c1-b4da-52a6b1b06631.png?v=1657556734",
+    "brand": "Ebonite",
+    "model": "Cyclone - Blue/Red Sparkle",
+    "source": "Ebonite 官網",
+    "title": "Cyclone - Blue / Red Sparkle"
+  },
+  "columbia_300_freeze_scarlet_black": {
+    "url": "https://columbia300.com/cdn/shop/files/Freeze_Scarlet_Black_1600x1707_website.png?v=1700250154",
+    "brand": "Columbia 300",
+    "model": "Freeze - Scarlet/Black",
+    "source": "Columbia 300 官網",
+    "title": "Freeze - Scarlet / Black"
+  },
+  "kr_strikeforce_nfl_helmet_swirl_arizona_cardinals_ball": {
+    "url": "https://cdn-images.bowling.com/productimages/kr-strikeforce-nfl-helmet-swirl-arizona-cardinals-ball-bowling-ball-32548.jpg",
+    "source": "bowling.com",
+    "slug": "kr-strikeforce-nfl-helmet-swirl-arizona-cardinals-ball"
+  },
+  "kr_strikeforce_nfl_helmet_swirl_detroit_lions_ball": {
+    "url": "https://cdn-images.bowling.com/productimages/kr-strikeforce-nfl-helmet-swirl-detroit-lions-ball-bowling-ball-32550.jpg",
+    "source": "bowling.com",
+    "slug": "kr-strikeforce-nfl-helmet-swirl-detroit-lions-ball"
   }
 }
