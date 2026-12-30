@@ -1547,6 +1547,18 @@
         .lb-empty-sub{font-size:0.86rem;color:var(--text-sub);line-height:1.7}
         .lb-actions{display:flex;gap:10px;margin-top:16px}
         .lb-actions .action-btn{flex:1;min-width:0;min-height:48px;font-size:0.98rem;font-weight:800}
+        /* 已抽過 → 按鈕變灰色不可按（一天只能抽一次） */
+        .lb-actions .action-btn:disabled,
+        .lb-actions .action-btn.lb-done{
+            background-color:var(--surface-3);
+            color:var(--text-faint);
+            border-color:var(--border-soft);
+            box-shadow:none;
+            cursor:not-allowed;
+            opacity:0.75;
+            transform:none;
+        }
+        .lb-actions .action-btn.lb-done:active{transform:none}
         html[data-layout="friendly"] .lb-actions .action-btn{font-size:1.18rem;min-height:56px}
         .lb-note{font-size:0.78rem;color:var(--text-faint);margin-top:10px;text-align:center;line-height:1.6}
         /* 抽籤中的轉圈動畫 */
@@ -14786,8 +14798,11 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } catch (e) { }
         }
 
-        /* 抽籤並畫面。force=true → 重新抽一顆（按「抽一顆」鈕）；
-           force=false → 沒抽過才抽，否則顯示今天已抽的那顆（開視窗時）。 */
+        /* 抽籤並畫面。
+           需求（2026-12-30）：一天只能抽一次。
+           所以 force 參數不再代表「重新抽」，
+           而是「使用者要求抽籤」——但當天已經抽過就直接擋掉。
+           抽完後按鈕變成灰色不可按（明天恢復）。 */
         window.drawLuckyBall = function (force) {
             const stage = document.getElementById('luckyBallStage');
             const thumb = document.getElementById('luckyBallThumb');
@@ -14795,6 +14810,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const brandEl = document.getElementById('luckyBallBrand');
             const badgesEl = document.getElementById('luckyBallBadges');
             const btn = document.getElementById('luckyBallDrawBtn');
+            const noteEl = document.querySelector('#luckyBallModal .lb-note');
             if (!stage || !thumb || !titleEl) return;
 
             /* 來源：我的球庫全清單（不受篩選影響） */
@@ -14806,17 +14822,52 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 titleEl.className = 'lb-empty';
                 if (brandEl) brandEl.textContent = '';
                 if (badgesEl) badgesEl.innerHTML = '';
-                if (btn) btn.disabled = true;
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = '🎲 抽一顆';
+                    btn.classList.remove('lb-done');
+                }
+                if (noteEl) noteEl.textContent = '你的球庫還沒有球，歡迎收球後再來抽 🎳';
                 return;
             }
-            if (btn) btn.disabled = false;
             luckyBallPruneOld();
 
-            /* 今日的幸運球：開視窗時顯示已抽的那顆；
-               按「抽一顆」則重新抽（並更新今日幸運球）。 */
-            let idx = force ? -1 : luckyBallReadIndex(entries.length);
+            /* 今日是否已經抽過 */
+            const alreadyDrawn = luckyBallReadIndex(entries.length) >= 0;
+            /* 需求：一天只能抽一次。
+               - 還沒抽過 → 按鈕可按（「🎲 抽一顆」）
+               - 已經抽過 → 按鈕灰色不可按（「今日已抽」）
+               開視窗時（force 為 undefined）永遠只是顯示今天的那顆。 */
+            if (alreadyDrawn) {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = '✅ 今日已抽';
+                    btn.classList.add('lb-done');
+                }
+                if (noteEl) noteEl.textContent = '今天的幸運球已經抽出來了，明天再來喔 🎳';
+            } else {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = '🎲 抽一顆';
+                    btn.classList.remove('lb-done');
+                }
+                if (noteEl) noteEl.textContent = '從你的「我的球庫」裡隨機挑一顆當今天的幸運球 🎳';
+            }
+
+            /* 今天的幸運球（已經抽過就顯示那顆；沒抽過且真的要抽 → 抽一顆） */
+            let idx = luckyBallReadIndex(entries.length);
             const isNew = idx < 0;
             if (isNew) {
+                if (!force) {
+                    /* 開視窗但還沒抽過 → 先顯示提示，不直接抽 */
+                    stage.classList.remove('is-spinning');
+                    thumb.innerHTML = '<span class="lb-nophoto">🎳</span>';
+                    titleEl.textContent = '按下面的按鈕抽一顆';
+                    titleEl.className = 'lb-title';
+                    if (brandEl) brandEl.textContent = '';
+                    if (badgesEl) badgesEl.innerHTML = '';
+                    return;
+                }
                 idx = luckyBallRandomUint32() % entries.length;
                 luckyBallWriteIndex(idx);
             }
@@ -14859,7 +14910,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (btn) btn.disabled = true;
             setTimeout(() => {
                 stage.classList.remove('is-spinning');
-                if (btn) btn.disabled = false;
+                /* 抽完 → 按鈕變成灰色不可按（一天只能抽一次） */
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = '✅ 今日已抽';
+                    btn.classList.add('lb-done');
+                }
+                if (noteEl) noteEl.textContent = '今天的幸運球已經抽出來了，明天再來喔 🎳';
                 paint();
             }, 520);
         };

@@ -143,5 +143,47 @@ console.log('\n=== 5. 抽籤分布 ===');
   });
 }
 
+/* ── 測試 6：一天只能抽一次 ── */
+console.log('\n=== 6. 一天只能抽一次 ===');
+{
+  const store = makeStore();
+  const ctx = { localStorage: store, authState: { user: { uid: 'u1' } }, console, Date, Intl, Math, crypto: globalThis.crypto };
+  const fn = new Function(...Object.keys(ctx), code + '\nreturn { luckyBallToday, luckyBallStoreKey, luckyBallReadIndex, luckyBallWriteIndex, luckyBallRandomUint32 };');
+  const api = fn(...Object.values(ctx));
+
+  /* 模擬抽籤邏輯：已抽過就不再抽 */
+  const tryDraw = () => {
+    const idx = api.luckyBallReadIndex(10);
+    if (idx >= 0) return { drew: false, idx };
+    const ni = api.luckyBallRandomUint32() % 10;
+    api.luckyBallWriteIndex(ni);
+    return { drew: true, idx: ni };
+  };
+
+  const first = tryDraw();
+  check('第一次可以抽', first.drew === true, first);
+
+  const second = tryDraw();
+  check('當天再抽 → 抽不到新的（直接回傳同一顆）', second.drew === false, second);
+  check('當天再抽回傳的是同一顆', second.idx === first.idx, { first: first.idx, second: second.idx });
+
+  const third = tryDraw();
+  check('第三次也抽不到新的', third.drew === false && third.idx === first.idx, third);
+
+  /* 換個使用者 → 各自可以抽 */
+  const ctx2 = { ...ctx, authState: { user: { uid: 'u2' } } };
+  const fn2 = new Function(...Object.keys(ctx2), code + '\nreturn { luckyBallReadIndex, luckyBallWriteIndex };');
+  const api2 = fn2(...Object.values(ctx2));
+  check('換使用者 → 可以抽（索引不存在）', api2.luckyBallReadIndex(10) === -1, api2.luckyBallReadIndex(10));
+
+  /* 換日 → 可以再抽 */
+  const key = api.luckyBallStoreKey();
+  store.setItem(key, '5');
+  check('當天已抽 → 讀得到索引', api.luckyBallReadIndex(10) === 5, api.luckyBallReadIndex(10));
+  const tomorrowKey = key.replace(/\/\d{4}-\d{2}-\d{2}$/, '/2099-01-01');
+  store.setItem(tomorrowKey, '7');
+  check('隔天的索引各自獨立', store.getItem(key) === '5' && store.getItem(tomorrowKey) === '7', store._dump());
+}
+
 console.log('\n' + (fails === 0 ? '=== 全部通過 ✅ ===' : '=== 有 ' + fails + ' 項失敗 ❌ ==='));
 process.exit(fails === 0 ? 0 : 1);
