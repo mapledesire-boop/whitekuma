@@ -74,7 +74,11 @@ jobs:
         run: |
           set -uo pipefail
           BACKFILL="${{ inputs.backfill_days || '0' }}"
-          ARGS="--conc 6"
+          # ⚠️ --conc 決定同時開幾個 curl（每個 worker 內又會同時抓 12 星座）。
+          # 6 × 12 = 最多 72 個 curl 同時跑，每個都把整頁 HTML 收進記憶體。
+          # 實測在本機（記憶體 4GB、Gateway 本身佔 2.6GB）會直接吃爆記憶體被殺，
+          # 所以降到 2（2 × 12 = 24 個）。runner 記憶體比較寬裕，但同樣的風險不該留。
+          ARGS="--conc 2"
           if [ "$BACKFILL" != "0" ] && [ -n "$BACKFILL" ]; then
             ARGS="$ARGS --backfill $BACKFILL"
           fi
