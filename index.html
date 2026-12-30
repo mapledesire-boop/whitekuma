@@ -591,6 +591,9 @@
             display: inline-flex; align-items: center; gap: 5px;
         }
         .signup-chip.me { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+        /* 只吃飯、不打球的成員（用餐統計的名單裡用 🍚 標記） */
+        .signup-chip.meal-only { background: var(--ok-bg); border-color: var(--ok-text); color: var(--ok-text); }
+        .signup-chip.meal-only::before { content: "🍚 "; font-weight: 900; }
         .signup-empty { font-size: 0.82rem; color: var(--text-faint); margin-top: 10px; }
         .signup-count { font-size: 0.78rem; font-weight: 800; color: var(--poke-purple); }
 
@@ -7083,11 +7086,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 const extraRegs = regs.filter(r => !baseSet.has(String((r.name || '').trim())));
                 const totalPeople = base.length + extraRegs.length;
 
-                /* 聚餐名單（只吃飯不參加活動的人，例如長輩）與活動名單分開計數。
-                   餐廳訂位看的是「活動名單 + 聚餐名單」，打球看的是「活動名單」。 */
-                const mealList = mealRosterOf(ev.key);
-                const mealNames = mealList.map(m => m.name);
-                const mealOnly = mealList.filter(m => !baseSet.has(String(m.name).trim()));
+                /* 用餐計畫（統一由 diningPlanOf 計算）：
+                   - 打球的人 = 基本隊員 + 自行報名的人
+                   - 只吃飯不打球的人 = 在用餐名單裡、但不參加活動的人
+                   餐廳訂位看的是「用餐人數」，打球看的是「活動人數」。 */
+                const plan = diningPlanOf(ev.key);
+                const mealOnly = plan.entries.filter(e => e.meal && !e.isPlayer);
+                const dinerCount = plan.dinerCount;
 
                 /* 名單：基本隊員在前，額外報名者在後，各自標記來源 */
                 const chipList = [
@@ -7099,10 +7104,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 const countText = base.length
                     ? `共 ${totalPeople} 人（基本 ${base.length}・報名 ${extraRegs.length}）`
                     : `共 ${totalPeople} 人`;
-                /* 聚餐人數獨立顯示：訂位要用這個數，不是活動人數 */
-                const mealCountText = mealOnly.length
-                    ? `<span style="font-size:0.74rem;color:var(--warn-text);font-weight:800;">🍚 聚餐 ${mealOnly.length} 人</span>`
-                    : '';
+                /* 訂位人數獨立顯示：訂位要用「用餐人數」，不是活動人數 */
+                const mealCountText = `<span style="font-size:0.74rem;color:var(--warn-text);font-weight:800;">🍽️ 訂位 ${dinerCount} 人${mealOnly.length ? `（含 ${mealOnly.length} 位只吃飯）` : ''}</span>`;
                 const isOpen = eventAdminOpenSet.has(ev.key);
                 const deadlineShort = ev.drawDeadline
                     ? (Date.now() >= Number(ev.drawDeadline) ? '已到期' : '剩 ' + remainText(ev.key))
@@ -9131,6 +9134,41 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                         children: childrenCountOf(key, r.personKey)
                     });
                 });
+
+                /* ★ 預選名單（建立活動時管理員直接勾的「基本隊員」）+
+                   自行報名的人，也要能在這裡設「用餐／未用餐」。
+                   之前只列常客，導致預選的人沒有 mealStatus 紀錄，
+                   用餐人數就一直算不到他們。 */
+                const openEv = (eventState.open || {})[key];
+                if (openEv) {
+                    const playerNames = [];
+                    baseNamesOf(openEv).forEach(n => { const t = String(n || '').trim(); if (t) playerNames.push(t); });
+                    regListOf(key).forEach(r => { const t = String(r.name || '').trim(); if (t) playerNames.push(t); });
+                    playerNames.forEach(nm => {
+                        if (already.has(nm)) return;
+                        const pk = personKeyOfName(nm);
+                        if (!pk || already.has(pk)) return;
+                        already.add(pk);
+                        already.add(nm);
+                        const m = mealOf(key, pk);
+                        const act = activityJoinedIn(key, pk);
+                        const hasRecord = m.has || act;
+                        people.push({
+                            key: pk,
+                            name: nm,
+                            tag: '代填',
+                            isMe: false,
+                            /* 預選/報名的人本來就是打球的，活動預設勾上 */
+                            activity: hasRecord ? act : true,
+                            /* 用餐預設勾上：在名單上就是要吃這餐 */
+                            meal: hasRecord ? m.meal : true,
+                            note: m.note,
+                            diet: dietOf(pk),
+                            childLimit: childLimitOf(pk),
+                            children: childrenCountOf(key, pk)
+                        });
+                    });
+                }
             }
 
             __mealEntryDraft = people.map(p => ({
@@ -9365,72 +9403,22 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
 
         /* 這一場目前的聚餐名單。
-           資料來源依序：
-             1. mealRosters/<key>          管理員編輯過的覆寫名單
-             2. openEvents/<key>.mealPeople 開放中活動的聚餐名單（抽籤前）
-             3. 抽籤結果（historyRounds）
-           第 2 項是為了「只吃飯不參加活動」的人：他們不會進 baseMembers，
-           所以在抽籤前也必須有地方登記，否則餐廳訂位會漏算。 */
-        /* 常態帶入全部常客：開關打開時，這一場的名單自動補上所有常客。
-           常客是「固定聚餐但不參加活動」的人，他們每一場都會來，
-           所以不該讓管理者每一場都手動加一次。 */
-        function appendRegularsTo(list, eventKey) {
-            if (!settingsState.mealAutoRegular) return list;
-            const regs = regularMemberList();
-            if (!regs.length) return list;
-            const out = list.slice();
-            const present = new Set(out.map(x => String(x.name || '').trim()));
-            regs.forEach(r => {
-                const nm = String(r.name || '').trim();
-                if (!nm || present.has(nm)) return;
-                present.add(nm);
-                const pk = r.personKey || personKeyOfName(nm);
-                const m = mealOf(eventKey, pk);
-                out.push({ key: pk, name: nm, meal: m.has ? m.meal : true });
-            });
-            return out;
-        }
+           統一由 diningPlanOf() 計算（見該函式上方說明）：
+             1. mealRosters/<key>          管理員編輯過的覆寫名單（最優先）
+             2. 否則：打球的人（基本隊員/報名者/抽籤結果）
+                     ∪ mealStatus 裡 meal=true 的人（只吃飯不打球的）
+             常客帶入、常客預設用餐等規則也都在 diningPlanOf() 裡處理。 */
 
         function mealRosterOf(eventKey) {
-            const override = (mealState.rosters || {})[eventKey];
-            if (override && typeof override === 'object') {
-                if (Array.isArray(override)) {
-                    return appendRegularsTo(override.map(o => ({
-                        key: String(o.key || ''),
-                        name: String(o.name || '').trim(),
-                        meal: o.meal === true
-                    })).filter(x => x.name), eventKey);
-                }
-                return appendRegularsTo(Object.keys(override).map(pk => {
-                    const o = override[pk] || {};
-                    return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
-                }).filter(x => x.name), eventKey);
-            }
-            /* 還沒抽籤的開放中活動：名單 = 基本名單 + 自行報名的人。
-               （這些人等一下會打球，但餐廳訂位也要算，所以先放進來） */
-            const openEv = (eventState.open || {})[eventKey];
-            if (openEv) {
-                const names = [];
-                baseNamesOf(openEv).forEach(n => { const t = String(n || '').trim(); if (t) names.push(t); });
-                regListOf(eventKey).forEach(r => {
-                    const t = String(r.name || '').trim();
-                    if (t && !names.includes(t)) names.push(t);
-                });
-                return appendRegularsTo(names.map(nm => {
-                    const pk = personKeyOfName(nm);
-                    const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
-                    return { key: pk, name: nm, meal: m.has ? m.meal : true };
-                }), eventKey);
-            }
-            const ev = drawnMealEvents().find(e => e.key === eventKey);
-            if (!ev) return [];
-            /* 從抽籤結果來的：用餐狀態一律以 mealStatus 為準。
-               沒有紀錄的人預設「用餐」（名單上的人本來就是要吃這餐）。 */
-            return appendRegularsTo(ev.people.map(p => {
-                const pk = p.key || p.uid || '';
-                const m = pk ? mealOf(eventKey, pk) : { meal: false, has: false };
-                return { key: pk, name: p.name, meal: m.has ? m.meal : true };
-            }), eventKey);
+            /* ★ 統一走 diningPlanOf()，讓「編輯名單」看到的名單
+               與「用餐統計」顯示的名單、用餐人數完全一致。
+               之前這裡自己組一份名單，只吃飯不打球的人會不見。 */
+            const plan = diningPlanOf(eventKey);
+            return plan.entries.map(e => ({
+                key: e.key,
+                name: e.name,
+                meal: e.meal
+            }));
         }
 
         window.openMealRosterModal = function(eventKey) {
@@ -9881,15 +9869,187 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             document.getElementById('mealStatsModal').style.display = 'none';
         };
 
-        /* 找出這場所有「要用餐」的人，依登入順序排列 */
+        /* ==================== 用餐計畫（唯一權威來源） ====================
+           「這一場到底有誰來吃飯、訂位要幾個人」的唯一依據。
+
+           需求（2026-12-30，gateway-owner）：
+             1. 只吃飯、不打球的人要算進用餐人數
+             2. 建立活動時直接預選的人（基本隊員）也要算進用餐人數
+             3. 統計顯示的是「用餐人數」，不是「參加活動人數」
+
+           之前的問題：
+             - drawnMealEvents() 的名單只來自 teams+bye（打球的人），
+               只吃飯的人整個人不見 → 餐廳訂位人數少算
+             - 預選的人沒有 mealStatus 紀錄 → meal 被寫死成 false → 漏算
+             - 畫面顯示 people.length（參加人數）卻當成訂位依據 → 數字不對
+             - mealPeopleOf() 讀得到 mealStatus，但從來沒有被呼叫
+
+           名單宇宙（這場有誰）：
+             1. mealRosters/<key>  管理員編輯過的名單 → 最優先，被移出的人就不算
+             2. 否則 = 打球的人（teams+bye，或 基本隊員+報名者）
+                     ∪ mealStatus 裡 meal=true 的人（吃飯不打球的）
+           用餐與否：
+             1. mealStatus/<key>/<personKey> 有紀錄 → 以紀錄為準（本人自己選的）
+             2. 否則以名單編輯的值為準
+             3. 否則預設 true（在名單上就是要吃這餐） */
+        function diningPlanOf(eventKey, roundHint) {
+            const key = String(eventKey || '');
+            const status = (mealState.status || {})[key] || {};
+            const rosterOverride = (mealState.rosters || {})[key];
+
+            /* ---- 打球的人（參與活動）---- */
+            const playerNames = [];
+            const pushPlayer = (n) => {
+                const nm = String(n || '').trim();
+                if (nm && !playerNames.includes(nm)) playerNames.push(nm);
+            };
+            const round = roundHint
+                || (state.historyRounds || []).find(r => String(r.eventDate || '') === key);
+            if (round) {
+                /* 抽籤完成 → 打球的人就是 teams + 輪空 */
+                (round.teams || []).forEach(team => {
+                    (Array.isArray(team) ? team : String(team).split(',')).forEach(pushPlayer);
+                });
+                if (round.bye) {
+                    (Array.isArray(round.bye) ? round.bye : String(round.bye).split(','))
+                        .forEach(pushPlayer);
+                }
+            } else {
+                /* 還沒抽籤 → 基本隊員（預選）+ 自行報名的人 */
+                const openEv = (eventState.open || {})[key];
+                if (openEv) {
+                    baseNamesOf(openEv).forEach(pushPlayer);
+                    regListOf(key).forEach(r => pushPlayer(r.name));
+                }
+            }
+            const playerNameSet = new Set(playerNames);
+
+            /* ---- 兒童數：抽籤前看報名紀錄，抽籤後看 round 存的對照表 ---- */
+            const roundKids = (round && round.children) || {};
+            const regKids = {};
+            const regNode = (regState.events || {})[key] || {};
+            Object.keys(regNode).forEach(pk => {
+                const n = Number((regNode[pk] || {}).children || 0);
+                if (n > 0) regKids[pk] = n;
+            });
+
+            /* ---- mealStatus 依名字建立對照（避免同一人因 key 不同被算兩次）---- */
+            const statusByName = {};
+            Object.keys(status).forEach(pk => {
+                const v = status[pk];
+                const meal = (v && typeof v === 'object') ? (v.meal === true) : (v === true);
+                const nm = nameOfPersonKey(pk).trim();
+                if (nm && statusByName[nm] === undefined) statusByName[nm] = { pk, meal };
+            });
+
+            /* ---- 建立名單 ---- */
+            const entries = [];
+            const byName = new Map();
+            const pushEntry = (pk, name, rosterMeal) => {
+                const nm = String(name || '').trim();
+                if (!nm) return null;
+                let e = byName.get(nm);
+                if (!e) {
+                    const key2 = String(pk || '') || personKeyOfName(nm);
+                    e = {
+                        key: key2,
+                        name: nm,
+                        isPlayer: playerNameSet.has(nm),
+                        meal: true,
+                        mealSource: '',
+                        children: 0,
+                        rosterMeal: rosterMeal
+                    };
+                    entries.push(e);
+                    byName.set(nm, e);
+                } else if (e.rosterMeal === undefined && rosterMeal !== undefined) {
+                    e.rosterMeal = rosterMeal;
+                }
+                return e;
+            };
+
+            const hasOverride = !!(rosterOverride && typeof rosterOverride === 'object'
+                && (Array.isArray(rosterOverride) ? rosterOverride.length : Object.keys(rosterOverride).length));
+
+            if (hasOverride) {
+                /* 管理員編過的名單 → 就是「這場有誰」，被移出的人不再列入 */
+                if (Array.isArray(rosterOverride)) {
+                    rosterOverride.forEach(o => {
+                        pushEntry(String(o.key || ''), o.name, o.meal === true);
+                    });
+                } else {
+                    Object.keys(rosterOverride).forEach(pk => {
+                        const o = rosterOverride[pk] || {};
+                        pushEntry(pk, o.name || memberNameOf(pk), o.meal === true);
+                    });
+                }
+            } else {
+                /* 打球的人（含預選的基本隊員）*/
+                playerNames.forEach(nm => pushEntry(uidOfNickname(nm) || personKeyOfName(nm), nm, undefined));
+                /* 只吃飯不打球的人：mealStatus 說要吃飯就一定要算進來 */
+                Object.keys(status).forEach(pk => {
+                    const v = status[pk];
+                    const meal = (v && typeof v === 'object') ? (v.meal === true) : (v === true);
+                    if (!meal) return;
+                    const nm = nameOfPersonKey(pk).trim();
+                    if (!nm) return;
+                    pushEntry(pk, nm, undefined);
+                });
+            }
+
+            /* ---- 常態帶入全部常客（開關打開時）---- */
+            if (settingsState.mealAutoRegular) {
+                regularMemberList().forEach(rg => {
+                    const nm = String(rg.name || '').trim();
+                    if (!nm || byName.has(nm)) return;
+                    pushEntry(rg.personKey || personKeyOfName(nm), nm, undefined);
+                });
+            }
+
+            /* ---- 決定誰用餐 ---- */
+            entries.forEach(e => {
+                let st = status[e.key];
+                if (st === undefined) st = statusByName[e.name] ? { meal: statusByName[e.name].meal } : undefined;
+                if (st !== undefined) {
+                    const meal = (st && typeof st === 'object') ? (st.meal === true) : (st === true);
+                    e.meal = meal;
+                    e.mealSource = '自己設定';
+                } else if (e.rosterMeal !== undefined) {
+                    e.meal = e.rosterMeal;
+                    e.mealSource = '名單編輯';
+                } else {
+                    /* ★ 沒有紀錄 → 預設用餐。
+                       預選的人（建立活動時直接勾的）從來不會有 mealStatus 紀錄，
+                       這裡預設 true 才不會被漏算。 */
+                    e.meal = true;
+                    e.mealSource = '預設';
+                }
+                e.children = Number(regKids[e.key] || roundKids[e.name] || 0);
+            });
+
+            const diners = entries.filter(e => e.meal);
+            return {
+                key,
+                entries,
+                diners,
+                /* 打球的人數（含只吃飯的人不算） */
+                playerCount: entries.filter(e => e.isPlayer).length,
+                /* 用餐人數：餐廳訂位要用這個 */
+                dinerCount: diners.length,
+                /* 只吃飯不打球的人數 */
+                mealOnlyCount: diners.filter(e => !e.isPlayer).length,
+                /* 兒童只算用餐的人的（不訂位的人不會帶小孩來） */
+                kidsTotal: diners.reduce((s, e) => s + (Number(e.children) || 0), 0),
+                hasOverride
+            };
+        }
+
         /* ===== 用餐統計的資料來源：抽籤完成後的場次 =====
            抽籤後 openEvents / registrations 會被移除，名單只剩圖鑑裡的 historyRounds。
-           所以這裡改以 historyRounds 為準：
+           所以這裡以 historyRounds 為準：
              只顯示「已抽籤」的場次
              活動日期過後自動移除
-             每場顯示該活動參加的人員名單（teams 展開 + 輪空者）
-
-           回傳格式：{ key, date, restaurant, people:[{name, uid}] } */
+             每場的人員名單改由 diningPlanOf() 統一計算（見上方說明） */
         function drawnMealEvents() {
             const rounds = state.historyRounds || [];
             const todayStr = getTodayDateString();
@@ -9901,122 +10061,29 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 })
                 .map(r => {
                     const key = String(r.eventDate || '');
-                    /* 管理員在用餐統計裡手動編輯過的名單 → 用覆寫的名單 */
-                    const override = (mealState.rosters || {})[key];
-                    if (override && typeof override === 'object') {
-                        /* 陣列格式（新）：[{key,name,meal}] → 保留名單順序
-                           舊的物件格式也支援：{ <personKey>: {name,meal} } */
-                        let list;
-                        if (Array.isArray(override)) {
-                            list = override.map(o => ({
-                                key: String(o.key || ''),
-                                name: String(o.name || '').trim(),
-                                meal: o.meal === true
-                            }));
-                        } else {
-                            list = Object.keys(override).map(pk => {
-                                const o = override[pk] || {};
-                                return { key: pk, name: String(o.name || memberNameOf(pk) || '').trim(), meal: o.meal === true };
-                            });
-                        }
-                        /* 兒童數：優先看報名紀錄（還沒抽籤時），
-                           抽籤後 registrations 已刪，改看 round 裡存的 children 對照表。 */
-                        const childSrc = {};
-                        const regNode = (regState.events || {})[key] || {};
-                        Object.keys(regNode).forEach(pk => {
-                            const n = Number((regNode[pk] || {}).children || 0);
-                            if (n > 0) childSrc[pk] = n;
-                        });
-                        const roundKids = r.children || {};
-                        let people = list.filter(x => x.name).map(x => ({
-                            name: x.name,
-                            uid: uidOfNickname(x.name),
-                            /* personKey：有帳號用 uid，沒帳號用 f:<fid> 或 n:<暱稱>。
-                               忌口與「我的」判定都用它，不用 uid。 */
-                            personKey: x.key || personKeyOfName(x.name),
-                            key: x.key || personKeyOfName(x.name),
-                            meal: x.meal,
-                            children: Number(childSrc[x.key || x.name] || roundKids[x.name] || 0)
-                        }));
-                        /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
-                        if (settingsState.mealAutoRegular) {
-                            const have = new Set(people.map(pp => String(pp.name).trim()));
-                            regularMemberList().forEach(rg2 => {
-                                const nm = String(rg2.name || '').trim();
-                                if (!nm || have.has(nm)) return;
-                                have.add(nm);
-                                const pk = rg2.personKey || personKeyOfName(nm);
-                                const mm = mealOf(key, pk);
-                                people.push({
-                                    name: nm, uid: null,
-                                    personKey: pk, key: pk,
-                                    meal: mm.has ? mm.meal : true
-                                });
-                            });
-                        }
-                        return {
-                            key,
-                            date: key,
-                            restaurant: String(r.restaurantName || '').trim(),
-                            mealTime: r.mealTime || '',
-                            people,
-                            edited: true
-                        };
-                    }
-                    const names = [];
-                    (r.teams || []).forEach(team => {
-                        (Array.isArray(team) ? team : String(team).split(',')).forEach(n => {
-                            const nm = String(n || '').trim();
-                            if (nm) names.push(nm);
-                        });
-                    });
-                    /* 輪空（bye）的人也算參加 */
-                    if (r.bye) {
-                        (Array.isArray(r.bye) ? r.bye : String(r.bye).split(','))
-                            .forEach(n => { const nm = String(n || '').trim(); if (nm) names.push(nm); });
-                    }
-                    /* 去重（保持順序） */
-                    const seen = new Set();
-                    const roundKids = r.children || {};
-                    const regKids = {};
-                    const regNode2 = (regState.events || {})[key] || {};
-                    Object.keys(regNode2).forEach(pk => {
-                        const n = Number((regNode2[pk] || {}).children || 0);
-                        if (n > 0) regKids[pk] = n;
-                    });
-                    const people = names.filter(n => {
-                        if (seen.has(n)) return false;
-                        seen.add(n);
-                        return true;
-                    }).map(nm => {
-                        const u = uidOfNickname(nm);
-                        const pk = u || personKeyOfName(nm);
-                        return { name: nm, uid: u, personKey: pk, key: pk, meal: false,
-                                 children: Number(regKids[pk] || roundKids[nm] || 0) };
-                    });
-                    /* 常態帶入常客：開關打開時，常客自動出現在這一場的名單裡 */
-                    if (settingsState.mealAutoRegular) {
-                        const have = new Set(people.map(pp => String(pp.name).trim()));
-                        regularMemberList().forEach(rg2 => {
-                            const nm = String(rg2.name || '').trim();
-                            if (!nm || have.has(nm)) return;
-                            have.add(nm);
-                            const pk = rg2.personKey || personKeyOfName(nm);
-                            const mm = mealOf(key, pk);
-                            people.push({
-                                name: nm, uid: null,
-                                personKey: pk, key: pk,
-                                meal: mm.has ? mm.meal : true
-                            });
-                        });
-                    }
+                    const plan = diningPlanOf(key, r);
                     return {
                         key,
                         date: key,
                         restaurant: String(r.restaurantName || '').trim(),
                         mealTime: r.mealTime || '',
-                        people,
-                        edited: false
+                        people: plan.entries.map(e => ({
+                            name: e.name,
+                            uid: uidOfNickname(e.name),
+                            /* personKey：有帳號用 uid，沒帳號用 f:<fid> 或 n:<暱稱>。
+                               忌口與「我的」判定都用它，不用 uid。 */
+                            personKey: e.key,
+                            key: e.key,
+                            meal: e.meal,
+                            /* 是否參加活動（打球）——只吃飯的人為 false */
+                            isPlayer: e.isPlayer,
+                            children: e.children
+                        })),
+                        edited: plan.hasOverride,
+                        dinerCount: plan.dinerCount,
+                        playerCount: plan.playerCount,
+                        mealOnlyCount: plan.mealOnlyCount,
+                        kidsTotal: plan.kidsTotal
                     };
                 })
                 /* 卡片排序：由近到遠（最近的場次在最上面，往下越遠）。
@@ -10196,15 +10263,31 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
 
             box.innerHTML = myDietBox + events.map(ev => {
-                /* 該場參加的人員名單 */
+                /* 該場的人員名單。分兩類顯示：
+                   - 用餐名單（餐廳訂位依據）：meal=true 的人
+                   - 只吃飯不打球的人：也在用餐名單裡，但另外標記 */
                 const people = ev.people || [];
-                const chips = people.length
-                    ? people.map(p => {
-                        const pk = p.personKey || p.key || p.uid;
-                        const isMe = pk && pk === myUid;
-                        return `<span class="signup-chip${isMe ? ' me' : ''}">${isMe ? '⭐ ' : ''}${escapeHtml(p.name)}</span>`;
-                    }).join('')
-                    : '<span class="signup-empty">沒有參加名單</span>';
+                const diners = people.filter(p => p.meal);
+                const mealOnly = diners.filter(p => !p.isPlayer);
+                const players = people.filter(p => p.isPlayer);
+
+                const chip = (p, extraCls) => {
+                    const pk = p.personKey || p.key || p.uid;
+                    const isMe = pk && pk === myUid;
+                    return `<span class="signup-chip${isMe ? ' me' : ''}${extraCls || ''}">${isMe ? '⭐ ' : ''}${escapeHtml(p.name)}</span>`;
+                };
+
+                /* 用餐名單：每個人只出現一次。
+                   只吃飯不打球的人用 🍚 標記，不另外開一段（否則會重複出現）。 */
+                const dinerChips = diners.length
+                    ? diners.map(p => chip(p, mealOnly.includes(p) ? ' meal-only' : '')).join('')
+                    : '<span class="signup-empty">沒有人用餐</span>';
+
+                const mealOnlyBlock = mealOnly.length
+                    ? `<div style="font-size:0.74rem;color:var(--text-faint);margin-top:6px;line-height:1.6;">
+                        🍚 其中 ${mealOnly.length} 位只吃飯、不打球（已標記）
+                    </div>`
+                    : '';
 
                 /* 忌口文字：一般登入者看不到，只有管理員（meal 權限）看得到。
                    一律以「長期設定」為準。
@@ -10212,12 +10295,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 const withDiet = people.map(p => ({ ...p, diet: dietOf(p.personKey || p.key || p.uid) }))
                                      .filter(p => p.diet);
 
-                /* 兒童統計：成人 = 參加名單人數，兒童 = 各位登記的兒童數加總。
+                /* 兒童統計：只算「要用餐的人」帶的兒童。
                    餐廳訂位要另外算，所以獨立顯示，不混在成人裡。 */
-                const kidsTotal = people.reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
+                const kidsTotal = diners.reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
+                /* ★ 顯示的是「用餐人數」（訂位依據），不是參加活動人數 */
+                const dinerCount = ev.dinerCount != null ? ev.dinerCount : diners.length;
+                const playerCount = ev.playerCount != null ? ev.playerCount : players.length;
                 const countLabel = kidsTotal > 0
-                    ? `👥 ${people.length} 人　👶 ${kidsTotal} 位`
-                    : `👥 ${people.length} 人`;
+                    ? `🍽️ 用餐 ${dinerCount} 人　👶 ${kidsTotal} 位`
+                    : `🍽️ 用餐 ${dinerCount} 人`;
 
                 /* 底部按鈕列：順序＝編輯名單 → 忌口 → 複製（最常用的在最左邊） */
                 const acts = [];
@@ -10242,8 +10328,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                         ${kidsTotal > 0 ? `<span class="ms-kid-note">👶 兒童 ${kidsTotal} 位（訂位需另加）</span>` : ''}
                     </div>
                     <div class="ms-table-wrap">
-                        <div class="ms-people-label">參加名單</div>
-                        <div class="ms-chips">${chips}</div>
+                        <div class="ms-people-label">用餐名單（訂位依據・${dinerCount} 人）</div>
+                        <div class="ms-chips">${dinerChips}</div>
+                    </div>
+                    ${mealOnlyBlock}
+                    <div style="font-size:0.74rem;color:var(--text-faint);margin-top:8px;line-height:1.6;">
+                        🎲 參加活動 ${playerCount} 人　・　🍽️ 用餐 ${dinerCount} 人${ev.mealOnlyCount ? `（含 ${ev.mealOnlyCount} 位只吃飯）` : ''}
                     </div>
                     ${acts.length ? `<div class="ms-act-row">${acts.join('')}</div>` : ''}
                 </div>`;
@@ -10261,14 +10351,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const ev = drawnMealEvents().find(e => e.key === eventKey);
             if (!ev) { showToast('找不到這場活動'); return; }
 
-            const withDiet = (ev.people || []).map(p => ({
+            /* 忌口只針對「有用餐的人」——不用餐的人不佔位子，不該出現在忌口清單裡 */
+            const diners = (ev.people || []).filter(p => p.meal);
+            const withDiet = diners.map(p => ({
                 name: p.name,
                 diet: dietOf(p.personKey || p.key || p.uid)
             })).filter(p => p.diet);
 
             document.getElementById('mealDietTitle').textContent = '🍽️ 忌口　' + fmtEventKey(ev.date);
             document.getElementById('mealDietHint').innerHTML =
-                `這一場共 <b>${(ev.people || []).length}</b> 人，其中 <b>${withDiet.length}</b> 人有忌口。`
+                `這一場用餐 <b>${diners.length}</b> 人，其中 <b>${withDiet.length}</b> 人有忌口。`
                 + (ev.restaurant ? `<br>餐廳：${escapeHtml(ev.restaurant)}${ev.mealTime ? '　⏰ ' + escapeHtml(String(ev.mealTime)) : ''}` : '');
 
             const box = document.getElementById('mealDietList');
@@ -10365,27 +10457,34 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* 複製給餐廳：只含人數、忌口代號與代號對照，不含真實姓名 */
         /* 輸出該場忌口給餐廳：只有管理員（meal 權限）可以用。
            一般登入者看不到忌口文字，也拿不到這份輸出。 */
-        window.copyMealSummary = function(eventKey) {
-            if (!can('meal') && !authState.isAdmin) {
-                showToast('只有管理員可以輸出忌口');
-                return;
-            }
+        /* 組出要複製的文字（純函式，方便測試） */
+        function buildMealSummaryText(eventKey) {
             const ev = drawnMealEvents().find(e => e.key === eventKey);
-            if (!ev) { showToast('找不到這場活動'); return; }
+            if (!ev) return '';
+            /* ★ 訂位人數 = 用餐人數，不是參加活動人數。
+               只吃飯不打球的人也要算進來，否則餐廳會少備位子。 */
+            const diners = (ev.people || []).filter(p => p.meal);
+            const mealOnly = diners.filter(p => !p.isPlayer);
+            const players = (ev.people || []).filter(p => p.isPlayer);
             /* 忌口要查 personKey（uid / f:<fid> / n:<暱稱>），
                舊的寫法用 p.uid，對無帳號的長輩會查不到（uid 是 undefined）。 */
-            const withDiet = (ev.people || []).map(p => ({
+            const withDiet = diners.map(p => ({
                 name: p.name,
                 diet: dietOf(p.personKey || p.key || p.uid)
             })).filter(p => p.diet);
             const lines = [];
             /* 餐廳最在意的是訂位人數：成人 + 兒童要分開寫清楚，
                不然餐廳會只準備成人份的位子。 */
-            const kidsTotal = (ev.people || []).reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
+            const kidsTotal = diners.reduce((s2, p) => s2 + (Number(p.children) || 0), 0);
             lines.push(`【${fmtEventKey(ev.date)} 忌口】`);
             if (ev.restaurant) lines.push(`餐廳：${ev.restaurant}`);
-            lines.push(`參加人數：${(ev.people || []).length} 人`);
+            lines.push(`訂位人數：${diners.length} 人`);
+            if (mealOnly.length) lines.push(`　（其中 ${mealOnly.length} 位只用餐不打球）`);
             if (kidsTotal > 0) lines.push(`兒童人數：${kidsTotal} 位`);
+            lines.push(`參加活動：${players.length} 人`);
+            lines.push('');
+            lines.push('用餐名單：');
+            lines.push('  ' + (diners.map(p => p.name).join('、') || '（無）'));
             lines.push('');
             if (withDiet.length) {
                 lines.push('忌口：');
@@ -10393,7 +10492,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } else {
                 lines.push('（本次無特殊忌口）');
             }
-            copyToClipboard(lines.join('\n'));
+            return lines.join('\n');
+        }
+        window.copyMealSummary = function(eventKey) {
+            if (!can('meal') && !authState.isAdmin) {
+                showToast('只有管理員可以輸出忌口');
+                return;
+            }
+            const text = buildMealSummaryText(eventKey);
+            if (!text) { showToast('找不到這場活動'); return; }
+            copyToClipboard(text);
             showToast('✅ 已複製該場忌口');
         };
 
@@ -15138,6 +15246,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
         /* 測試用：讓外部（瀏覽器測試 / 自動化）能塞測試資料到球庫 */
         window.__wkState = state;
+        /* 測試用：用餐相關狀態（用餐統計 / 名單編輯的測試需要） */
+        window.__wkMealState = mealState;
+        window.__wkEventState = eventState;
+        window.__wkRegState = regState;
+        window.__wkSettingsState = settingsState;
+        /* 測試用：用餐統計重畫與用餐計畫查詢 */
+        window.__wkRenderMealStats = function () { renderMealStats(); };
+        window.__wkDiningPlanOf = function (key) { return diningPlanOf(key); };
+        window.__wkMealSummaryText = function (eventKey) { return buildMealSummaryText(eventKey); };
+        window.__wkMealRosterOf = function (key) { return mealRosterOf(key); };
         function renderMyBallList() {
             const box = document.getElementById('myBallList');
             if (!box) return;
