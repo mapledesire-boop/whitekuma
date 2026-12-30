@@ -14865,8 +14865,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         };
 
         /* 幸運球的圖片壞掉 → 依序試下一個候選 */
-        window.onLuckyBallImgError = function (el) {
-            if (!el) return;
+        window.onLuckyBallImgError = function (evt) {
+            /* ⚠️ onerror handler 收到的是 Event 物件，不是 element！
+             * 直接拿 evt.getAttribute() 會丟 "el.getAttribute is not a function"，
+             * 圖片壞掉時 fallback 完全失效（只會留一個破掉的圖）。
+             * 要從 evt.target 拿真正的 <img>。
+             * （在部分瀏覽器上 target 可能是 window，所以要多層防禦。） */
+            const el = (evt && evt.target && evt.target.tagName === 'IMG')
+                ? evt.target
+                : (evt && evt.currentTarget && evt.currentTarget.tagName === 'IMG' ? evt.currentTarget : null);
+            if (!el || typeof el.getAttribute !== 'function') return;
             const list = (el.getAttribute('data-fb') || '').split('|').filter(Boolean);
             const used = Number(el.getAttribute('data-fb-used') || 0);
             for (let i = used; i < list.length; i++) {
@@ -14877,12 +14885,18 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return;
             }
             el.style.display = 'none';
+            /* ⚠️ parentNode 可能是 null：
+             * 幸運球彈窗每次重畫都會 thumb.innerHTML = ...，
+             * 舊的 <img> 可能已經被換掉、detach 出 DOM → parentNode 變 null。
+             * 這時不能直接 appendChild，要先確認容器還在文件裡。 */
+            const host = el.parentNode;
+            if (!host || typeof host.appendChild !== 'function' || !host.isConnected) return;
+            host.innerHTML = '';
             const ph = document.createElement('span');
             ph.className = 'lb-nophoto';
             ph.textContent = '🖼️';
             ph.title = '找不到圖片';
-            el.parentNode.innerHTML = '';
-            el.parentNode.appendChild(ph);
+            host.appendChild(ph);
         };
 
         window.openLuckyBallModal = function () {
