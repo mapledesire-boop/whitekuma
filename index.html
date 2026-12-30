@@ -1518,6 +1518,48 @@
         .mb-results .empty-text{padding:20px}
 
         /* ============================================================
+           本日の幸運球：從「我的球庫」隨機抽一顆
+           ============================================================ */
+        #luckyBallModal .modal-content{max-width:460px}
+        .lb-stage{
+            position:relative;border-radius:var(--radius-lg);
+            border:2px solid var(--poke-yellow);background:var(--surface-2);
+            padding:20px 16px;text-align:center;min-height:190px;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+        }
+        .lb-stage.is-spinning{pointer-events:none}
+        .lb-thumb{
+            width:132px;height:132px;border-radius:50%;
+            background:var(--surface-3);border:2px solid var(--border-line);
+            display:flex;align-items:center;justify-content:center;overflow:hidden;
+        }
+        .lb-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+        .lb-nophoto{font-size:2.6rem;line-height:1}
+        .lb-title{font-size:1.12rem;font-weight:900;color:var(--text-main);line-height:1.35;word-break:break-word}
+        .lb-brand{font-size:0.9rem;font-weight:700;color:var(--text-sub)}
+        .lb-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+        .lb-badge{
+            display:inline-flex;align-items:center;gap:4px;
+            padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:800;
+            background:var(--surface-3);color:var(--text-mid);border:1px solid var(--border-line);
+        }
+        .lb-empty{font-size:1.05rem;font-weight:900;color:var(--text-main);padding:14px 4px}
+        .lb-empty-sub{font-size:0.86rem;color:var(--text-sub);line-height:1.7}
+        .lb-actions{display:flex;gap:10px;margin-top:16px}
+        .lb-actions .action-btn{flex:1;min-width:0;min-height:48px;font-size:0.98rem;font-weight:800}
+        html[data-layout="friendly"] .lb-actions .action-btn{font-size:1.18rem;min-height:56px}
+        .lb-note{font-size:0.78rem;color:var(--text-faint);margin-top:10px;text-align:center;line-height:1.6}
+        /* 抽籤中的轉圈動畫 */
+        @keyframes lbSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+        .lb-stage.is-spinning .lb-thumb{animation:lbSpin 0.5s linear infinite;border-color:var(--poke-yellow)}
+        html[data-layout="friendly"] .lb-title{font-size:1.35rem}
+        html[data-layout="friendly"] .lb-brand{font-size:1.12rem}
+        html[data-layout="friendly"] .lb-badge{font-size:1rem}
+        html[data-layout="friendly"] .lb-empty{font-size:1.3rem}
+        html[data-layout="friendly"] .lb-empty-sub{font-size:1.08rem}
+        html[data-layout="friendly"] .lb-note{font-size:1rem}
+
+        /* ============================================================
            十種版面主題（可於後台切換；資料存 settings.theme）
            ============================================================ */
         html[data-theme="classic"] { } /* 經典：沿用 :root 預設 */
@@ -3150,6 +3192,17 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </button>
     </div>
 
+    <!-- 本日の幸運球（從我的球庫隨機抽一顆） -->
+    <div class="box" id="luckyBallBox" style="margin-top: 14px; border-color: var(--poke-yellow); background: var(--surface-2);">
+        <div class="section-header" style="margin-bottom: 8px;">
+            <h3 style="color: var(--poke-yellow);">🍀 本日の幸運球</h3>
+        </div>
+        <button type="button" class="btn-pool-trigger" style="border-color: var(--poke-yellow); color: var(--text-main);" onclick="openLuckyBallModal()">
+            <span>🎲 本日の幸運球</span>
+            <span>抽一顆今日好運 ➔</span>
+        </button>
+    </div>
+
     <!-- 用餐統計入口（所有登入者都能看） -->
     <div class="box" id="mealStatsBox" style="margin-top: 14px; border-color: var(--ok-text); background: var(--ok-bg);">
         <div class="section-header" style="margin-bottom: 8px;">
@@ -4340,6 +4393,29 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <div id="myBallList" class="mb-list">
                 <div class="empty-text">還沒有記錄任何球</div>
             </div>
+        </div>
+    </div>
+
+    <!-- 本日の幸運球 -->
+    <div id="luckyBallModal" class="modal-backdrop" style="display: none; z-index: 2150;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🍀 本日の幸運球</h3>
+                <button type="button" class="modal-close" onclick="closeLuckyBallModal()">✖</button>
+            </div>
+
+            <div class="lb-stage" id="luckyBallStage">
+                <div class="lb-thumb" id="luckyBallThumb"><span class="lb-nophoto">🎳</span></div>
+                <div class="lb-title" id="luckyBallTitle">按下面的按鈕抽一顆</div>
+                <div class="lb-brand" id="luckyBallBrand"></div>
+                <div class="lb-badges" id="luckyBallBadges"></div>
+            </div>
+
+            <div class="lb-actions">
+                <button type="button" class="action-btn btn-primary" id="luckyBallDrawBtn" onclick="drawLuckyBall(true)">🎲 抽一顆</button>
+                <button type="button" class="action-btn btn-secondary" onclick="closeLuckyBallModal()">關閉</button>
+            </div>
+            <div class="lb-note">從你的「我的球庫」裡隨機挑一顆當今天的幸運球 🎳</div>
         </div>
     </div>
 
@@ -14624,6 +14700,210 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
         window.myBallEntries = myBallEntries;
         window.renderMyBallList = renderMyBallList;
+
+        /* ==================== 本日の幸運球 ====================
+           需求（使用者）：從「我的球庫」裡已登錄的球隨機抽一顆，
+           作為今日的幸運球。按鈕文字為「本日の幸運球」；
+           如果我的球庫沒有球，顯示「請支援收球」。
+           ───────────────────────────────────────────────
+           設計重點：
+           1. 抽籤來源是「我的球庫」的全域清單（myBallEntries），
+              不是篩選後的結果 —— 使用者選了什麼篩選條件都不影響幸運球。
+           2. 同一型號的多顆實例（~2、~3）都算獨立的一顆，可以被抽中。
+           3. 每按一次「抽一顆」都是新的隨機結果（趣味抽籤），
+              但「今日幸運球」會記住：關掉視窗再打開、換頁再回來，
+              看到的還是今天那一顆。要換就再按一次「抽一顆」。
+           4. 隨機數用 crypto.getRandomValues，不用 Math.random()
+              （後者可被預測，同一秒內呼叫結果可能一樣）。
+           5. 球庫是空的 → 顯示「請支援收球」，不抽。 */
+        const LUCKY_BALL_SEED_KEY = 'luckyBallPick';
+
+        /* 台北時區的今天（YYYY-MM-DD）。
+           網站的使用者都在台灣，用 UTC 會在下午 8 點後就變成隔天。 */
+        function luckyBallToday() {
+            try {
+                const p = new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+                }).format(new Date());
+                return p || '';
+            } catch (e) {
+                const d = new Date();
+                const pad = n => (n < 10 ? '0' : '') + n;
+                return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            }
+        }
+
+        /* 產生一個 32 位元的隨機數（用 crypto，不用 Math.random）。 */
+        function luckyBallRandomUint32() {
+            const buf = new Uint32Array(1);
+            try {
+                if (window.crypto && window.crypto.getRandomValues) {
+                    window.crypto.getRandomValues(buf);
+                    return buf[0] >>> 0;
+                }
+            } catch (e) { }
+            return ((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0) || 1;
+        }
+
+        /* 今日幸運球的索引：記在 localStorage，
+           關掉視窗／換頁再回來看到的還是同一顆。 */
+        function luckyBallStoreKey() {
+            const uid = (authState.user && authState.user.uid) || 'anon';
+            return LUCKY_BALL_SEED_KEY + '/' + uid + '/' + luckyBallToday();
+        }
+        function luckyBallReadIndex(listLen) {
+            try {
+                const raw = localStorage.getItem(luckyBallStoreKey());
+                /* ⚠️ 不能用 Number(raw)：localStorage 沒有的值是 null，
+                   Number(null) === 0 → 會把「還沒抽過」當成索引 0，
+                   結果每個人都拿到第一顆球，根本沒抽。 */
+                if (raw === null || raw === undefined || raw === '') return -1;
+                const v = Number(raw);
+                if (Number.isFinite(v) && v >= 0 && v < listLen) return v;
+            } catch (e) { }
+            return -1;
+        }
+        function luckyBallWriteIndex(idx) {
+            try { localStorage.setItem(luckyBallStoreKey(), String(idx)); } catch (e) { }
+        }
+        /* 從 localStorage 清掉「過去日期」的幸運球（每天只需要一份）。
+           只清「比今天舊」的；別人的資料與未來日期都不動。 */
+        function luckyBallPruneOld() {
+            const today = luckyBallToday();
+            try {
+                const uid = (authState.user && authState.user.uid) || 'anon';
+                const mine = LUCKY_BALL_SEED_KEY + '/' + uid + '/';
+                const kill = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || k.indexOf(mine) !== 0) continue;
+                    const day = k.slice(mine.length);
+                    if (day === today) continue;
+                    /* 只刪「格式正確且比今天舊」的日期字串 */
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day < today) kill.push(k);
+                }
+                kill.forEach(k => localStorage.removeItem(k));
+            } catch (e) { }
+        }
+
+        /* 抽籤並畫面。force=true → 重新抽一顆（按「抽一顆」鈕）；
+           force=false → 沒抽過才抽，否則顯示今天已抽的那顆（開視窗時）。 */
+        window.drawLuckyBall = function (force) {
+            const stage = document.getElementById('luckyBallStage');
+            const thumb = document.getElementById('luckyBallThumb');
+            const titleEl = document.getElementById('luckyBallTitle');
+            const brandEl = document.getElementById('luckyBallBrand');
+            const badgesEl = document.getElementById('luckyBallBadges');
+            const btn = document.getElementById('luckyBallDrawBtn');
+            if (!stage || !thumb || !titleEl) return;
+
+            /* 來源：我的球庫全清單（不受篩選影響） */
+            const entries = myBallEntries();
+            if (!entries.length) {
+                stage.classList.remove('is-spinning');
+                thumb.innerHTML = '<span class="lb-nophoto">🎳</span>';
+                titleEl.textContent = '請支援收球';
+                titleEl.className = 'lb-empty';
+                if (brandEl) brandEl.textContent = '';
+                if (badgesEl) badgesEl.innerHTML = '';
+                if (btn) btn.disabled = true;
+                return;
+            }
+            if (btn) btn.disabled = false;
+            luckyBallPruneOld();
+
+            /* 今日的幸運球：開視窗時顯示已抽的那顆；
+               按「抽一顆」則重新抽（並更新今日幸運球）。 */
+            let idx = force ? -1 : luckyBallReadIndex(entries.length);
+            const isNew = idx < 0;
+            if (isNew) {
+                idx = luckyBallRandomUint32() % entries.length;
+                luckyBallWriteIndex(idx);
+            }
+            const ball = entries[idx];
+
+            const paint = () => {
+                const img = ballImageUrl(ball);
+                const src = img ? ballImgSrc(img) : '';
+                thumb.innerHTML = src
+                    ? '<img src="' + escapeHtml(src) + '" alt="">'
+                    : '<span class="lb-nophoto">🎳</span>';
+                if (src) {
+                    const im = thumb.querySelector('img');
+                    if (im) {
+                        /* 圖片壞掉 → 換下一個候選來源，最後顯示「找不到圖片」 */
+                        const cands = ballImageCandidates(ball).slice(1).map(ballImgSrc).filter(Boolean);
+                        im.setAttribute('data-fb', cands.join('|'));
+                        im.onerror = onLuckyBallImgError;
+                    }
+                }
+                titleEl.className = 'lb-title';
+                titleEl.textContent = ball.model || ball.brand || '幸運球';
+                if (brandEl) brandEl.textContent = ball.brand || '';
+
+                const badges = [];
+                badges.push('<span class="lb-badge">⚖️ ' + escapeHtml(String(ball.weight)) + ' 磅</span>');
+                const hInfo = ballHandInfo(ball.hand);
+                if (hInfo) badges.push('<span class="lb-badge">' + escapeHtml(hInfo.icon) + ' ' + escapeHtml(hInfo.label) + '</span>');
+                const inst = myBallInstanceOf(ball.key);
+                if (inst > 1) badges.push('<span class="lb-badge">第 ' + inst + ' 顆</span>');
+                if (ball.rg) badges.push('<span class="lb-badge">RG ' + escapeHtml(String(ball.rg)) + '</span>');
+                if (ball.df) badges.push('<span class="lb-badge">Diff ' + escapeHtml(String(ball.df)) + '</span>');
+                if (badgesEl) badgesEl.innerHTML = badges.join('');
+            };
+
+            if (!isNew) { paint(); return; }
+
+            /* 第一次抽 → 轉圈動畫後才換畫面，讓「抽籤」的感覺出來 */
+            stage.classList.add('is-spinning');
+            if (btn) btn.disabled = true;
+            setTimeout(() => {
+                stage.classList.remove('is-spinning');
+                if (btn) btn.disabled = false;
+                paint();
+            }, 520);
+        };
+
+        /* 幸運球的圖片壞掉 → 依序試下一個候選 */
+        window.onLuckyBallImgError = function (el) {
+            if (!el) return;
+            const list = (el.getAttribute('data-fb') || '').split('|').filter(Boolean);
+            const used = Number(el.getAttribute('data-fb-used') || 0);
+            for (let i = used; i < list.length; i++) {
+                const cand = list[i];
+                if (!cand || el.src === cand) continue;
+                el.setAttribute('data-fb-used', String(i + 1));
+                el.src = cand;
+                return;
+            }
+            el.style.display = 'none';
+            const ph = document.createElement('span');
+            ph.className = 'lb-nophoto';
+            ph.textContent = '🖼️';
+            ph.title = '找不到圖片';
+            el.parentNode.innerHTML = '';
+            el.parentNode.appendChild(ph);
+        };
+
+        window.openLuckyBallModal = function () {
+            if (!authState.user) { signInWithGoogle(); return; }
+            const modal = document.getElementById('luckyBallModal');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            /* 名錄還沒載入時（舊球沒有圖）先補載 */
+            if (!state.bowlingBallCatalog.length && !state.bowlingBallCatalogLoading) {
+                state.bowlingBallCatalogLoading = true;
+                loadBallCatalog().then(() => {
+                    state.bowlingBallCatalogLoading = false;
+                    drawLuckyBall();
+                }).catch(() => { state.bowlingBallCatalogLoading = false; });
+            }
+            drawLuckyBall();
+        };
+        window.closeLuckyBallModal = function () {
+            const modal = document.getElementById('luckyBallModal');
+            if (modal) modal.style.display = 'none';
+        };
 
         /* ==================== 我的球庫篩選 ====================
            需求（使用者）：篩選按鈕 → 廠牌（資料庫有的）／球路（單手 雙手 飛碟）／磅數
