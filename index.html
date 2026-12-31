@@ -15396,6 +15396,71 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 kill.forEach(k => localStorage.removeItem(k));
             } catch (e) { }
         }
+        /* ---- 自訂神明名稱 ----
+           使用者可能想換神明的名字（例如把「土地公」改成「保齡球伯公」）。
+           改名不必改程式碼：存一份在 localStorage，
+           格式 { personaId: '新名字' }，在瀏覽器 console 執行即可：
+             oracleRename('tudi', '保齡球伯公')
+           也可一次改多位：
+             oracleRenameMany({ tudi: '濟公禪師', cat: '貓咪喵仙師' })
+           清空某位：oracleRename('tudi', null) */
+        const ORACLE_NAME_KEY = 'oracleNames';
+
+        function oracleNameOverrides() {
+            try {
+                const raw = localStorage.getItem(ORACLE_NAME_KEY);
+                if (!raw) return {};
+                const obj = JSON.parse(raw);
+                return (obj && typeof obj === 'object') ? obj : {};
+            } catch (e) { return {}; }
+        }
+
+        function oraclePersonaName(persona) {
+            const ov = oracleNameOverrides();
+            const custom = ov[persona.id];
+            return (typeof custom === 'string' && custom.trim()) ? custom.trim() : persona.name;
+        }
+
+        /* 改名後，prompt 也要用新名字（不然 AI 還是自稱舊名字），
+           並把原本的 persona 描述替換掉。 */
+        function oraclePersonaPrompt(persona) {
+            const name = oraclePersonaName(persona);
+            if (name === persona.name) return persona.system;
+            /* 把「你是XXX」開頭換成新名字 */
+            return persona.system.replace(/^你是[^，。、]*/,
+                '你是' + name);
+        }
+
+        function oracleRename(personaId, newName) {
+            try {
+                const ov = oracleNameOverrides();
+                if (newName === null || newName === undefined || !String(newName).trim()) {
+                    delete ov[personaId];
+                } else {
+                    ov[personaId] = String(newName).trim().slice(0, 12);
+                }
+                localStorage.setItem(ORACLE_NAME_KEY, JSON.stringify(ov));
+                return ov[personaId] || '(已還原原名)';
+            } catch (e) { return '(無法儲存)'; }
+        }
+
+        function oracleRenameMany(map) {
+            const results = {};
+            for (const id in map) results[id] = oracleRename(id, map[id]);
+            return results;
+        }
+
+        /* 掛到 window，讓使用者在瀏覽器 console 直接改名 */
+        window.oracleRename = oracleRename;
+        window.oracleRenameMany = oracleRenameMany;
+        Object.defineProperty(window, 'oraclePersonas', {
+            get: function () {
+                return ORACLE_PERSONAS.map(function (p) {
+                    return { id: p.id, name: p.name, current: oraclePersonaName(p), emoji: p.emoji };
+                });
+            }
+        });
+
         /* 挑一位還有額度的神明上線。
            規則：先挑今日用得最少（最公平），再挑最久沒被叫到的（輪替感）。 */
         function oraclePickPersona() {
@@ -15588,7 +15653,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     body: JSON.stringify({
                         model: persona.model,
                         messages: [
-                            { role: 'system', content: persona.system },
+                            { role: 'system', content: oraclePersonaPrompt(persona) },
                             { role: 'user', content: question }
                         ],
                         private: true,
@@ -15668,7 +15733,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 const used = oraclePersonaBump(persona.id);
                 oraclePersonaTouch(persona.id);
                 input.setAttribute('data-last-q', question);
-                if (deityEl) deityEl.textContent = persona.emoji + ' ' + persona.name;
+                if (deityEl) deityEl.textContent = persona.emoji + ' ' + oraclePersonaName(persona);
                 if (textEl) {
                     textEl.classList.remove('is-empty');
                     /* AI 回應可能含 Markdown，先轉成安全 HTML 再顯示 */
