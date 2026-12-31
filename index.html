@@ -1575,6 +1575,79 @@
         html[data-layout="friendly"] .lb-note{font-size:1rem}
 
         /* ============================================================
+           求神問卜（AI 神諭）：免費 AI 當「神明」回答問題
+           ============================================================ */
+        #oracleModal .modal-content{max-width:520px}
+        .or-q-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+        /* 「🔮 問」按鈕不要被 flex 撐寬，否則會把輸入框擠到很窄 */
+        .or-q-row .action-btn{flex:0 0 auto;min-width:88px;max-width:120px;padding:0 16px}
+        .or-q-input{
+            flex:1;min-width:0;min-height:48px;padding:12px 14px;
+            border:1px solid var(--border-line);border-radius:12px;
+            background:var(--surface-2);color:var(--text-main);
+            font-size:1rem;font-family:inherit;
+        }
+        .or-q-input:focus{outline:2px solid var(--poke-purple);outline-offset:1px;border-color:transparent}
+        .or-chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+        .or-chip{
+            padding:8px 13px;border-radius:999px;min-height:38px;
+            border:1px solid var(--border-line);background:var(--surface-2);
+            color:var(--text-mid);font-size:0.82rem;font-weight:700;cursor:pointer;
+            display:inline-flex;align-items:center;
+        }
+        .or-chip:hover{background:var(--surface-3);color:var(--text-main)}
+        /* 籤詩／神諭卡片 */
+        .or-answer{
+            margin-top:14px;border-radius:var(--radius-lg);
+            border:2px solid var(--poke-purple);
+            background:var(--surface-2);
+            padding:18px 16px;text-align:center;
+        }
+        .or-answer.is-empty{border-color:var(--border-line)}
+        .or-deity{
+            display:inline-flex;align-items:center;gap:6px;
+            padding:4px 12px;border-radius:999px;
+            background:var(--poke-purple-light);color:var(--poke-purple);
+            font-size:0.8rem;font-weight:800;margin-bottom:10px;
+        }
+        .or-text{
+            font-size:1.06rem;font-weight:800;color:var(--text-main);
+            line-height:1.85;word-break:break-word;white-space:pre-wrap;
+        }
+        .or-text.is-empty{font-weight:600;color:var(--text-faint)}
+        .or-meta{
+            margin-top:10px;font-size:0.75rem;color:var(--text-faint);
+            display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;
+        }
+        .or-meta button{
+            border:none;background:none;padding:4px 6px;font-size:0.75rem;
+            color:var(--poke-blue);cursor:pointer;font-family:inherit;
+            text-decoration:underline;
+        }
+        /* 抽籤中的轉圈 */
+        @keyframes orSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+        .or-answer.is-busy .or-deity::before{
+            content:'';width:12px;height:12px;border-radius:50%;
+            border:2px solid var(--poke-purple);border-top-color:transparent;
+            display:inline-block;animation:orSpin 0.6s linear infinite;
+        }
+        .or-error{
+            margin-top:12px;padding:10px 12px;border-radius:12px;
+            background:var(--danger-bg);border:1px solid var(--danger-border);
+            color:var(--danger-text);font-size:0.85rem;line-height:1.6;
+        }
+        .or-counter{
+            font-size:0.76rem;color:var(--text-faint);text-align:center;
+            margin-top:8px;line-height:1.6;
+        }
+        .or-counter.is-warn{color:var(--warn-text);font-weight:700}
+        html[data-layout="friendly"] .or-text{font-size:1.3rem}
+        html[data-layout="friendly"] .or-q-input{font-size:1.2rem;min-height:56px}
+        html[data-layout="friendly"] .or-chip{font-size:1rem;min-height:46px}
+        html[data-layout="friendly"] .or-deity{font-size:1rem}
+        html[data-layout="friendly"] .or-counter{font-size:1rem}
+
+        /* ============================================================
            十種版面主題（可於後台切換；資料存 settings.theme）
            ============================================================ */
         html[data-theme="classic"] { } /* 經典：沿用 :root 預設 */
@@ -3218,6 +3291,17 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </button>
     </div>
 
+    <!-- 求神問卜入口（免費 AI 當神明回答問題） -->
+    <div class="box" id="oracleBox" style="margin-top: 14px; border-color: var(--poke-purple); background: var(--surface-2);">
+        <div class="section-header" style="margin-bottom: 8px;">
+            <h3 style="color: var(--poke-purple);">🔮 求神問卜</h3>
+        </div>
+        <button type="button" class="btn-pool-trigger" style="border-color: var(--poke-purple); color: var(--text-main);" onclick="openOracleModal()">
+            <span>🔮 問神明</span>
+            <span>免費 AI 籤詩 ➔</span>
+        </button>
+    </div>
+
     <!-- 用餐統計入口（所有登入者都能看） -->
     <div class="box" id="mealStatsBox" style="margin-top: 14px; border-color: var(--ok-text); background: var(--ok-bg);">
         <div class="section-header" style="margin-bottom: 8px;">
@@ -4431,6 +4515,39 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <button type="button" class="action-btn btn-secondary" onclick="closeLuckyBallModal()">關閉</button>
             </div>
             <div class="lb-note">從你的「我的球庫」裡隨機挑一顆當今天的幸運球 🎳</div>
+        </div>
+    </div>
+
+    <!-- 求神問卜（AI 神諭）彈窗 -->
+    <div id="oracleModal" class="modal-backdrop" style="display: none; z-index: 2160;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔮 求神問卜</h3>
+                <button type="button" class="modal-close" onclick="closeOracleModal()">✖</button>
+            </div>
+
+            <div class="or-q-row">
+                <input type="text" class="or-q-input" id="oracleInput" maxlength="120"
+                       placeholder="問神明一件事…"
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();askOracle();}">
+                <button type="button" class="action-btn btn-primary" id="oracleAskBtn" onclick="askOracle()">🔮 問</button>
+            </div>
+
+            <div class="or-chip-row" id="oracleChips"></div>
+
+            <div class="or-answer is-empty" id="oracleAnswerBox">
+                <div class="or-deity" id="oracleDeity">🏮 尚未發問</div>
+                <div class="or-text is-empty" id="oracleText">寫下你的問題，按「🔮 問」讓神明回應你 ✨</div>
+                <div class="or-meta" id="oracleMeta"></div>
+            </div>
+
+            <div id="oracleError" class="or-error" style="display:none;"></div>
+
+            <div class="or-counter" id="oracleCounter"></div>
+
+            <div class="lb-actions">
+                <button type="button" class="action-btn btn-secondary" onclick="closeOracleModal()">關閉</button>
+            </div>
         </div>
     </div>
 
@@ -15082,6 +15199,367 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         window.closeLuckyBallModal = function () {
             const modal = document.getElementById('luckyBallModal');
             if (modal) modal.style.display = 'none';
+        };
+
+        /* ============================================================
+           求神問卜（AI 神諭）
+           需求（2026-12-31）：求神問卜區，可問答；回答者是「免費 AI」。
+           - 用 Pollinations 的免鑰端點（OpenAI 相容），瀏覽器直連（使用者自己的 IP）。
+           - 多個「神明」角色輪替：當某位神明的今日免費額度用完，就自動換下一位上線。
+           - 每位神明一天 N 次額度；額度記在 localStorage（跟登入 uid 綁定）。
+           - 相同問題 + 相同神明 → 同一段籤（來源端有快取，免費又快）。
+           ============================================================ */
+        const ORACLE_SEED_KEY = 'oracleQuota';
+        const ORACLE_PER_PERSONA_PER_DAY = 3;
+
+        /* 六位神明：各有個性與口吻，輪替上線 */
+        const ORACLE_PERSONAS = [
+            {
+                id: 'tudi', name: '土地公', emoji: '🏮', model: 'openai-fast',
+                system: '你是台灣的土地公，白髮蒼蒼、笑呵呵，講話像鄰居阿伯。'
+                    + '你專門給務實的小建議：先講一句關心的話，再講一句實用建議，'
+                    + '最後給一個小小的鼓勵。繁體中文、口語，講不超過 90 字。'
+            },
+            {
+                id: 'jigong', name: '濟公', emoji: '🍺', model: 'openai',
+                system: '你是濟公活佛，邋遢但看得透人生，愛講冷笑話。'
+                    + '回答要有點荒謬好笑、但其實有道理，像禪機又像抬槓。'
+                    + '繁體中文，講不超過 90 字。'
+            },
+            {
+                id: 'cat', name: '貓咪算命師', emoji: '🐱', model: 'openai-fast',
+                system: '你是貓咪算命師，尾巴翹翹、神秘兮兮。'
+                    + '用貓的語氣（喵、呼嚕呼嚕）講籤詩，短句、俏皮、帶點傲嬌。'
+                    + '繁體中文，講不超過 70 字。'
+            },
+            {
+                id: 'yuelao', name: '月老', emoji: '🌙', model: 'openai',
+                system: '你是月老，白鬚飄飄、笑瞇瞇，最愛牽姻緣。'
+                    + '不論問什麼都先往感情方向拉，但也會給實用建議。'
+                    + '繁體中文，帶點詩意，講不超過 90 字。'
+            },
+            {
+                id: 'qianwang', name: '籤王', emoji: '🎋', model: 'openai-fast',
+                system: '你是籤王，專門發籤詩。'
+                    + '請寫一段七言左右的籤詩，要押韻、有意象（雲、月、燈、風、葉），'
+                    + '不要解釋，只要籤詩本身。繁體中文。'
+            },
+            {
+                id: 'stone', name: '石頭公', emoji: '🗿', model: 'openai-fast',
+                system: '你是石頭公，話超少，但每句都一針見血。'
+                    + '最多兩句話，不超過 40 字，不廢話、不安慰、不囉唆。繁體中文。'
+            },
+        ];
+
+        /* 台北時區的今天 */
+        function oracleToday() {
+            try {
+                return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+            } catch (e) {
+                const d = new Date();
+                const p = n => String(n).padStart(2, '0');
+                return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+            }
+        }
+        function oracleUid() {
+            return (authState && authState.user && authState.user.uid) || 'anon';
+        }
+        function oracleStoreKey(personaId, day) {
+            return ORACLE_SEED_KEY + '/' + oracleUid() + '/' + day + '/' + personaId;
+        }
+        /* 某位神明今天已用幾次 */
+        function oraclePersonaUsed(personaId, day) {
+            try {
+                const raw = localStorage.getItem(oracleStoreKey(personaId, day || oracleToday()));
+                const n = parseInt(raw, 10);
+                return (Number.isFinite(n) && n > 0) ? n : 0;
+            } catch (e) { return 0; }
+        }
+        function oraclePersonaBump(personaId) {
+            try {
+                const day = oracleToday();
+                const k = oracleStoreKey(personaId, day);
+                const next = oraclePersonaUsed(personaId, day) + 1;
+                localStorage.setItem(k, String(next));
+                return next;
+            } catch (e) { return 0; }
+        }
+        /* 每位神明最後一次被用到的时间（毫秒） */
+        function oraclePersonaLastUsed(personaId) {
+            try {
+                const raw = localStorage.getItem(ORACLE_SEED_KEY + '/last/' + oracleUid() + '/' + personaId);
+                const n = parseInt(raw, 10);
+                return (Number.isFinite(n) && n > 0) ? n : 0;
+            } catch (e) { return 0; }
+        }
+        function oraclePersonaTouch(personaId) {
+            try {
+                localStorage.setItem(ORACLE_SEED_KEY + '/last/' + oracleUid() + '/' + personaId, String(Date.now()));
+            } catch (e) { }
+        }
+        /* 清掉自己以外的舊資料（不動別人的、不動未來日期） */
+        function oraclePruneOld() {
+            try {
+                const today = oracleToday();
+                const mine = ORACLE_SEED_KEY + '/' + oracleUid() + '/';
+                const kill = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || k.indexOf(mine) !== 0) continue;
+                    const day = k.slice(mine.length).split('/')[0];
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+                    if (day < today) kill.push(k);
+                }
+                kill.forEach(k => localStorage.removeItem(k));
+            } catch (e) { }
+        }
+        /* 挑一位還有額度的神明上線。
+           規則：先挑今日用得最少（最公平），再挑最久沒被叫到的（輪替感）。 */
+        function oraclePickPersona() {
+            const day = oracleToday();
+            let best = null, bestUsed = Infinity, bestLast = -1;
+            for (const p of ORACLE_PERSONAS) {
+                const used = oraclePersonaUsed(p.id, day);
+                if (used >= ORACLE_PER_PERSONA_PER_DAY) continue;
+                const last = oraclePersonaLastUsed(p.id);
+                if (used < bestUsed || (used === bestUsed && last < bestLast)) {
+                    best = p; bestUsed = used; bestLast = last;
+                }
+            }
+            return best;
+        }
+        /* 今日總共問了幾次 */
+        function oracleTotalUsed(day) {
+            let sum = 0;
+            for (const p of ORACLE_PERSONAS) sum += oraclePersonaUsed(p.id, day || oracleToday());
+            return sum;
+        }
+
+        const ORACLE_CHIPS = [
+            '我今天該去打球嗎？',
+            '這場比賽我會贏嗎？',
+            '我這週的運勢如何？',
+            '我適合換球嗎？',
+            '今天吃什麼比較旺？',
+            '他對我有意思嗎？',
+        ];
+
+        function oracleRenderChips() {
+            const box = document.getElementById('oracleChips');
+            if (!box) return;
+            box.innerHTML = ORACLE_CHIPS.map(c =>
+                '<button type="button" class="or-chip" onclick="oracleFillChip(this.textContent)">' + escapeHtml(c) + '</button>'
+            ).join('');
+        }
+        window.oracleFillChip = function (text) {
+            const input = document.getElementById('oracleInput');
+            if (input) { input.value = text; input.focus(); }
+        };
+
+        window.openOracleModal = function () {
+            const modal = document.getElementById('oracleModal');
+            if (!modal) return;
+            oraclePruneOld();
+            modal.style.display = 'flex';
+            oracleRenderChips();
+            oracleUpdateCounter();
+            const input = document.getElementById('oracleInput');
+            if (input) setTimeout(() => input.focus(), 60);
+        };
+        window.closeOracleModal = function () {
+            const modal = document.getElementById('oracleModal');
+            if (modal) modal.style.display = 'none';
+            /* 關掉視窗就不要再自動重試 */
+            try { if (oracleRetryTimer) { clearTimeout(oracleRetryTimer); oracleRetryTimer = null; } } catch (e) { }
+            const btn = document.getElementById('oracleAskBtn');
+            if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
+        };
+
+        function oracleUpdateCounter() {
+            const el = document.getElementById('oracleCounter');
+            if (!el) return;
+            const day = oracleToday();
+            const total = oracleTotalUsed(day);
+            const left = ORACLE_PERSONAS.length * ORACLE_PER_PERSONA_PER_DAY - total;
+            if (left <= 0) {
+                el.className = 'or-counter is-warn';
+                el.textContent = '🔮 今天的籤都抽完啦，明天 0 點自動恢復～';
+            } else {
+                el.className = 'or-counter';
+                el.textContent = '🔮 今日已問 ' + total + ' 次｜每位神明每天 ' + ORACLE_PER_PERSONA_PER_DAY
+                    + ' 次，額度用完會自動換下一位神明上線';
+            }
+        }
+
+        function oracleShowError(msg) {
+            const el = document.getElementById('oracleError');
+            if (!el) return;
+            if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+            el.style.display = 'block';
+            el.textContent = msg;
+        }
+
+        /* 呼叫免費 AI（Pollinations，免鑰、瀏覽器直連） */
+        async function oracleAskAI(persona, question) {
+            const ctl = new AbortController();
+            const timer = setTimeout(() => ctl.abort(), 30000);
+            try {
+                const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(persona.model), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: ctl.signal,
+                    body: JSON.stringify({
+                        model: persona.model,
+                        messages: [
+                            { role: 'system', content: persona.system },
+                            { role: 'user', content: question }
+                        ],
+                        private: true,
+                        referrer: 'https://mapledesire-boop.github.io/whitekuma/'
+                    })
+                });
+                let data = null;
+                try { data = await res.json(); } catch (e) { }
+                if (!data || !data.choices || !data.choices.length) {
+                    const code = (data && data.error && data.error.code) || '';
+                    const m = (data && data.error && data.error.message) || '';
+                    /* 免費額度用盡：無論是 code=FREE_LIMIT 或 HTTP 402 */
+                    if (code === 'FREE_LIMIT' || res.status === 402) {
+                        /* Retry-After header 優先；沒有就去訊息裡找「Retry after Ns」 */
+                        let wait = 45;
+                        const hdr = res.headers.get('Retry-After');
+                        if (hdr) { const n = parseInt(hdr, 10); if (Number.isFinite(n) && n > 0) wait = n; }
+                        const mm = /Retry after\s*(\d+)\s*s/i.exec(m || '');
+                        if (mm) { const n = parseInt(mm[1], 10); if (Number.isFinite(n) && n > 0) wait = n; }
+                        wait = Math.max(3, Math.min(120, wait));
+                        const err = new Error('神明正在休息中（免費 AI 額度約每 45 秒恢復一次），' + wait + ' 秒後會自動再試一次 🙏');
+                        err.oracleWait = wait;
+                        err.oracleRetry = true;
+                        throw err;
+                    }
+                    throw new Error(m || '神明沒有回應（' + res.status + '），請再試一次');
+                }
+                const text = (data.choices[0].message && data.choices[0].message.content) || '';
+                if (!text.trim()) throw new Error('神明沒有回應，請再試一次 🙏');
+                return text.trim();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        window.askOracle = async function () {
+            const input = document.getElementById('oracleInput');
+            const btn = document.getElementById('oracleAskBtn');
+            const box = document.getElementById('oracleAnswerBox');
+            const textEl = document.getElementById('oracleText');
+            const deityEl = document.getElementById('oracleDeity');
+            const metaEl = document.getElementById('oracleMeta');
+            if (!input || !textEl) return;
+
+            const question = (input.value || '').trim();
+            if (!question) {
+                oracleShowError('先寫下你的問題吧 ✍️');
+                input.focus();
+                return;
+            }
+            if (btn && btn.disabled) return;
+
+            oraclePruneOld();
+            const persona = oraclePickPersona();
+            if (!persona) {
+                oracleShowError('今天的籤都抽完啦，明天 0 點會自動恢復 ✨');
+                oracleUpdateCounter();
+                return;
+            }
+
+            oracleShowError('');
+            if (btn) { btn.disabled = true; btn.textContent = '…'; }
+            if (box) { box.classList.add('is-busy'); box.classList.remove('is-empty'); }
+            if (deityEl) deityEl.textContent = '🏮 請神明中…';
+            if (textEl) { textEl.classList.remove('is-empty'); textEl.textContent = '神明正在为你斟酌籤詩…'; }
+            if (metaEl) metaEl.innerHTML = '';
+
+            try {
+                const answer = await oracleAskAI(persona, question);
+                const used = oraclePersonaBump(persona.id);
+                oraclePersonaTouch(persona.id);
+                input.setAttribute('data-last-q', question);
+                if (deityEl) deityEl.textContent = persona.emoji + ' ' + persona.name;
+                if (textEl) { textEl.classList.remove('is-empty'); textEl.textContent = answer; }
+                if (metaEl) {
+                    metaEl.innerHTML = '<span>今日第 ' + used + '/' + ORACLE_PER_PERSONA_PER_DAY + ' 次</span>'
+                        + '<span>·</span>'
+                        + '<button type="button" onclick="askOracleAgain()">🔁 再問一次</button>';
+                }
+                input.value = '';
+            } catch (e) {
+                const msg = (e && e.message) || '神明沒回應，請再試一次';
+                oracleShowError(msg);
+                if (deityEl) deityEl.textContent = '🏮 神明在打盹';
+                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '訊息傳不過去，再試一次吧 🙏'; }
+                if (box) box.classList.remove('is-busy');
+                /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
+                if (e && e.oracleRetry && e.oracleWait) {
+                    oracleScheduleRetry(question, e.oracleWait);
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
+                if (box) box.classList.remove('is-busy');
+                oracleUpdateCounter();
+            }
+        };
+
+        /* 免費額度用盡 → 倒數後自動再試一次。
+           用一個 module 層的 timer，避免重複排程。 */
+        let oracleRetryTimer = null;
+        function oracleScheduleRetry(question, waitSec) {
+            try { if (oracleRetryTimer) { clearTimeout(oracleRetryTimer); oracleRetryTimer = null; } } catch (e) { }
+            const input = document.getElementById('oracleInput');
+            const btn = document.getElementById('oracleAskBtn');
+            const errEl = document.getElementById('oracleError');
+            let left = Math.max(1, Math.round(waitSec));
+            const tick = () => {
+                if (errEl) {
+                    errEl.style.display = 'block';
+                    errEl.textContent = '🔮 神明正在休息中…' + left + ' 秒後自動再試一次 🙏';
+                }
+                left -= 1;
+                if (left <= 0) {
+                    oracleRetryTimer = null;
+                    if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
+                    if (input) input.value = question;
+                    askOracle();
+                    return;
+                }
+                try { oracleRetryTimer = setTimeout(tick, 1000); } catch (e) { oracleRetryTimer = null; }
+            };
+            if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+            try { oracleRetryTimer = setTimeout(tick, 1000); } catch (e) { oracleRetryTimer = null; }
+        }
+
+        /* 再問一次：保留原問題，換一個角度再問 */
+        window.askOracleAgain = function () {
+            const input = document.getElementById('oracleInput');
+            if (!input) return;
+            const q = input.getAttribute('data-last-q');
+            if (!q) { askOracle(); return; }
+            input.value = q;
+            askOracle();
+        };
+
+        /* 診斷用：讓主控台／自動化測試可以看到目前額度與下一位上線的是誰 */
+        window.oracleDebug = function () {
+            const day = oracleToday();
+            const next = oraclePickPersona();
+            return {
+                day,
+                next: next ? { id: next.id, name: next.name, emoji: next.emoji } : null,
+                total: oracleTotalUsed(day),
+                limit: ORACLE_PERSONAS.length * ORACLE_PER_PERSONA_PER_DAY,
+                perPersona: ORACLE_PERSONAS.map(p => ({
+                    id: p.id, name: p.name, used: oraclePersonaUsed(p.id, day)
+                })),
+            };
         };
 
         /* ==================== 我的球庫篩選 ====================
