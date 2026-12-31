@@ -20,3 +20,7 @@ scraper/.wayback_storm_slugs.json
 # 正式網站不需要 node_modules，Actions 會自己 npm install）
 node_modules/
 package-lock.json
+
+# Cloudflare Worker 的本機金鑰（絕對不能進版控）
+worker/.dev.vars
+worker/.dev.vars.*

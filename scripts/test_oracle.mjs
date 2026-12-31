@@ -6,6 +6,9 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const s = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+/* AI provider 鏈的規則（錯誤分類、額度判斷）在這個模組裡，
+   前端與測試共用同一份，避免兩邊漂移。 */
+const provSrc = fs.readFileSync(path.join(__dirname, 'scripts', 'ai_provider_src.mjs'), 'utf8');
 
 /* 抽出函式 */
 function grab(name) {
@@ -318,17 +321,20 @@ async function main() {
   ok(s.includes('window.askOracle = async function'), 'askOracle 已定義');
   ok(s.includes('id="oracleModal"'), 'oracleModal 元素存在');
   ok(s.includes('id="oracleBox"'), 'oracleBox 入口存在');
-  ok(s.includes('text.pollinations.ai'), '呼叫 Pollinations 免鑰端點');
-  ok(s.includes("'Content-Type': 'application/json'"), '帶 Content-Type header');
+  ok(s.includes('text.pollinations.ai') || s.includes('POLL_TEXT_BASE'), '呼叫 Pollinations 免鑰端點');
+  ok(provSrc.includes("'Content-Type': 'application/json'"), '帶 Content-Type header');
   /* 確認沒把 key 寫進前端（這是免鑰端點，不該有 apiKey） */
   ok(!/text\.pollinations\.ai[\s\S]{0,200}apiKey/i.test(s), 'Pollinations 呼叫沒帶 apiKey（免鑰）');
 
   console.log('\n【13】前端錯誤處理');
-  ok(s.includes('FREE_LIMIT'), '有處理 FREE_LIMIT（額度用盡）');
+  /* ⚠️ 2026-12-31：錯誤分類邏輯搬到 scripts/ai_provider_src.mjs
+     （前端與測試共用一份規則，避免兩邊漂移）。
+     這裡改成檢查 provider 模組有沒有那些規則。 */
+  ok(provSrc.includes('FREE_LIMIT'), '有處理 FREE_LIMIT（額度用盡）');
   ok(s.includes('oracleWait'), '有記錄建議等待秒數');
   ok(s.includes('AbortController'), '有逾時中止');
-  ok(s.includes('res.status === 402'), 'HTTP 402 也當作額度用盡');
-  ok(s.includes('/Retry after\\s*(\\d+)\\s*s/i'), '會從錯誤訊息裡解析出剩餘秒數');
+  ok(provSrc.includes('status === 402'), 'HTTP 402 也當作額度用盡');
+  ok(provSrc.includes('/Retry after\\s*(\\d+)\\s*s/i'), '會從錯誤訊息裡解析出剩餘秒數');
   ok(s.includes('oracleScheduleRetry'), '有自動重試排程');
   ok(s.includes('oracleRetryTimer'), '有計時器避免重複排程');
   ok(s.includes('clearTimeout(oracleRetryTimer)'), '關閉視窗會取消自動重試');
@@ -368,7 +374,7 @@ async function main() {
     /* Pollinations 每日額度用完時，錯誤訊息含「N replies a day per network」
        → 不能顯示成陰筊（那是「神明不應允」，語意完全不同） */
     ok(html.includes('oracleDailyLimitReached'), '每日額度用完有專屬旗標');
-    ok(html.includes('repl(?:y|ies)\\s*a\\s*day'), '會辨識「每日 N 則」的額度錯誤');
+    ok(provSrc.includes('repl(?:y|ies)\\s*a\\s*day'), '會辨識「每日 N 則」的額度錯誤');
     ok(html.includes('神明今天下班了'), '每日額度用完有明確提示');
 
     /* 服務端額度用完 → 不該扣使用者自己的每日次數 */
@@ -376,7 +382,7 @@ async function main() {
       '每日額度用完時會把剛才扣掉的次數還回去');
 
     /* 短時間太密 → 仍然要自動重試 */
-    ok(html.includes('err.oracleRetry = true;'), '短時間太密會自動重試');
+    ok(html.includes('err.oracleRetry = cls.retry;'), '短時間太密會自動重試');
     ok(html.includes('oracleScheduleRetry(question, e.oracleWait)'), '重試排程有接上');
   }
 

@@ -3664,6 +3664,25 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                        style="flex:1;padding:8px 10px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;font-family:ui-monospace,monospace;">
             </div>
 
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-main);margin:18px 0 8px;">
+                🏛 館方 AI 代理（全館共用一份額度，隊友不用註冊、不用授權）
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
+                場館裡 everyone共用同一個 WiFi，免鑰 AI 的每日額度是<strong>全館共用</strong>（30 則），
+                用完整館都問不到。館方可以自建一個 <strong>AI 代理</strong>，
+                讓全館共用一份額度，隊友<strong>完全不用動作</strong>。<br>
+                <strong>為什麼要自己建代理？</strong>
+                金鑰放在前端或 Firebase 都不安全 —— Firebase RTDB 的設定節點是
+                <strong>匿名可讀</strong>的（金鑰一放進去，任何人打開 DevTools 就拿得到）；
+                而 Groq 也沒有「限制網域」的功能。<br>
+                所以：<strong>金鑰放在代理裡</strong>（雲端 Worker 的加密變數），
+                這裡只填代理網址。代理會驗證「你是館方成員」與「你從館方網站來的」。
+            </p>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <input type="text" id="oraAiWorkerUrl" placeholder="https://你的代理網址（可留空）"
+                       style="flex:1;padding:8px 10px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;font-family:ui-monospace,monospace;">
+            </div>
+
             <div class="btn-action" style="margin-top: 10px;margin-bottom: 18px;">
                 <button type="button" class="action-btn btn-primary" onclick="saveOracleSettings()">💾 儲存設定</button>
             </div>
@@ -5396,7 +5415,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* 場次池「每日結算 + 半年制重置」規則（與排程腳本共用同一份，避免兩邊漂移） */
         import { applyPoolDailyUpdate, manualPoolReset, needsPoolReset, isValidResetDate, nextHalfYearFromToday, normalizeResetNodes, POOL_RESET_DEFAULT_DATE } from "./scripts/pool_reset.js?v=20261231b";
         /* 求神問卜：Pollinations BYOP（使用者授權）規則（與 Node 測試共用同一份，避免兩邊漂移） */
-        import { POLL_ENTER_URL, POLL_GEN_URL, POLL_TOKEN_KEY, POLL_VERIFIER_KEY, POLL_STATE_KEY, POLL_DEFAULT_EXPIRY_DAYS, POLL_FREE_TEXT_MODELS, POLL_PAID_TEXT_MODELS, buildAuthorizeUrl, challengeFor, parseCallback, randomState, randomVerifier, tokenExpiryMs, tokenUsable, classifyError, parseRetrySeconds, pickModel, modelAllowedByToken, quotaMessage, redirectUriAllowed } from "./scripts/pollinations_byop.js?v=20261231b";
+        import { POLL_ENTER_URL, POLL_GEN_URL, POLL_TOKEN_KEY, POLL_VERIFIER_KEY, POLL_STATE_KEY, POLL_DEFAULT_EXPIRY_DAYS, POLL_FREE_TEXT_MODELS, POLL_PAID_TEXT_MODELS, buildAuthorizeUrl, challengeFor, parseCallback, randomState, randomVerifier, tokenExpiryMs, tokenUsable, pickModel, modelAllowedByToken, redirectUriAllowed, classifyError as pollClassifyError, parseRetrySeconds as pollParseRetrySeconds, quotaMessage as pollQuotaMessage } from "./scripts/pollinations_byop.js?v=20261231b";
+        /* AI 供應商鏈：Gemini（館方金鑰）→ Groq（館方金鑰）→ Pollinations（免鑰保底）。
+           規則在 scripts/ai_provider_src.mjs，瀏覽器版由 build_ai_provider.mjs 產生。 */
+        import { GEMINI_MODELS, GROQ_MODELS, POLL_KEYLESS_MODELS, PROVIDER_GEMINI, PROVIDER_GROQ, PROVIDER_POLLINATIONS, PROVIDER_LABELS, looksLikeGeminiKey, looksLikeGroqKey, buildProviderChain, shouldFallback, isTransient, parseRetrySeconds, isDailyLimitMessage, quotaMessage, buildRequest, extractText, extractError } from "./scripts/ai_provider.js?v=20261231b";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
@@ -5711,7 +5733,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             bindGatedListener('bowlingBalls', DB_REFS.bowlingBalls, onBowlingBallsSnap);
         }
         const eventState = { open: null };
-        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false, pollinationsAppKey: '' };
+        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false, pollinationsAppKey: '', aiWorkerUrl: '' };
 
         /* ==================== 求神問卜（AI 神諭）設定 ====================
            後台可調的項目：
@@ -7214,6 +7236,14 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                app 名稱與流量歸因。留空 BYOP 仍可運作（同意頁改顯示網域）。 */
             settingsState.pollinationsAppKey = (v.pollinationsAppKey && String(v.pollinationsAppKey).trim())
                 ? String(v.pollinationsAppKey).trim() : '';
+            /* 館方 AI 代理（Cloudflare Worker）的網址。
+               ⚠️ 金鑰**不在這裡**、也不在 Firebase：Firebase RTDB 的 settings
+               是匿名可讀的（實測：不帶憑證就能讀到正式庫 settings），
+               金鑰寫進去就會被任何人拿走。
+               正確做法：金鑰放在 Worker 的 secret（wrangler secret put），
+               前端只存 Worker 網址，館方金鑰的額度就由 Worker 保管。 */
+            settingsState.aiWorkerUrl = (v.aiWorkerUrl && String(v.aiWorkerUrl).trim())
+                ? String(v.aiWorkerUrl).trim() : '';
             /* 求神問卜後台設定（使用者需求 2026-12-31） */
             const dl = parseInt(v.oracleDailyLimit, 10);
             oracleAdminState.dailyLimit = (Number.isFinite(dl) && dl > 0) ? dl : 3;
@@ -16214,15 +16244,18 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             el.textContent = msg;
         }
 
-        /* BYOP 連接列：顯示目前是否已連接自己的 Pollinations 帳號。
-           已連接 → 顯示「額度每人一份」+ 中斷按鈕；
-           未連接 → 顯示「連接自己的帳號，額度就不會跟整館共用」。 */
+        /* AI 供應商狀態列。
+           館方已設定金鑰 → 顯示「館方已提供，額度不用跟別人搶」，隊友不用做任何動作。
+           未設定 → 顯示提醒（但仍可選用 BYOP 自己授權）。 */
         function oracleRenderPollRow() {
             const row = document.getElementById('oraclePollRow');
             if (!row) return;
+            const hasVenueKey = !!settingsState.aiWorkerUrl;
             if (oraclePollConnected()) {
                 row.innerHTML = '<span class="or-poll-ok">已連接你的 Pollinations 帳號（額度每人一份）</span>'
                     + '<button type="button" class="or-poll-btn" onclick="oraclePollDisconnect()">中斷連線</button>';
+            } else if (hasVenueKey) {
+                row.innerHTML = '<span class="or-poll-ok">館方已提供 AI 額度，不用跟其他人搶，直接問就好</span>';
             } else {
                 row.innerHTML = '<span>免費額度是整個館共用 WiFi 共用的，連接自己的帳號就不會互相消耗</span>'
                     + '<button type="button" class="or-poll-btn" onclick="oraclePollConnectAsync()">連接我的帳號</button>';
@@ -16489,95 +16522,125 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             showToast('已中斷 Pollinations 連線');
         }
 
-        async function oracleAskAI(persona, question) {
-            const ctl = new AbortController();
-            const timer = setTimeout(() => ctl.abort(), 30000);
-            /* 2026-12-31：有 BYOP 授權 → 走 gen.pollinations.ai（每人自己的額度）；
-               沒有 → 走免鑰端點（額度是 per IP，館內共用 WiFi 會互相消耗）。 */
-            const pollToken = oraclePollConnected() ? oraclePollTokenGet() : null;
-            const useByop = !!pollToken;
-            const reqUrl = useByop
-                ? (POLL_GEN_URL + '/v1/chat/completions')
-                : ('https://text.pollinations.ai/' + encodeURIComponent(persona.model));
-            const reqHeaders = { 'Content-Type': 'application/json' };
-            if (useByop) reqHeaders['Authorization'] = 'Bearer ' + pollToken.access_token;
-            const reqBody = {
-                model: persona.model,
-                messages: [
-                    { role: 'system', content: oraclePersonaPrompt(persona) },
-                    { role: 'user', content: question }
-                ],
-            };
-            /* 免鑰端點才需要 referrer 與 private（不記錄這次提問的內容）。
-               BYOP 走自己的帳戶，不用帶。 */
-            if (!useByop) {
-                reqBody.referrer = 'https://mapledesire-boop.github.io/whitekuma/';
-                reqBody.private = true;
-            }
+        /* 送給 Pollinations 的 referrer（免鑰路徑要用） */
+        const ORACLE_REFERRER = 'https://mapledesire-boop.github.io/whitekuma/';
+
+        /* 問一位神明：走「供應商鏈」。
+           場館裡全隊友共用同一個 WiFi → 免鑰端點的每日額度是 per IP，
+           30 則全館共用，用完整館都問不到（看起來像「每次都是陰」）。
+
+           解法：館方自己準備免費金鑰（Gemini 免費層 300 則/天、
+           Groq 免費層 100 則/天），隊友完全不用動作、不用註冊、不用授權。
+           金鑰放在館方自建的 AI 代理裡（雲端 Worker 的加密變數），
+           前端只打代理、不碰金鑰。
+
+           鏈的順序：BYOP（自己那份）→ 館方代理 → Pollinations 免鑰（保底）。
+           某一家額度用完 → 自動換下一家重試，
+           而且使用者「其實沒問到」→ 不扣他的每日次數。 */
+
+        /* 取自己的 Firebase ID token（給館方 AI 代理當身份證明）。
+           代理會驗這張證，才會願意用自己的金鑰呼叫 AI。 */
+        async function oracleIdToken() {
             try {
-                const res = await fetch(reqUrl, {
-                    method: 'POST',
-                    headers: reqHeaders,
-                    signal: ctl.signal,
-                    body: JSON.stringify(reqBody)
-                });
-                let data = null;
-                try { data = await res.json(); } catch (e) { }
-                if (!data || !data.choices || !data.choices.length) {
-                    const code = (data && data.error && data.error.code) || '';
-                    const m = (data && data.error && data.error.message) || '';
-                    /* BYOP：token 失效／沒授權 → 請使用者重新授權（不是額度問題） */
-                    if (useByop && res.status === 401) {
-                        oraclePollTokenClear();
-                        const err = new Error('你的 Pollinations 授權已失效，請重新連線後再問 🙏');
-                        err.oracleNeedReauth = true;
-                        throw err;
-                    }
-                    /* 免費額度用盡：無論是 code=FREE_LIMIT 或 HTTP 402 */
-                    if (code === 'FREE_LIMIT' || res.status === 402) {
-                        /* Retry-After header 優先；沒有就去訊息裡找「Retry after Ns」 */
-                        let wait = 45;
-                        const hdr = res.headers.get('Retry-After');
-                        if (hdr) { const n = parseInt(hdr, 10); if (Number.isFinite(n) && n > 0) wait = n; }
-                        const mm = /Retry after\s*(\d+)\s*s/i.exec(m || '');
-                        if (mm) { const n = parseInt(mm[1], 10); if (Number.isFinite(n) && n > 0) wait = n; }
-                        /* ⚠️ 2026-12-31 實測：Pollinations 的錯誤訊息其實會說明是
-                           「每日 N 則」還是「每 N 秒一則」：
-                             - 「30 replies a day per network」→ 今日額度用完，要等 00:00 UTC 重置
-                             - 「1 reply every 45 seconds per network」→ 只是短時間太密，自動重試就好
-                           兩者都要分開處理，否則每日額度用完時會一直自動重試、白白燒次數。 */
-                        const daily = /(\d+)\s*repl(?:y|ies)\s*a\s*day/i.exec(m || '');
-                        if (daily) {
-                            const err = new Error(quotaMessage('daily'));
-                            err.oracleDailyLimitReached = true;
-                            err.oracleWait = 0;
-                            throw err;
-                        }
-                        /* 有 key 時餘額不足 → 也是「今天不解籤」，但要講清楚是餘額問題 */
-                        if (useByop && (code === 'INSUFFICIENT_BALANCE' || code === 'KEY_BUDGET_EXHAUSTED'
-                            || code === 'QUEST_POLLEN_ONLY' || code === 'QUEST_POLLEN_RESTRICTED')) {
-                            const err = new Error(quotaMessage('balance'));
-                            err.oracleDailyLimitReached = true;
-                            err.oracleWait = 0;
-                            throw err;
-                        }
-                        wait = Math.max(3, Math.min(120, wait));
-                        const err = new Error('神明正在休息中（免費 AI 額度約每 45 秒恢復一次），' + wait + ' 秒後會自動再試一次 🙏');
-                        err.oracleWait = wait;
-                        err.oracleRetry = true;
-                        throw err;
-                    }
-                    throw new Error(m || '神明沒有回應（' + res.status + '），請再試一次');
-                }
-                const text = (data.choices[0].message && data.choices[0].message.content) || '';
-                if (!text.trim()) throw new Error('神明沒有回應，請再試一次 🙏');
-                /* 轉成台灣繁體用語再顯示：
-                   AI 背後是大陸語料模型，prompt 擋不住簡體字與大陸用語
-                   （晒太陽、打麻將、软件…），一律在這一層統一轉換。 */
-                return oracleToTw(text.trim());
-            } finally {
-                clearTimeout(timer);
+                const u = authState && authState.user;
+                if (!u || !u.getIdToken) return '';
+                return await u.getIdToken();
+            } catch (e) {
+                console.warn('[oracle] 取不到 ID token:', e);
+                return '';
             }
+        }
+
+        async function oracleAskAI(persona, question) {
+            /* 館方 AI 代理（Worker）：金鑰在代理裡，這裡只帶自己的身份證明（Firebase ID token）。
+               沒設代理 → 直接走 Pollinations 免鑰（全館共用額度的保底）。 */
+            const workerUrl = settingsState.aiWorkerUrl || '';
+            const idToken = workerUrl ? await oracleIdToken() : '';
+            const chain = buildProviderChain({
+                workerUrl: workerUrl,
+                referrer: ORACLE_REFERRER,
+            });
+            /* 使用者自己授權的 BYOP token 有「他自己的一份額度」，
+               優先於館方的共用額度。 */
+            const byop = oraclePollConnected() ? oraclePollTokenGet() : null;
+            if (byop) {
+                chain.unshift({ provider: 'pollinations_byop', model: POLL_FREE_TEXT_MODELS[0] });
+            }
+            const systemPrompt = oraclePersonaPrompt(persona);
+            let lastErr = null;
+
+            for (let i = 0; i < chain.length; i++) {
+                const entry = chain[i];
+                const provider = entry.provider;
+                const model = entry.model;
+                const ctl = new AbortController();
+                const timer = setTimeout(() => ctl.abort(), 30000);
+                try {
+                    const req = buildRequest(provider, model, systemPrompt, question, {
+                        workerUrl: workerUrl,
+                        idToken: idToken,
+                        referrer: ORACLE_REFERRER,
+                        byopToken: byop ? byop.access_token : '',
+                    });
+                    const res = await fetch(req.url, {
+                        method: 'POST',
+                        headers: req.headers,
+                        signal: ctl.signal,
+                        body: JSON.stringify(req.body),
+                    });
+                    let data = null;
+                    try { data = await res.json(); } catch (e) { }
+
+                    /* 有拿到有效回應 → 完成 */
+                    if (res.ok) {
+                        const text = extractText(provider, data);
+                        if (text && text.trim()) {
+                            /* 轉成台灣繁體用語再顯示：
+                               AI 背後是大陸語料模型，prompt 擋不住簡體字與大陸用語
+                               （晒太陽、打麻將、软件…），一律在這一層統一轉換。 */
+                            return oracleToTw(text.trim());
+                        }
+                        /* 回應格式對但沒文字 → 當成這家失敗，換下一家 */
+                        lastErr = new Error('神明沒有回應，請再試一次 🙏');
+                        lastErr.oracleNoText = true;
+                        continue;
+                    }
+
+                    /* 失敗 → 分類：換下一家 / 同家重試 / 直接回報 */
+                    const errObj = extractError(provider, data);
+                    const cls = classifyError(res.status, errObj, res.headers.get('Retry-After'));
+                    const err = new Error(cls.message);
+                    err.oracleWait = cls.wait;
+                    err.oracleRetry = cls.retry;
+                    err.oracleDailyLimitReached = cls.fallback;
+                    err.oracleProvider = provider;
+
+                    /* 這家是「每日額度用完 / 金鑰失效」→ 還有下一家就繼續試 */
+                    if (cls.fallback && i < chain.length - 1) {
+                        console.warn('[oracle] ' + provider + ' 額度/權限不足，換下一家：', errObj);
+                        lastErr = err;
+                        continue;
+                    }
+                    /* 這家是「只是太密」→ 不換，直接讓外面排倒數重試（同一家） */
+                    if (cls.retry) {
+                        throw err;
+                    }
+                    /* 最後一家也失敗了 → 用這個訊息 */
+                    throw err;
+                } catch (e) {
+                    if (e && e.name === 'AbortError') {
+                        lastErr = new Error('神明沒有回應（逾時），請再試一次');
+                        lastErr.oracleTimeout = true;
+                        continue;
+                    }
+                    /* 已經分類好的錯誤 → 往上拋 */
+                    if (e && e.oracleDailyLimitReached !== undefined) throw e;
+                    lastErr = e;
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+            throw lastErr || new Error('神明沒有回應，請再試一次 🙏');
         }
 
         window.askOracle = async function (opts) {
@@ -16846,6 +16909,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (ry) ry.value = oracleAdminState.ratioYin;
             const pk = document.getElementById('oraPollAppKey');
             if (pk) pk.value = settingsState.pollinationsAppKey || '';
+            const wk = document.getElementById('oraAiWorkerUrl');
+            if (wk) wk.value = settingsState.aiWorkerUrl || '';
             renderOracleMemberList();
         };
         window.closeOracleAdminModal = function () {
@@ -16884,6 +16949,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 showToast('Pollinations App Key 必須以 pk_ 開頭（sk_ 是秘密金鑰，不能填在這裡）');
                 return;
             }
+            /* 館方 AI 代理的網址：只存網址，金鑰在代理裡，不會經過 Firebase。 */
+            const workerRaw = String((document.getElementById('oraAiWorkerUrl') || {}).value || '').trim();
+            if (workerRaw && !/^https:\/\/[^\s]+$/.test(workerRaw)) {
+                showToast('代理網址格式不對（應該是 https:// 開頭）');
+                return;
+            }
             const payload = {
                 oracleEnabled: !!(g && g.checked),
                 oracleDailyLimit: dl,
@@ -16891,6 +16962,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 oracleRatioXiao: rx,
                 oracleRatioYin: ry,
                 pollinationsAppKey: pkRaw,
+                aiWorkerUrl: workerRaw,
             };
             try {
                 await update(ref(db, 'settings'), payload);
@@ -16901,6 +16973,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 oracleAdminState.ratioXiao = rx;
                 oracleAdminState.ratioYin = ry;
                 settingsState.pollinationsAppKey = pkRaw;
+                settingsState.aiWorkerUrl = workerRaw;
                 applyOracleVisibility();
                 oracleRenderPollRow();
                 showToast('已儲存求神問卜設定 ✅');
