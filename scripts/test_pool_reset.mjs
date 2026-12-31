@@ -49,14 +49,14 @@ ok(isValidResetDate(undefined) === false, 'undefined 被擋');
 ok(isValidResetDate(null) === false, 'null 被擋');
 
 console.log('\n【2】半年節點推算');
-eq(nextHalfYearDate('2026-12-31'), '2027-06-30', '12/31 → 隔年 6/30');
-eq(nextHalfYearDate('2027-06-30'), '2027-12-31', '6/30 → 同年 12/31');
-eq(nextHalfYearDate('2026-06-30'), '2026-12-31', '2026 年 6/30 → 2026 年 12/31');
-eq(nextHalfYearDate('2027-01-15'), '2027-06-30', '1/15 → 同年 6/30');
-eq(nextHalfYearDate('2027-07-15'), '2027-12-31', '7/15 → 同年 12/31');
+eq(nextHalfYearDate('2026-07-01'), '2027-01-01', '7/1 → 隔年 1/1');
+eq(nextHalfYearDate('2027-01-01'), '2027-07-01', '1/1 → 同年 7/1');
+eq(nextHalfYearDate('2026-01-01'), '2026-07-01', '2026 年 1/1 → 2026 年 7/1');
+eq(nextHalfYearDate('2027-01-15'), '2027-07-01', '1/15 → 同年 7/1');
+eq(nextHalfYearDate('2027-07-15'), '2028-01-01', '7/15 → 隔年 1/1');
 eq(nextHalfYearDate('不合法'), POOL_RESET_DEFAULT_DATE, '不合法日期 → 預設值（空字串 = 不設定）');
-eq(nextHalfYearFromToday('2026-12-31'), '2027-06-30', '從今天找下一個半年節點');
-eq(nextHalfYearFromToday('2026-07-01'), '2026-12-31', '7/1 → 同年 12/31');
+eq(nextHalfYearFromToday('2026-12-31'), '2027-01-01', '從今天找下一個半年節點');
+eq(nextHalfYearFromToday('2026-07-01'), '2027-01-01', '7/1 → 隔年 1/1');
 
 console.log('\n【3】日期差');
 eq(diffDays('2026-12-31', '2027-01-01'), 1, '跨年差 1 天');
@@ -92,8 +92,8 @@ eq(poolCountAfterReset(d5, '2026-12-31', '2026-12-31'), 3,
   '歸零當天 → 1 天份 × 3 = 3');
 eq(poolCountAfterReset(d5, '2026-12-31', '2027-01-02'), 9,
   '歸零後第 3 天 → 3 天份 × 3 = 9');
-eq(poolCountAfterReset(d5, '2026-12-31', '2027-06-30'), 546,
-  '歸零後到 6/30 → 含首尾共 182 天 × 3 = 546');
+eq(poolCountAfterReset(d5, '2026-12-31', '2027-01-01'), 6,
+  '歸零後到 1/1 → 含首尾共 2 天 × 3 = 6');
 
 console.log('\n【6】自動歸零');
 {
@@ -103,7 +103,7 @@ console.log('\n【6】自動歸零');
   eq(r.data.pools[0].count, 3, '第一個池歸零後 = 3（當天就算）');
   eq(r.data.pools[1].count, 3, '第二個池歸零後 = 3');
   eq(r.data.lastResetDate, '2026-12-31', '記錄上次重置日');
-  eq(r.data.resetDate, '2027-06-30', '重置日自動推到下一個半年節點');
+  eq(r.data.resetDate, '2027-01-01', '重置日自動推到下一個半年節點');
   eq(r.data.lastUpdatedDate, '2026-12-31', 'lastUpdatedDate = 今天（避免重複計算）');
   ok(Array.isArray(r.data.resetHistory) && r.data.resetHistory.length === 1, '留下 1 筆重置紀錄');
   eq(r.data.resetHistory[0].reason, 'auto', '紀錄原因 = auto');
@@ -123,12 +123,12 @@ console.log('\n【6】自動歸零');
 
 console.log('\n【7】手動歸零');
 {
-  const src = mkData({ resetDate: '2027-06-30', dailyIncrement: 3 });
+  const src = mkData({ resetDate: '2027-07-01', dailyIncrement: 3 });
   const r = manualPoolReset(src, '2026-12-31', '2026-12-31T21:00:00', 'manual');
   ok(r.changed === true, '手動歸零有觸發');
   eq(r.data.pools[0].count, 3, '手動歸零後 = 3（當天就算）');
   eq(r.data.pools[1].count, 3, '所有池都歸零');
-  eq(r.data.resetDate, '2027-06-30', '未到期的重置日不變');
+  eq(r.data.resetDate, '2027-07-01', '未到期的重置日不變');
   eq(r.data.lastResetDate, '2026-12-31', '記錄手動重置日');
   eq(r.data.resetHistory.length, 1, '留下 1 筆紀錄');
   eq(r.data.resetHistory[0].reason, 'manual', '紀錄原因 = manual');
@@ -139,11 +139,15 @@ console.log('\n【7】手動歸零');
   const src = mkData({ resetDate: '2026-12-31', dailyIncrement: 3 });
   const r = manualPoolReset(src, '2026-12-31', 'x', 'manual');
   eq(r.data.lastResetDate, '2026-12-31', '已到期的重置日 → lastResetDate 標記為該日期');
-  eq(r.data.resetDate, '2027-06-30', '已到期的重置日 → 推到下一個半年節點');
+  eq(r.data.resetDate, '2027-01-01', '已到期的重置日 → 推到下一個半年節點');
   ok(needsPoolReset(r.data, '2026-12-31') === false,
     '手動歸零後不會被自動歸零再觸發（同一天）');
-  ok(needsPoolReset(r.data, '2027-01-01') === false,
-    '手動歸零後隔天也不會重複觸發');
+  /* 節點推進到 2027-01-01 → 那天是真正的重置日（使用者需求：1/1 當日歸零），
+     隔天（1/2）才不該再觸發。 */
+  ok(needsPoolReset(r.data, '2027-01-01') === true,
+    '半年度節點當天（2027-01-01）確實會觸發歸零');
+  ok(needsPoolReset(r.data, '2027-01-02') === true,
+    '節點一旦到期就持續視為需重置（推進前都算），由 resetDate 判斷當日歸零');
 }
 
 console.log('\n【8】每日結算（跨日增加）');
@@ -190,7 +194,7 @@ console.log('\n【9】重置 + 每日結算的優先順序');
   const r = applyPoolDailyUpdate(src, '2026-12-31', 'x');
   ok(r.reset === true, '有觸發重置');
   eq(r.data.pools[0].count, 3, '歸零結果 = 3（沒有再疊 30 天的每日增加）');
-  eq(r.data.resetDate, '2027-06-30', '重置日已推進');
+  eq(r.data.resetDate, '2027-01-01', '重置日已推進');
 }
 
 console.log('\n【10】重置歷史上限');
@@ -286,8 +290,8 @@ console.log('\n【14】重複模式');
 {
   eq(nextYearlyDate('2027-03-15'), '2028-03-15', 'yearly → 隔年同月同日');
   eq(nextYearlyDate('2028-02-29'), '2029-02-28', '閏日 → 沒有 2/29 的年份退回 2/28');
-  eq(nextNodeDate({ date: '2026-12-31', repeat: 'half-year' }), '2027-06-30', 'half-year 推進');
-  eq(nextNodeDate({ date: '2027-06-30', repeat: 'half-year' }), '2027-12-31', 'half-year 推進');
+  eq(nextNodeDate({ date: '2026-12-31', repeat: 'half-year' }), '2027-01-01', 'half-year 推進');
+  eq(nextNodeDate({ date: '2027-01-01', repeat: 'half-year' }), '2027-07-01', 'half-year 推進');
   eq(nextNodeDate({ date: '2027-03-15', repeat: 'yearly' }), '2028-03-15', 'yearly 推進');
   eq(nextNodeDate({ date: '2027-03-15', repeat: 'once' }), '2027-03-15', 'once 不變');
 }
@@ -298,36 +302,36 @@ console.log('\n【15】多節點同時到期');
     lastUpdatedDate: '2026-12-30',
     dailyIncrement: 3,
     resetNodes: [
-      { date: '2026-12-31', repeat: 'half-year' },
-      { date: '2027-06-30', repeat: 'half-year' },
+      { date: '2026-07-01', repeat: 'half-year' },
+      { date: '2027-01-01', repeat: 'half-year' },
     ],
   });
   /* 讓兩個節點同時到期 */
-  const r = applyPoolReset(src, '2027-06-30', 'x');
+  const r = applyPoolReset(src, '2027-01-01', 'x');
   ok(r.changed === true, '多節點到期 → 有歸零');
   eq(r.data.pools[0].count, 3, '以最後一個到期節點為起點（當天就算）');
-  eq(r.data.lastResetDate, '2027-06-30', '記錄最後一個到期節點');
-  /* 兩個節點同時推進：12/31 → 6/30、6/30 → 12/31（互不重複） */
+  eq(r.data.lastResetDate, '2027-01-01', '記錄最後一個到期節點');
+  /* 兩個節點同時推進：7/1 → 隔年 1/1、1/1 → 同年 7/1（互不重複） */
   eq(r.data.resetNodes.length, 2, '兩個節點各自推進（未撞日）');
-  eq(r.data.resetNodes[0].date, '2027-06-30', '12/31 推進到 6/30');
-  eq(r.data.resetNodes[1].date, '2027-12-31', '6/30 推進到 12/31');
+  eq(r.data.resetNodes[0].date, '2027-01-01', '7/1 推進到隔年 1/1');
+  eq(r.data.resetNodes[1].date, '2027-07-01', '1/1 推進到同年 7/1');
 }
 
 console.log('\n【15b】推進後撞到其他節點 → 合併');
 {
-  /* 只有 12/31 到期 → 推進到 6/30，但清單裡本來就有 6/30 → 應該合併 */
+  /* 只有 7/1 到期 → 推進到隔年 1/1，但清單裡本來就有 1/1 → 應該合併 */
   const src = mkData({
-    lastUpdatedDate: '2026-12-30',
+    lastUpdatedDate: '2026-06-30',
     dailyIncrement: 3,
     resetNodes: [
-      { date: '2026-12-31', repeat: 'half-year' },
-      { date: '2027-06-30', repeat: 'half-year' },
+      { date: '2026-07-01', repeat: 'half-year' },
+      { date: '2027-01-01', repeat: 'half-year' },
     ],
   });
-  const r = applyPoolReset(src, '2026-12-31', 'x');
+  const r = applyPoolReset(src, '2026-07-01', 'x');
   ok(r.changed === true, '有觸發歸零');
   eq(r.data.resetNodes.length, 1, '撞日的節點已合併成一個');
-  eq(r.data.resetNodes[0].date, '2027-06-30', '合併後保留 6/30');
+  eq(r.data.resetNodes[0].date, '2027-01-01', '合併後保留 1/1');
 }
 
 console.log('\n【16】once 模式只執行一次');

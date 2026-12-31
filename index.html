@@ -3611,7 +3611,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <input type="checkbox" id="oraGlobalEnabled" style="width:20px;height:20px;accent-color:var(--poke-purple);">
             </div>
             <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.7;">
-                關掉後<strong>所有人都看不到</strong>首頁的「人生Debug」入口（不是只能用）。
+                關掉後<strong>所有人都看不到</strong>首頁的「人生Debug」入口（不是只能用）。<br>
+                這是<strong>唯一</strong>的開關 —— 成員端沒有自己的開關，由管理者決定。
             </p>
 
             <!-- 每日上限 -->
@@ -3692,7 +3693,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 👥 成員占卜開關與用量
             </div>
             <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
+                開關<strong>只有管理者能決定</strong>，成員端沒有自己的開關。<br>
                 關掉占卜的成員，在首頁會<strong>完全看不到</strong>「人生Debug」入口。<br>
+                成員今日額度用完時，入口會<strong>自動隱藏</strong>，隔天額度恢復後自動回來。<br>
                 「重置」會把該成員<strong>今天</strong>的占卜次數歸零。
             </p>
             <div id="oracleMemberList"><div class="empty-text">載入中…</div></div>
@@ -5143,7 +5146,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px; background:var(--surface-3); border-radius:var(--radius-sm); border:1.5px dashed var(--border-line);">
                     <input type="date" id="poolResetNewDate" style="flex:1; min-width:150px; min-height:42px; font-size:1.05rem; font-weight:900;">
                     <select id="poolResetNewRepeat" style="min-height:42px; font-size:0.95rem; font-weight:800; padding:0 8px;">
-                        <option value="half-year">每半年（6/30、12/31）</option>
+                        <option value="half-year">每半年（1/1、7/1）</option>
                         <option value="yearly">每年（同月同日）</option>
                         <option value="once">只執行一次</option>
                     </select>
@@ -5557,7 +5560,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 lastUpdatedDate: "",
                 dailyIncrement: 3,
                 /* 重置節點（可多個）：{ date, repeat, enabled, done }
-                   repeat: half-year（6/30、12/31）/ yearly（同月同日）/ once（只一次） */
+                   repeat: half-year（1/1、7/1）/ yearly（同月同日）/ once（只一次） */
                 resetNodes: [],
                 pools: [
                     { id: "pool_1", name: "場次池 A", count: 10 },
@@ -5886,33 +5889,27 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
 
         /* ===== 求神問卜入口可見性 =====
-           使用者需求���2026-12-31）：每人可以開關占卜，
-           關掉的人**在首頁直接看不到這個功能**（不是顯示但不能用）。
-           規則：
-             全域開關 settings/oracleEnabled = false → 所有人都看不到
-             個人開關 members/<uid>/oracleEnabled = false → 該成員看不到
-           個人開關缺省（沒寫過）→ 視為開啟。
-           未登入者沒有 uid → 用 localStorage 的備援開關。 */
-        const ORACLE_LOCAL_ENABLED_KEY = 'oracleEnabledLocal';
+           使用者需求（2026-12-31 晚間）：
+             1) 開關**只有管理者能決定** → 成員端沒有自己的開關，
+                也不看 localStorage 備援。管理者可以在後台逐個成員開關。
+                （成員自己的 oracleEnabled 欄位仍由管理者寫入並生效）
+             2) **額度用完就自動隱藏**，等有額度再自動開放。
+                所以可見性 = 全域開關 && 管理者沒關掉我 && 今日還有額度。
+                額度是每人每天 N 次（oracleDailyLimit），用完 → 入口自動消失。
+           */
         function oracleEnabledForMe() {
+            /* 全域開關（管理者決定） */
             if (oracleAdminState.globalEnabled === false) return false;
+            /* 管理者針對這個成員的開關（缺省 = 開啟） */
             const uid = authState && authState.user && authState.user.uid;
-            if (!uid) {
-                /* 未登入：用本機備援開關（預設開啟） */
-                try {
-                    const raw = localStorage.getItem(ORACLE_LOCAL_ENABLED_KEY);
-                    if (raw === '0' || raw === 'false') return false;
-                } catch (e) { }
-                return true;
+            if (uid) {
+                const members = memberState.members || {};
+                const rec = members[uid] || {};
+                if (rec.oracleEnabled === false) return false;
             }
-            const members = memberState.members || {};
-            const rec = members[uid] || {};
-            if (rec.oracleEnabled === false) return false;
+            /* 額度用完 → 自動隱藏，等明天 0 點恢復額度後自動回來 */
+            if (oracleRemaining() <= 0) return false;
             return true;
-        }
-        function oracleSetLocalEnabled(on) {
-            try { localStorage.setItem(ORACLE_LOCAL_ENABLED_KEY, on ? '1' : '0'); }
-            catch (e) { }
         }
         function applyOracleVisibility() {
             const box = document.getElementById('oracleBox');
@@ -15901,6 +15898,23 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
             }
         }
+
+        /* 跨日巡檢：頁面開著跨過午夜時，今日額度會恢復，
+           入口就該自動回來（使用者需求 2026-12-31：額度用完自動隱藏，
+           有額度再自動開放）。每分鐘檢查一次日期是否變了。 */
+        let oracleLastSeenDay = oracleToday();
+        function oracleWatchDayChange() {
+            const today = oracleToday();
+            if (today !== oracleLastSeenDay) {
+                oracleLastSeenDay = today;
+                try { oraclePruneOld(); } catch (e) { }
+                oracleUpdateCounter();
+                applyOracleVisibility();
+            }
+        }
+        if (typeof window !== 'undefined') {
+            window.setInterval(oracleWatchDayChange, 60000);
+        }
         function oracleUid() {
             return (authState && authState.user && authState.user.uid) || 'anon';
         }
@@ -16234,6 +16248,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 if (btn && !btn.disabled) { btn.textContent = '🔮 問'; btn.classList.remove('is-tired'); }
             }
             oracleRenderPollRow();
+            /* 額度用完 → 入口自動隱藏；明天額度恢復 → 自動回來。
+               （使用者需求 2026-12-31：額度用完就自動隱藏，有額度再自動開放） */
+            applyOracleVisibility();
         }
 
         function oracleShowError(msg) {

@@ -312,8 +312,10 @@ async function main() {
   ok(!s.includes("'籤王'"), '程式裡已無「籤王」字樣');
   ok(s.includes('ORACLE_JB_MIN_MS'), '擲筊動畫有最短時間（避免 AI 秒回時杯半空變色）');
   ok(s.includes('await oracleWaitJiaobei(jbStartedAt)'), '定型前會等動畫跑完');
-  ok(s.includes('oracleSetLocalEnabled'), '有未登入者的本機備援開關');
-  ok(s.includes("ORACLE_LOCAL_ENABLED_KEY = 'oracleEnabledLocal'"), '備援開關的 key');
+  /* 使用者需求（2026-12-31 晚間）：開關只有管理者能決定，
+     成員端沒有自己的開關 → 不再有未登入者的本機備援開關。 */
+  ok(!s.includes('oracleSetLocalEnabled'), '成員端沒有自己的開關（已移除本機備援開關）');
+  ok(!s.includes("ORACLE_LOCAL_ENABLED_KEY = 'oracleEnabledLocal'"), '備援開關的 key 已移除');
 
   console.log('\n【12】上線前的靜態檢查');
   ok(s.includes('window.openOracleModal = function'), 'openOracleModal 已定義');

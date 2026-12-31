@@ -4,8 +4,11 @@
    只有「恢復預設半年節點」按鈕與舊資料相容邏輯會用到。 */
 export const POOL_RESET_DEFAULT_DATE = '';
 
-/* 半年節點：6/30 與 12/31 */
-export const POOL_RESET_HALF_YEAR_MONTHS = [6, 12];
+/* 半年節點：1/1 與 7/1（使用者需求 2026-12-31）
+   每個節點都固定是該月的第 1 天。 */
+export const POOL_RESET_HALF_YEAR_MONTHS = [1, 7];
+/* 節點日：1/1 與 7/1 都是當月的第 1 天 */
+export const POOL_RESET_HALF_YEAR_DAYS = [1, 1];
 
 /* 重置歷史最多留幾筆 */
 export const POOL_RESET_HISTORY_LIMIT = 20;
@@ -35,7 +38,7 @@ export function diffDays(fromDs, toDs) {
   return Math.round((t2 - t1) / 86400000);
 }
 
-/* 從某個日期往後推到下一個半年節點（6/30 或 12/31）。
+/* 從某個日期往後推到下一個半年節點（1/1 或 7/1）。
    剛好是節點本身 → 推到該年的另一個節點（不含當天）。 */
 export function nextHalfYearDate(resetDate) {
   if (!isValidResetDate(resetDate)) return POOL_RESET_DEFAULT_DATE;
@@ -43,13 +46,14 @@ export function nextHalfYearDate(resetDate) {
   const s = String(resetDate);
   for (let k = 0; k <= 4; k++) {
     const cy = y + k;
-    for (const cm of POOL_RESET_HALF_YEAR_MONTHS) {
-      const cd = cm === 6 ? 30 : 31;
+    for (let i = 0; i < POOL_RESET_HALF_YEAR_MONTHS.length; i++) {
+      const cm = POOL_RESET_HALF_YEAR_MONTHS[i];
+      const cd = POOL_RESET_HALF_YEAR_DAYS[i];
       const cand = `${cy}-${pad2(cm)}-${pad2(cd)}`;
       if (cand > s) return cand;
     }
   }
-  return `${y + 1}-06-30`;
+  return `${y + 1}-01-01`;
 }
 
 /* 從今天往後找「下一個半年節點」（後台「恢復預設」按鈕用） */
@@ -151,7 +155,7 @@ export function poolCountAfterReset(data, resetDate, today) {
 
 /* 把到期節點往前推進（回傳新的節點清單）
  *
- * 推進後可能與既有的節點撞到同一天（例如 12/31 推進到 6/30，
+ * 推進後可能與既有的節點撞到同一天（例如 7/1 推進到隔年 1/1，
  * 而清單裡本來就有 6/30）。這時只保留一個：
  *   - 日期相同 → 保留 repeat / enabled 比較「完整」的那個
  *     （已推進的那個帶有最新的 repeat 設定，跟既有一樣時以先到者為準）
