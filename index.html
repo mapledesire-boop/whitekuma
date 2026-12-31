@@ -6410,6 +6410,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                登出時 publishMyRegStatus 會清空（沒登入 → 沒有已報名），
                避免把別人的狀態留在畫面上。 */
             publishMyRegStatus();
+            /* 登入／登出後重新同步占卜用量：
+               後台重置過、或換了帳號，都要馬上反映到計數器 */
+            try { await oracleSyncUsage(true); } catch (e) { }
             document.dispatchEvent(new CustomEvent('authready', { detail: { user, isAdmin: authState.isAdmin } }));
         });
 
@@ -8595,8 +8598,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
         }
 
-        function onMembersSnap(snap) {
-            memberState.members = snap.val() || {};
+        function onMembersSnap(snap) {            memberState.members = snap.val() || {};
             const first = !memberState.ready;
             memberState.ready = true;
             renderNicknameGate();
@@ -8618,6 +8620,20 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             renderFriendlyAdminUsers();
             /* 個人占卜開關可能變了 → 更新入口可見性 */
             applyOracleVisibility();
+            /* members 有變動 → 可能是管理員重置了某人的占卜次數。
+               如果被重置的是「我」，就重新同步用量（避免本機快取還是舊數字）。
+               注意：onMembersSnap 不是 async → 用 fire-and-forget 呼叫。 */
+            try {
+                const myUid = authState && authState.user && authState.user.uid;
+                if (myUid) {
+                    const rec = (memberState.members || {})[myUid] || {};
+                    const at = oracleResetAtOf(rec);
+                    if (at && at > oracleUsageResetSeen) {
+                        oracleUsageResetSeen = at;
+                        Promise.resolve(oracleSyncUsage(true)).catch(function () { });
+                    }
+                }
+            } catch (e) { }
         }
 
         /* ==================== 報名系統 ==================== */
@@ -15873,7 +15889,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
              oracleUsage/<uid>/<date> = 已用次數
            寫入時同步一份到 localStorage，讓頁面載入快、離線也不會壞。 */
         function oracleUsagePath(uid, day) {
-            return 'oracleUsage/' + uid + '/' + (day || oracleToday());
+            /* ⚠️ 路徑放在 members/<uid>/oracleUsage/<date>，不是獨立的 oracleUsage 節點。
+               原因（2026-12-31 實測）：RTDB rules（backup/rtdb-rules.json）只有 members
+               允許「本人或管理員」寫入，root 是 .write:false → 寫在獨立的 oracleUsage/
+               會被規則拒絕（Firebase 權限不足），用量永遠存不進去，
+               後台「重置次數」也就沒有作用。
+               members/<uid>/ 的寫入規則本來就允許本人與管理員，所以放這裡才會通。 */
+            return 'members/' + uid + '/oracleUsage/' + (day || oracleToday());
         }
         function oracleUsageLocalKey(uid, day) {
             return ORACLE_SEED_KEY + '/usage/' + uid + '/' + (day || oracleToday());
@@ -15891,15 +15913,17 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 localStorage.setItem(oracleUsageLocalKey(uid, day), String(n));
             } catch (e) { }
         }
-        /* 寫入 Firebase（權威）。回傳新的總數量。 */
+        /* 寫入 Firebase（權威）。回傳新的總數量。
+           ⚠️ 2026-12-31 修正：n=0 時也要「寫入 0」，不能用 remove()。
+           用 remove() 的話節點被刪掉 → 讀取端拿不到值 → 退回舊的 localStorage 快取
+           → 後台按「重置次數」後，使用者那邊看起來完全沒變。
+           寫 0 才是真正的歸零。 */
         async function oracleUsageWrite(uid, day, n) {
             const d = day || oracleToday();
-            const target = n <= 0
-                ? remove(ref(db, oracleUsagePath(uid, d)))
-                : set(ref(db, oracleUsagePath(uid, d)), n);
-            await target;
-            oracleUsageCacheSet(uid, d, Math.max(0, n));
-            return Math.max(0, n);
+            const value = Math.max(0, n || 0);
+            await set(ref(db, oracleUsagePath(uid, d)), value);
+            oracleUsageCacheSet(uid, d, value);
+            return value;
         }
         /* 讀自己的用量：Firebase 有值就用 Firebase，否則退回 localStorage */
         async function oracleUsageFetch(uid, day) {
@@ -15914,16 +15938,43 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } catch (e) { }
             return oracleUsageCached(uid, d);
         }
-        /* 額度同步：把 Firebase 的總用量寫進 localStorage 的總量快取 */
+        /* 額度同步：把 Firebase 的總用量寫進 localStorage 的總量快取
+           ⚠️ 這裡必須真的被呼叫（2026-12-31 修正）：
+           之前只定義沒呼叫 → 後台「重置次數」寫進 Firebase 了，
+           但使用者自己的瀏覽器還留著舊的 localStorage 快取 → 看起來像沒重置成功。
+           呼叫點：
+             1) 登入後（onAuthStateChanged）
+             2) members 監聽有變動時（管理員重置別人 → 對方即時同步）
+             3) 每次問籤前 */
         let oracleUsageSynced = { day: '', value: -1 };
-        async function oracleSyncUsage() {
+        /* 記住上次看到的重置時間戳：變大就代表被管理員重置過 → 清掉本機快取 */
+        let oracleUsageResetSeen = 0;
+        async function oracleSyncUsage(force) {
             const day = oracleToday();
             const uid = oracleUid();
+            if (!force && oracleUsageSynced.day === day && oracleUsageSynced.value >= 0) {
+                return oracleUsageSynced.value;
+            }
+            /* 先看有沒有被管理員重置過（有 resetAt 且比上次看到的新） */
+            try {
+                const snap = await get(ref(db, 'members/' + uid + '/oracleUsageResetAt'));
+                const at = parseInt(snap.val(), 10);
+                if (Number.isFinite(at) && at > oracleUsageResetSeen) {
+                    oracleUsageResetSeen = at;
+                    /* 被重置 → 本機快取歸零 */
+                    oracleUsageCacheSet(uid, day, 0);
+                }
+            } catch (e) { }
             const n = await oracleUsageFetch(uid, day);
             oracleUsageCacheSet(uid, day, n);
             oracleUsageSynced = { day: day, value: n };
             oracleUpdateCounter();
             return n;
+        }
+        /* 讓成員清單（管理員）能讀到「這個人有沒有被重置過」 */
+        function oracleResetAtOf(rec) {
+            const at = parseInt((rec && rec.oracleUsageResetAt), 10);
+            return Number.isFinite(at) ? at : 0;
         }
 
         /* ---- 籤種比例抽籤（事前抽、不顯示） ----
@@ -16262,6 +16313,18 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                         if (hdr) { const n = parseInt(hdr, 10); if (Number.isFinite(n) && n > 0) wait = n; }
                         const mm = /Retry after\s*(\d+)\s*s/i.exec(m || '');
                         if (mm) { const n = parseInt(mm[1], 10); if (Number.isFinite(n) && n > 0) wait = n; }
+                        /* ⚠️ 2026-12-31 實測：Pollinations 的錯誤訊息其實會說明是
+                           「每日 N 則」還是「每 N 秒一則」：
+                             - 「30 replies a day per network」→ 今日額度用完，要等 00:00 UTC 重置
+                             - 「1 reply every 45 seconds per network」→ 只是短時間太密，自動重試就好
+                           兩者都要分開處理，否則每日額度用完時會一直自動重試、白白燒次數。 */
+                        const daily = /(\d+)\s*repl(?:y|ies)\s*a\s*day/i.exec(m || '');
+                        if (daily) {
+                            const err = new Error('神明今天的力氣用完了（免費 AI 每日額度已用完，明天會恢復），今天就不解籤了 🙏');
+                            err.oracleDailyLimitReached = true;
+                            err.oracleWait = 0;
+                            throw err;
+                        }
                         wait = Math.max(3, Math.min(120, wait));
                         const err = new Error('神明正在休息中（免費 AI 額度約每 45 秒恢復一次），' + wait + ' 秒後會自動再試一次 🙏');
                         err.oracleWait = wait;
@@ -16305,6 +16368,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             try { if (oracleRetryTimer) { clearTimeout(oracleRetryTimer); oracleRetryTimer = null; } } catch (e) { }
 
             oraclePruneOld();
+            /* 問之前先跟 Firebase 對帳（2026-12-31 修正）：
+               後台重置次數後，這裡才能拿到正確的剩餘次數，
+               不會拿著本機舊快取誤判「額度已滿」。 */
+            try { await oracleSyncUsage(true); } catch (e) { }
             /* 使用者需求：每人每天最多問 3 次，超過就說「廟公累了，不解籤」。
                這裡直接攔截，不送出任何請求，也不消耗額度。 */
             if (oracleOutOfQuota()) {
@@ -16334,10 +16401,23 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
             oracleShowError('');
             /* 送出問題就計 1 次（即使後來失敗也算），避免無限重試刷爆免費額度。
-               自動重試（skipBump）不重複計。 */
+               自動重試（skipBump）不重複計。
+               ⚠️ 2026-12-31 修正：以 Firebase 的權威值為基準 +1，
+               不要用本機快取（換裝置／被重置後會算錯）。
+               寫入用 update 語意的單節點 set，不會蓋掉 members/<uid> 的其他欄位。 */
             if (!skipBump) {
-                const used = oracleTotalUsed() + 1;
+                let base = 0;
+                try {
+                    const snap = await get(ref(db, oracleUsagePath(oracleUid(), oracleToday())));
+                    const n = parseInt(snap.val(), 10);
+                    if (Number.isFinite(n) && n >= 0) base = n;
+                } catch (e) { }
+                /* Firebase 讀不到（未登入／權限不足）時，拿本機快取當基準，
+                   否則每次都從 0 起算 → 計數器一直停在 1 次。 */
+                if (base <= 0) base = oracleUsageCached(oracleUid(), oracleToday());
+                const used = base + 1;
                 oracleUsageCacheSet(oracleUid(), oracleToday(), used);
+                oracleUsageSynced = { day: oracleToday(), value: used };
                 try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e) { }
             }
             if (btn) { btn.disabled = true; btn.textContent = '…'; }
@@ -16399,15 +16479,42 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } catch (e) {
                 const msg = (e && e.message) || '神明沒回應，請再試一次';
                 oracleShowError(msg);
-                /* 問不到回應 → 陰筊（不管事前抽到什麼） */
-                await oracleWaitJiaobei(jbStartedAt);
-                oracleJiaobeiResult('yin');
-                if (deityEl) deityEl.textContent = '神明在打盹';
-                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
-                if (box) box.classList.remove('is-busy');
-                /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
-                if (e && e.oracleRetry && e.oracleWait) {
-                    oracleScheduleRetry(question, e.oracleWait);
+                /* ⚠️ 2026-12-31 修正：
+                   免費 AI 的「每日額度用完」不是陰筊，是服務端額度問題。
+                   舊邏輯一律顯示「陰筊・今日無緣」，讓人誤以為神明不應允；
+                   而且還扣掉使用者今天的次數 → 一天 3 次全部被燒掉。
+                   現在分成三種情況：
+                     1) 每日額度用完 → 明講原因、筊杯收起來、不扣次數
+                     2) 其他錯誤（真的沒回應）→ 顯示陰筊（維持原本語意）
+                     3) 短時間太密 → 倒數自動重試 */
+                if (e && e.oracleDailyLimitReached) {
+                    /* 服務端每日額度用完 → 不算使用者次數（他其實沒問到） */
+                    if (!skipBump) {
+                        /* ⚠️ 先更新本機快取，再嘗試寫入 Firebase。
+                           順序很重要：寫入可能因為未登入／權限失敗而 throw，
+                           如果先 await 寫入，失敗時本機快取就不會被扣回去，
+                           使用者會發現自己白被扣了一次。 */
+                        const used = Math.max(0, oracleTotalUsed() - 1);
+                        oracleUsageCacheSet(oracleUid(), oracleToday(), used);
+                        oracleUsageSynced = { day: oracleToday(), value: used };
+                        try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e2) { }
+                    }
+                    oracleJiaobeiHide();
+                    if (deityEl) deityEl.textContent = '神明今天下班了';
+                    if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = msg; }
+                    if (metaEl) metaEl.innerHTML = '';
+                    if (box) box.classList.remove('is-busy');
+                } else {
+                    /* 問不到回應 → 陰筊（不管事前抽到什麼） */
+                    await oracleWaitJiaobei(jbStartedAt);
+                    oracleJiaobeiResult('yin');
+                    if (deityEl) deityEl.textContent = '神明在打盹';
+                    if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
+                    if (box) box.classList.remove('is-busy');
+                    /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
+                    if (e && e.oracleRetry && e.oracleWait) {
+                        oracleScheduleRetry(question, e.oracleWait);
+                    }
                 }
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
@@ -16567,15 +16674,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
             const day = oracleToday();
             const limit = oracleDailyLimit();
-            /* 讀所有人的今日用量 */
+            /* 讀所有人的今日用量。
+               用量存在 members/<uid>/oracleUsage/<date>（members 監聽已經把整棵樹載進來了，
+               直接從 memberState.members 讀，不必再對每個人發一次網路請求）。 */
             const usages = {};
-            await Promise.all(uids.map(async function (uid) {
-                try {
-                    const snap = await get(ref(db, oracleUsagePath(uid, day)));
-                    const n = parseInt(snap.val(), 10);
-                    usages[uid] = (Number.isFinite(n) && n >= 0) ? n : 0;
-                } catch (e) { usages[uid] = 0; }
-            }));
+            uids.forEach(function (uid) {
+                const rec = all[uid] || {};
+                const map = rec.oracleUsage || {};
+                const n = parseInt(map[day], 10);
+                usages[uid] = (Number.isFinite(n) && n >= 0) ? n : 0;
+            });
 
             box.innerHTML = uids.map(function (uid) {
                 const m = all[uid] || {};
@@ -16629,8 +16737,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return;
             }
             try {
-                await oracleUsageWrite(uid, oracleToday(), 0);
-                /* 清掉對方瀏覽器裡的快取用量 */
+                /* ⚠️ 2026-12-31 修正：這裡要寫入明確的 0，不能用 oracleUsageWrite(…, 0)
+                   —— 那個函式在 n<=0 時會刪掉節點，讀取端就會退回舊的 localStorage 快取，
+                   使用者看起來像「沒重置成功」。
+                   寫入 0 → 讀取端拿到 0 → 確定歸零。 */
+                await set(ref(db, oracleUsagePath(uid, oracleToday())), 0);
+                /* 清掉對方瀏覽器裡的快取用量（對方收到 members 變動時會即時同步） */
                 await set(ref(db, 'members/' + uid + '/oracleUsageResetAt'), Date.now());
                 showToast('已將該成員今天的占卜次數歸零');
                 renderOracleMemberList();

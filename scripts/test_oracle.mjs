@@ -193,8 +193,17 @@ async function main() {
   ok(p1, '第一位應該有人可以上線');
   mod2.oraclePersonaTouch(p1.id);
   mod2.oraclePersonaBump(p1.id);
-  const p2 = mod2.oraclePickPersona();
+  /* ⚠️ 2026-12-31 修正（測試本身是 flaky 的）：
+     oraclePickPersona() 不帶 excludeId 時允許抽到上一位（那是隨機抽的設計）。
+     正式流程是 askOracle 呼叫 oraclePickPersona(oracleLastPersonaId()) 才會避開上一位。
+     這裡要驗的是「會避開上一位」，所以要明確傳 excludeId，
+     否則本測試有 1/5 機率會隨機抽到同一位而失敗（改動前就存在的問題）。 */
+  const p2 = mod2.oraclePickPersona(p1.id);
   ok(p2 && p2.id !== p1.id, '問過一次後，換另一位上線（' + p1.id + ' → ' + (p2 && p2.id) + '）');
+  /* 正式流程：用 lastPick 當 excludeId → 不會連續兩次同一位 */
+  mod2.oracleSetLastPersonaId(p1.id);
+  const p3 = mod2.oraclePickPersona(mod2.oracleLastPersonaId());
+  ok(p3 && p3.id !== p1.id, '正式流程（用 lastPick 當 excludeId）也不會抽到上一位');
 
   console.log('\n【7】使用者隔離');
   globalThis.localStorage = makeStore();
@@ -233,7 +242,7 @@ async function main() {
   ok(/if \(oracleOutOfQuota\(\)\) \{\s*\n\s*oracleShowError\(ORACLE_TIRED_MSG\);/.test(s),
     '額度用完時用 oracleShowError 顯示廟公累了');
   ok(s.includes('askOracle({ skipBump: true })'), '自動重試不重複計次');
-  ok(/if \(!skipBump\) \{[\s\S]{0,300}oracleUsageWrite/.test(s), '送出問題就計 1 次');
+  ok(/if \(!skipBump\) \{[\s\S]{0,1200}oracleUsageWrite/.test(s), '送出問題就計 1 次');
   ok(s.includes('ORACLE_TOTAL_PER_DAY'), '總額度常數存在');
   ok(s.includes('oracleRemaining'), '有算剩餘次數的函式');
   ok(s.includes('每天最多 '), '計數器顯示每日上限');
@@ -280,8 +289,12 @@ async function main() {
   ok(s.includes('renderOracleMemberList'), '有後台成員列表');
   ok(s.includes('toggleMemberOracle'), '有切換成員占卜開關');
   ok(s.includes('resetMemberOracleUsage'), '有重置成員次數');
-  ok(s.includes("oracleUsagePath(uid, day)"), '用量存 Firebase oracleUsage/<uid>/<date>');
-  ok(s.includes("'oracleUsage/' + uid"), '用量路徑格式正確');
+  ok(s.includes("oracleUsagePath(uid, day)"), '用量存 Firebase（oracleUsagePath）');
+  /* 2026-12-31 修正：用量路徑必須在 members/<uid>/oracleUsage/<date>。
+     原本寫在獨立的 oracleUsage/<uid>/<date>，但 RTDB rules 沒有開那個節點
+     （root 是 .write:false）→ 寫入被拒 → 用量永遠存不進去 → 後台重置次數無效。 */
+  ok(s.includes("return 'members/' + uid + '/oracleUsage/'"), '用量路徑在 members/<uid>/oracleUsage/<date>（rules 允許）');
+  ok(!s.includes("return 'oracleUsage/' + uid"), '已不使用會被 rules 擋掉的獨立 oracleUsage 路徑');
   ok(s.includes("'members/' + uid + '/oracleEnabled'"), '每人開關存 members/<uid>/oracleEnabled');
   ok(s.includes('oracleEnabledForMe'), '有個人開關判斷函式');
   ok(s.includes('applyOracleVisibility'), '有套用入口可見性');
@@ -319,6 +332,53 @@ async function main() {
   ok(s.includes('oracleScheduleRetry'), '有自動重試排程');
   ok(s.includes('oracleRetryTimer'), '有計時器避免重複排程');
   ok(s.includes('clearTimeout(oracleRetryTimer)'), '關閉視窗會取消自動重試');
+
+  console.log('\n【14】用量寫入與重置（2026-12-31 修正）');
+  {
+    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+
+    /* 寫 0 要是真的寫 0，不能 remove()（刪掉節點會退回舊快取，看起來像沒重置） */
+    ok(!/const target = n <= 0[\s\S]{0,120}remove\(ref\(db, oracleUsagePath/.test(html),
+      'oracleUsageWrite 不再用 remove() 刪節點（會退回舊快取）');
+    ok(html.includes('await set(ref(db, oracleUsagePath(uid, d)), value);'),
+      'oracleUsageWrite 寫入明確數值（0 也會寫進去）');
+
+    /* oracleSyncUsage 必須真的被呼叫（原本只有定義沒呼叫 → 對方瀏覽器永遠不清快取） */
+    const callSites = html.match(/oracleSyncUsage\(/g) || [];
+    ok(callSites.length >= 4, 'oracleSyncUsage 有多個呼叫點（定義 + 登入 + members 變動 + 問籤前）');
+    ok(html.includes('await oracleSyncUsage(true);'), '問籤前會先跟 Firebase 對帳');
+
+    /* resetAt 只寫不讀 → 對方不知道被重置 → 必須有讀取的邏輯 */
+    ok(html.includes("get(ref(db, 'members/' + uid + '/oracleUsageResetAt'))"),
+      '會讀取 oracleUsageResetAt（知道管理員重置過）');
+    ok(html.includes('oracleUsageResetSeen'), '記住上次看到的重置時間戳');
+
+    /* 後台重置要寫明確的 0 */
+    ok(html.includes("await set(ref(db, oracleUsagePath(uid, oracleToday())), 0);"),
+      '後台「重置次數」寫入明確的 0');
+
+    /* 後台用量列表從已載入的 members 樹讀（不用再對每人發一次請求） */
+    ok(html.includes('const map = rec.oracleUsage || {};'), '後台用量從 members 樹讀取');
+  }
+
+  console.log('\n【15】服務端額度用盡 ≠ 陰筊（2026-12-31 修正）');
+  {
+    const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+
+    /* Pollinations 每日額度用完時，錯誤訊息含「N replies a day per network」
+       → 不能顯示成陰筊（那是「神明不應允」，語意完全不同） */
+    ok(html.includes('oracleDailyLimitReached'), '每日額度用完有專屬旗標');
+    ok(html.includes('repl(?:y|ies)\\s*a\\s*day'), '會辨識「每日 N 則」的額度錯誤');
+    ok(html.includes('神明今天下班了'), '每日額度用完有明確提示');
+
+    /* 服務端額度用完 → 不該扣使用者自己的每日次數 */
+    ok(/oracleDailyLimitReached[\s\S]{0,1200}oracleUsageWrite\(oracleUid\(\), oracleToday\(\), used\)/.test(html),
+      '每日額度用完時會把剛才扣掉的次數還回去');
+
+    /* 短時間太密 → 仍然要自動重試 */
+    ok(html.includes('err.oracleRetry = true;'), '短時間太密會自動重試');
+    ok(html.includes('oracleScheduleRetry(question, e.oracleWait)'), '重試排程有接上');
+  }
 
   console.log('\n────────────────────────');
   console.log('通過 ' + pass + ' 項，失敗 ' + fail + ' 項');
