@@ -3,5 +3,8 @@
   "main": "oracle-proxy.js",
   "compatibility_date": "2026-12-31",
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "bowling-team"
+  }
 }

@@ -90,11 +90,15 @@ async function verifyFirebaseToken(idToken, projectId) {
     if (typeof payload.exp !== 'number' || payload.exp < now) return null;
     if (typeof payload.iat === 'number' && payload.iat > now + 60) return null;
 
-    /* aud 必須是這個專案 */
-    const aud = payload.aud;
-    const expectedAud = projectId || (env_project_id_hint());
-    if (expectedAud && aud !== expectedAud) return null;
-    if (payload.firebase && payload.firebase.aud && expectedAud && payload.firebase.aud !== expectedAud) return null;
+    /* aud 必須是這個專案。
+       ⚠️ 沒有設定 FIREBASE_PROJECT_ID 時「不檢查 aud」而不是用一個寫死的常數：
+       寫死的常數會在換專案時默默擋掉所有人（症狀是「全部 401」但看不出原因）。
+       不檢查 aud 會寬鬆一點，但簽章驗證仍然擋得住別人偽造。 */
+    const expectedAud = projectId || (env && env.FIREBASE_PROJECT_ID);
+    if (expectedAud) {
+        if (payload.aud !== expectedAud) return null;
+        if (payload.firebase && payload.firebase.aud && payload.firebase.aud !== expectedAud) return null;
+    }
 
     /* 簽章驗證 */
     const verified = await verifyRs256(`${headerB64}.${payloadB64}`, signatureB64);
@@ -103,10 +107,8 @@ async function verifyFirebaseToken(idToken, projectId) {
     return { uid: payload.user_id || payload.sub || null, name: payload.name || '', email: payload.email || '' };
 }
 
-/* projectId 從 env 讀；沒有就用常數（正式庫專案 id）。 */
-function env_project_id_hint() {
-    return 'bowling-team';
-}
+/* projectId 從 env 讀（建議用 wrangler secret put FIREBASE_PROJECT_ID
+   或 wrangler.toml 的 [vars] 設定成館方的 Firebase 專案 id）。 */
 
 /* RS256 驗簽：用 Google 的公開 JWKS。 */
 let jwksCache = { at: 0, keys: null };
