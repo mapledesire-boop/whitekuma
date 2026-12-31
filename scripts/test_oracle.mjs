@@ -305,7 +305,7 @@ async function main() {
   ok(s.includes('id="oracleAdminModal"'), '後台 modal 存在');
   ok(s.includes('id="itemOracle"'), '後台 hub 有專區');
   ok(s.includes("'oracle'"), '權限清單有 oracle');
-  ok(s.includes('oracle: \'🔮 求神問卜管理\''), '權限標籤有 oracle');
+  ok(s.includes('oracle: \'🔮 聖手插旗管理\''), '權限標籤有 oracle');
   ok(s.includes('settings/oracleDailyLimit') || s.includes('oracleDailyLimit: dl'),
     '每日上限存 settings');
   ok(s.includes('oracleDailyLimit()'), '每日上限可調');

@@ -3392,10 +3392,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <!-- 求神問卜入口（免費 AI 當神明回答問題） -->
     <div class="box" id="oracleBox" style="margin-top: 14px; border-color: var(--poke-purple); background: var(--surface-2);">
         <div class="section-header" style="margin-bottom: 8px;">
-            <h3 style="color: var(--poke-purple);">🔮 求神問卜</h3>
+            <h3 style="color: var(--poke-purple);">🔮 聖手插旗</h3>
         </div>
         <button type="button" class="btn-pool-trigger" style="border-color: var(--poke-purple); color: var(--text-main);" onclick="openOracleModal()">
-            <span>🔮 問神明</span>
+            <span>🔮 人生Debug</span>
             <span>免費籤詩 ➔</span>
         </button>
     </div>
@@ -3557,7 +3557,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             </div>
 
             <div class="hub-item" id="itemOracle" data-perm="oracle" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
-                <div class="hub-title" style="color:var(--poke-purple);">🔮 求神問卜管理</div>
+                <div class="hub-title" style="color:var(--poke-purple);">🔮 聖手插旗管理</div>
                 <div class="hub-sub">籤種比例、每日次數上限，以及每位成員的占卜開關</div>
                 <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openOracleAdminModal();">進入</button>
             </div>
@@ -3599,7 +3599,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <div id="oracleAdminModal" class="modal-backdrop" style="display: none; z-index: 2500;">
         <div class="modal-content" style="max-width: 640px;">
             <div class="modal-header">
-                <h3>🔮 求神問卜管理</h3>
+                <h3>🔮 聖手插旗管理</h3>
                 <button type="button" class="modal-close" onclick="closeOracleAdminModal()">✖</button>
             </div>
 
@@ -3611,7 +3611,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <input type="checkbox" id="oraGlobalEnabled" style="width:20px;height:20px;accent-color:var(--poke-purple);">
             </div>
             <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.7;">
-                關掉後<strong>所有人都看不到</strong>首頁的「問神明」入口（不是只能用）。
+                關掉後<strong>所有人都看不到</strong>首頁的「人生Debug」入口（不是只能用）。
             </p>
 
             <!-- 每日上限 -->
@@ -3692,7 +3692,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 👥 成員占卜開關與用量
             </div>
             <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
-                關掉占卜的成員，在首頁會<strong>完全看不到</strong>「問神明」入口。<br>
+                關掉占卜的成員，在首頁會<strong>完全看不到</strong>「人生Debug」入口。<br>
                 「重置」會把該成員<strong>今天</strong>的占卜次數歸零。
             </p>
             <div id="oracleMemberList"><div class="empty-text">載入中…</div></div>
@@ -4735,13 +4735,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
     <div id="oracleModal" class="modal-backdrop" style="display: none; z-index: 2160;">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>🔮 求神問卜</h3>
+                <h3>🔮 聖手插旗</h3>
                 <button type="button" class="modal-close" onclick="closeOracleModal()">✖</button>
             </div>
 
             <div class="or-q-row">
                 <input type="text" class="or-q-input" id="oracleInput" maxlength="120"
-                       placeholder="問神明一件事…"
+                       placeholder="施主請說.."
                        onkeydown="if(event.key==='Enter'){event.preventDefault();askOracle();}">
                 <button type="button" class="action-btn btn-primary" id="oracleAskBtn" onclick="askOracle()">🔮 問</button>
             </div>
@@ -5683,7 +5683,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             child: '👶 兒童設定',
             bowladmin: '🎳 球庫管理',
             oiladmin: '🛢️ 油圖管理',
-            oracle: '🔮 求神問卜管理'
+            oracle: '🔮 聖手插旗管理'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -5741,7 +5741,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
              ratioSheng      聖筊比重（預設 6）
              ratioXiao       笑筊比重（預設 3）
              ratioYin        陰筊比重（預設 1）
-             globalEnabled   全域開關：關掉 → 所有人都看不到「問神明」入口
+             globalEnabled   全域開關：關掉 → 所有人都看不到「人生Debug」入口
            每人開關存在 members/<uid>/oracleEnabled。 */
         const oracleAdminState = {
             dailyLimit: 3,   /* 預設值；ORACLE_TOTAL_PER_DAY 在下方宣告，這裡先寫死 */
@@ -16895,7 +16895,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* ==================== 求神問卜後台管理 ==================== */
         window.openOracleAdminModal = function () {
             if (!can('oracle') && !authState.isAdmin) {
-                showToast('你沒有求神問卜管理的權限');
+                showToast('你沒有聖手插旗管理的權限');
                 return;
             }
             const m = document.getElementById('oracleAdminModal');
@@ -16934,7 +16934,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
         window.saveOracleSettings = async function () {
             if (!can('oracle') && !authState.isAdmin) {
-                showToast('你沒有求神問卜管理的權限');
+                showToast('你沒有聖手插旗管理的權限');
                 return;
             }
             const g = document.getElementById('oraGlobalEnabled');
@@ -16981,9 +16981,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 settingsState.aiWorkerUrl = workerRaw;
                 applyOracleVisibility();
                 oracleRenderPollRow();
-                showToast('已儲存求神問卜設定 ✅');
+                showToast('已儲存聖手插旗設定 ✅');
             } catch (e) {
-                console.error('儲存求神問卜設定失敗:', e);
+                console.error('儲存聖手插旗設定失敗:', e);
                 showToast('儲存失敗，請確認權限');
             }
         };
@@ -17037,7 +17037,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
         window.toggleMemberOracle = async function (uid, enabled) {
             if (!can('oracle') && !authState.isAdmin) {
-                showToast('你沒有求神問卜管理的權限');
+                showToast('你沒有聖手插旗管理的權限');
                 return;
             }
             try {
@@ -17059,7 +17059,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
         window.resetMemberOracleUsage = async function (uid) {
             if (!can('oracle') && !authState.isAdmin) {
-                showToast('你沒有求神問卜管理的權限');
+                showToast('你沒有聖手插旗管理的權限');
                 return;
             }
             try {
