@@ -16619,6 +16619,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     err.oracleRetry = cls.retry;
                     err.oracleDailyLimitReached = cls.fallback;
                     err.oracleProvider = provider;
+                    err.oracleKind = cls.kind;
+
+                    /* ⚠️ 「沒登入」不能換下一家：
+                       代理回 401 是因為拿不到身分證明，換成免鑰 Pollinations
+                       也不會有身分，最後只會顯示「每日額度用完」——誤導成服務端問題。
+                       直接把「請先登入」丟出去，並且不扣使用者的次數。 */
+                    if (cls.kind === 'login') {
+                        err.oracleNeedsLogin = true;
+                        throw err;
+                    }
 
                     /* 這家是「每日額度用完 / 金鑰失效」→ 還有下一家就繼續試 */
                     if (cls.fallback && i < chain.length - 1) {
@@ -16791,7 +16801,23 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                      1) 每日額度用完 → 明講原因、筊杯收起來、不扣次數
                      2) 其他錯誤（真的沒回應）→ 顯示陰筊（維持原本語意）
                      3) 短時間太密 → 倒數自動重試 */
-                if (e && e.oracleDailyLimitReached) {
+                /* 2) 沒登入 → 請他自己登入（不扣次數）
+                   代理需要 Firebase ID token 當身分證明；沒登入就拿不到。
+                   這不是額度問題，所以要明確說「請先登入」而不是顯示陰筊。 */
+                if (e && e.oracleNeedsLogin) {
+                    if (!skipBump) {
+                        /* 同上：先更新本機快取再寫 Firebase，避免寫入失敗時白扣一次。 */
+                        const used = Math.max(0, oracleTotalUsed() - 1);
+                        oracleUsageCacheSet(oracleUid(), oracleToday(), used);
+                        oracleUsageSynced = { day: oracleToday(), value: used };
+                        try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e2) { }
+                    }
+                    oracleJiaobeiHide();
+                    if (deityEl) deityEl.textContent = '神明要先確認身分';
+                    if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = msg; }
+                    if (metaEl) metaEl.innerHTML = '';
+                    if (box) box.classList.remove('is-busy');
+                } else if (e && e.oracleDailyLimitReached) {
                     /* 服務端每日額度用完 → 不算使用者次數（他其實沒問到） */
                     if (!skipBump) {
                         /* ⚠️ 先更新本機快取，再嘗試寫入 Firebase。

@@ -220,6 +220,24 @@ ok(!mod.isDailyLimitMessage('Quota exceeded for quota metric: Requests per minut
     eq(r.kind, 'unknown', '其他錯誤 → unknown');
     eq(r.fallback, false, 'unknown 不換 provider');
 }
+/* ---------- Worker 401 = 「你還沒登入」，不是「金鑰壞了」 ----------
+   兩者 HTTP 狀態可能一樣（401），但處理方式完全不同：
+   前者要隊友自己去登入，後者要管理者換金鑰。
+   實測 bug（2026-12-31）：未登入時隊友看到的是「每日額度用完」，
+   誤導成服務端問題；正確訊息要指向「先登入」。 */
+{
+    const ex = mod.extractError('worker', { error: 'not_authenticated' });
+    eq(ex.code, 'NOT_AUTHENTICATED', 'Worker not_authenticated → NOT_AUTHENTICATED');
+    const r = mod.classifyError(401, ex, null);
+    eq(r.kind, 'login', 'Worker 401 → login（不是 keyinvalid）');
+    contains(r.message, '登入', 'login 訊息要提到登入');
+    ok(!/金鑰/.test(r.message), 'login 訊息不該提到金鑰失效');
+}
+{
+    const ex2 = mod.extractError('worker', { error: 'not_authenticated' });
+    const r2 = mod.classifyError(401, ex2, null);
+    ok(r2.kind !== 'keyinvalid', '未登入不可被判成金鑰失效');
+}
 
 /* ---------- buildRequest：各家請求形狀 ---------- */
 {
