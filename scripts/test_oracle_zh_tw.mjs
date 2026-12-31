@@ -144,7 +144,7 @@ ok(simpHits.length === 0, '求神問卜區塊無簡體字', simpHits.join(' / ')
 /* ---------- Markdown 轉換（頁面層） ---------- */
 console.log('\n[9] Markdown 轉換');
 /* 把 oracleMarkdownToHtml 從 index.html 抽出來測（避免測試再依賴 DOM） */
-const mdSrc = html.match(/function oracleMarkdownToHtml\(text\) \{[\s\S]*?\n        \}/);
+const mdSrc = html.match(/function oracleMarkdownToHtml\(text, opts\) \{[\s\S]*?\n        \}/);
 ok(!!mdSrc, 'oracleMarkdownToHtml 存在');
 if (mdSrc) {
   const esc = html.match(/function escapeHtml\(str\) \{[\s\S]*?\n        \}/)[0];
@@ -153,15 +153,49 @@ if (mdSrc) {
     ['**有球感**', '<strong>有球感</strong>', '粗體'],
     ['普通文字', '<p>普通文字</p>', '一般文字'],
     ['<script>alert(1)</script>', '&lt;script&gt;', 'XSS 被轉義'],
-    ['`**粗體**`', '<code><strong>粗體</strong></code>', '行內程式碼'],
-    ['`x = 1`', '<code>x = 1</code>', '行內反引號'],
   ];
   for (const [src, want, name] of cases) {
     const got = fn(src);
     ok(got.includes(want), name + '：' + src, '得到「' + got + '」');
   }
   ok(!fn('**粗體**').includes('**'), '輸出不含原始星號');
+
+  /* 使用者要求：訊息欄位盡量不要顯示程式碼 */
+  const codeBlock = fn('前面一段\n\n```js\nconst a = 1;\n```\n\n後面一段');
+  ok(!codeBlock.includes('const a = 1'), '程式碼內容不顯示', codeBlock);
+  ok(codeBlock.includes('程式碼略'), '程式碼取代為「程式碼略」', codeBlock);
+  ok(!codeBlock.includes('<pre'), '不渲染 <pre> 區塊', codeBlock);
+  const inline = fn('這是 `npm install` 指令');
+  ok(!inline.includes('<code'), '行內程式碼不渲染 <code>', inline);
+  ok(inline.includes('npm install'), '行內程式碼文字仍保留', inline);
 }
+
+/* ---------- 擲筊效果 ---------- */
+console.log('\n[10] 擲筊效果');
+ok(/id="oracleJiaobei"/.test(html), '有 oracleJiaobei 容器');
+ok(/id="oracleJbLabel"/.test(html), '有 oracleJbLabel 標籤');
+ok(/function oracleJiaobeiShow\(\)/.test(html), '有 oracleJiaobeiShow');
+ok(/function oracleJiaobeiResult\(kind\)/.test(html), '有 oracleJiaobeiResult');
+ok(/function oracleJiaobeiHide\(\)/.test(html), '有 oracleJiaobeiHide');
+ok(html.includes("oracleJiaobeiShow();"), '按下問會觸發擲筊動畫');
+ok(html.includes("oracleJiaobeiResult('sheng')"), '有回應 → 聖筊');
+ok(html.includes("oracleJiaobeiResult('unknown')"), '無回應/無法辨識 → 陰筊');
+ok(/sheng: '聖筊/.test(html), '聖筊文案存在');
+ok(/yin: '陰筊/.test(html), '陰筊文案存在');
+ok(/unknown: '陰筊/.test(html), '無法辨識也顯示陰筊');
+ok(/\.or-jb-cup\{/.test(html), '筊杯 CSS 存在');
+ok(/@keyframes orJbFlip/.test(html), '擲筊翻轉動畫存在');
+
+/* ---------- 文案替換 ---------- */
+console.log('\n[11] 文案替換');
+ok(html.includes('解籤中'), '「請神明中」已改為「解籤中」');
+ok(!html.includes('請神明中'), '不再有「請神明中」');
+ok(html.includes('免費籤詩 ➔'), '「免費 AI 籤詩」已改為「免費籤詩」');
+ok(!html.includes('免費 AI 籤詩'), '不再有「免費 AI 籤詩」');
+ok(html.includes('今日無緣，下次再會'), '「訊息傳不過去…」已改為「今日無緣 下次再會」');
+ok(!html.includes('訊息傳不過去'), '不再有「訊息傳不過去」');
+ok(!html.includes('額度用完會自動換下一位神明上線'), '額度說明文字已移除');
+ok(!/每位神明每天.*次/.test(html), '不再顯示「每位神明每天 N 次」');
 
 /* ---------- build 腳本存在且可重跑 ---------- */
 console.log('\n[8] 建置腳本');

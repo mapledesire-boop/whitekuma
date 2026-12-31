@@ -1655,6 +1655,62 @@
             margin-top:8px;line-height:1.6;
         }
         .or-counter.is-warn{color:var(--warn-text);font-weight:700}
+
+        /* ---- 擲筊動畫 ----
+           兩個筊杯同時翻轉落地，落地後分三種結果：
+             .is-sheng  正（聖筊）：背面朝上 → 兩杯都翻成紅面
+             .is-yin    陰（笑筊）：正面朝上
+             .is-unknown 無法辨識（使用者要求一律顯示「陰筊」）
+           純 CSS 動畫，不依賴任何影片檔。 */
+        .or-jiaobei{
+            margin-top:14px;padding:14px 12px 12px;
+            border-radius:var(--radius-lg);border:2px solid var(--poke-purple);
+            background:var(--surface-2);text-align:center;
+        }
+        .or-jb-stage{
+            position:relative;height:92px;
+            display:flex;align-items:center;justify-content:center;gap:38px;
+        }
+        .or-jb-shadow{
+            position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+            width:132px;height:12px;border-radius:50%;
+            background:rgba(0,0,0,0.16);filter:blur(3px);
+            animation:orJbShadow 0.9s ease-out;
+        }
+        .or-jb-cup{
+            width:44px;height:52px;border-radius:9px 9px 20px 20px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:0.95rem;font-weight:900;
+            transform-origin:50% 0%;
+            animation:orJbFlip 0.9s cubic-bezier(.32,.02,.28,1) forwards;
+            box-shadow:0 2px 5px rgba(0,0,0,0.22);
+        }
+        .or-jb-cup span{opacity:0.28}
+        /* 筊杯背面（紅面）＝「聖筊／正」 */
+        .or-jb-cup{background:var(--poke-purple);color:#fff}
+        .or-jiaobei.is-yin .or-jb-cup,
+        .or-jiaobei.is-unknown .or-jb-cup{background:var(--surface-3);color:var(--text-main);border:2px solid var(--border-line)}
+        .or-jiaobei.is-yin .or-jb-cup span,
+        .or-jiaobei.is-unknown .or-jb-cup span{opacity:1}
+        .or-jiaobei.is-sheng .or-jb-cup span{opacity:1}
+        @keyframes orJbFlip{
+            0%   {transform:translateY(-46px) rotate(0deg)}
+            45%  {transform:translateY(-16px) rotate(540deg)}
+            75%  {transform:translateY(0) rotate(720deg)}
+            100% {transform:translateY(0) rotate(720deg)}
+        }
+        @keyframes orJbShadow{
+            0%   {transform:translateX(-50%) scaleX(0.3);opacity:0}
+            45%  {transform:translateX(-50%) scaleX(1);opacity:0.5}
+            100% {transform:translateX(-50%) scaleX(1);opacity:0.8}
+        }
+        .or-jb-label{
+            margin-top:10px;font-size:0.88rem;font-weight:800;color:var(--text-main);
+        }
+        .or-jiaobei.is-sheng .or-jb-label{color:var(--ok-text)}
+        .or-jiaobei.is-yin .or-jb-label,
+        .or-jiaobei.is-unknown .or-jb-label{color:var(--warn-text)}
+        html[data-layout="friendly"] .or-jb-label{font-size:1.05rem}
         html[data-layout="friendly"] .or-text{font-size:1.3rem}
         html[data-layout="friendly"] .or-q-input{font-size:1.2rem;min-height:56px}
         html[data-layout="friendly"] .or-chip{font-size:1rem;min-height:46px}
@@ -3314,7 +3370,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         </div>
         <button type="button" class="btn-pool-trigger" style="border-color: var(--poke-purple); color: var(--text-main);" onclick="openOracleModal()">
             <span>🔮 問神明</span>
-            <span>免費 AI 籤詩 ➔</span>
+            <span>免費籤詩 ➔</span>
         </button>
     </div>
 
@@ -4550,6 +4606,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             </div>
 
             <div class="or-chip-row" id="oracleChips"></div>
+
+            <!-- 擲筊動畫層（按下「問」時出現，判定後消失） -->
+            <div class="or-jiaobei" id="oracleJiaobei" style="display:none;" aria-hidden="true">
+                <div class="or-jb-stage">
+                    <div class="or-jb-cup or-jb-cup-l"><span>筊</span></div>
+                    <div class="or-jb-cup or-jb-cup-r"><span>筊</span></div>
+                    <div class="or-jb-shadow"></div>
+                </div>
+                <div class="or-jb-label" id="oracleJbLabel">擲筊求籤…</div>
+            </div>
 
             <div class="or-answer is-empty" id="oracleAnswerBox">
                 <div class="or-deity" id="oracleDeity">🏮 尚未發問</div>
@@ -15403,8 +15469,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 el.textContent = '🔮 今天的籤都抽完啦，明天 0 點自動恢復～';
             } else {
                 el.className = 'or-counter';
-                el.textContent = '🔮 今日已問 ' + total + ' 次｜每位神明每天 ' + ORACLE_PER_PERSONA_PER_DAY
-                    + ' 次，額度用完會自動換下一位神明上線';
+                el.textContent = '🔮 今日已問 ' + total + ' 次';
             }
         }
 
@@ -15420,19 +15485,28 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
            AI（nemotron 系）會自發地吐 **粗體**、*斜體*、換行、
            甚至 ``` 程式碼區塊```，直接用 textContent 顯示會看到字面的星號。
            這裡只支援必要的幾種，其餘原樣保留，並且先 escapeHtml 再插標籤，
-           避免 AI 回應裡的 <script> 造成 XSS。 */
-        function oracleMarkdownToHtml(text) {
+           避免 AI 回應裡的 <script> 造成 XSS。
+
+           使用者要求：訊息欄位盡量不要顯示程式碼。
+           因此程式碼區塊與行內程式碼都改成「一般文字」呈現
+           （保留內容，不加等寬字型與框線），避免看起來像技術文件。 */
+        function oracleMarkdownToHtml(text, opts) {
+            const noCode = !opts || opts.noCode !== false;
             const safe = escapeHtml(text);
-            /* 程式碼區塊先抽出來，避免裡面的 * 被當成粗體 */
+            /* 程式碼區塊先抽出來，避免裡面的 * 被當成粗體。
+               使用者不想看到程式碼內容 → 整段取代為一句話，不貼原文。 */
             const blocks = [];
             let work = safe.replace(/```([\s\S]*?)```/g, function (m, code) {
-                blocks.push('<pre class="or-code">' + code.trim() + '</pre>');
+                const first = (code || '').trim().split('\n')[0] || '';
+                const lang = /^[a-zA-Z+#-]{1,20}$/.test(first.trim()) ? first.trim() : '';
+                blocks.push(lang ? '（' + lang + ' 程式碼略）' : '（程式碼略）');
                 return '\u0000BLOCK' + (blocks.length - 1) + '\u0000';
             });
             work = work
                 .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
                 .replace(/(^|[^*\w])\*([^*\n]+)\*(?![*\w])/g, '$1<em>$2</em>')
-                .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+                /* 行內程式碼：只留文字，不要等寬字型與框線 */
+                .replace(/`([^`\n]+)`/g, '$1');
             work = work.replace(/\u0000BLOCK(\d+)\u0000/g, function (m, i) {
                 return blocks[Number(i)];
             });
@@ -15441,6 +15515,52 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 return '<p>' + p.replace(/\n/g, '<br>') + '</p>';
             });
             return paras.join('');
+        }
+
+        /* ---- 擲筊 ----
+           使用者要求：按下「問」時有擲筊特效；
+           若無法傳出訊息或無法辨識 → 一律顯示「陰筊」。
+
+           實作：
+             - 擲筊動畫與實際請求同時進行（約 0.9 秒）
+             - 結果依「是否有拿到有效回應」決定：
+                 有回應 → 聖筊（正）
+                 無回應 / 無法辨識 → 陰筊（陰）
+             - 額度用盡正在等自動重試時，顯示「聖筊待中」也不打擾使用者，
+               直接以陰筊收尾。 */
+        const ORACLE_JB_LABELS = {
+            sheng: '聖筊・神明應允 ✨',
+            yin: '陰筊・今日無緣，下次再會 🙏',
+            unknown: '陰筊・今日無緣，下次再會 🙏',
+        };
+
+        function oracleJiaobeiShow() {
+            const el = document.getElementById('oracleJiaobei');
+            if (!el) return;
+            el.className = 'or-jiaobei';
+            el.style.display = 'block';
+            const label = document.getElementById('oracleJbLabel');
+            if (label) label.textContent = '擲筊求籤…';
+            /* 重啟動畫（先重置 class 再下一帧恢復） */
+            const cups = el.querySelectorAll('.or-jb-cup');
+            cups.forEach(function (c) {
+                c.style.animation = 'none';
+                void c.offsetWidth;
+                c.style.animation = '';
+            });
+        }
+
+        function oracleJiaobeiResult(kind) {
+            const el = document.getElementById('oracleJiaobei');
+            if (!el) return;
+            el.className = 'or-jiaobei is-' + kind;
+            const label = document.getElementById('oracleJbLabel');
+            if (label) label.textContent = ORACLE_JB_LABELS[kind] || ORACLE_JB_LABELS.unknown;
+        }
+
+        function oracleJiaobeiHide() {
+            const el = document.getElementById('oracleJiaobei');
+            if (el) el.style.display = 'none';
         }
 
         /* 把簡體／大陸用語轉成台灣繁體。
@@ -15535,12 +15655,16 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             oracleShowError('');
             if (btn) { btn.disabled = true; btn.textContent = '…'; }
             if (box) { box.classList.add('is-busy'); box.classList.remove('is-empty'); }
-            if (deityEl) deityEl.textContent = '🏮 請神明中…';
+            /* 擲筊動畫：與實際請求同時進行 */
+            oracleJiaobeiShow();
+            if (deityEl) deityEl.textContent = '🏮 解籤中…';
             if (textEl) { textEl.classList.remove('is-empty'); textEl.textContent = '神明正在為你斟酌籤詩…'; }
             if (metaEl) metaEl.innerHTML = '';
 
             try {
                 const answer = await oracleAskAI(persona, question);
+                /* 拿到有效回應 → 聖筊 */
+                oracleJiaobeiResult('sheng');
                 const used = oraclePersonaBump(persona.id);
                 oraclePersonaTouch(persona.id);
                 input.setAttribute('data-last-q', question);
@@ -15551,7 +15675,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     textEl.innerHTML = oracleMarkdownToHtml(answer);
                 }
                 if (metaEl) {
-                    metaEl.innerHTML = '<span>今日第 ' + used + '/' + ORACLE_PER_PERSONA_PER_DAY + ' 次</span>'
+                    metaEl.innerHTML = '<span>今日已問 ' + used + ' 次</span>'
                         + '<span>·</span>'
                         + '<button type="button" onclick="askOracleAgain()">🔁 再問一次</button>';
                 }
@@ -15559,8 +15683,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } catch (e) {
                 const msg = (e && e.message) || '神明沒回應，請再試一次';
                 oracleShowError(msg);
+                /* 無法傳出訊息或無法辨識 → 一律顯示陰筊 */
+                oracleJiaobeiResult('unknown');
                 if (deityEl) deityEl.textContent = '🏮 神明在打盹';
-                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '訊息傳不過去，再試一次吧 🙏'; }
+                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
                 if (box) box.classList.remove('is-busy');
                 /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
                 if (e && e.oracleRetry && e.oracleWait) {
