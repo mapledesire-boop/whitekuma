@@ -1,0 +1,171 @@
+/**
+ * 測試「求神問卜」的繁體台灣用語轉換
+ *
+ * 覆蓋：
+ *   1. 轉換器存在且可用
+ *   2. 簡體字 → 繁體（字形層）
+ *   3. 大陸用語 → 台灣用語（詞彙層）
+ *   4. 已經是繁體台灣的字，不會被改壞
+ *   5. 頁面確實接上轉換器（script 標籤 + 呼叫點）
+ *   6. 頁面 UI 文字不含簡體字殘留
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+let pass = 0, fail = 0;
+function ok(cond, name, detail) {
+  if (cond) { pass++; console.log('  ✓ ' + name); }
+  else { fail++; console.log('  ✗ ' + name + (detail ? '  →  ' + detail : '')); }
+}
+function eq(actual, expected, name) {
+  ok(actual === expected, name, '得到「' + actual + '」預期「' + expected + '」');
+}
+
+/* ---------- 載入轉換器 ---------- */
+console.log('\n[1] 轉換器載入');
+global.window = global;
+const zhTwPath = path.join(ROOT, 'scripts/zh_tw.js');
+ok(fs.existsSync(zhTwPath), 'scripts/zh_tw.js 存在');
+let convert = null;
+try {
+  /* zh_tw.js 是 IIFE（非 ES module），用 createRequire 載入 */
+  const require = (await import('node:module')).createRequire(import.meta.url);
+  require(zhTwPath);
+  convert = global.zhTW ? global.zhTW.convert : null;
+} catch (e) {
+  console.log('    載入錯誤：' + e.message);
+  convert = null;
+}
+ok(typeof convert === 'function', 'zhTW.convert 可呼叫');
+
+if (typeof convert === 'function') {
+  /* ---------- 字形層：簡體 → 繁體 ---------- */
+  console.log('\n[2] 簡體字轉繁體');
+  const charCases = [
+    ['晒太陽', '曬太陽'],
+    ['这個', '這個'],
+    ['个', '個'],
+    ['么', '麼'],
+    ['为', '為'],
+    ['时', '時'],
+    ['会', '會'],
+    ['说', '說'],
+    ['头', '頭'],
+    ['恶', '惡'],
+    ['优', '優'],
+  ];
+  for (const [src, want] of charCases) {
+    eq(convert(src), want, '「' + src + '」→「' + want + '」');
+  }
+
+  /* ---------- 詞彙層：大陸用語 → 台灣用語 ---------- */
+  console.log('\n[3] 大陸用語轉台灣用語');
+  const wordCases = [
+    ['软件', '軟體'],
+    ['視頻', '影片'],
+    ['网络', '網路'],
+    ['默認', '預設'],
+    ['數據', '資料'],
+    ['用戶', '使用者'],
+    ['鏈接', '連結'],
+    ['內存', '記憶體'],
+    ['磁盤', '磁碟'],
+    ['程序', '程式'],
+    ['点击', '點選'],
+    ['優化', '最佳化'],
+    ['打印', '列印'],
+    ['麻將', '麻雀'],
+    ['質量', '品質'],
+    ['硬件', '硬體'],
+    ['短信', '簡訊'],
+  ];
+  for (const [src, want] of wordCases) {
+    eq(convert(src), want, '「' + src + '」→「' + want + '」');
+  }
+
+  /* ---------- 已在繁體台灣：不應被改壞 ---------- */
+  console.log('\n[4] 已是繁體台灣用語 → 不變');
+  const keepCases = [
+    '我今天該去打球嗎？',
+    '保齡球俱樂部的幸運球',
+    '這場比賽我會贏嗎？',
+    '軟體、影片、網路',
+    '台灣',
+    '神明',
+  ];
+  for (const src of keepCases) {
+    eq(convert(src), src, '保持不變：「' + src + '」');
+  }
+
+  /* ---------- 真實 AI 回應樣本 ---------- */
+  console.log('\n[5] 真實 AI 回應整句轉換');
+  const aiSample = '老頭兒跟你說聲氣：你的身體現在是要緊要緊的！如果今天是休息日，就趁著陽光好好晒太陽，或者去打打麻將消消悶。';
+  const aiOut = convert(aiSample);
+  ok(!aiOut.includes('晒'), '「晒」已轉為「曬」', aiOut);
+  ok(!aiOut.includes('麻��'), '「麻將」已轉為「麻雀」', aiOut);
+  ok(aiOut.includes('曬太陽'), '含「曬太陽」', aiOut);
+  ok(aiOut.includes('麻雀'), '含「麻雀」', aiOut);
+}
+
+/* ---------- 頁面接線 ---------- */
+console.log('\n[6] 頁面接線');
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+ok(/<script src="scripts\/zh_tw\.js[^"]*" defer><\/script>/.test(html),
+  'index.html 有載入 zh_tw.js（defer）');
+ok(/scripts\/zh_tw\.js\?v=\d+/.test(html), 'zh_tw.js 有版本參數（可快取失效）');
+ok(html.includes('oracleToTw'), '有 oracleToTw 轉接函式');
+ok(/return oracleToTw\(text\.trim\(\)\)/.test(html), 'AI 回應經過 oracleToTw');
+ok(/function oracleToTw\(text\)/.test(html), 'oracleToTw 有定義');
+ok(/window\.zhTW && window\.zhTW\.convert/.test(html), 'oracleToTw 讀取 window.zhTW（轉換器缺失時有 fallback）');
+
+/* ---------- 頁面 UI 文字：無簡體殘留 ---------- */
+console.log('\n[7] 頁面 UI 文字無簡體殘留');
+const lines = html.split('\n');
+/* 求神問卜相關範圍：HTML 入口 + modal + JS 區塊 */
+const oracleRanges = [[3290, 3312], [4520, 4560], [15200, 15600]];
+const SIMP = '为个么这们时会说对没来进过还发后里实现关点动国东车马长门问间无业书义习乐买卖学产权获标电别点压质厂区专历义';
+let simpHits = [];
+for (const [a, b] of oracleRanges) {
+  for (let i = a; i <= b && i <= lines.length; i++) {
+    const L = lines[i - 1];
+    if (!L) continue;
+    /* 註解行不算 UI 文字 */
+    const code = L.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/, '');
+    const hits = [...code].filter(c => SIMP.includes(c));
+    if (hits.length) simpHits.push('第 ' + i + ' 行：' + hits.join(','));
+  }
+}
+ok(simpHits.length === 0, '求神問卜區塊無簡體字', simpHits.join(' / '));
+
+/* ---------- Markdown 轉換（頁面層） ---------- */
+console.log('\n[9] Markdown 轉換');
+/* 把 oracleMarkdownToHtml 從 index.html 抽出來測（避免測試再依賴 DOM） */
+const mdSrc = html.match(/function oracleMarkdownToHtml\(text\) \{[\s\S]*?\n        \}/);
+ok(!!mdSrc, 'oracleMarkdownToHtml 存在');
+if (mdSrc) {
+  const esc = html.match(/function escapeHtml\(str\) \{[\s\S]*?\n        \}/)[0];
+  const fn = new Function('escapeHtml', mdSrc[0] + '\n return oracleMarkdownToHtml;')(eval('(' + esc + ')'));
+  const cases = [
+    ['**有球感**', '<strong>有球感</strong>', '粗體'],
+    ['普通文字', '<p>普通文字</p>', '一般文字'],
+    ['<script>alert(1)</script>', '&lt;script&gt;', 'XSS 被轉義'],
+    ['`**粗體**`', '<code><strong>粗體</strong></code>', '行內程式碼'],
+    ['`x = 1`', '<code>x = 1</code>', '行內反引號'],
+  ];
+  for (const [src, want, name] of cases) {
+    const got = fn(src);
+    ok(got.includes(want), name + '：' + src, '得到「' + got + '」');
+  }
+  ok(!fn('**粗體**').includes('**'), '輸出不含原始星號');
+}
+
+/* ---------- build 腳本存在且可重跑 ---------- */
+console.log('\n[8] 建置腳本');
+ok(fs.existsSync(path.join(ROOT, 'scripts/build_zh_tw.mjs')), 'scripts/build_zh_tw.mjs 存在');
+
+console.log('\n通過 ' + pass + ' 項，失敗 ' + fail + ' 項');
+if (fail > 0) process.exit(1);
