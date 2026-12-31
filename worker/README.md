@@ -46,6 +46,10 @@ deploy 完會給你一個網址，形如：
 
 ### 2. 設定金鑰（不要寫在檔案裡）
 
+有兩條路線，**選一條**就行：
+
+#### 路線 A：API key（最省事）
+
 ```bash
 npx wrangler secret put GEMINI_KEY     # 貼上館方的 Gemini 金鑰
 npx wrangler secret put GROQ_KEY       # 貼上館方的 Groq 金鑰（選用，當備援）
@@ -53,16 +57,35 @@ npx wrangler secret put GROQ_KEY       # 貼上館方的 Groq 金鑰（選用，
 
 金鑰取得方式：
 
-- **Gemini**：
-  1. 到 [Google Cloud Console → 憑證](https://console.cloud.google.com/apis/credentials)
-  2. 「建立憑證 → API 金鑰」
-  3. **不要勾**「Authenticate API calls through a service account」（勾了會變成 auth key）
-  4. 「可透過這個金鑰存取的 API」只勾 **Gemini API**
-  5. 「應用程式限制」：因為金鑰已經放在 Worker 裡（不外流），
-     這裡可以選「無限制」；想更保險就選 IP 並填 Worker 的 IP（IP 會變，不實用）
-  6. 建立後把 `AIza...` 貼到 `wrangler secret put GEMINI_KEY`
-- **Groq**：[console.groq.com/keys](https://console.groq.com/keys) 建立 key，
-  貼到 `wrangler secret put GROQ_KEY`
+- **Gemini**：到 [AI Studio 的 API Keys 頁](https://aistudio.google.com/api-keys) 建立。
+  > ⚠️ 2026-05-28 起 AI Studio 建出來的都是 **auth key**。
+  > auth key **只有「IP 位址」一種限制**（「網站」欄位是灰的），
+  > 而 Worker 的出口 IP 不固定（`workers.dev` 是 Cloudflare 共享 IP），
+  > 所以**不要**設 IP 限制 —— 設了會把自己擋掉。
+  > 沒關係：這把 key 已經在 Worker 的加密變數裡，
+  > 而且 auth key 本身有「外流快速停用」保護，比 standard key 更難被盜用。
+- **Groq**：[console.groq.com/keys](https://console.groq.com/keys) 建立 key。
+  Groq **沒有網域限制功能**，但 key 在 Worker 裡就夠了。
+
+#### 路線 B：service account（最安全，推薦）
+
+這條路**完全沒有 API key 存在**，Worker 用 service account 的身分換 access token
+（OAuth 2.0 JWT-bearer flow）。就算 Worker 被穿透，也偷不到一把能拿到處亂用的 key。
+
+1. 到 [Google Cloud Console → IAM & 管理員 → 服務帳號](https://console.cloud.google.com/iam-admin/serviceaccounts)
+2. 建立一個 service account（例如 `whitekuma-ai`）
+3. 對它加角色：**Generative Language API User**
+   （或專案層級的 `roles/aiplatform.user`）
+4. 建立 JSON 金鑰 → 下載 `xxx.json`
+5. 把整個 JSON 內容貼進 secret：
+   ```bash
+   npx wrangler secret put GEMINI_SERVICE_ACCOUNT_JSON
+   # 貼上整個 JSON（可以用 jq -c . 壓成一行：
+   #   cat xxx.json | jq -c . | wrangler secret put GEMINI_SERVICE_ACCOUNT_JSON
+   # )
+   ```
+
+> 走路線 B 時**不要**再設 `GEMINI_KEY`；兩者都有會優先用 `GEMINI_KEY`。
 
 > 免費層拿不到 key 也能用：代理會回 `no_provider_key`，
 > 前端自動退回 Pollinations 免鑰（30 則/天，全館共用）。
@@ -121,3 +144,5 @@ npx wrangler dev
 | `oracle-proxy.js` | Worker 本體 |
 | `wrangler.toml` | 部署設定（不含任何金鑰） |
 | `../scripts/test_oracle_worker.mjs` | 邏輯測試（不依賴網路） |
+| `../scripts/test_oracle_worker_run.mjs` | 實際執行驗證（網域／身份／不外洩） |
+| `../scripts/test_oracle_worker_sa.mjs` | service account JWT 簽章驗證 |

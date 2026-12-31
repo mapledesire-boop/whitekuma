@@ -79,8 +79,8 @@ async function verifyFirebaseToken(idToken, projectId) {
 
     let header, payload;
     try {
-        header = JSON.parse(base64UrlDecode(headerB64));
-        payload = JSON.parse(base64UrlDecode(payloadB64));
+        header = JSON.parse(base64UrlDecodeToString(headerB64));
+        payload = JSON.parse(base64UrlDecodeToString(payloadB64));
     } catch (e) {
         return null;
     }
@@ -119,10 +119,21 @@ async function getJwks() {
     return jwksCache.keys;
 }
 
-function base64UrlDecode(s) {
+/* 測試用：清掉 JWKS 快取 */
+export function resetJwksCache() {
+    jwksCache = { at: 0, keys: null };
+}
+
+/* base64url → 字串（給 JSON.parse 用） */
+function base64UrlDecodeToString(s) {
     const pad = '='.repeat((4 - (s.length % 4)) % 4);
     const b64 = s.replace(/-/g, '+').replace(/_/g, '/') + pad;
-    const bin = atob(b64);
+    return atob(b64);
+}
+
+/* base64url → 位元組（給簽章驗證用） */
+function base64UrlDecode(s) {
+    const bin = base64UrlDecodeToString(s);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
@@ -164,21 +175,125 @@ async function importPublicKey(jwk) {
     }
 }
 
-/* 呼叫 Gemini */
-async function callGemini(key, model, systemPrompt, question) {
+/* 呼叫 Gemini
+   認證方式有兩種（env 有哪個就用哪個）：
+     - GEMINI_KEY：一般的 API key（auth key 或 standard key）
+     - GEMINI_SERVICE_ACCOUNT_JSON：service account 的 JSON（金鑰路線 B）
+       → 這條路最安全：完全沒有「API key」存在，Worker 用 service account
+         的身分換 access token（OAuth 2.0，JWT-bearer flow），
+         就算 Worker 被穿透也偷不到一把可以在外面亂用的 API key。 */
+async function callGemini(env, model, systemPrompt, question) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const body = {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: 'user', parts: [{ text: question }] }],
         generationConfig: { maxOutputTokens: 300, temperature: 0.9 },
     };
+    const headers = { 'Content-Type': 'application/json' };
+    if (env.GEMINI_KEY) {
+        headers['x-goog-api-key'] = env.GEMINI_KEY;
+    } else {
+        const token = await geminiAccessToken(env);
+        if (!token) {
+            return { status: 401, data: { error: { status: 'UNAUTHENTICATED', message: 'service account token unavailable' } }, retryAfter: null };
+        }
+        headers['Authorization'] = 'Bearer ' + token;
+    }
     const res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        headers,
         body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => null);
     return { status: res.status, data, retryAfter: res.headers.get('Retry-After') };
+}
+
+/* 用 service account 的 JSON 換 access token（OAuth 2.0 JWT-bearer flow）。
+   沒有任何外部相依套件 —— 用 Web Crypto 簽 RS256。
+   token 有效��� 1 小時，記在模組層級重複使用，到期才重新換。 */
+let saTokenCache = { token: '', expiresAt: 0 };
+
+function base64UrlEncodeBytes(bytes) {
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlEncodeString(str) {
+    return base64UrlEncodeBytes(new TextEncoder().encode(str));
+}
+
+/* 把 PEM 轉成 Web Crypto 可用的 key */
+async function importPrivateKey(pem) {
+    const b64 = pem.replace(/-----BEGIN PRIVATE KEY-----/g, '')
+        .replace(/-----END PRIVATE KEY-----/g, '')
+        .replace(/\s+/g, '');
+    const bin = atob(b64);
+    const der = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) der[i] = bin.charCodeAt(i);
+    return crypto.subtle.importKey(
+        'pkcs8',
+        der,
+        { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+        false,
+        ['sign']
+    );
+}
+
+export async function geminiAccessToken(env) {
+    const now = Date.now();
+    if (saTokenCache.token && saTokenCache.expiresAt > now + 60000) {
+        return saTokenCache.token;
+    }
+    let sa;
+    try {
+        sa = JSON.parse(env.GEMINI_SERVICE_ACCOUNT_JSON);
+    } catch (e) {
+        return '';
+    }
+    if (!sa || !sa.client_email || !sa.private_key) return '';
+
+    const issued = Math.floor(now / 1000);
+    const header = base64UrlEncodeString(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+    const claim = base64UrlEncodeString(JSON.stringify({
+        iss: sa.client_email,
+        scope: 'https://www.googleapis.com/auth/cloud-platform',
+        aud: 'https://oauth2.googleapis.com/token',
+        iat: issued,
+        exp: issued + 3600,
+    }));
+    let key;
+    try {
+        key = await importPrivateKey(sa.private_key);
+    } catch (e) {
+        return '';
+    }
+    const sig = new Uint8Array(await crypto.subtle.sign(
+        'RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${header}.${claim}`)
+    ));
+    const assertion = `${header}.${claim}.${base64UrlEncodeBytes(sig)}`;
+
+    const res = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+            assertion,
+        }).toString(),
+    });
+    if (!res.ok) return '';
+    const data = await res.json().catch(() => null);
+    if (!data || !data.access_token) return '';
+    saTokenCache = {
+        token: data.access_token,
+        expiresAt: now + (Number(data.expires_in) || 3600) * 1000,
+    };
+    return saTokenCache.token;
+}
+
+/* 測試用：清掉 access token 快取 */
+export function resetSaTokenCache() {
+    saTokenCache = { token: '', expiresAt: 0 };
 }
 
 /* 呼叫 Groq */
@@ -310,10 +425,11 @@ export default {
         if (!question) return json({ error: 'no_question' }, 400);
 
         /* 4. 依序試各家：Gemini → Groq。
-           金鑰只存在於 Worker 的環境變數裡，永遠不會回到前端。 */
+           金鑰只存在於 Worker 的環境變數裡，永遠不會回到前端。
+           Gemini 可以用 API key，也可以用 service account（更安全，沒有 key 可偷）。 */
         const attempts = [];
-        if (env.GEMINI_KEY) {
-            attempts.push({ provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-2.5-flash-lite', key: env.GEMINI_KEY });
+        if (env.GEMINI_KEY || env.GEMINI_SERVICE_ACCOUNT_JSON) {
+            attempts.push({ provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-2.5-flash-lite' });
         }
         if (env.GROQ_KEY) {
             attempts.push({ provider: 'groq', model: env.GROQ_MODEL || 'qwen/qwen3.8-27b', key: env.GROQ_KEY });
@@ -330,7 +446,7 @@ export default {
             let r;
             try {
                 r = a.provider === 'gemini'
-                    ? await callGemini(a.key, a.model, systemPrompt, question)
+                    ? await callGemini(env, a.model, systemPrompt, question)
                     : await callGroq(a.key, a.model, systemPrompt, question);
             } catch (e) {
                 lastKind = 'unknown';
