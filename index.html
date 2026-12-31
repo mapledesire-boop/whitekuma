@@ -16182,7 +16182,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             '我這週的運勢如何？',
             '我適合換球嗎？',
             '今天吃什麼比較旺？',
-            '他對我有意思嗎？',
+            '我今天的穿什麼顏色比較好？',
         ];
 
         function oracleRenderChips() {
@@ -16245,17 +16245,22 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
 
         /* AI 供應商狀態列。
-           館方已設定金鑰 → 顯示「館方已提供，額度不用跟別人搶」，隊友不用做任何動作。
-           未設定 → 顯示提醒（但仍可選用 BYOP 自己授權）。 */
+           使用者需求（2026-12-31）：額度相關的說明文字只放在後台，前台不顯示。
+           hasVenueKey（後台已設定 Worker 網址）→ 整列留空。
+           未設定 → 顯示 BYOP 提示（此時隊友才需要自己動手）。 */
         function oracleRenderPollRow() {
             const row = document.getElementById('oraclePollRow');
             if (!row) return;
             const hasVenueKey = !!settingsState.aiWorkerUrl;
+            if (hasVenueKey) {
+                row.innerHTML = '';
+                row.style.display = 'none';
+                return;
+            }
+            row.style.display = '';
             if (oraclePollConnected()) {
                 row.innerHTML = '<span class="or-poll-ok">已連接你的 Pollinations 帳號（額度每人一份）</span>'
                     + '<button type="button" class="or-poll-btn" onclick="oraclePollDisconnect()">中斷連線</button>';
-            } else if (hasVenueKey) {
-                row.innerHTML = '<span class="or-poll-ok">館方已提供 AI 額度，不用跟其他人搶，直接問就好</span>';
             } else {
                 row.innerHTML = '<span>免費額度是整個館共用 WiFi 共用的，連接自己的帳號就不會互相消耗</span>'
                     + '<button type="button" class="or-poll-btn" onclick="oraclePollConnectAsync()">連接我的帳號</button>';
