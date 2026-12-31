@@ -5418,7 +5418,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         import { POLL_ENTER_URL, POLL_GEN_URL, POLL_TOKEN_KEY, POLL_VERIFIER_KEY, POLL_STATE_KEY, POLL_DEFAULT_EXPIRY_DAYS, POLL_FREE_TEXT_MODELS, POLL_PAID_TEXT_MODELS, buildAuthorizeUrl, challengeFor, parseCallback, randomState, randomVerifier, tokenExpiryMs, tokenUsable, pickModel, modelAllowedByToken, redirectUriAllowed, classifyError as pollClassifyError, parseRetrySeconds as pollParseRetrySeconds, quotaMessage as pollQuotaMessage } from "./scripts/pollinations_byop.js?v=20261231b";
         /* AI 供應商鏈：Gemini（館方金鑰）→ Groq（館方金鑰）→ Pollinations（免鑰保底）。
            規則在 scripts/ai_provider_src.mjs，瀏覽器版由 build_ai_provider.mjs 產生。 */
-        import { GEMINI_MODELS, GROQ_MODELS, POLL_KEYLESS_MODELS, PROVIDER_GEMINI, PROVIDER_GROQ, PROVIDER_POLLINATIONS, PROVIDER_LABELS, looksLikeGeminiKey, looksLikeGroqKey, buildProviderChain, shouldFallback, isTransient, parseRetrySeconds, isDailyLimitMessage, quotaMessage, buildRequest, extractText, extractError } from "./scripts/ai_provider.js?v=20261231b";
+        import { GEMINI_MODELS, GROQ_MODELS, POLL_KEYLESS_MODELS, PROVIDER_GEMINI, PROVIDER_GROQ, PROVIDER_POLLINATIONS, PROVIDER_LABELS, looksLikeGeminiKey, looksLikeGroqKey, buildProviderChain, shouldFallback, isTransient, parseRetrySeconds, isDailyLimitMessage, quotaMessage, classifyError, buildRequest, extractText, extractError } from "./scripts/ai_provider.js?v=20261231c";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
