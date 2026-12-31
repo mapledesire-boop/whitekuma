@@ -197,6 +197,24 @@ ok(!html.includes('訊息傳不過去'), '不再有「訊息傳不過去」');
 ok(!html.includes('額度用完會自動換下一位神明上線'), '額度說明文字已移除');
 ok(!/每位神明每天.*次/.test(html), '不再顯示「每位神明每天 N 次」');
 
+/* ---------- 神明名稱自訂 ---------- */
+console.log('\n[12] 神明名稱自訂');
+const personas = (html.match(/const ORACLE_PERSONAS = \[[\s\S]*?\n        \];/) || [''])[0];
+const nameRe = /id: '([a-z]+)', name: '([^']+)'/g;
+const personaList = [];
+let pm;
+while ((pm = nameRe.exec(personas))) personaList.push({ id: pm[1], name: pm[2] });
+ok(personaList.length === 6, '共有 6 位神明', '得到 ' + personaList.length);
+ok(/function oraclePersonaName\(persona\)/.test(html), '有 oraclePersonaName');
+ok(/function oraclePersonaPrompt\(persona\)/.test(html), '有 oraclePersonaPrompt（改名後 prompt 也跟著改）');
+ok(/function oracleRename\(personaId, newName\)/.test(html), '有 oracleRename');
+ok(/function oracleRenameMany\(map\)/.test(html), '有 oracleRenameMany');
+ok(/window\.oracleRename = oracleRename/.test(html), 'oracleRename 掛到 window（console 可用）');
+ok(/Object\.defineProperty\(window, 'oraclePersonas'/.test(html), 'oraclePersonas 掛到 window（可查目前名稱）');
+ok(/deityEl\.textContent = persona\.emoji \+ ' ' \+ oraclePersonaName\(persona\)/.test(html),
+  '顯示名稱用 oraclePersonaName');
+ok(html.includes("'oracleNames'"), 'localStorage key 為 oracleNames');
+
 /* ---------- build 腳本存在且可重跑 ---------- */
 console.log('\n[8] 建置腳本');
 ok(fs.existsSync(path.join(ROOT, 'scripts/build_zh_tw.mjs')), 'scripts/build_zh_tw.mjs 存在');
