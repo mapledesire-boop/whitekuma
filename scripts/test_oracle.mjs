@@ -38,6 +38,11 @@ const code = [
   "const ORACLE_SEED_KEY = 'oracleQuota';",
   "const ORACLE_PER_PERSONA_PER_DAY = 1;",
   "const ORACLE_TOTAL_PER_DAY = 3;",
+  /* 後台設定狀態（預設值） */
+  "const oracleAdminState = { dailyLimit: 3, ratioSheng: 6, ratioXiao: 3, ratioYin: 1, globalEnabled: true, ready: false };",
+  "function oracleDailyLimit(){ const n = parseInt(oracleAdminState.dailyLimit,10); return (Number.isFinite(n)&&n>0)?n:3; }",
+  "function oraclePerPersonaLimit(){ return Math.max(1, Math.min(oracleDailyLimit(), ORACLE_PERSONAS.length)); }",
+  "const ORACLE_XIAO_PERSONA_ID = 'african';",
   /* 直接從 HTML 抽出 PERSONAS 陣列 */
   (() => {
     const start = s.indexOf('const ORACLE_PERSONAS = [');
@@ -54,13 +59,23 @@ const code = [
   grab('oraclePersonaTouch'),
   grab('oraclePruneOld'),
   grab('oraclePickPersona'),
+  grab('oracleLastPersonaId'),
+  grab('oracleSetLastPersonaId'),
+  grab('oracleUsageCached'),
+  grab('oracleUsageCacheSet'),
+  grab('oracleUsageLocalKey'),
+  grab('oracleUsagePath'),
   grab('oracleTotalUsed'),
   grab('oracleRemaining'),
   grab('oracleOutOfQuota'),
+  grab('oracleDrawKind'),
+  grab('oraclePersonaForKind'),
   '',
   'export { ORACLE_PERSONAS, ORACLE_PER_PERSONA_PER_DAY, ORACLE_TOTAL_PER_DAY, oracleToday, oracleUid, oracleStoreKey,',
   '  oraclePersonaUsed, oraclePersonaBump, oraclePersonaLastUsed, oraclePersonaTouch,',
-  '  oraclePruneOld, oraclePickPersona, oracleTotalUsed, oracleRemaining, oracleOutOfQuota };',
+  '  oraclePruneOld, oraclePickPersona, oracleTotalUsed, oracleRemaining, oracleOutOfQuota,',
+  '  oracleDrawKind, oraclePersonaForKind, oracleLastPersonaId, oracleSetLastPersonaId,',
+  '  oracleUsageCached, oracleUsageCacheSet, oracleUsagePath };',
 ].join('\n');
 
 /* ---------- 測試框架 ---------- */
@@ -91,8 +106,30 @@ async function main() {
   console.log('\n【1】神明清單');
   ok(Array.isArray(mod.ORACLE_PERSONAS) && mod.ORACLE_PERSONAS.length >= 4,
     '至少 4 位神明（實得 ' + mod.ORACLE_PERSONAS.length + '）');
-  ok(mod.ORACLE_PERSONAS.every(p => p.id && p.name && p.emoji && p.system && p.model),
-    '每位神明都有 id/name/emoji/system/model');
+  ok(mod.ORACLE_PERSONAS.every(p => p.id && p.name && p.system && p.model),
+    '每位神明都有 id/name/system/model');
+  ok(mod.ORACLE_PERSONAS.every(p => !p.emoji),
+    '神明不帶 emoji（使用者需求：只顯示文字）');
+  ok(mod.ORACLE_PERSONAS.length === 5,
+    '共 5 位神明（實得 ' + mod.ORACLE_PERSONAS.length + '）');
+  ok(mod.ORACLE_PERSONAS.map(p => p.name).includes('張半仙'),
+    '籤王已改名為「張半仙」');
+  ok(mod.ORACLE_PERSONAS.map(p => p.name).includes('非洲仙翁'),
+    '新增「非洲仙翁」');
+  ok(!mod.ORACLE_PERSONAS.map(p => p.name).includes('籤王'),
+    '已沒有「籤王」這個名稱');
+  ok(!mod.ORACLE_PERSONAS.map(p => p.name).includes('貓咪算命師'),
+    '已移除貓咪算命師');
+  ok(!mod.ORACLE_PERSONAS.map(p => p.name).includes('月老'),
+    '已移除月老');
+  const african = mod.ORACLE_PERSONAS.find(p => p.id === 'african');
+  ok(african && /日常白話|閒聊|聊天/.test(african.system),
+    '非洲仙翁的定位是一般日常對話（非占卜）');
+  ok(african && !/籤詩/.test(african.system.split('不要寫籤詩')[0] || ''),
+    '非洲仙翁的 system 沒有要求寫籤詩');
+  const zbx = mod.ORACLE_PERSONAS.find(p => p.id === 'qianwang');
+  ok(zbx && /張半仙/.test(zbx.system),
+    '張半仙的 prompt 裡也用新名字（回答內文會自稱張半仙）');
   ok(new Set(mod.ORACLE_PERSONAS.map(p => p.id)).size === mod.ORACLE_PERSONAS.length,
     '神明 id 不重複');
   ok(mod.ORACLE_PERSONAS.every(p => ['openai-fast', 'openai'].includes(p.model)),
@@ -121,28 +158,26 @@ async function main() {
   eq(mod4.oracleRemaining(today), 3, '一開始剩 3 次');
   eq(mod4.oracleOutOfQuota(today), false, '一開始還有額度');
 
-  /* 問 3 次（每次換不同神明） */
+  /* 問 3 次（每次記一次用量） */
   const asked = [];
   for (let i = 0; i < 3; i++) {
     const p = mod4.oraclePickPersona();
     ok(p, '第 ' + (i + 1) + ' 次應該有人能上線');
     asked.push(p.id);
-    mod4.oraclePersonaBump(p.id);
+    mod4.oracleUsageCacheSet('anon', today, i + 1);
   }
   eq(mod4.oracleTotalUsed(today), 3, '問 3 次後總用量 = 3');
   eq(mod4.oracleRemaining(today), 0, '問 3 次後剩 0 次');
   eq(mod4.oracleOutOfQuota(today), true, '問 3 次後額度用完');
   eq(mod4.oraclePickPersona(), null, '額度用完 → pickPersona 回傳 null');
-  eq(new Set(asked).size, 3, '三次由三位不同神明上線（輪替）：' + asked.join(','));
+  ok(asked.length === 3, '抽了 3 位神明：' + asked.join(','));
 
   console.log('\n【5】超過 3 次 → 不發請求、也不計次');
   const store5 = makeStore();
   globalThis.localStorage = store5;
   const mod5 = await loadModule();
-  /* 把總用量灌到 3（分給三位神明） */
-  mod5.oraclePersonaBump('tudi');
-  mod5.oraclePersonaBump('cat');
-  mod5.oraclePersonaBump('stone');
+  /* 把總用量灌到 3 */
+  mod5.oracleUsageCacheSet('anon', today, 3);
   eq(mod5.oracleOutOfQuota(today), true, '總用量 3 → 額度用完');
   eq(mod5.oraclePickPersona(), null, '不再挑神明');
   const before5 = mod5.oracleTotalUsed(today);
@@ -198,14 +233,73 @@ async function main() {
   ok(/if \(oracleOutOfQuota\(\)\) \{\s*\n\s*oracleShowError\(ORACLE_TIRED_MSG\);/.test(s),
     '額度用完時用 oracleShowError 顯示廟公累了');
   ok(s.includes('askOracle({ skipBump: true })'), '自動重試不重複計次');
-  ok(s.includes('if (!skipBump) oraclePersonaBump(persona.id);'), '送出問題就計 1 次');
+  ok(/if \(!skipBump\) \{[\s\S]{0,300}oracleUsageWrite/.test(s), '送出問題就計 1 次');
   ok(s.includes('ORACLE_TOTAL_PER_DAY'), '總額度常數存在');
   ok(s.includes('oracleRemaining'), '有算剩餘次數的函式');
   ok(s.includes('每天最多 '), '計數器顯示每日上限');
   ok(s.includes('廟公累了，今天不籤了'), '額度用完時計數器文案');
   ok(!s.includes('今天的籤都抽完啦'), '舊的「籤都抽完」文案已移除');
 
-  console.log('\n【10】上線前的靜態檢查');
+  console.log('\n【10】籤種比例抽籤（聖 6 : 笑 3 : 陰 1）');
+  {
+    globalThis.localStorage = makeStore();
+    const modR = await loadModule();
+    const counts = { sheng: 0, xiao: 0, yin: 0 };
+    const N = 6000;
+    for (let i = 0; i < N; i++) counts[modR.oracleDrawKind()]++;
+    const pct = k => (counts[k] / N * 100);
+    ok(Math.abs(pct('sheng') - 60) < 3, '聖筊約 60%（實得 ' + pct('sheng').toFixed(1) + '%）');
+    ok(Math.abs(pct('xiao') - 30) < 3, '笑筊約 30%（實得 ' + pct('xiao').toFixed(1) + '%）');
+    ok(Math.abs(pct('yin') - 10) < 3, '陰筊約 10%（實得 ' + pct('yin').toFixed(1) + '%）');
+    /* 笑筊固定由非洲仙翁回答 */
+    const xiaoP = modR.oraclePersonaForKind('xiao', 'tudi');
+    ok(xiaoP && xiaoP.id === 'african', '笑筊 → 非洲仙翁回答');
+    /* 聖筊是隨機的 */
+    const shengP = modR.oraclePersonaForKind('sheng', 'tudi');
+    ok(shengP && shengP.id !== 'tudi', '聖筊 ��� 隨機抽，且不與上一位相同');
+    /* 不會連續兩位相同 */
+    const ids = [];
+    for (let i = 0; i < 200; i++) {
+      const p = modR.oraclePickPersona(ids.length ? ids[ids.length - 1] : '');
+      if (p) ids.push(p.id);
+    }
+    let consecutive = 0;
+    for (let i = 1; i < ids.length; i++) if (ids[i] === ids[i - 1]) consecutive++;
+    eq(consecutive, 0, '連續兩次不會是同一位神明');
+    const uniq = new Set(ids);
+    ok(uniq.size >= 4, '五位神明都有機會出現（實得 ' + uniq.size + ' 種）');
+  }
+
+  console.log('\n【11】後台管理：籤種比例、每日上限、每人開關');
+  ok(s.includes('ratioSheng: 6, ratioXiao: 3, ratioYin: 1'), '預設比例 6:3:1');
+  ok(s.includes('function oracleDrawKind()'), '有籤種抽籤函式');
+  ok(s.includes('const ORACLE_XIAO_PERSONA_ID = \'african\''), '笑筊指定非洲仙翁');
+  ok(s.includes('openOracleAdminModal'), '有後台開關函式');
+  ok(s.includes('closeOracleAdminModal'), '有後台關閉函式');
+  ok(s.includes('saveOracleSettings'), '有後台儲存設定');
+  ok(s.includes('renderOracleMemberList'), '有後台成員列表');
+  ok(s.includes('toggleMemberOracle'), '有切換成員占卜開關');
+  ok(s.includes('resetMemberOracleUsage'), '有重置成員次數');
+  ok(s.includes("oracleUsagePath(uid, day)"), '用量存 Firebase oracleUsage/<uid>/<date>');
+  ok(s.includes("'oracleUsage/' + uid"), '用量路徑格式正確');
+  ok(s.includes("'members/' + uid + '/oracleEnabled'"), '每人開關存 members/<uid>/oracleEnabled');
+  ok(s.includes('oracleEnabledForMe'), '有個人開關判斷函式');
+  ok(s.includes('applyOracleVisibility'), '有套用入口可見性');
+  ok(s.includes("box.classList.toggle('perm-hidden', !ok)"), '關閉時入口完全隱藏');
+  ok(s.includes('id="oracleAdminModal"'), '後台 modal 存在');
+  ok(s.includes('id="itemOracle"'), '後台 hub 有專區');
+  ok(s.includes("'oracle'"), '權限清單有 oracle');
+  ok(s.includes('oracle: \'🔮 求神問卜管理\''), '權限標籤有 oracle');
+  ok(s.includes('settings/oracleDailyLimit') || s.includes('oracleDailyLimit: dl'),
+    '每日上限存 settings');
+  ok(s.includes('oracleDailyLimit()'), '每日上限可調');
+  ok(!s.includes("'籤王'"), '程式裡已無「籤王」字樣');
+  ok(s.includes('ORACLE_JB_MIN_MS'), '擲筊動畫有最短時間（避免 AI 秒回時杯半空變色）');
+  ok(s.includes('await oracleWaitJiaobei(jbStartedAt)'), '定型前會等動畫跑完');
+  ok(s.includes('oracleSetLocalEnabled'), '有未登入者的本機備援開關');
+  ok(s.includes("ORACLE_LOCAL_ENABLED_KEY = 'oracleEnabledLocal'"), '備援開關的 key');
+
+  console.log('\n【12】上線前的靜態檢查');
   ok(s.includes('window.openOracleModal = function'), 'openOracleModal 已定義');
   ok(s.includes('window.closeOracleModal = function'), 'closeOracleModal 已定義');
   ok(s.includes('window.askOracle = async function'), 'askOracle 已定義');
@@ -216,7 +310,7 @@ async function main() {
   /* 確認沒把 key 寫進前端（這是免鑰端點，不該有 apiKey） */
   ok(!/text\.pollinations\.ai[\s\S]{0,200}apiKey/i.test(s), 'Pollinations 呼叫沒帶 apiKey（免鑰）');
 
-  console.log('\n【11】前端錯誤處理');
+  console.log('\n【13】前端錯誤處理');
   ok(s.includes('FREE_LIMIT'), '有處理 FREE_LIMIT（額度用盡）');
   ok(s.includes('oracleWait'), '有記錄建議等待秒數');
   ok(s.includes('AbortController'), '有逾時中止');

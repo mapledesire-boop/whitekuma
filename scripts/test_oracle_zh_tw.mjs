@@ -178,8 +178,10 @@ ok(/function oracleJiaobeiShow\(\)/.test(html), '有 oracleJiaobeiShow');
 ok(/function oracleJiaobeiResult\(kind\)/.test(html), '有 oracleJiaobeiResult');
 ok(/function oracleJiaobeiHide\(\)/.test(html), '有 oracleJiaobeiHide');
 ok(html.includes("oracleJiaobeiShow();"), '按下問會觸發擲筊動畫');
-ok(html.includes("oracleJiaobeiResult('sheng')"), '有回應 → 聖筊');
-ok(html.includes("oracleJiaobeiResult('unknown')"), '無回應/無法辨識 → 陰筊');
+ok(html.includes("oracleJiaobeiResult('sheng')") || html.includes("oracleJiaobeiResult(drawnKind === 'xiao' ? 'xiao' : 'sheng')"),
+  '有回應 → 依抽到的籤種顯示（聖筊／笑筊）');
+ok(html.includes("oracleJiaobeiResult('yin')"), '無回應/無法辨識 → 陰筊');
+ok(html.includes("xiao: '笑筊・神明鬧著玩"), '有笑筊文案');
 ok(/sheng: '聖筊/.test(html), '聖筊文案存在');
 ok(/yin: '陰筊/.test(html), '陰筊文案存在');
 ok(/unknown: '陰筊/.test(html), '無法辨識也顯示陰筊');
@@ -204,15 +206,15 @@ const nameRe = /id: '([a-z]+)', name: '([^']+)'/g;
 const personaList = [];
 let pm;
 while ((pm = nameRe.exec(personas))) personaList.push({ id: pm[1], name: pm[2] });
-ok(personaList.length === 6, '共有 6 位神明', '得到 ' + personaList.length);
+ok(personaList.length === 5, '共有 5 位神明', '得到 ' + personaList.length);
 ok(/function oraclePersonaName\(persona\)/.test(html), '有 oraclePersonaName');
 ok(/function oraclePersonaPrompt\(persona\)/.test(html), '有 oraclePersonaPrompt（改名後 prompt 也跟著改）');
 ok(/function oracleRename\(personaId, newName\)/.test(html), '有 oracleRename');
 ok(/function oracleRenameMany\(map\)/.test(html), '有 oracleRenameMany');
 ok(/window\.oracleRename = oracleRename/.test(html), 'oracleRename 掛到 window（console 可用）');
 ok(/Object\.defineProperty\(window, 'oraclePersonas'/.test(html), 'oraclePersonas 掛到 window（可查目前名稱）');
-ok(/deityEl\.textContent = persona\.emoji \+ ' ' \+ oraclePersonaName\(persona\)/.test(html),
-  '顯示名稱用 oraclePersonaName');
+ok(/deityEl\.textContent = oraclePersonaName\(answerPersona\)/.test(html),
+  '顯示名稱用 oraclePersonaName（無 emoji）');
 ok(html.includes("'oracleNames'"), 'localStorage key 為 oracleNames');
 
 /* ---------- build 腳本存在且可重跑 ---------- */

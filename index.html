@@ -1664,7 +1664,8 @@
         /* ---- 擲筊動畫 ----
            兩個筊杯同時翻轉落地，落地後分三種結果：
              .is-sheng  正（聖筊）：背面朝上 → 兩杯都翻成紅面
-             .is-yin    陰（笑筊）：正面朝上
+             .is-xiao   笑筊：一紅一白（兩個筊杯不同面）
+             .is-yin    陰（無緣）：正面朝上
              .is-unknown 無法辨識（使用者要求一律顯示「陰筊」）
            純 CSS 動畫，不依賴任何影片檔。 */
         .or-jiaobei{
@@ -1698,6 +1699,12 @@
         .or-jiaobei.is-yin .or-jb-cup span,
         .or-jiaobei.is-unknown .or-jb-cup span{opacity:1}
         .or-jiaobei.is-sheng .or-jb-cup span{opacity:1}
+        /* 笑筊：一紅一白（右邊那杯翻成正面） */
+        .or-jiaobei.is-xiao .or-jb-cup-r{
+            background:var(--surface-3);color:var(--text-main);
+            border:2px solid var(--border-line);
+        }
+        .or-jiaobei.is-xiao .or-jb-cup span{opacity:1}
         @keyframes orJbFlip{
             0%   {transform:translateY(-46px) rotate(0deg)}
             45%  {transform:translateY(-16px) rotate(540deg)}
@@ -1713,6 +1720,7 @@
             margin-top:10px;font-size:0.88rem;font-weight:800;color:var(--text-main);
         }
         .or-jiaobei.is-sheng .or-jb-label{color:var(--ok-text)}
+        .or-jiaobei.is-xiao .or-jb-label{color:var(--poke-purple)}
         .or-jiaobei.is-yin .or-jb-label,
         .or-jiaobei.is-unknown .or-jb-label{color:var(--warn-text)}
         html[data-layout="friendly"] .or-jb-label{font-size:1.05rem}
@@ -3535,6 +3543,12 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openChildSettingsModal();">進入</button>
             </div>
 
+            <div class="hub-item" id="itemOracle" data-perm="oracle" style="border-color:var(--poke-purple);background:var(--poke-purple-light);">
+                <div class="hub-title" style="color:var(--poke-purple);">🔮 求神問卜管理</div>
+                <div class="hub-sub">籤種比例、每日次數上限，以及每位成員的占卜開關</div>
+                <button type="button" class="hub-btn" style="background:var(--poke-purple);" onclick="closeAdminHub(); openOracleAdminModal();">進入</button>
+            </div>
+
             <div class="hub-item" id="itemPerms" data-perm="admin" style="border-color:var(--text-main);background:var(--surface-3);">
                 <div class="hub-title" style="color:var(--text-main);">👤 成員權限管理</div>
                 <div class="hub-sub">指派誰可以抽籤、管暱稱、管車輛等（僅總管理員）</div>
@@ -3565,6 +3579,78 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <button type="button" class="hub-btn" style="background:var(--danger-text);" onclick="closeAdminHub(); openDataCheckModal();">進入</button>
             </div>
 
+        </div>
+    </div>
+
+    <!-- 求神問卜管理：籤種比例、每日上限、每人開關（僅 oracle 權限） -->
+    <div id="oracleAdminModal" class="modal-backdrop" style="display: none; z-index: 2500;">
+        <div class="modal-content" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3>🔮 求神問卜管理</h3>
+                <button type="button" class="modal-close" onclick="closeOracleAdminModal()">✖</button>
+            </div>
+
+            <!-- 全域開關 -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border-line);border-radius:var(--radius-md);background:var(--surface-2);margin-bottom:10px;">
+                <label style="font-size:0.9rem;font-weight:700;color:var(--text-main);flex:1;cursor:pointer;" for="oraGlobalEnabled">
+                    🔘 全域開關
+                </label>
+                <input type="checkbox" id="oraGlobalEnabled" style="width:20px;height:20px;accent-color:var(--poke-purple);">
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 14px 0;line-height:1.7;">
+                關掉後<strong>所有人都看不到</strong>首頁的「問神明」入口（不是只能用）。
+            </p>
+
+            <!-- 每日上限 -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <label style="font-size:0.9rem;font-weight:700;color:var(--text-main);flex:1;" for="oraDailyLimit">
+                    🔢 每日次數上限
+                </label>
+                <input type="number" id="oraDailyLimit" min="1" max="20" step="1"
+                       style="width:80px;padding:8px 10px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.95rem;">
+                <span style="font-size:0.8rem;color:var(--text-sub);">次／人／天</span>
+            </div>
+
+            <!-- 籤種比例 -->
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-main);margin:16px 0 8px 0;">
+                🎲 籤種比例
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
+                每次提問會先抽一次籤種（使用者看不到）。<br>
+                抽到<strong>陰筊</strong> → 直接「今日無緣」，不問 AI（省免費額度）。<br>
+                抽到<strong>聖筊／笑筊</strong> → 照樣去問 AI；問不到回應就轉成陰筊。
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <label style="font-size:0.85rem;color:var(--text-main);display:flex;align-items:center;gap:6px;">
+                    聖筊 <input type="number" id="oraRatioSheng" min="0" max="100" step="1" style="width:70px;padding:6px 8px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;">
+                </label>
+                <label style="font-size:0.85rem;color:var(--text-main);display:flex;align-items:center;gap:6px;">
+                    笑筊 <input type="number" id="oraRatioXiao" min="0" max="100" step="1" style="width:70px;padding:6px 8px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;">
+                </label>
+                <label style="font-size:0.85rem;color:var(--text-main);display:flex;align-items:center;gap:6px;">
+                    陰筊 <input type="number" id="oraRatioYin" min="0" max="100" step="1" style="width:70px;padding:6px 8px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;">
+                </label>
+                <button type="button" class="action-btn btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="resetOracleRatio()">恢復 6:3:1</button>
+            </div>
+
+            <div class="btn-action" style="margin-top: 10px;margin-bottom: 18px;">
+                <button type="button" class="action-btn btn-primary" onclick="saveOracleSettings()">💾 儲存設定</button>
+            </div>
+
+            <!-- 成員列表 -->
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-main);margin-bottom:8px;">
+                👥 成員占卜開關與用量
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
+                關掉占卜的成員，在首頁會<strong>完全看不到</strong>「問神明」入口。<br>
+                「重置」會把該成員<strong>今天</strong>的占卜次數歸零。
+            </p>
+            <div id="oracleMemberList"><div class="empty-text">載入中…</div></div>
+
+            <div class="btn-action" style="margin-top: 14px;">
+                <button type="button" class="action-btn btn-secondary" onclick="closeOracleAdminModal()">關閉</button>
+                <button type="button" class="action-btn btn-primary" onclick="renderOracleMemberList()">🔄 重新整理</button>
+            </div>
         </div>
     </div>
 
@@ -5478,7 +5564,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         const authState = { user: null, isAdmin: false, perms: {}, ready: false };
 
         /* 可切割的功能權限 */
-        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto', 'child', 'bowladmin', 'oiladmin'];
+        const PERM_KEYS = ['draw', 'activity', 'nickname', 'rookie', 'vehicle', 'pool', 'matchusage', 'review', 'history', 'trainer', 'theme', 'family', 'meal', 'mealroster', 'mealregular', 'mealauto', 'child', 'bowladmin', 'oiladmin', 'oracle'];
         const PERM_LABELS = {
             draw: '🎲 抽籤配對',
             activity: '📅 活動建立',
@@ -5498,7 +5584,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             mealauto: '🔁 常態帶入切換',
             child: '👶 兒童設定',
             bowladmin: '🎳 球庫管理',
-            oiladmin: '🛢️ 油圖管理'
+            oiladmin: '🛢️ 油圖管理',
+            oracle: '🔮 求神問卜管理'
         };
 
         /* 這些狀態必須在 auth 事件之前宣告（auth 回呼可能提早觸發） */
@@ -5549,6 +5636,30 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
         const eventState = { open: null };
         const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false };
+
+        /* ==================== 求神問卜（AI 神諭）設定 ====================
+           後台可調的項目：
+             dailyLimit      每個人每天最多問幾次（預設 3）
+             ratioSheng      聖筊比重（預設 6）
+             ratioXiao       笑筊比重（預設 3）
+             ratioYin        陰筊比重（預設 1）
+             globalEnabled   全域開關：關掉 → 所有人都看不到「問神明」入口
+           每人開關存在 members/<uid>/oracleEnabled。 */
+        const oracleAdminState = {
+            dailyLimit: 3,   /* 預設值；ORACLE_TOTAL_PER_DAY 在下方宣告，這裡先寫死 */
+            ratioSheng: 6, ratioXiao: 3, ratioYin: 1,
+            globalEnabled: true,
+            ready: false,
+        };
+        function oracleDailyLimit() {
+            const n = parseInt(oracleAdminState.dailyLimit, 10);
+            return (Number.isFinite(n) && n > 0) ? n : 3;
+        }
+        function oraclePerPersonaLimit() {
+            /* 總次數 3 次、5 位神明 → 每位最多 1 次即可讓每次都是不同神明。
+               上限提高時，單一神明仍不超過當天總上限。 */
+            return Math.max(1, Math.min(oracleDailyLimit(), ORACLE_PERSONAS.length));
+        }
         const regState = { events: null, myEventKey: null };
 
         /* ==================== 用餐統計 ＋ 代填親屬 ====================
@@ -5673,6 +5784,48 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (muBtn) muBtn.classList.toggle('perm-hidden', !can('matchusage'));
             const muModal = document.getElementById('upcomingModal');
             if (muModal && !can('matchusage')) muModal.style.display = 'none';
+            applyOracleVisibility();
+        }
+
+        /* ===== 求神問卜入口可見性 =====
+           使用者需求���2026-12-31）：每人可以開關占卜，
+           關掉的人**在首頁直接看不到這個功能**（不是顯示但不能用）。
+           規則：
+             全域開關 settings/oracleEnabled = false → 所有人都看不到
+             個人開關 members/<uid>/oracleEnabled = false → 該成員看不到
+           個人開關缺省（沒寫過）→ 視為開啟。
+           未登入者沒有 uid → 用 localStorage 的備援開關。 */
+        const ORACLE_LOCAL_ENABLED_KEY = 'oracleEnabledLocal';
+        function oracleEnabledForMe() {
+            if (oracleAdminState.globalEnabled === false) return false;
+            const uid = authState && authState.user && authState.user.uid;
+            if (!uid) {
+                /* 未登入：用本機備援開關（預設開啟） */
+                try {
+                    const raw = localStorage.getItem(ORACLE_LOCAL_ENABLED_KEY);
+                    if (raw === '0' || raw === 'false') return false;
+                } catch (e) { }
+                return true;
+            }
+            const members = memberState.members || {};
+            const rec = members[uid] || {};
+            if (rec.oracleEnabled === false) return false;
+            return true;
+        }
+        function oracleSetLocalEnabled(on) {
+            try { localStorage.setItem(ORACLE_LOCAL_ENABLED_KEY, on ? '1' : '0'); }
+            catch (e) { }
+        }
+        function applyOracleVisibility() {
+            const box = document.getElementById('oracleBox');
+            if (!box) return;
+            const ok = oracleEnabledForMe();
+            box.classList.toggle('perm-hidden', !ok);
+            /* 關閉時也把已開著的占卜視窗收起來 */
+            if (!ok) {
+                const modal = document.getElementById('oracleModal');
+                if (modal && modal.style.display !== 'none') modal.style.display = 'none';
+            }
         }
 
         /* 成員是否擁有任何後台相關權限 */
@@ -6978,7 +7131,19 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             settingsState.layout = applyLayout(v.layout || 'classic');
             /* 常態帶入全部常客：開啟後每一場的用餐名單都自動含常客 */
             settingsState.mealAutoRegular = v.mealAutoRegular === true;
+            /* 求神問卜後台設定（使用者需求 2026-12-31） */
+            const dl = parseInt(v.oracleDailyLimit, 10);
+            oracleAdminState.dailyLimit = (Number.isFinite(dl) && dl > 0) ? dl : 3;
+            const rs = parseInt(v.oracleRatioSheng, 10);
+            const rx = parseInt(v.oracleRatioXiao, 10);
+            const ry = parseInt(v.oracleRatioYin, 10);
+            oracleAdminState.ratioSheng = (Number.isFinite(rs) && rs >= 0) ? rs : 6;
+            oracleAdminState.ratioXiao = (Number.isFinite(rx) && rx >= 0) ? rx : 3;
+            oracleAdminState.ratioYin = (Number.isFinite(ry) && ry >= 0) ? ry : 1;
+            oracleAdminState.globalEnabled = (v.oracleEnabled !== false);
+            oracleAdminState.ready = true;
             settingsState.ready = true;
+            applyOracleVisibility();
             /* 長輩友善模式的後台開關（settings/friendlyModeEnabled）
                → 開：別人才切得進來；關：任何人都切不進來 */
             onFriendlyEnabledSnap(v.friendlyModeEnabled === true);
@@ -8412,6 +8577,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             document.dispatchEvent(new CustomEvent('wk:members'));
             /* 開啟人數統計（管理員用） */
             renderFriendlyAdminUsers();
+            /* 個人占卜開關可能變了 → 更新入口可見性 */
+            applyOracleVisibility();
         }
 
         /* ==================== 報名系統 ==================== */
@@ -15307,43 +15474,45 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         /* 超過額度時的固定回覆 */
         const ORACLE_TIRED_MSG = '廟公累了，不解籤 🙏';
 
-        /* 六位神明：各有個性與口吻，輪替上線 */
+        /* 五位神明：各有個性與口吻。
+           使用者需求（2026-12-31）：只保留土地公、濟公、石頭公，
+           籤王整個改成「張半仙」（名稱／顯示／回答內文都要改），
+           另外新增「非洲仙翁」（日常白話聊天，非占卜）。
+           顯示只用純文字，不帶 emoji。 */
         const ORACLE_PERSONAS = [
             {
-                id: 'tudi', name: '土地公', emoji: '🏮', model: 'openai-fast',
+                id: 'tudi', name: '土地公', model: 'openai-fast',
                 system: '你是台灣的土地公，白髮蒼蒼、笑呵呵，講話像鄰居阿伯。'
                     + '你專門給務實的小建議：先講一句關心的話，再講一句實用建議，'
                     + '最後給一個小小的鼓勵。繁體中文（台灣用詞）、口語，講不超過 90 字。'
                     + '不要用簡體字，不要用大陸用語（software/video/network/quality/data/user/click/link/default/program/memory/disk/optimize/print/server/mahjong 這些概念要用台灣的說法）。'
             },
             {
-                id: 'jigong', name: '濟公', emoji: '🍺', model: 'openai',
+                id: 'jigong', name: '濟公', model: 'openai',
                 system: '你是濟公活佛，邋遢但看得透人生，愛講冷笑話。'
                     + '回答要有點荒謬好笑、但其實有道理，像禪機又像抬槓。'
                     + '繁體中文（台灣用詞），講不超過 90 字。不要用簡體字，不要用大陸用語。'
             },
             {
-                id: 'cat', name: '貓咪算命師', emoji: '🐱', model: 'openai-fast',
-                system: '你是貓咪算命師，尾巴翹翹、神秘兮兮。'
-                    + '用貓的語氣（喵、呼嚕呼嚕）講籤詩，短句、俏皮、帶點傲嬌。'
-                    + '繁體中文（台灣用詞），講不超過 70 字。不要用簡體字，不要用大陸用語。'
-            },
-            {
-                id: 'yuelao', name: '月老', emoji: '🌙', model: 'openai',
-                system: '你是月老，白鬚飄飄、笑瞇瞇，最愛牽姻緣。'
-                    + '不論問什麼都先往感情方向拉，但也會給實用建議。'
-                    + '繁體中文（台灣用詞），帶點詩意，講不超過 90 字。不要用簡體字，不要用大陸用語。'
-            },
-            {
-                id: 'qianwang', name: '籤王', emoji: '🎋', model: 'openai-fast',
-                system: '你是籤王，專門發籤詩。'
+                id: 'qianwang', name: '張半仙', model: 'openai-fast',
+                system: '你是張半仙，半仙閣裡為人指點迷津的算命先生，專門發籤詩。'
                     + '請寫一段七言左右的籤詩，要押韻、有意象（雲、月、燈、風、葉），'
                     + '不要解釋，只要籤詩本身。繁體中文（台灣用詞）。不要用簡體字，不要用大陸用語。'
             },
             {
-                id: 'stone', name: '石頭公', emoji: '🗿', model: 'openai-fast',
+                id: 'stone', name: '石頭公', model: 'openai-fast',
                 system: '你是石頭公，話超少，但每句都一針見血。'
                     + '最多兩句話，不超過 40 字，不廢話、不安慰、不囉唆。繁體中文（台灣用詞）。不要用簡體字，不要用大陸用語。'
+            },
+            {
+                id: 'african', name: '非洲仙翁', model: 'openai',
+                system: '你是「非洲仙翁」，一位在廟口擺攤的算命老仙翁，'
+                    + '但不是傳統那種正經占卜師，而是像在街角跟路人閒聊的江湖老前輩。'
+                    + '用日常白話聊天，帶點幽默、看透世事又不故作玄虛的口氣，'
+                    + '可以講點人生閱歷、勸告或生活智慧，像鄰居阿伯在廟口話家常。'
+                    + '不要寫籤詩、不要用「聖筊」「笑筊」「神明顯靈」等占卜術語，'
+                    + '就像在回應一個路人的聊天一樣自然。'
+                    + '繁體中文（台灣用詞）、口語，講不超過 60 字。不要用簡體字，不要用大陸用語。'
             },
         ];
 
@@ -15409,6 +15578,90 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 kill.forEach(k => localStorage.removeItem(k));
             } catch (e) { }
         }
+
+        /* ---- 額度資料源：Firebase 為權威值，localStorage 為快取 ----
+           使用者需求（2026-12-31）：後台要能看用量、替別人重置次數。
+           localStorage 只有自己的瀏覽器讀得到，所以必須把用量寫進 Firebase：
+             oracleUsage/<uid>/<date> = 已用次數
+           寫入時同步一份到 localStorage，讓頁面載入快、離線也不會壞。 */
+        function oracleUsagePath(uid, day) {
+            return 'oracleUsage/' + uid + '/' + (day || oracleToday());
+        }
+        function oracleUsageLocalKey(uid, day) {
+            return ORACLE_SEED_KEY + '/usage/' + uid + '/' + (day || oracleToday());
+        }
+        /* 從 localStorage 快取讀用量（同步用） */
+        function oracleUsageCached(uid, day) {
+            try {
+                const raw = localStorage.getItem(oracleUsageLocalKey(uid, day));
+                const n = parseInt(raw, 10);
+                return (Number.isFinite(n) && n > 0) ? n : 0;
+            } catch (e) { return 0; }
+        }
+        function oracleUsageCacheSet(uid, day, n) {
+            try {
+                localStorage.setItem(oracleUsageLocalKey(uid, day), String(n));
+            } catch (e) { }
+        }
+        /* 寫入 Firebase（權威）。回傳新的總數量。 */
+        async function oracleUsageWrite(uid, day, n) {
+            const d = day || oracleToday();
+            const target = n <= 0
+                ? remove(ref(db, oracleUsagePath(uid, d)))
+                : set(ref(db, oracleUsagePath(uid, d)), n);
+            await target;
+            oracleUsageCacheSet(uid, d, Math.max(0, n));
+            return Math.max(0, n);
+        }
+        /* 讀自己的用量：Firebase 有值就用 Firebase，否則退回 localStorage */
+        async function oracleUsageFetch(uid, day) {
+            const d = day || oracleToday();
+            try {
+                const snap = await get(ref(db, oracleUsagePath(uid, d)));
+                const n = parseInt(snap.val(), 10);
+                if (Number.isFinite(n) && n >= 0) {
+                    oracleUsageCacheSet(uid, d, n);
+                    return n;
+                }
+            } catch (e) { }
+            return oracleUsageCached(uid, d);
+        }
+        /* 額度同步：把 Firebase 的總用量寫進 localStorage 的總量快取 */
+        let oracleUsageSynced = { day: '', value: -1 };
+        async function oracleSyncUsage() {
+            const day = oracleToday();
+            const uid = oracleUid();
+            const n = await oracleUsageFetch(uid, day);
+            oracleUsageCacheSet(uid, day, n);
+            oracleUsageSynced = { day: day, value: n };
+            oracleUpdateCounter();
+            return n;
+        }
+
+        /* ---- 籤種比例抽籤（事前抽、不顯示） ----
+           使用者需求：聖筊 6 : 笑筊 3 : 陰筊 1。
+           抽到陰筊 → 直接「今日無緣」，不問 AI（省免費額度）。
+           抽到聖筊或笑筊 → 照樣去問 AI；問不到就轉陰筊。 */
+        function oracleDrawKind() {
+            const s = Math.max(0, Number(oracleAdminState.ratioSheng) || 0);
+            const x = Math.max(0, Number(oracleAdminState.ratioXiao) || 0);
+            const y = Math.max(0, Number(oracleAdminState.ratioYin) || 0);
+            const total = s + x + y;
+            if (total <= 0) return 'sheng';
+            let r = Math.random() * total;
+            if ((r -= s) < 0) return 'sheng';
+            if ((r -= x) < 0) return 'xiao';
+            return 'yin';
+        }
+        /* 笑筊專屬神明（使用者指定：非洲仙翁） */
+        const ORACLE_XIAO_PERSONA_ID = 'african';
+        function oraclePersonaForKind(kind, excludeId) {
+            if (kind === 'xiao') {
+                const p = ORACLE_PERSONAS.find(function (x) { return x.id === ORACLE_XIAO_PERSONA_ID; });
+                if (p) return p;
+            }
+            return oraclePickPersona(excludeId);
+        }
         /* ---- 自訂神明名稱 ----
            使用者可能想換神明的名字（例如把「土地公」改成「保齡球伯公」）。
            改名不必改程式碼：存一份在 localStorage，
@@ -15469,41 +15722,48 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         Object.defineProperty(window, 'oraclePersonas', {
             get: function () {
                 return ORACLE_PERSONAS.map(function (p) {
-                    return { id: p.id, name: p.name, current: oraclePersonaName(p), emoji: p.emoji };
+                    return { id: p.id, name: p.name, current: oraclePersonaName(p) };
                 });
             }
         });
 
-        /* 挑一位還有額度的神明上線。
-           規則：先挑今日用得最少（最公平），再挑最久沒被叫到的（輪替感）。 */
-        function oraclePickPersona() {
+        /* 抽一位神明上線（使用者需求 2026-12-31：隨機抽，不用輪替）。
+           規則：等機率隨機抽，但**不會跟上一位同一個**（避免連續兩次同一神明）。
+           籤王改名後 id 仍為 qianwang，這裡不動 id 以維持既有資料相容。 */
+        function oraclePickPersona(excludeId) {
             const day = oracleToday();
             /* 總額度用完 → 不挑任何人 */
-            if (oracleTotalUsed(day) >= ORACLE_TOTAL_PER_DAY) return null;
-            let best = null, bestUsed = Infinity, bestLast = -1;
-            for (const p of ORACLE_PERSONAS) {
-                const used = oraclePersonaUsed(p.id, day);
-                if (used >= ORACLE_PER_PERSONA_PER_DAY) continue;
-                const last = oraclePersonaLastUsed(p.id);
-                if (used < bestUsed || (used === bestUsed && last < bestLast)) {
-                    best = p; bestUsed = used; bestLast = last;
-                }
+            if (oracleTotalUsed(day) >= oracleDailyLimit()) return null;
+            let pool = ORACLE_PERSONAS.slice();
+            if (excludeId) {
+                const others = pool.filter(function (p) { return p.id !== excludeId; });
+                if (others.length) pool = others;
             }
-            return best;
+            if (!pool.length) return null;
+            const i = Math.floor(Math.random() * pool.length);
+            return pool[i];
         }
-        /* 今日總共問了幾次 */
+        /* 上一位上線的神明（避免連續兩次同一個） */
+        function oracleLastPersonaId() {
+            try { return localStorage.getItem(ORACLE_SEED_KEY + '/lastPick') || ''; }
+            catch (e) { return ''; }
+        }
+        function oracleSetLastPersonaId(id) {
+            try { localStorage.setItem(ORACLE_SEED_KEY + '/lastPick', id || ''); }
+            catch (e) { }
+        }
+        /* 今日總共問了幾次（總量權威值來自 Firebase 快取） */
         function oracleTotalUsed(day) {
-            let sum = 0;
-            for (const p of ORACLE_PERSONAS) sum += oraclePersonaUsed(p.id, day || oracleToday());
-            return sum;
+            const d = day || oracleToday();
+            return oracleUsageCached(oracleUid(), d);
         }
         /* 今日還能問幾次 */
         function oracleRemaining(day) {
-            return Math.max(0, ORACLE_TOTAL_PER_DAY - oracleTotalUsed(day));
+            return Math.max(0, oracleDailyLimit() - oracleTotalUsed(day));
         }
         /* 今日額度是否已用完 */
         function oracleOutOfQuota(day) {
-            return oracleTotalUsed(day) >= ORACLE_TOTAL_PER_DAY;
+            return oracleTotalUsed(day) >= oracleDailyLimit();
         }
 
         const ORACLE_CHIPS = [
@@ -15560,7 +15820,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 if (btn && !btn.disabled) { btn.textContent = '😴 廟公累了'; btn.classList.add('is-tired'); }
             } else {
                 el.className = 'or-counter';
-                el.textContent = '🔮 今日已問 ' + total + ' 次（每天最多 ' + ORACLE_TOTAL_PER_DAY + ' 次）';
+                el.textContent = '🔮 今日已問 ' + total + ' 次（每天最多 ' + oracleDailyLimit() + ' 次）';
                 if (btn && !btn.disabled) { btn.textContent = '🔮 問'; btn.classList.remove('is-tired'); }
             }
         }
@@ -15622,6 +15882,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                直接以陰筊收尾。 */
         const ORACLE_JB_LABELS = {
             sheng: '聖筊・神明應允 ✨',
+            xiao: '笑筊・神明鬧著玩 😄',
             yin: '陰筊・今日無緣，下次再會 🙏',
             unknown: '陰筊・今日無緣，下次再會 🙏',
         };
@@ -15639,6 +15900,19 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 c.style.animation = 'none';
                 void c.offsetWidth;
                 c.style.animation = '';
+            });
+        }
+
+        /* 擲筊動畫的最短時間（毫秒）。
+           AI 有可能很快回應，但動畫還沒跑完就定型 → 筊杯會停在半空中變色。
+           所以定型前至少等動畫跑完。 */
+        const ORACLE_JB_MIN_MS = 950;
+        function oracleWaitJiaobei(startedAt) {
+            const elapsed = Date.now() - (startedAt || Date.now());
+            const rest = ORACLE_JB_MIN_MS - elapsed;
+            if (rest <= 0) return Promise.resolve();
+            return new Promise(function (resolve) {
+                setTimeout(resolve, rest);
             });
         }
 
@@ -15758,32 +16032,63 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 oracleUpdateCounter();
                 return;
             }
-            const persona = oraclePickPersona();
+            const persona = oraclePickPersona(oracleLastPersonaId());
             if (!persona) {
                 oracleShowError(ORACLE_TIRED_MSG);
                 oracleUpdateCounter();
                 return;
             }
 
+            /* ---- 事前抽籤（不顯示） ----
+               使用者需求：抽籤必須有動畫，動畫過程中先抽一次籤種（不顯示），
+               同時去問 AI；問得到回應才能跳出笑筊／聖筊，問不到就是陰筊。 */
+            const drawnKind = oracleDrawKind();
+
             oracleShowError('');
             /* 送出問題就計 1 次（即使後來失敗也算），避免無限重試刷爆免費額度。
                自動重試（skipBump）不重複計。 */
-            if (!skipBump) oraclePersonaBump(persona.id);
-            oraclePersonaTouch(persona.id);
+            if (!skipBump) {
+                const used = oracleTotalUsed() + 1;
+                oracleUsageCacheSet(oracleUid(), oracleToday(), used);
+                try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e) { }
+            }
             if (btn) { btn.disabled = true; btn.textContent = '…'; }
             if (box) { box.classList.add('is-busy'); box.classList.remove('is-empty'); }
             /* 擲筊動畫：與實際請求同時進行 */
+            const jbStartedAt = Date.now();
             oracleJiaobeiShow();
-            if (deityEl) deityEl.textContent = '🏮 解籤中…';
+            if (deityEl) deityEl.textContent = '解籤中…';
             if (textEl) { textEl.classList.remove('is-empty'); textEl.textContent = '神明正在為你斟酌籤詩…'; }
             if (metaEl) metaEl.innerHTML = '';
 
+            /* 抽到陰筊 → 直接「今日無緣」，不問 AI（省免費額度） */
+            if (drawnKind === 'yin') {
+                await oracleWaitJiaobei(jbStartedAt);
+                oracleJiaobeiResult('yin');
+                if (deityEl) deityEl.textContent = '神明在打盹';
+                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
+                if (metaEl) metaEl.innerHTML = '';
+                input.value = '';
+                if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
+                if (box) box.classList.remove('is-busy');
+                oracleUpdateCounter();
+                return;
+            }
+
+            /* 抽到聖筊或笑筊 → 笑筊固定由非洲仙翁回答，其餘隨機 */
+            const answerPersona = (drawnKind === 'xiao')
+                ? (ORACLE_PERSONAS.find(function (x) { return x.id === ORACLE_XIAO_PERSONA_ID; }) || persona)
+                : persona;
+            oracleSetLastPersonaId(answerPersona.id);
+            oraclePersonaTouch(answerPersona.id);
+
             try {
-                const answer = await oracleAskAI(persona, question);
-                /* 拿到有效回應 → 聖筊 */
-                oracleJiaobeiResult('sheng');
+                const answer = await oracleAskAI(answerPersona, question);
+                /* 問得到回應 → 依事前抽到的籤種顯示（先等動畫跑完再定型） */
+                await oracleWaitJiaobei(jbStartedAt);
+                oracleJiaobeiResult(drawnKind === 'xiao' ? 'xiao' : 'sheng');
                 input.setAttribute('data-last-q', question);
-                if (deityEl) deityEl.textContent = persona.emoji + ' ' + oraclePersonaName(persona);
+                if (deityEl) deityEl.textContent = oraclePersonaName(answerPersona);
                 if (textEl) {
                     textEl.classList.remove('is-empty');
                     /* AI 回應可能含 Markdown，先轉成安全 HTML 再顯示 */
@@ -15806,9 +16111,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             } catch (e) {
                 const msg = (e && e.message) || '神明沒回應，請再試一次';
                 oracleShowError(msg);
-                /* 無法傳出訊息或無法辨識 → 一律顯示陰筊 */
-                oracleJiaobeiResult('unknown');
-                if (deityEl) deityEl.textContent = '🏮 神明在打盹';
+                /* 問不到回應 → 陰筊（不管事前抽到什麼） */
+                await oracleWaitJiaobei(jbStartedAt);
+                oracleJiaobeiResult('yin');
+                if (deityEl) deityEl.textContent = '神明在打盹';
                 if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
                 if (box) box.classList.remove('is-busy');
                 /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
@@ -15875,16 +16181,180 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             const next = oraclePickPersona();
             return {
                 day,
-                next: next ? { id: next.id, name: next.name, emoji: next.emoji } : null,
+                next: next ? { id: next.id, name: next.name } : null,
                 total: oracleTotalUsed(day),
-                limit: ORACLE_TOTAL_PER_DAY,
+                limit: oracleDailyLimit(),
                 remaining: oracleRemaining(day),
                 outOfQuota: oracleOutOfQuota(day),
-                perPersona: ORACLE_PERSONAS.map(p => ({
-                    id: p.id, name: p.name, used: oraclePersonaUsed(p.id, day)
-                })),
+                ratio: { sheng: oracleAdminState.ratioSheng, xiao: oracleAdminState.ratioXiao, yin: oracleAdminState.ratioYin },
+                globalEnabled: oracleAdminState.globalEnabled,
+                enabledForMe: oracleEnabledForMe(),
+                personas: ORACLE_PERSONAS.map(p => ({ id: p.id, name: p.name })),
             };
         };
+
+        /* ==================== 求神問卜後台管理 ==================== */
+        window.openOracleAdminModal = function () {
+            if (!can('oracle') && !authState.isAdmin) {
+                showToast('你沒有求神問卜管理的權限');
+                return;
+            }
+            const m = document.getElementById('oracleAdminModal');
+            if (!m) return;
+            m.style.display = 'flex';
+            /* 帶入目前設定 */
+            const g = document.getElementById('oraGlobalEnabled');
+            if (g) g.checked = oracleAdminState.globalEnabled !== false;
+            const dl = document.getElementById('oraDailyLimit');
+            if (dl) dl.value = oracleDailyLimit();
+            const rs = document.getElementById('oraRatioSheng');
+            const rx = document.getElementById('oraRatioXiao');
+            const ry = document.getElementById('oraRatioYin');
+            if (rs) rs.value = oracleAdminState.ratioSheng;
+            if (rx) rx.value = oracleAdminState.ratioXiao;
+            if (ry) ry.value = oracleAdminState.ratioYin;
+            renderOracleMemberList();
+        };
+        window.closeOracleAdminModal = function () {
+            const m = document.getElementById('oracleAdminModal');
+            if (m) m.style.display = 'none';
+        };
+        window.resetOracleRatio = function () {
+            const rs = document.getElementById('oraRatioSheng');
+            const rx = document.getElementById('oraRatioXiao');
+            const ry = document.getElementById('oraRatioYin');
+            if (rs) rs.value = 6;
+            if (rx) rx.value = 3;
+            if (ry) ry.value = 1;
+            showToast('已填入 6:3:1，記得按儲存');
+        };
+
+        window.saveOracleSettings = async function () {
+            if (!can('oracle') && !authState.isAdmin) {
+                showToast('你沒有求神問卜管理的權限');
+                return;
+            }
+            const g = document.getElementById('oraGlobalEnabled');
+            const dl = parseInt((document.getElementById('oraDailyLimit') || {}).value, 10);
+            const rs = parseInt((document.getElementById('oraRatioSheng') || {}).value, 10);
+            const rx = parseInt((document.getElementById('oraRatioXiao') || {}).value, 10);
+            const ry = parseInt((document.getElementById('oraRatioYin') || {}).value, 10);
+            if (!Number.isFinite(dl) || dl < 1 || dl > 20) { showToast('每日上限請填 1～20 的整數'); return; }
+            if (!Number.isFinite(rs) || rs < 0) { showToast('聖筊比重請填 0 以上的整數'); return; }
+            if (!Number.isFinite(rx) || rx < 0) { showToast('笑筊比重請填 0 以上的整數'); return; }
+            if (!Number.isFinite(ry) || ry < 0) { showToast('陰筊比重請填 0 以上的整數'); return; }
+            if (rs + rx + ry <= 0) { showToast('三種籤的比重不能都是 0'); return; }
+            const payload = {
+                oracleEnabled: !!(g && g.checked),
+                oracleDailyLimit: dl,
+                oracleRatioSheng: rs,
+                oracleRatioXiao: rx,
+                oracleRatioYin: ry,
+            };
+            try {
+                await update(ref(db, 'settings'), payload);
+                /* 本機先套用，避免等 snapshot 回來 */
+                oracleAdminState.globalEnabled = payload.oracleEnabled;
+                oracleAdminState.dailyLimit = dl;
+                oracleAdminState.ratioSheng = rs;
+                oracleAdminState.ratioXiao = rx;
+                oracleAdminState.ratioYin = ry;
+                applyOracleVisibility();
+                showToast('已儲存求神問卜設定 ✅');
+            } catch (e) {
+                console.error('儲存求神問卜設定失敗:', e);
+                showToast('儲存失敗，請確認權限');
+            }
+        };
+
+        /* 成員列表：用量、占卜開關、重置 */
+        async function renderOracleMemberList() {
+            const box = document.getElementById('oracleMemberList');
+            if (!box) return;
+            const all = memberState.members || {};
+            const uids = Object.keys(all).sort((a, b) => (all[a].joinedAt || 0) - (all[b].joinedAt || 0));
+            if (!uids.length) {
+                box.innerHTML = '<div class="empty-text">尚無成員登入紀錄<br>請成員先用 Google 登入一次</div>';
+                return;
+            }
+            const day = oracleToday();
+            const limit = oracleDailyLimit();
+            /* 讀所有人的今日用量 */
+            const usages = {};
+            await Promise.all(uids.map(async function (uid) {
+                try {
+                    const snap = await get(ref(db, oracleUsagePath(uid, day)));
+                    const n = parseInt(snap.val(), 10);
+                    usages[uid] = (Number.isFinite(n) && n >= 0) ? n : 0;
+                } catch (e) { usages[uid] = 0; }
+            }));
+
+            box.innerHTML = uids.map(function (uid) {
+                const m = all[uid] || {};
+                const nick = String(m.nickname || '').trim();
+                const gname = m.realName || m.outsideName || m.email || '（無名稱）';
+                const label = nick || gname;
+                const used = usages[uid] || 0;
+                const on = m.oracleEnabled !== false;
+                const full = used >= limit;
+                return `<div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border-line);border-radius:var(--radius-md);background:var(--surface-2);margin-bottom:6px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:120px;">
+                        <div style="font-size:0.88rem;font-weight:700;color:var(--text-main);">${escapeHtml(label)}</div>
+                        <div style="font-size:0.72rem;color:var(--text-sub);">今日已問 ${used} / ${limit} 次${full ? '（已滿）' : ''}</div>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:5px;font-size:0.8rem;color:var(--text-main);cursor:pointer;">
+                        <input type="checkbox" ${on ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--poke-purple);"
+                               onchange="toggleMemberOracle('${escapeJsStr(uid)}', this.checked)">
+                        占卜
+                    </label>
+                    <button type="button" class="action-btn btn-secondary" style="padding:5px 10px;font-size:0.76rem;"
+                            onclick="resetMemberOracleUsage('${escapeJsStr(uid)}')">重置次數</button>
+                </div>`;
+            }).join('');
+        }
+
+        window.toggleMemberOracle = async function (uid, enabled) {
+            if (!can('oracle') && !authState.isAdmin) {
+                showToast('你沒有求神問卜管理的權限');
+                return;
+            }
+            try {
+                await set(ref(db, 'members/' + uid + '/oracleEnabled'), enabled === true);
+                /* 本機先套用（自己的情況） */
+                if (memberState.members) {
+                    if (!memberState.members[uid]) memberState.members[uid] = {};
+                    memberState.members[uid].oracleEnabled = enabled === true;
+                }
+                applyOracleVisibility();
+                showToast(enabled ? '已開啟該成員的占卜' : '已關閉該成員的占卜');
+                renderOracleMemberList();
+            } catch (e) {
+                console.error('切換占卜開關失敗:', e);
+                showToast('操作失敗，請確認權限');
+                renderOracleMemberList();
+            }
+        };
+
+        window.resetMemberOracleUsage = async function (uid) {
+            if (!can('oracle') && !authState.isAdmin) {
+                showToast('你沒有求神問卜管理的權限');
+                return;
+            }
+            try {
+                await oracleUsageWrite(uid, oracleToday(), 0);
+                /* 清掉對方瀏覽器裡的快取用量 */
+                await set(ref(db, 'members/' + uid + '/oracleUsageResetAt'), Date.now());
+                showToast('已將該成員今天的占卜次數歸零');
+                renderOracleMemberList();
+            } catch (e) {
+                console.error('重置次數失敗:', e);
+                showToast('重置失敗，請確認權限');
+            }
+        };
+        /* 掛到 window：方便診斷與自動化測試 */
+        window.renderOracleMemberList = renderOracleMemberList;
+        window.oracleEnabledForMe = oracleEnabledForMe;
+        window.applyOracleVisibility = applyOracleVisibility;
 
         /* ==================== 我的球庫篩選 ====================
            需求（使用者）：篩選按鈕 → 廠牌（資料庫有的）／球路（單手 雙手 飛碟）／磅數
