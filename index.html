@@ -5075,6 +5075,27 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             <label>🎯 場次池列表與數值設定：</label>
             <div id="poolListContainer" style="margin-bottom: 14px;"></div>
 
+            <!-- 🗓️ 半年制重置（管理員填日期，到期自動把所有場次池歸 0） -->
+            <div id="poolResetBox" style="font-size: 0.88rem; color: var(--text-mid); font-weight: 800; margin-bottom: 14px; background: var(--surface-2); padding: 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-line);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                    <label for="poolResetDateInput" style="margin:0;">🗓️ 下次重置日期：</label>
+                    <span id="poolResetLastText" style="color:var(--text-faint); font-size:0.8rem;">尚未設定重置日</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <input type="date" id="poolResetDateInput" style="flex:1; min-width:160px; min-height:42px; font-size:1.05rem; font-weight:900;">
+                    <button type="button" class="action-btn btn-secondary" style="flex:none;" onclick="resetPoolResetDateDefault()">📅 預設半年節點</button>
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-faint); font-weight:700; margin-top:8px; line-height:1.5;">
+                    到達當天會<b>自動把所有場次池歸 0</b>，並從當天起重新累積每日增加量（歸零當天就算）。<br>
+                    重置後日期會自動推到下一個半年節點（6/30 或 12/31），形成半年循環。<br>
+                    <span id="poolResetHistoryText" style="display:block; margin-top:4px;"></span>
+                </div>
+                <div class="btn-action" style="margin-top:10px; gap:8px;">
+                    <button type="button" class="action-btn btn-primary" style="flex:1;" onclick="savePoolResetDate()">💾 儲存重置日期</button>
+                    <button type="button" class="action-btn btn-danger" style="flex:1;" onclick="manualResetPoolsNow()">🔄 立即把所有場次池歸 0</button>
+                </div>
+            </div>
+
             <div class="btn-action" style="margin-top: 16px;">
                 <button type="button" class="action-btn btn-purple" style="flex:1;" onclick="addNewPool()">➕ 新增場次池</button>
                 <button type="button" class="action-btn btn-primary" style="flex:1;" onclick="savePoolsFromModal()">💾 儲存修改</button>
@@ -5326,6 +5347,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getDatabase, ref, set, onValue, off, remove, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithCredential, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        /* 場次池「每日結算 + 半年制重置」規則（與排程腳本共用同一份，避免兩邊漂移） */
+        import { applyPoolDailyUpdate, manualPoolReset, needsPoolReset, isValidResetDate, nextHalfYearFromToday, POOL_RESET_DEFAULT_DATE } from "./scripts/pool_reset.js?v=20261231a";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
@@ -11662,25 +11685,26 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
 
         /* ==================== 5. 場次池與本次場次扣點邏輯 ==================== */
+        /* 每日跨日結算 + 半年制重置。
+         *
+         * 規則寫在 scripts/pool_reset.js（由 scripts/pool_reset_src.mjs 產生），
+         * 排程腳本 scripts/pool_reset_job.mjs 也 import 同一份 → 兩邊不會漂移。
+         *
+         * ⚠️ 這裡以前是自己刻一份「跨幾天就加幾次」的邏輯，現在改成共用模組，
+         *    行為有一個重要差異：以前每次 onValue 都會無條件 set()，
+         *    現在只在「真的有變化」時才寫回（避免無意義的寫入與觸發連鎖）。
+         */
         function checkAndApplyDailyAutoIncrement(data) {
             if (!data || !data.pools) return data;
-            if (data.dailyIncrement === undefined) data.dailyIncrement = 3;
             const todayStr = getTodayDateString();
-            if (!data.lastUpdatedDate) {
-                data.lastUpdatedDate = todayStr;
-                return data;
-            }
-            if (data.lastUpdatedDate < todayStr) {
-                const d1 = new Date(data.lastUpdatedDate + 'T00:00:00');
-                const d2 = new Date(todayStr + 'T00:00:00');
-                const diffDays = Math.max(1, Math.round((d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24)));
-                const incVal = Number(data.dailyIncrement);
-                const validInc = isNaN(incVal) ? 3 : incVal;
-                data.pools.forEach(pool => {
-                    pool.count = (Number(pool.count) || 0) + (diffDays * validInc);
-                });
-                data.lastUpdatedDate = todayStr;
-                set(DB_REFS.matchPools, data);
+            const res = applyPoolDailyUpdate(data, todayStr, new Date().toISOString());
+            if (res.changed) {
+                /* 只有有 pool / matchusage 權限的人能寫回 Firebase。
+                 * 沒有權限的訪客只是讀取並看到最新數字，不會寫入（避免被規則擋下）。 */
+                if (can('pool') || can('matchusage') || authState.isAdmin) {
+                    set(DB_REFS.matchPools, res.data);
+                }
+                return res.data;
             }
             return data;
         }
@@ -12084,8 +12108,115 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     <button type="button" class="btn-danger" style="padding:4px 8px; font-size:0.8rem;" onclick="deletePool('${pool.id}')">🗑️</button>
                 </div>
             `).join('');
+            renderPoolResetFields();
             updatePoolsUI();
         }
+
+        /* ---------- 半年制重置：後台 UI 欄位 ---------- */
+        function renderPoolResetFields() {
+            const data = state.matchPoolsData || {};
+            const dateInp = document.getElementById('poolResetDateInput');
+            if (dateInp) dateInp.value = data.resetDate || '';
+
+            const lastEl = document.getElementById('poolResetLastText');
+            if (lastEl) {
+                if (data.resetDate) {
+                    const lastTxt = data.lastResetDate ? `，上次重置 ${data.lastResetDate}` : '';
+                    lastEl.textContent = `下次重置 ${data.resetDate}${lastTxt}`;
+                } else {
+                    lastEl.textContent = '尚未設定重置日';
+                }
+            }
+
+            const histEl = document.getElementById('poolResetHistoryText');
+            if (histEl) {
+                const hist = Array.isArray(data.resetHistory) ? data.resetHistory.slice().reverse() : [];
+                if (hist.length === 0) {
+                    histEl.textContent = '';
+                } else {
+                    const lines = hist.slice(0, 5).map(h => {
+                        const reason = h.reason === 'manual' ? '（手動）' : (h.reason === 'auto' ? '（自動）' : '');
+                        return `${h.date}${reason}`;
+                    });
+                    histEl.textContent = '重置紀錄：' + lines.join('、') + (hist.length > 5 ? ` 等 ${hist.length} 筆` : '');
+                }
+            }
+        }
+
+        /* 把重置日期存進 Firebase。
+         * opts.afterSave：存成功後的額外動作（例如關閉彈窗）。
+         * 日期在今天（含）以前 → 視為「立即歸零一次」，先跳確認視窗。 */
+        window.savePoolResetDate = function(opts = {}) {
+            if (!requirePerm('pool','場次管理')) return;
+            if (!state.matchPoolsData || !state.matchPoolsData.pools) return;
+            const dateInp = document.getElementById('poolResetDateInput');
+            const val = dateInp ? String(dateInp.value || '').trim() : '';
+
+            if (val && !isValidResetDate(val)) {
+                showToast('重置日期格式不正確！');
+                return;
+            }
+
+            const today = getTodayDateString();
+            /* 把今天以前的日期視為「立即歸零一次」：
+               管理員把日期往回調 → 就是想現在重置 → 這裡直接套用手動歸零。 */
+            if (val && val <= today) {
+                showConfirm(
+                    `重置日期 ${val} 已經到期，將會立即把所有場次池歸 0（並從當天起重新累積）。要繼續嗎？`,
+                    () => {
+                        const res = manualPoolReset(
+                            { ...state.matchPoolsData, resetDate: val },
+                            today, new Date().toISOString(), 'manual'
+                        );
+                        state.matchPoolsData = res.data;
+                        set(DB_REFS.matchPools, state.matchPoolsData);
+                        renderPoolListModal();
+                        showToast('🔄 已把所有場次池歸 0！');
+                        if (typeof opts.afterSave === 'function') opts.afterSave();
+                    },
+                    null,
+                    '⚠️ 立即歸零確認',
+                    { danger: true, okText: '確定歸零' }
+                );
+                return;
+            }
+
+            state.matchPoolsData.resetDate = val;
+            state.matchPoolsData.lastUpdatedDate = today;
+            set(DB_REFS.matchPools, state.matchPoolsData);
+            renderPoolResetFields();
+            showToast(val ? `🗓️ 已設定重置日期：${val}` : '已清除重置日期（不再自動歸零）');
+            if (typeof opts.afterSave === 'function') opts.afterSave();
+        };
+
+        /* 「預設半年節點」：填入離今天最近的半年節點（6/30 或 12/31） */
+        window.resetPoolResetDateDefault = function() {
+            if (!requirePerm('pool','場次管理')) return;
+            const next = nextHalfYearFromToday(getTodayDateString());
+            const dateInp = document.getElementById('poolResetDateInput');
+            if (dateInp) dateInp.value = next;
+            savePoolResetDate();
+        };
+
+        /* 「立即把所有場次池歸 0」 */
+        window.manualResetPoolsNow = function() {
+            if (!requirePerm('pool','場次管理')) return;
+            if (!state.matchPoolsData || !state.matchPoolsData.pools) return;
+            const today = getTodayDateString();
+            showConfirm(
+                '確定要立即把所有場次池歸 0 嗎？（歸零後當天就會算當天的每日增加量）',
+                () => {
+                    const res = manualPoolReset(state.matchPoolsData, today, new Date().toISOString(), 'manual');
+                    state.matchPoolsData = res.data;
+                    set(DB_REFS.matchPools, state.matchPoolsData);
+                    renderPoolListModal();
+                    showToast('🔄 已把所有場次池歸 0！');
+                },
+                null,
+                '⚠️ 立即歸零確認',
+                { danger: true, okText: '確定歸零' }
+            );
+        };
 
         window.addNewPool = function() {
             if (!requirePerm('pool','場次管理')) return;
@@ -12117,6 +12248,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 if (nameInp) pool.name = nameInp.value.trim() || `場次池 ${idx + 1}`;
                 if (countInp) pool.count = Math.max(0, parseInt(countInp.value, 10) || 0);
             });
+            /* 重置日期也一起存（避免按了「儲存修改」後重置日期被重繪蓋掉）。
+               只有合法的未來日期才直接寫；過去日期交給「儲存重置日期」按鈕走歸零確認流程。 */
+            const resetInp = document.getElementById('poolResetDateInput');
+            if (resetInp) {
+                const rval = String(resetInp.value || '').trim();
+                if (!rval || (isValidResetDate(rval) && rval > getTodayDateString())) {
+                    state.matchPoolsData.resetDate = rval;
+                }
+            }
             state.matchPoolsData.lastUpdatedDate = getTodayDateString();
             set(DB_REFS.matchPools, state.matchPoolsData);
             closePoolManagementModal();
