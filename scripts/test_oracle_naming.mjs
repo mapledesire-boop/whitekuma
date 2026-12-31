@@ -43,6 +43,11 @@ ok(!s.includes('已儲存求神問卜設定'), '儲存 toast 已改名');
 const inComments = s.split('/*').length - 1;
 ok(inComments > 0, '仍保留程式碼註解（說明用途），這是允許的');
 
+console.log('\n【3-1】廟公解說');
+ok(visible.includes('讓廟公解說'), '有「讓廟公解說」');
+ok(!visible.includes('讓神明回應你'), '可見文字不含「讓神明回應你」');
+ok(s.includes('按「🔮 問」讓廟公解說'), '空狀態提示已改為「讓廟公解說」');
+
 console.log('\n【4】三個入口都要一致');
 ok(s.includes('<h3 style="color: var(--poke-purple);">🔮 聖手插旗</h3>'),
   '首頁區塊標題是「聖手插旗」');
