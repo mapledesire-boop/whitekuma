@@ -1655,6 +1655,19 @@
             margin-top:8px;line-height:1.6;
         }
         .or-counter.is-warn{color:var(--warn-text);font-weight:700}
+        /* Pollinations BYOP 連接列 */
+        .or-poll-row{
+            margin-top:8px;display:flex;gap:8px;align-items:center;
+            justify-content:center;flex-wrap:wrap;font-size:0.76rem;
+            color:var(--text-faint);line-height:1.6;
+        }
+        .or-poll-row .or-poll-btn{
+            border:1px solid var(--border-line);background:var(--surface-3);
+            color:var(--text-soft);border-radius:999px;padding:5px 12px;
+            font-size:0.76rem;cursor:pointer;font-family:inherit;
+        }
+        .or-poll-row .or-poll-btn:hover{background:var(--surface-2)}
+        .or-poll-row .or-poll-ok{color:var(--ok-text,var(--text-soft));font-weight:700}
         /* 額度用完時的「問」按鈕：表現廟公在打盹 */
         .action-btn.is-tired{
             background:var(--surface-3);border-color:var(--border-line);
@@ -3633,6 +3646,24 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 <button type="button" class="action-btn btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="resetOracleRatio()">恢復 6:3:1</button>
             </div>
 
+            <!-- Pollinations App Key（pk_） -->
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-main);margin:16px 0 8px 0;">
+                🔑 Pollinations App Key
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 10px 0;line-height:1.7;">
+                免填也能用。填了之後，隊友按「連接我的帳號」時，同意頁會顯示本站名稱、<br>
+                流量也會歸因到本站（<strong>公開的 client_id，可以放在前端</strong>）。<br>
+                在 <a href="https://enter.pollinations.ai/keys?tab=app" target="_blank" rel="noopener">Pollinations → Keys → App</a>
+                建立，Redirect URI 填本站網址（例如
+                <code>https://mapledesire-boop.github.io/whitekuma/</code>）。<br>
+                <strong>千萬不要把 <code>sk_</code> 開頭的密鑰填在這裡</strong>：那是秘密金鑰，
+                填進資料庫等於公開。BYOP 的密鑰只存在使用者自己的瀏覽器裡。
+            </p>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <input type="text" id="oraPollAppKey" placeholder="pk_…（可留空）"
+                       style="flex:1;padding:8px 10px;border:1px solid var(--border-line);border-radius:var(--radius-sm);background:var(--surface-1);color:var(--text-main);font-size:0.9rem;font-family:ui-monospace,monospace;">
+            </div>
+
             <div class="btn-action" style="margin-top: 10px;margin-bottom: 18px;">
                 <button type="button" class="action-btn btn-primary" onclick="saveOracleSettings()">💾 儲存設定</button>
             </div>
@@ -4718,6 +4749,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
 
             <div class="or-counter" id="oracleCounter"></div>
 
+            <!-- Pollinations BYOP：連接自己的帳號 → 額度變成「每人一份」，
+                 不再是整個館的共用 WiFi 共用一份（免鑰額度是 per IP）。 -->
+            <div class="or-poll-row" id="oraclePollRow"></div>
+
             <div class="lb-actions">
                 <button type="button" class="action-btn btn-secondary" onclick="closeOracleModal()">關閉</button>
             </div>
@@ -5360,6 +5395,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithCredential, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         /* 場次池「每日結算 + 半年制重置」規則（與排程腳本共用同一份，避免兩邊漂移） */
         import { applyPoolDailyUpdate, manualPoolReset, needsPoolReset, isValidResetDate, nextHalfYearFromToday, normalizeResetNodes, POOL_RESET_DEFAULT_DATE } from "./scripts/pool_reset.js?v=20261231b";
+        /* 求神問卜：Pollinations BYOP（使用者授權）規則（與 Node 測試共用同一份，避免兩邊漂移） */
+        import { POLL_ENTER_URL, POLL_GEN_URL, POLL_TOKEN_KEY, POLL_VERIFIER_KEY, POLL_STATE_KEY, POLL_DEFAULT_EXPIRY_DAYS, POLL_FREE_TEXT_MODELS, POLL_PAID_TEXT_MODELS, buildAuthorizeUrl, challengeFor, parseCallback, randomState, randomVerifier, tokenExpiryMs, tokenUsable, classifyError, parseRetrySeconds, pickModel, modelAllowedByToken, quotaMessage, redirectUriAllowed } from "./scripts/pollinations_byop.js?v=20261231b";
 
         /* ==================== 1. Firebase 初始化與節點設定 ==================== */
         /* ===== 切換正式 / 測試資料庫：只改下面 USE_TEST_DB 這一行 ===== */
@@ -5674,7 +5711,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             bindGatedListener('bowlingBalls', DB_REFS.bowlingBalls, onBowlingBallsSnap);
         }
         const eventState = { open: null };
-        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false };
+        const settingsState = { drawMode: 'manual', theme: 'classic', layout: 'classic', ready: false, mealAutoRegular: false, pollinationsAppKey: '' };
 
         /* ==================== 求神問卜（AI 神諭）設定 ====================
            後台可調的項目：
@@ -7173,6 +7210,10 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             settingsState.layout = applyLayout(v.layout || 'classic');
             /* 常態帶入全部常客：開啟後每一場的用餐名單都自動含常客 */
             settingsState.mealAutoRegular = v.mealAutoRegular === true;
+            /* Pollinations App Key（pk_）：公開的 client_id，用於 BYOP 同意頁顯示
+               app 名稱與流量歸因。留空 BYOP 仍可運作（同意頁改顯示網域）。 */
+            settingsState.pollinationsAppKey = (v.pollinationsAppKey && String(v.pollinationsAppKey).trim())
+                ? String(v.pollinationsAppKey).trim() : '';
             /* 求神問卜後台設定（使用者需求 2026-12-31） */
             const dl = parseInt(v.oracleDailyLimit, 10);
             oracleAdminState.dailyLimit = (Number.isFinite(dl) && dl > 0) ? dl : 3;
@@ -16162,6 +16203,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 el.textContent = '🔮 今日已問 ' + total + ' 次（每天最多 ' + oracleDailyLimit() + ' 次）';
                 if (btn && !btn.disabled) { btn.textContent = '🔮 問'; btn.classList.remove('is-tired'); }
             }
+            oracleRenderPollRow();
         }
 
         function oracleShowError(msg) {
@@ -16170,6 +16212,21 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
             el.style.display = 'block';
             el.textContent = msg;
+        }
+
+        /* BYOP 連接列：顯示目前是否已連接自己的 Pollinations 帳號。
+           已連接 → 顯示「額度每人一份」+ 中斷按鈕；
+           未連接 → 顯示「連接自己的帳號，額度就不會跟整館共用」。 */
+        function oracleRenderPollRow() {
+            const row = document.getElementById('oraclePollRow');
+            if (!row) return;
+            if (oraclePollConnected()) {
+                row.innerHTML = '<span class="or-poll-ok">已連接你的 Pollinations 帳號（額度每人一份）</span>'
+                    + '<button type="button" class="or-poll-btn" onclick="oraclePollDisconnect()">中斷連線</button>';
+            } else {
+                row.innerHTML = '<span>免費額度是整個館共用 WiFi 共用的，連接自己的帳號就不會互相消耗</span>'
+                    + '<button type="button" class="or-poll-btn" onclick="oraclePollConnectAsync()">連接我的帳號</button>';
+            }
         }
 
         /* 把 AI 回應的 Markdown 轉成安全的 HTML。
@@ -16282,29 +16339,200 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         }
 
         /* 呼叫免費 AI（Pollinations，免鑰、瀏覽器直連） */
+
+        /* ==================== Pollinations BYOP（使用者授權） ====================
+           為什麼需要這一層（2026-12-31 實測確認）：
+             免鑰端點 text.pollinations.ai 的每日額度是「per network（per IP）」，
+             不是 per user。保齡球館全館共用一個 WiFi → 30 則是全館共用，
+             用完後整館都問不到，看起來就像「每次都是陰」。
+             有 key 時額度變成 per account（免費模型 20 RPM / 2000 per 24h），
+             官方更明講：BYOP 每個使用者有自己一份額度，
+             「including when the app sends requests from a shared IP」。
+
+           為什麼密鑰不會外洩：
+             sk_ 是 secret key，官方明令不可放進瀏覽器或 repo。
+             這裡走 BYOP：使用者自己在瀏覽器授權，拿到自己那把 scoped sk_，
+             只存在他的 sessionStorage（關掉分���即失效）。
+             站台端（Firebase / GitHub Pages）完全沒有這把 key。
+             PKCE 不需要 client secret → 純靜態站也能做
+             （token endpoint 的 token_endpoint_auth_methods_supported = ["none"]）。
+
+           沒有 BYOP 時：照舊走免鑰端點（只是館內共用 IP，額度會互相消耗）。
+           有 BYOP 時：走 gen.pollinations.ai，每人有自己的額度。 */
+
+        /* App Key（pk_）：公開的 client_id，只用來顯示 app 名稱與流量歸因。
+           沒有也能用（同意頁會顯示網域），但建立 App Key 必須先有 Pollinations 帳號，
+           所以後台可設定；留空則 BYOP 仍可運作。 */
+        function oraclePollAppKey() {
+            try {
+                const v = settingsState.pollinationsAppKey;
+                return (v && String(v).trim()) ? String(v).trim() : '';
+            } catch (e) { return ''; }
+        }
+
+        /* sessionStorage 存取（BYOP token 只放這裡，不進 localStorage、不進 Firebase） */
+        function oraclePollTokenGet() {
+            try {
+                const raw = sessionStorage.getItem(POLL_TOKEN_KEY);
+                if (!raw) return null;
+                const t = JSON.parse(raw);
+                return (t && t.access_token) ? t : null;
+            } catch (e) { return null; }
+        }
+        function oraclePollTokenSet(token) {
+            try { sessionStorage.setItem(POLL_TOKEN_KEY, JSON.stringify(token)); } catch (e) { }
+        }
+        function oraclePollTokenClear() {
+            try { sessionStorage.removeItem(POLL_TOKEN_KEY); } catch (e) { }
+        }
+        /* 目前有沒有可用的 BYOP token */
+        function oraclePollConnected() {
+            const t = oraclePollTokenGet();
+            return !!t && tokenUsable(t);
+        }
+
+        /* 開始授權：導向 Pollinations 同意頁。
+           回到本站後由 oraclePollHandleCallback() 換 token。
+           codeChallenge 需要 await crypto.subtle，所以是 async。 */
+        /* redirect_uri：去掉 query 與 hash，只留 origin + pathname。
+           GitHub Pages 是 /whitekuma/ → https://mapledesire-boop.github.io/whitekuma/
+           code 回來時會帶 ?code=...，換完 token 就用 history.replaceState 清掉。 */
+        function oraclePollRedirectUri() {
+            return location.origin + location.pathname;
+        }
+
+        async function oraclePollConnectAsync() {
+            try {
+                const appKey = oraclePollAppKey();
+                const redirectUri = oraclePollRedirectUri();
+                if (!redirectUriAllowed(redirectUri, !!appKey)) {
+                    oracleShowError('目前的網址不能當作授權回傳位置，請改用正式網址');
+                    return;
+                }
+                const verifier = randomVerifier();
+                const state = randomState();
+                sessionStorage.setItem(POLL_VERIFIER_KEY, verifier);
+                sessionStorage.setItem(POLL_STATE_KEY, state);
+                const url = buildAuthorizeUrl({
+                    clientId: appKey,
+                    redirectUri: redirectUri,
+                    state: state,
+                    codeChallenge: await challengeFor(verifier),
+                    scope: 'profile usage',
+                    models: 'text',
+                    expiry: POLL_DEFAULT_EXPIRY_DAYS,
+                });
+                location.href = url;
+            } catch (e) {
+                oracleShowError('無法開始授權：' + (e && e.message ? e.message : '未知錯誤'));
+            }
+        }
+
+        /* 從網址上的 code 換 token（PKCE，不需要 client secret） */
+        async function oraclePollHandleCallback() {
+            const cb = parseCallback(location.search);
+            if (!cb.code && !cb.error) return false;
+            try {
+                if (cb.error) {
+                    oracleShowError('授權未完成：' + cb.error);
+                    history.replaceState({}, '', location.pathname);
+                    return false;
+                }
+                const expected = sessionStorage.getItem(POLL_STATE_KEY);
+                if (!expected || cb.state !== expected) {
+                    oracleShowError('授權驗證失敗（state 不符），請重新授權');
+                    history.replaceState({}, '', location.pathname);
+                    return false;
+                }
+                const verifier = sessionStorage.getItem(POLL_VERIFIER_KEY);
+                sessionStorage.removeItem(POLL_STATE_KEY);
+                sessionStorage.removeItem(POLL_VERIFIER_KEY);
+                history.replaceState({}, '', location.pathname);
+                if (!verifier) {
+                    oracleShowError('找不到授權資料，請重新授權');
+                    return false;
+                }
+                const res = await fetch(POLL_ENTER_URL + '/api/oauth/token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        grant_type: 'authorization_code',
+                        code: cb.code,
+                        client_id: oraclePollAppKey(),
+                        redirect_uri: oraclePollRedirectUri(),
+                        code_verifier: verifier,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    oracleShowError('換取授權失敗：' + (data.error_description || data.error || res.status));
+                    return false;
+                }
+                oraclePollTokenSet({
+                    access_token: data.access_token,
+                    expires_at: tokenExpiryMs(data, POLL_DEFAULT_EXPIRY_DAYS),
+                    scope: data.scope || '',
+                });
+                oracleUpdateCounter();
+                showToast('已連接 Pollinations 帳號 ✅');
+                return true;
+            } catch (e) {
+                oracleShowError('授權失敗：' + (e && e.message ? e.message : '未知錯誤'));
+                return false;
+            }
+        }
+
+        /* 中斷既有連線 */
+        function oraclePollDisconnect() {
+            oraclePollTokenClear();
+            oracleUpdateCounter();
+            showToast('已中斷 Pollinations 連線');
+        }
+
         async function oracleAskAI(persona, question) {
             const ctl = new AbortController();
             const timer = setTimeout(() => ctl.abort(), 30000);
+            /* 2026-12-31：有 BYOP 授權 → 走 gen.pollinations.ai（每人自己的額度）；
+               沒有 → 走免鑰端點（額度是 per IP，館內共用 WiFi 會互相消耗）。 */
+            const pollToken = oraclePollConnected() ? oraclePollTokenGet() : null;
+            const useByop = !!pollToken;
+            const reqUrl = useByop
+                ? (POLL_GEN_URL + '/v1/chat/completions')
+                : ('https://text.pollinations.ai/' + encodeURIComponent(persona.model));
+            const reqHeaders = { 'Content-Type': 'application/json' };
+            if (useByop) reqHeaders['Authorization'] = 'Bearer ' + pollToken.access_token;
+            const reqBody = {
+                model: persona.model,
+                messages: [
+                    { role: 'system', content: oraclePersonaPrompt(persona) },
+                    { role: 'user', content: question }
+                ],
+            };
+            /* 免鑰端點才需要 referrer 與 private（不記錄這次提問的內容）。
+               BYOP 走自己的帳戶，不用帶。 */
+            if (!useByop) {
+                reqBody.referrer = 'https://mapledesire-boop.github.io/whitekuma/';
+                reqBody.private = true;
+            }
             try {
-                const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(persona.model), {
+                const res = await fetch(reqUrl, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: reqHeaders,
                     signal: ctl.signal,
-                    body: JSON.stringify({
-                        model: persona.model,
-                        messages: [
-                            { role: 'system', content: oraclePersonaPrompt(persona) },
-                            { role: 'user', content: question }
-                        ],
-                        private: true,
-                        referrer: 'https://mapledesire-boop.github.io/whitekuma/'
-                    })
+                    body: JSON.stringify(reqBody)
                 });
                 let data = null;
                 try { data = await res.json(); } catch (e) { }
                 if (!data || !data.choices || !data.choices.length) {
                     const code = (data && data.error && data.error.code) || '';
                     const m = (data && data.error && data.error.message) || '';
+                    /* BYOP：token 失效／沒授權 → 請使用者重新授權（不是額度問題） */
+                    if (useByop && res.status === 401) {
+                        oraclePollTokenClear();
+                        const err = new Error('你的 Pollinations 授權已失效，請重新連線後再問 🙏');
+                        err.oracleNeedReauth = true;
+                        throw err;
+                    }
                     /* 免費額度用盡：無論是 code=FREE_LIMIT 或 HTTP 402 */
                     if (code === 'FREE_LIMIT' || res.status === 402) {
                         /* Retry-After header 優先；沒有就去訊息裡找「Retry after Ns」 */
@@ -16320,7 +16548,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                            兩者都要分開處理，否則每日額度用完時會一直自動重試、白白燒次數。 */
                         const daily = /(\d+)\s*repl(?:y|ies)\s*a\s*day/i.exec(m || '');
                         if (daily) {
-                            const err = new Error('神明今天的力氣用完了（免費 AI 每日額度已用完，明天會恢復），今天就不解籤了 🙏');
+                            const err = new Error(quotaMessage('daily'));
+                            err.oracleDailyLimitReached = true;
+                            err.oracleWait = 0;
+                            throw err;
+                        }
+                        /* 有 key 時餘額不足 → 也是「今天不解籤」，但要講清楚是餘額問題 */
+                        if (useByop && (code === 'INSUFFICIENT_BALANCE' || code === 'KEY_BUDGET_EXHAUSTED'
+                            || code === 'QUEST_POLLEN_ONLY' || code === 'QUEST_POLLEN_RESTRICTED')) {
+                            const err = new Error(quotaMessage('balance'));
                             err.oracleDailyLimitReached = true;
                             err.oracleWait = 0;
                             throw err;
@@ -16608,6 +16844,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (rs) rs.value = oracleAdminState.ratioSheng;
             if (rx) rx.value = oracleAdminState.ratioXiao;
             if (ry) ry.value = oracleAdminState.ratioYin;
+            const pk = document.getElementById('oraPollAppKey');
+            if (pk) pk.value = settingsState.pollinationsAppKey || '';
             renderOracleMemberList();
         };
         window.closeOracleAdminModal = function () {
@@ -16639,12 +16877,20 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (!Number.isFinite(rx) || rx < 0) { showToast('笑筊比重請填 0 以上的整數'); return; }
             if (!Number.isFinite(ry) || ry < 0) { showToast('陰筊比重請填 0 以上的整數'); return; }
             if (rs + rx + ry <= 0) { showToast('三種籤的比重不能都是 0'); return; }
+            /* Pollinations App Key（pk_）：公開的 client_id，可放前端。
+               只接受 pk_ 前綴，擋掉 sk_（秘密金鑰填進資料庫＝公開）。 */
+            const pkRaw = String((document.getElementById('oraPollAppKey') || {}).value || '').trim();
+            if (pkRaw && !/^pk_/.test(pkRaw)) {
+                showToast('Pollinations App Key 必須以 pk_ 開頭（sk_ 是秘密金鑰，不能填在這裡）');
+                return;
+            }
             const payload = {
                 oracleEnabled: !!(g && g.checked),
                 oracleDailyLimit: dl,
                 oracleRatioSheng: rs,
                 oracleRatioXiao: rx,
                 oracleRatioYin: ry,
+                pollinationsAppKey: pkRaw,
             };
             try {
                 await update(ref(db, 'settings'), payload);
@@ -16654,7 +16900,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 oracleAdminState.ratioSheng = rs;
                 oracleAdminState.ratioXiao = rx;
                 oracleAdminState.ratioYin = ry;
+                settingsState.pollinationsAppKey = pkRaw;
                 applyOracleVisibility();
+                oracleRenderPollRow();
                 showToast('已儲存求神問卜設定 ✅');
             } catch (e) {
                 console.error('儲存求神問卜設定失敗:', e);
@@ -16753,6 +17001,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         };
         /* 掛到 window：方便診斷與自動化測試 */
         window.renderOracleMemberList = renderOracleMemberList;
+        /* BYOP 連接列的按鈕（HTML onclick 用） */
+        window.oraclePollConnectAsync = oraclePollConnectAsync;
+        window.oraclePollDisconnect = oraclePollDisconnect;
         window.oracleEnabledForMe = oracleEnabledForMe;
         window.applyOracleVisibility = applyOracleVisibility;
 
@@ -18308,6 +18559,11 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         initReviewAuthorTags();
         renderSignup();
         startDeadlineWatcher();
+
+        /* Pollinations BYOP：頁面載入時若有 OAuth callback（?code=...）就換 token。
+           換完把網址清乾淨，避免重新整理時重複交換（code 只能用一次）。 */
+        oraclePollHandleCallback().catch(() => {});
+        oracleRenderPollRow();
 
         /* 規格數字（從資料庫算，資料更新會跟著變） */
         updateBallSpecCount().catch(() => {});
