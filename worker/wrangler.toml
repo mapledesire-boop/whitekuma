@@ -2,6 +2,9 @@ name = "whitekuma-oracle-proxy"
 main = "oracle-proxy.js"
 compatibility_date = "2026-12-31"
 workers_dev = true
+# 館方的正式 Cloudflare 帳號。subdomain 是 `whitekuma`，
+# 所以正式網址為 https://whitekuma-oracle-proxy.whitekuma.workers.dev
+account_id = "7d2f6ac004884db3a5de0f0a637ac7f3"
 
 [observability]
 enabled = true
