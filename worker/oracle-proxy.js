@@ -431,7 +431,9 @@ export default {
            Gemini 可以用 API key，也可以用 service account（更安全，沒有 key 可偷）。 */
         const attempts = [];
         if (env.GEMINI_KEY || env.GEMINI_SERVICE_ACCOUNT_JSON) {
-            attempts.push({ provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-2.5-flash-lite' });
+            /* 2026-12-31 實測：gemini-2.5-flash-lite 對新使用者回 404
+               "no longer available to new users"，改用實測可用的型號。 */
+            attempts.push({ provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-3.5-flash-lite' });
         }
         if (env.GROQ_KEY) {
             attempts.push({ provider: 'groq', model: env.GROQ_MODEL || 'qwen/qwen3.8-27b', key: env.GROQ_KEY });

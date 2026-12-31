@@ -224,7 +224,7 @@ console.log('\n【5】呼叫 Gemini 的請求形狀（service account 路線）'
     if (geminiCall) {
         ok(geminiCall.headers.Authorization === 'Bearer ya29.tok', '用 Bearer access token');
         ok(!geminiCall.headers['x-goog-api-key'], '沒有帶 API key（service account 路線）');
-        ok(geminiCall.url.includes('gemini-2.5-flash-lite'), '用預設模型');
+        ok(geminiCall.url.includes('gemini-3.5-flash-lite'), '用預設模型');
         ok(geminiCall.body.contents[0].parts[0].text === '我該打幾號球', 'body 有問題');
         ok(geminiCall.body.system_instruction.parts[0].text === '你是神明', 'body 有系統提示');
     }

@@ -42,10 +42,16 @@ export const POLL_TEXT_BASE = 'https://text.pollinations.ai';
 export const POLL_GEN_URL = 'https://gen.pollinations.ai';
 
 /* Gemini 免費層可用的模型（依官方 models 文件，取最快的 flash 家族）
-   籤詩只要短回應，flash-lite 夠用且額度最寬鬆。 */
+   籤詩只要短回應，flash-lite 夠用且額度最寬鬆。
+
+   ⚠️ 2026-12-31 實測：gemini-2.5-flash-lite 對「新使用者」回
+   404 "no longer available to new users"，所以舊清單整組失效。
+   改用實測回 200 的 gemini-3.5-flash-lite / gemini-3.1-flash-lite，
+   並保留 gemini-flash-lite-latest 作為指向最新 lite 的自動別名。 */
 export const GEMINI_MODELS = [
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-flash-lite-latest',
 ];
 
 /* Groq 免費層的模型（官方 rate-limits 表列出 RPD 100 的）
