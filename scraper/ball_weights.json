@@ -64478,7 +64478,7 @@
  },
  "roto_grip_hustle_etf_electric_blue_teal_fuchsia": {
   "brand": "Roto Grip",
-  "model": "Hustle ETF (Electric Blue Teal Fuchsia)",
+  "model": "Hustle ETF (Electric Blue/Teal/Fuchsia)",
   "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-etf-electric-blue-teal-fuchsia",
   "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
   "weights": {
@@ -70568,6 +70568,62 @@
    "16": {
     "rg": "2.490",
     "diff": "0.035",
+    "mbDiff": ""
+   }
+  }
+ },
+ "roto_grip_hustle_vp_vanilla_popsicle": {
+  "brand": "Roto Grip",
+  "model": "Hustle VP (Vanilla Popsicle)",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-vp",
+  "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+  "weights": {
+   "13": {
+    "rg": "2.630",
+    "diff": "0.009",
+    "mbDiff": ""
+   },
+   "14": {
+    "rg": "2.550",
+    "diff": "0.030",
+    "mbDiff": ""
+   },
+   "15": {
+    "rg": "2.530",
+    "diff": "0.030",
+    "mbDiff": ""
+   },
+   "16": {
+    "rg": "2.530",
+    "diff": "0.030",
+    "mbDiff": ""
+   }
+  }
+ },
+ "roto_grip_hustle_sos_soot_onyx_sky": {
+  "brand": "Roto Grip",
+  "model": "Hustle SOS (Soot/Onyx/Sky)",
+  "page": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-sos",
+  "coreImg": "https://www.bowwwl.com/sites/default/files/styles/ball_image_main/public/cores/roto-grip-hustle-core.png?itok=HEpzGdXw",
+  "weights": {
+   "13": {
+    "rg": "2.630",
+    "diff": "0.009",
+    "mbDiff": ""
+   },
+   "14": {
+    "rg": "2.550",
+    "diff": "0.030",
+    "mbDiff": ""
+   },
+   "15": {
+    "rg": "2.530",
+    "diff": "0.030",
+    "mbDiff": ""
+   },
+   "16": {
+    "rg": "2.530",
+    "diff": "0.030",
     "mbDiff": ""
    }
   }
