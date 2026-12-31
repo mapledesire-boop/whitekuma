@@ -14,8 +14,10 @@ const ROOT = path.resolve(__dirname, '..');
 const mod = await import(path.join(ROOT, 'scripts/pool_reset_src.mjs'));
 const {
   isValidResetDate, nextHalfYearDate, nextHalfYearFromToday, diffDays,
+  nextYearlyDate, nextNodeDate,
   needsPoolReset, applyPoolReset, manualPoolReset, applyPoolDailyUpdate,
-  poolCountAfterReset, POOL_RESET_HISTORY_LIMIT, POOL_RESET_DEFAULT_DATE,
+  poolCountAfterReset, normalizeResetNodes, dueResetNodes, nodeIsDue, nextResetDate,
+  POOL_RESET_HISTORY_LIMIT, POOL_RESET_DEFAULT_DATE, POOL_RESET_REPEATS,
 } = mod;
 
 let pass = 0, fail = 0;
@@ -63,16 +65,18 @@ eq(diffDays('2026-12-31', '2026-12-31'), 0, '同一天差 0 天');
 eq(diffDays('2027-02-28', '2027-03-01'), 1, '閏年 2/28 → 3/1');
 
 console.log('\n【4】是否到期需要歸零');
-ok(needsPoolReset(mkData({ resetDate: '2026-12-31' }), '2026-12-31') === true,
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year' }] }), '2026-12-31') === true,
   '今天 == 重置日 → 需要歸零');
-ok(needsPoolReset(mkData({ resetDate: '2026-12-31' }), '2027-01-05') === true,
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year' }] }), '2027-01-05') === true,
   '今天 > 重置日 → 需要歸零');
-ok(needsPoolReset(mkData({ resetDate: '2026-12-31' }), '2026-12-30') === false,
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year' }] }), '2026-12-30') === false,
   '今天 < 重置日 → 不需要');
-ok(needsPoolReset(mkData({ resetDate: '2026-12-31' }), '2026-12-31') === true,
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year' }] }), '2026-12-31') === true,
   '尚未重置過 → 需要');
-ok(needsPoolReset(mkData({ resetDate: '2026-12-31', lastResetDate: '2026-12-31' }), '2026-12-31') === false,
-  '已經針對這個重置日重置過 → 不重複歸零');
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year' }], lastResetDate: '2026-12-31' }), '2026-12-31') === true,
+  '節點到期就算有 lastResetDate 也仍要重置（改由節點的 done 旗標控制）');
+ok(needsPoolReset(mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year', done: true }] }), '2026-12-31') === false,
+  '已標記 done 的節點 → 不重複歸零');
 ok(needsPoolReset(mkData({}), '2026-12-31') === false,
   '沒設定重置日 → 永不歸零（舊資料不會被意外清空）');
 ok(needsPoolReset(mkData({ resetDate: '' }), '2027-01-01') === false,
@@ -112,9 +116,9 @@ console.log('\n【6】自動歸零');
   eq(r.data.pools[0].count, 100, '未到期 → 數量不變');
 }
 {
-  const src = mkData({ resetDate: '2026-12-31', lastResetDate: '2026-12-31' });
+  const src = mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'half-year', done: true }] });
   const r = applyPoolReset(src, '2026-12-31', 'x');
-  ok(r.changed === false, '已重置過 → 不重複歸零');
+  ok(r.changed === false, '已重置過（done）→ 不重複歸零');
 }
 
 console.log('\n【7】手動歸零');
@@ -220,16 +224,132 @@ console.log('\n【11】前端與排程共用同一份規則');
   ok(src.includes('poolCountAfterReset'), '規則模組有歸零數量計算');
 }
 
-console.log('\n【12】後台 UI 元素存在');
+console.log('\n【12】後台 UI 元素存在（多節點）');
 {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  ok(html.includes('id="poolResetDateInput"'), '有重置日期輸入框');
-  ok(html.includes('id="poolResetLastText"'), '有上次重置日顯示');
+  ok(html.includes('id="poolResetNodeList"'), '有重置節點列表容器');
+  ok(html.includes('id="poolResetNewDate"'), '有新增節點的日期輸入框');
+  ok(html.includes('id="poolResetNewRepeat"'), '有新增節點的重複模式選單');
+  ok(html.includes('id="poolResetLastText"'), '有下次重置摘要顯示');
   ok(html.includes('id="poolResetHistoryText"'), '有重置紀錄顯示');
-  ok(html.includes('window.savePoolResetDate'), '有儲存重置日期的函式');
+  ok(html.includes('window.savePoolResetNodes'), '有儲存重置節點的函式');
+  ok(html.includes('window.addPoolResetNode'), '有新增節點的函式');
+  ok(html.includes('window.removePoolResetNode'), '有刪除節點的函式');
+  ok(html.includes('window.togglePoolResetNode'), '有啟用／停用節點的函式');
+  ok(html.includes('window.changePoolResetNodeDate'), '有修改節點日期的函式');
+  ok(html.includes('window.changePoolResetNodeRepeat'), '有修改節點重複模式的函式');
   ok(html.includes('window.manualResetPoolsNow'), '有立即歸零的函式');
-  ok(html.includes('window.resetPoolResetDateDefault'), '有恢復預設半年節點的函式');
   ok(html.includes('renderPoolResetFields'), '有重置欄位渲染函式');
+  ok(html.includes('normalizeResetNodes'), 'index.html 用規則模組的節點正規化');
+  ok(html.includes('poolResetDraftNodes'), '有草稿狀態（新增／刪除不直接寫雲端）');
+}
+
+console.log('\n【13】多節點（可新增）');
+{
+  /* 正規化 */
+  const nodes = normalizeResetNodes({ resetNodes: [
+    { date: '2027-06-30', repeat: 'half-year', enabled: true },
+    { date: '2026-12-31', repeat: 'yearly', enabled: true },
+  ] });
+  eq(nodes.length, 2, '兩個節點都在');
+  eq(nodes[0].date, '2026-12-31', '依日期排序');
+  eq(nodes[1].date, '2027-06-30', '依日期排序');
+
+  /* 舊資料相容：單一 resetDate → 一個節點 */
+  const legacy = normalizeResetNodes({ resetDate: '2026-12-31' });
+  eq(legacy.length, 1, '舊版單一 resetDate 會被讀成一個節點');
+  eq(legacy[0].date, '2026-12-31', '舊資料日期保留');
+  eq(legacy[0].repeat, 'half-year', '舊資料預設半年制');
+
+  /* 非法日期被濾掉 */
+  const bad = normalizeResetNodes({ resetNodes: [
+    { date: '2026-02-31' }, { date: '亂寫' }, { date: '2027-01-01' },
+  ] });
+  eq(bad.length, 1, '非法日期被濾掉');
+  eq(bad[0].date, '2027-01-01', '留下的那個');
+
+  /* 同日期重複 → 只留一個 */
+  const dup = normalizeResetNodes({ resetNodes: [
+    { date: '2027-01-01' }, { date: '2027-01-01' },
+  ] });
+  eq(dup.length, 1, '同日期重複只留一個');
+
+  /* 停用的節點不觸發 */
+  ok(needsPoolReset({ pools: [], resetNodes: [{ date: '2026-01-01', enabled: false }] }, '2026-12-31') === false,
+    '停用的節點不會觸發歸零');
+  ok(nodeIsDue({ date: '2026-01-01', enabled: false }, '2026-12-31') === false, '停用的節點不算到期');
+  ok(nodeIsDue({ date: '2026-01-01', done: true }, '2026-12-31') === false, 'done 的節點不算到期');
+  ok(nodeIsDue({ date: '2026-12-31' }, '2026-12-31') === true, '到期當天算到期');
+}
+
+console.log('\n【14】重複模式');
+{
+  eq(nextYearlyDate('2027-03-15'), '2028-03-15', 'yearly → 隔年同月同日');
+  eq(nextYearlyDate('2028-02-29'), '2029-02-28', '閏日 → 沒有 2/29 的年份退回 2/28');
+  eq(nextNodeDate({ date: '2026-12-31', repeat: 'half-year' }), '2027-06-30', 'half-year 推進');
+  eq(nextNodeDate({ date: '2027-06-30', repeat: 'half-year' }), '2027-12-31', 'half-year 推進');
+  eq(nextNodeDate({ date: '2027-03-15', repeat: 'yearly' }), '2028-03-15', 'yearly 推進');
+  eq(nextNodeDate({ date: '2027-03-15', repeat: 'once' }), '2027-03-15', 'once 不變');
+}
+
+console.log('\n【15】多節點同時到期');
+{
+  const src = mkData({
+    lastUpdatedDate: '2026-12-30',
+    dailyIncrement: 3,
+    resetNodes: [
+      { date: '2026-12-31', repeat: 'half-year' },
+      { date: '2027-06-30', repeat: 'half-year' },
+    ],
+  });
+  /* 讓兩個節點同時到期 */
+  const r = applyPoolReset(src, '2027-06-30', 'x');
+  ok(r.changed === true, '多節點到期 → 有歸零');
+  eq(r.data.pools[0].count, 3, '以最後一個到期節點為起點（當天就算）');
+  eq(r.data.lastResetDate, '2027-06-30', '記錄最後一個到期節點');
+  /* 兩個節點同時推進：12/31 → 6/30、6/30 → 12/31（互不重複） */
+  eq(r.data.resetNodes.length, 2, '兩個節點各自推進（未撞日）');
+  eq(r.data.resetNodes[0].date, '2027-06-30', '12/31 推進到 6/30');
+  eq(r.data.resetNodes[1].date, '2027-12-31', '6/30 推進到 12/31');
+}
+
+console.log('\n【15b】推進後撞到其他節點 → 合併');
+{
+  /* 只有 12/31 到期 → 推進到 6/30，但清單裡本來就有 6/30 → 應該合併 */
+  const src = mkData({
+    lastUpdatedDate: '2026-12-30',
+    dailyIncrement: 3,
+    resetNodes: [
+      { date: '2026-12-31', repeat: 'half-year' },
+      { date: '2027-06-30', repeat: 'half-year' },
+    ],
+  });
+  const r = applyPoolReset(src, '2026-12-31', 'x');
+  ok(r.changed === true, '有觸發歸零');
+  eq(r.data.resetNodes.length, 1, '撞日的節點已合併成一個');
+  eq(r.data.resetNodes[0].date, '2027-06-30', '合併後保留 6/30');
+}
+
+console.log('\n【16】once 模式只執行一次');
+{
+  const src = mkData({ resetNodes: [{ date: '2026-12-31', repeat: 'once' }] });
+  const r = applyPoolReset(src, '2026-12-31', 'x');
+  ok(r.changed === true, 'once 節點觸發');
+  eq(r.data.resetNodes[0].done, true, 'once 執行後標記 done');
+  const r2 = applyPoolReset(r.data, '2027-01-01', 'x');
+  ok(r2.changed === false, 'once 節點不會再觸發');
+}
+
+console.log('\n【17】多節點的「下次重置日」');
+{
+  const d = { resetNodes: [
+    { date: '2026-12-31', repeat: 'half-year' },
+    { date: '2027-06-30', repeat: 'half-year' },
+    { date: '2028-03-15', repeat: 'yearly' },
+  ] };
+  eq(nextResetDate(d, '2026-01-01'), '2026-12-31', '取最早的未來節點');
+  eq(nextResetDate(d, '2027-01-01'), '2027-06-30', '過了一個再取下一個');
+  eq(nextResetDate({ resetNodes: [] }, '2026-01-01'), '', '沒有節點 → 空字串');
 }
 
 console.log(`\n${fail === 0 ? '✅' : '❌'} 通過 ${pass} 項，失敗 ${fail} 項\n`);

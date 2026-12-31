@@ -18,7 +18,7 @@
  */
 import fs from 'fs';
 import crypto from 'crypto';
-import { applyPoolDailyUpdate } from './pool_reset_src.mjs';
+import { applyPoolDailyUpdate, normalizeResetNodes } from './pool_reset_src.mjs';
 import { taipeiToday } from './_tz.mjs';
 
 const DB = process.env.FIREBASE_DB_URL;
@@ -98,15 +98,17 @@ async function main() {
     const today = taipeiToday();
     const nowIso = new Date().toISOString();
 
-    /* 沒設定重置日 → 不做任何事（避免舊資料被意外歸零）。 */
-    if (!data.resetDate) {
-        console.log('尚未設定重置日期，略過。');
+    /* 沒有任何重置節點 → 不做任何事（避免舊資料被意外歸零）。 */
+    const nodes = normalizeResetNodes(data);
+    if (nodes.length === 0) {
+        console.log('尚未設定重置節點，略過。');
         return;
     }
 
     const res = applyPoolDailyUpdate(data, today, nowIso);
     if (!res.changed) {
-        console.log(`場次池無需變更（重置日 ${data.resetDate}，今天 ${today}）。`);
+        const dates = nodes.map(n => n.date).join('、');
+        console.log(`場次池無需變更（重置節點 ${dates}，今天 ${today}）。`);
         return;
     }
 
@@ -121,11 +123,12 @@ async function main() {
         return;
     }
 
-    const tag = res.reset ? '🔄 已完成半年制重置' : '📈 已完成每日結算';
-    console.log(`${tag}：重置日 ${data.resetDate} → ${res.data.resetDate}`);
+    const tag = res.reset ? '🔄 已完成場次池重置' : '📈 已完成每日結算';
+    console.log(`${tag}`);
     console.log('  場次池：', (res.data.pools || []).map(p => `${p.name}=${p.count}`).join('、'));
     if (res.reset) {
         console.log('  重置紀錄：', JSON.stringify((res.data.resetHistory || []).slice(-1)[0]));
+        console.log('  新的節點清單：', (res.data.resetNodes || []).map(n => `${n.date}(${n.repeat})`).join('、'));
     }
 
     if (process.env.GITHUB_STEP_SUMMARY) {
@@ -134,7 +137,7 @@ async function main() {
             '',
             `- 今天（台北）：${today}`,
             `- 動作：${tag}`,
-            `- 重置日：${data.resetDate} → ${res.data.resetDate}`,
+            `- 重置節點：${nodes.map(n => `${n.date}（${n.repeat}）`).join('、')}`,
             `- 場次池：${(res.data.pools || []).map(p => `${p.name} = ${p.count}`).join('、')}`,
         ];
         fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
