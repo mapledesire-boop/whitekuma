@@ -36,7 +36,8 @@ function makeStore() {
 /* 把 index.html 裡的 oracle 區塊抽出來跑 */
 const code = [
   "const ORACLE_SEED_KEY = 'oracleQuota';",
-  "const ORACLE_PER_PERSONA_PER_DAY = 3;",
+  "const ORACLE_PER_PERSONA_PER_DAY = 1;",
+  "const ORACLE_TOTAL_PER_DAY = 3;",
   /* 直接從 HTML 抽出 PERSONAS 陣列 */
   (() => {
     const start = s.indexOf('const ORACLE_PERSONAS = [');
@@ -54,10 +55,12 @@ const code = [
   grab('oraclePruneOld'),
   grab('oraclePickPersona'),
   grab('oracleTotalUsed'),
+  grab('oracleRemaining'),
+  grab('oracleOutOfQuota'),
   '',
-  'export { ORACLE_PERSONAS, ORACLE_PER_PERSONA_PER_DAY, oracleToday, oracleUid, oracleStoreKey,',
+  'export { ORACLE_PERSONAS, ORACLE_PER_PERSONA_PER_DAY, ORACLE_TOTAL_PER_DAY, oracleToday, oracleUid, oracleStoreKey,',
   '  oraclePersonaUsed, oraclePersonaBump, oraclePersonaLastUsed, oraclePersonaTouch,',
-  '  oraclePruneOld, oraclePickPersona, oracleTotalUsed };',
+  '  oraclePruneOld, oraclePickPersona, oracleTotalUsed, oracleRemaining, oracleOutOfQuota };',
 ].join('\n');
 
 /* ---------- 測試框架 ---------- */
@@ -108,26 +111,45 @@ async function main() {
   eq(mod.oraclePersonaUsed('tudi', today), 3, '用量記住為 3');
   eq(mod.oraclePersonaBump('tudi'), 4, '超過上限仍會累加（呼叫端擋）');
 
-  console.log('\n【4】額度用完 → 自動換下一位上線');
+  console.log('\n【4】總額度：每人每天 3 次（使用者需求 2026-12-31）');
+  eq(mod.ORACLE_TOTAL_PER_DAY, 3, '每天總上限是 3 次');
   /* 換一個全新的 store，讓計數從零開始 */
   const store4 = makeStore();
   globalThis.localStorage = store4;
-  /* 讓所有神明都用到上限 */
-  for (const p of mod.ORACLE_PERSONAS) {
-    while (mod.oraclePersonaUsed(p.id, today) < mod.ORACLE_PER_PERSONA_PER_DAY) {
-      mod.oraclePersonaBump(p.id);
-    }
+  const mod4 = await loadModule();
+  eq(mod4.oracleTotalUsed(today), 0, '一開始總用量為 0');
+  eq(mod4.oracleRemaining(today), 3, '一開始剩 3 次');
+  eq(mod4.oracleOutOfQuota(today), false, '一開始還有額度');
+
+  /* 問 3 次（每次換不同神明） */
+  const asked = [];
+  for (let i = 0; i < 3; i++) {
+    const p = mod4.oraclePickPersona();
+    ok(p, '第 ' + (i + 1) + ' 次應該有人能上線');
+    asked.push(p.id);
+    mod4.oraclePersonaBump(p.id);
   }
-  eq(mod.oraclePickPersona(), null, '全部用完 → pickPersona 回傳 null');
-  eq(mod.oracleTotalUsed(today), mod.ORACLE_PERSONAS.length * mod.ORACLE_PER_PERSONA_PER_DAY,
-    '總用量等於上限總和');
+  eq(mod4.oracleTotalUsed(today), 3, '問 3 次後總用量 = 3');
+  eq(mod4.oracleRemaining(today), 0, '問 3 次後剩 0 次');
+  eq(mod4.oracleOutOfQuota(today), true, '問 3 次後額度用完');
+  eq(mod4.oraclePickPersona(), null, '額度用完 → pickPersona 回傳 null');
+  eq(new Set(asked).size, 3, '三次由三位不同神明上線（輪替）：' + asked.join(','));
+
+  console.log('\n【5】超過 3 次 → 不發請求、也不計次');
+  const store5 = makeStore();
+  globalThis.localStorage = store5;
+  const mod5 = await loadModule();
+  /* 把總用量灌到 3（分給三位神明） */
+  mod5.oraclePersonaBump('tudi');
+  mod5.oraclePersonaBump('cat');
+  mod5.oraclePersonaBump('stone');
+  eq(mod5.oracleOutOfQuota(today), true, '總用量 3 → 額度用完');
+  eq(mod5.oraclePickPersona(), null, '不再挑神明');
+  const before5 = mod5.oracleTotalUsed(today);
+  ok(mod5.oraclePickPersona() === null, '持續點擊也不會發請求');
+  eq(mod5.oracleTotalUsed(today), before5, '額度用完後用量不會再增加');
   /* 回到原本的 store，給後面的測試用 */
   globalThis.localStorage = store;
-
-  console.log('\n【5】換人上線：清掉一位的額度 → 立刻有人可上線');
-  store.removeItem(mod.oracleStoreKey('tudi', today));
-  const picked = mod.oraclePickPersona();
-  ok(picked && picked.id === 'tudi', '清掉土地公額度後 → 輪到土地公（實得 ' + (picked && picked.id) + '）');
 
   console.log('\n【6】輪替順序：用得少 → 最久沒用到');
   globalThis.localStorage = makeStore();
@@ -170,7 +192,20 @@ async function main() {
   ok(storeC.getItem('oracleQuota/other-user/' + y + '/tudi') !== null, '別人的資料不動');
   ok(storeC.getItem(modC.oracleStoreKey('tudi', today)) !== null, '今天的紀錄不動');
 
-  console.log('\n【9】上線前的靜態檢查');
+  console.log('\n【9】「廟公累了，不解籤」的上線流程檢查');
+  ok(s.includes("const ORACLE_TIRED_MSG = '廟公累了，不解籤"), '有固定回覆「廟公累了，不解籤」');
+  ok(s.includes('if (oracleOutOfQuota())'), 'askOracle 開頭就檢查額度');
+  ok(/if \(oracleOutOfQuota\(\)\) \{\s*\n\s*oracleShowError\(ORACLE_TIRED_MSG\);/.test(s),
+    '額度用完時用 oracleShowError 顯示廟公累了');
+  ok(s.includes('askOracle({ skipBump: true })'), '自動重試不重複計次');
+  ok(s.includes('if (!skipBump) oraclePersonaBump(persona.id);'), '送出問題就計 1 次');
+  ok(s.includes('ORACLE_TOTAL_PER_DAY'), '總額度常數存在');
+  ok(s.includes('oracleRemaining'), '有算剩餘次數的函式');
+  ok(s.includes('每天最多 '), '計數器顯示每日上限');
+  ok(s.includes('廟公累了，今天不籤了'), '額度用完時計數器文案');
+  ok(!s.includes('今天的籤都抽完啦'), '舊的「籤都抽完」文案已移除');
+
+  console.log('\n【10】上線前的靜態檢查');
   ok(s.includes('window.openOracleModal = function'), 'openOracleModal 已定義');
   ok(s.includes('window.closeOracleModal = function'), 'closeOracleModal 已定義');
   ok(s.includes('window.askOracle = async function'), 'askOracle 已定義');
@@ -181,7 +216,7 @@ async function main() {
   /* 確認沒把 key 寫進前端（這是免鑰端點，不該有 apiKey） */
   ok(!/text\.pollinations\.ai[\s\S]{0,200}apiKey/i.test(s), 'Pollinations 呼叫沒帶 apiKey（免鑰）');
 
-  console.log('\n【10】前端錯誤處理');
+  console.log('\n【11】前端錯誤處理');
   ok(s.includes('FREE_LIMIT'), '有處理 FREE_LIMIT（額度用盡）');
   ok(s.includes('oracleWait'), '有記錄建議等待秒數');
   ok(s.includes('AbortController'), '有逾時中止');

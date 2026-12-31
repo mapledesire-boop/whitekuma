@@ -1655,6 +1655,11 @@
             margin-top:8px;line-height:1.6;
         }
         .or-counter.is-warn{color:var(--warn-text);font-weight:700}
+        /* 額度用完時的「問」按鈕：表現廟公在打盹 */
+        .action-btn.is-tired{
+            background:var(--surface-3);border-color:var(--border-line);
+            color:var(--text-faint);cursor:not-allowed;
+        }
 
         /* ---- 擲筊動畫 ----
            兩個筊杯同時翻轉落地，落地後分三種結果：
@@ -15287,12 +15292,20 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
            求神問卜（AI 神諭）
            需求（2026-12-31）：求神問卜區，可問答；回答者是「免費 AI」。
            - 用 Pollinations 的免鑰端點（OpenAI 相容），瀏覽器直連（使用者自己的 IP）。
-           - 多個「神明」角色輪替：當某位神明的今日免費額度用完，就自動換下一位上線。
-           - 每位神明一天 N 次額度；額度記在 localStorage（跟登入 uid 綁定）。
+           - 多個「神明」角色輪替：每次問籤由一位神明上線（依「今日用得最少 → 最久沒被叫到」挑）。
+           - 使用者需求（2026-12-31）：每個人每天最多問 3 次，超過就回「廟公累了，不解籤」。
+             額度是「總計 3 次」，不是每位神明各 3 次。
+           - 額度記在 localStorage（跟登入 uid 綁定），每日 0 點（台北時區）自動恢復。
            - 相同問題 + 相同神明 → 同一段籤（來源端有快取，免費又快）。
            ============================================================ */
         const ORACLE_SEED_KEY = 'oracleQuota';
-        const ORACLE_PER_PERSONA_PER_DAY = 3;
+        /* 每位神明單獨的上限（避免同一位被連續抽中）。
+           總額只有 3 次，所以每位最多 1 次 → 三次會由三位不同神明上線，輪替感最好。 */
+        const ORACLE_PER_PERSONA_PER_DAY = 1;
+        /* 使用者每天的總上限：跨所有神明合計 3 次 */
+        const ORACLE_TOTAL_PER_DAY = 3;
+        /* 超過額度時的固定回覆 */
+        const ORACLE_TIRED_MSG = '廟公累了，不解籤 🙏';
 
         /* 六位神明：各有個性與口吻，輪替上線 */
         const ORACLE_PERSONAS = [
@@ -15465,6 +15478,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
            規則：先挑今日用得最少（最公平），再挑最久沒被叫到的（輪替感）。 */
         function oraclePickPersona() {
             const day = oracleToday();
+            /* 總額度用完 → 不挑任何人 */
+            if (oracleTotalUsed(day) >= ORACLE_TOTAL_PER_DAY) return null;
             let best = null, bestUsed = Infinity, bestLast = -1;
             for (const p of ORACLE_PERSONAS) {
                 const used = oraclePersonaUsed(p.id, day);
@@ -15481,6 +15496,14 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             let sum = 0;
             for (const p of ORACLE_PERSONAS) sum += oraclePersonaUsed(p.id, day || oracleToday());
             return sum;
+        }
+        /* 今日還能問幾次 */
+        function oracleRemaining(day) {
+            return Math.max(0, ORACLE_TOTAL_PER_DAY - oracleTotalUsed(day));
+        }
+        /* 今日額度是否已用完 */
+        function oracleOutOfQuota(day) {
+            return oracleTotalUsed(day) >= ORACLE_TOTAL_PER_DAY;
         }
 
         const ORACLE_CHIPS = [
@@ -15528,13 +15551,17 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             if (!el) return;
             const day = oracleToday();
             const total = oracleTotalUsed(day);
-            const left = ORACLE_PERSONAS.length * ORACLE_PER_PERSONA_PER_DAY - total;
+            const left = oracleRemaining(day);
+            const btn = document.getElementById('oracleAskBtn');
             if (left <= 0) {
                 el.className = 'or-counter is-warn';
-                el.textContent = '🔮 今天的籤都抽完啦，明天 0 點自動恢復～';
+                el.textContent = '🔮 廟公累了，今天不籤了～明天 0 點自動恢復';
+                /* 按鈕改成打盹狀態（不 disable，按下去會直接回覆「廟公累了」） */
+                if (btn && !btn.disabled) { btn.textContent = '😴 廟公累了'; btn.classList.add('is-tired'); }
             } else {
                 el.className = 'or-counter';
-                el.textContent = '🔮 今日已問 ' + total + ' 次';
+                el.textContent = '🔮 今日已問 ' + total + ' 次（每天最多 ' + ORACLE_TOTAL_PER_DAY + ' 次）';
+                if (btn && !btn.disabled) { btn.textContent = '🔮 問'; btn.classList.remove('is-tired'); }
             }
         }
 
@@ -15692,7 +15719,8 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
         }
 
-        window.askOracle = async function () {
+        window.askOracle = async function (opts) {
+            const skipBump = !!(opts && opts.skipBump);
             const input = document.getElementById('oracleInput');
             const btn = document.getElementById('oracleAskBtn');
             const box = document.getElementById('oracleAnswerBox');
@@ -15709,15 +15737,39 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
             }
             if (btn && btn.disabled) return;
 
+            /* 新的提問開始 → 取消上一次留下的自動重試，
+               否則舊計時器可能在本次進行中觸發，覆蓋畫面。
+               （重試自己呼叫 askOracle 時，它的計時器已經跑完，不受影響） */
+            try { if (oracleRetryTimer) { clearTimeout(oracleRetryTimer); oracleRetryTimer = null; } } catch (e) { }
+
             oraclePruneOld();
+            /* 使用者需求：每人每天最多問 3 次，超過就說「廟公累了，不解籤」。
+               這裡直接攔截，不送出任何請求，也不消耗額度。 */
+            if (oracleOutOfQuota()) {
+                oracleShowError(ORACLE_TIRED_MSG);
+                /* 額度用完時不擲筊（沒有神明應允），直接把筊杯收起來 */
+                oracleJiaobeiHide();
+                /* 順便把排队的自動重試取消，別再跳回來 */
+                try { if (oracleRetryTimer) { clearTimeout(oracleRetryTimer); oracleRetryTimer = null; } } catch (e) { }
+                if (deityEl) deityEl.textContent = '🏮 廟公在打盹';
+                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = ORACLE_TIRED_MSG; }
+                if (metaEl) metaEl.innerHTML = '';
+                if (box) box.classList.remove('is-busy');
+                oracleUpdateCounter();
+                return;
+            }
             const persona = oraclePickPersona();
             if (!persona) {
-                oracleShowError('今天的籤都抽完啦，明天 0 點會自動恢復 ✨');
+                oracleShowError(ORACLE_TIRED_MSG);
                 oracleUpdateCounter();
                 return;
             }
 
             oracleShowError('');
+            /* 送出問題就計 1 次（即使後來失敗也算），避免無限重試刷爆免費額度。
+               自動重試（skipBump）不重複計。 */
+            if (!skipBump) oraclePersonaBump(persona.id);
+            oraclePersonaTouch(persona.id);
             if (btn) { btn.disabled = true; btn.textContent = '…'; }
             if (box) { box.classList.add('is-busy'); box.classList.remove('is-empty'); }
             /* 擲筊動畫：與實際請求同時進行 */
@@ -15730,8 +15782,6 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 const answer = await oracleAskAI(persona, question);
                 /* 拿到有效回應 → 聖筊 */
                 oracleJiaobeiResult('sheng');
-                const used = oraclePersonaBump(persona.id);
-                oraclePersonaTouch(persona.id);
                 input.setAttribute('data-last-q', question);
                 if (deityEl) deityEl.textContent = persona.emoji + ' ' + oraclePersonaName(persona);
                 if (textEl) {
@@ -15740,9 +15790,17 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     textEl.innerHTML = oracleMarkdownToHtml(answer);
                 }
                 if (metaEl) {
+                    const used = oracleTotalUsed();
+                    const left = oracleRemaining();
                     metaEl.innerHTML = '<span>今日已問 ' + used + ' 次</span>'
                         + '<span>·</span>'
                         + '<button type="button" onclick="askOracleAgain()">🔁 再問一次</button>';
+                    /* 額度用完就把「再問一次」藏起來，避免點了才被擋 */
+                    if (left <= 0) {
+                        metaEl.innerHTML = '<span>今日已問 ' + used + ' 次</span>'
+                            + '<span>·</span>'
+                            + '<span>' + ORACLE_TIRED_MSG + '</span>';
+                    }
                 }
                 input.value = '';
             } catch (e) {
@@ -15783,7 +15841,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     oracleRetryTimer = null;
                     if (btn) { btn.disabled = false; btn.textContent = '🔮 問'; }
                     if (input) input.value = question;
-                    askOracle();
+                    askOracle({ skipBump: true });
                     return;
                 }
                 try { oracleRetryTimer = setTimeout(tick, 1000); } catch (e) { oracleRetryTimer = null; }
@@ -15796,6 +15854,15 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
         window.askOracleAgain = function () {
             const input = document.getElementById('oracleInput');
             if (!input) return;
+            /* 額度用完 → 直接說廟公累了，不發請求 */
+            if (oracleOutOfQuota()) {
+                oracleShowError(ORACLE_TIRED_MSG);
+                oracleJiaobeiHide();
+                const textEl = document.getElementById('oracleText');
+                if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = ORACLE_TIRED_MSG; }
+                oracleUpdateCounter();
+                return;
+            }
             const q = input.getAttribute('data-last-q');
             if (!q) { askOracle(); return; }
             input.value = q;
@@ -15810,7 +15877,9 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 day,
                 next: next ? { id: next.id, name: next.name, emoji: next.emoji } : null,
                 total: oracleTotalUsed(day),
-                limit: ORACLE_PERSONAS.length * ORACLE_PER_PERSONA_PER_DAY,
+                limit: ORACLE_TOTAL_PER_DAY,
+                remaining: oracleRemaining(day),
+                outOfQuota: oracleOutOfQuota(day),
                 perPersona: ORACLE_PERSONAS.map(p => ({
                     id: p.id, name: p.name, used: oraclePersonaUsed(p.id, day)
                 })),
