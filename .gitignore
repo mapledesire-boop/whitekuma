@@ -24,3 +24,4 @@ package-lock.json
 # Cloudflare Worker 的本機金鑰（絕對不能進版控）
 worker/.dev.vars
 worker/.dev.vars.*
+scripts/_insp.mjs
