@@ -245,7 +245,10 @@ async function main() {
   ok(/if \(oracleOutOfQuota\(\)\) \{\s*\n\s*oracleShowError\(ORACLE_TIRED_MSG\);/.test(s),
     '額度用完時用 oracleShowError 顯示廟公累了');
   ok(s.includes('askOracle({ skipBump: true })'), '自動重試不重複計次');
-  ok(/if \(!skipBump\) \{[\s\S]{0,1200}oracleUsageWrite/.test(s), '送出問題就計 1 次');
+  /* 2027-01-02 修正：抽到陰筊時根本沒問 AI → 不計次。
+     條件變成 !skipBump && drawnKind !== 'yin'。 */
+  ok(/if \(!skipBump && drawnKind !== 'yin'\) \{[\s\S]{0,1200}oracleUsageWrite/.test(s),
+    '送出問題就計 1 次（陰筊不計，因為沒問 AI）');
   ok(s.includes('ORACLE_TOTAL_PER_DAY'), '總額度常數存在');
   ok(s.includes('oracleRemaining'), '有算剩餘次數的函式');
   ok(s.includes('每天最多 '), '計數器顯示每日上限');
@@ -379,9 +382,12 @@ async function main() {
     ok(provSrc.includes('repl(?:y|ies)\\s*a\\s*day'), '會辨識「每日 N 則」的額度錯誤');
     ok(html.includes('神明今天下班了'), '每日額度用完有明確提示');
 
-    /* 服務端額度用完 → 不該扣使用者自己的每日次數 */
-    ok(/oracleDailyLimitReached[\s\S]{0,1200}oracleUsageWrite\(oracleUid\(\), oracleToday\(\), used\)/.test(html),
+    /* 服務端額度用完 → 不該扣使用者自己的每日次數
+       2027-01-02：退費邏輯統一收斂到 oracleRefundOne()。 */
+    ok(/oracleDailyLimitReached[\s\S]{0,600}oracleRefundOne\(skipBump\)/.test(html),
       '每日額度用完時會把剛才扣掉的次數還回去');
+    ok(/oracleRefundOne[\s\S]{0,600}oracleUsageWrite\(oracleUid\(\),\s*day,\s*used\)/.test(html),
+      '退費會把次數寫回 Firebase');
 
     /* 短時間太密 → 仍然要自動重試 */
     ok(html.includes('err.oracleRetry = cls.retry;'), '短時間太密會自動重試');

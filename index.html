@@ -5747,14 +5747,20 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
              globalEnabled   全域開關：關掉 → 所有人都看不到「人生Debug」入口
            每人開關存在 members/<uid>/oracleEnabled。 */
         const oracleAdminState = {
-            dailyLimit: 3,   /* 預設值；ORACLE_TOTAL_PER_DAY 在下方宣告，這裡先寫死 */
+            /* ⚠️ 2027-01-02：預設由 3 改成 10。
+               使用者回報「聖手插旗很常不見、額度這麼少」。
+               量測後確認：館方 Gemini 免費層一天可撐上千次，
+               全館 12 人 × 10 次 = 120 次 → 離供應商上限還有兩個數量級，
+               所以 3 次並不是資源限制，只是先前設得太保守。
+               管理員仍可在後台自由調整（settings.oracleDailyLimit）。 */
+            dailyLimit: 10,
             ratioSheng: 6, ratioXiao: 3, ratioYin: 1,
             globalEnabled: true,
             ready: false,
         };
         function oracleDailyLimit() {
             const n = parseInt(oracleAdminState.dailyLimit, 10);
-            return (Number.isFinite(n) && n > 0) ? n : 3;
+            return (Number.isFinite(n) && n > 0) ? n : 10;
         }
         function oraclePerPersonaLimit() {
             /* 總次數 3 次、5 位神明 → 每位最多 1 次即可讓每次都是不同神明。
@@ -7243,7 +7249,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                 ? String(v.aiWorkerUrl).trim() : '';
             /* 求神問卜後台設定（使用者需求 2026-12-31） */
             const dl = parseInt(v.oracleDailyLimit, 10);
-            oracleAdminState.dailyLimit = (Number.isFinite(dl) && dl > 0) ? dl : 3;
+            oracleAdminState.dailyLimit = (Number.isFinite(dl) && dl > 0) ? dl : 10;
             const rs = parseInt(v.oracleRatioSheng, 10);
             const rx = parseInt(v.oracleRatioXiao, 10);
             const ry = parseInt(v.oracleRatioYin, 10);
@@ -16032,6 +16038,23 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
              2) members 監聽有變動時（管理員重置別人 → 對方即時同步）
              3) 每次問籤前 */
         let oracleUsageSynced = { day: '', value: -1 };
+        /* 退費：這次問問失敗（沒得到任何回應），把剛才扣掉的 1 次還回去。
+           ⚠️ 2027-01-02（使用者回報「很常不見」）：
+           原本只有「沒登入」與「服務端每日額度用完」會退費；
+           其他失敗（逾時、連線中斷、回應空、模型壞掉）都照扣，
+           使用者只看到「今日無緣，下次再會」→ 感覺額度莫名被吃掉，
+           入口提早消失。這裡統一退費：沒有回應 = 沒有消耗。
+           ⚠️ 順序很重要：先更新本機快取，再 try 寫入 Firebase。
+           寫入可能因為未登入／權限失敗而 throw，若先 await 寫入，
+           失敗時本機快取不會被扣回去，使用者就白被扣了一次。 */
+        async function oracleRefundOne(skipBump) {
+            if (skipBump) return;
+            const day = oracleToday();
+            const used = Math.max(0, oracleTotalUsed(day) - 1);
+            oracleUsageCacheSet(oracleUid(), day, used);
+            oracleUsageSynced = { day: day, value: used };
+            try { await oracleUsageWrite(oracleUid(), day, used); } catch (e) { }
+        }
         /* 記住上次看到的重置時間戳：變大就代表被管理員重置過 → 清掉本機快取 */
         let oracleUsageResetSeen = 0;
         async function oracleSyncUsage(force) {
@@ -16735,8 +16758,13 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                自動重試（skipBump）不重複計。
                ⚠️ 2026-12-31 修正：以 Firebase 的權威值為基準 +1，
                不要用本機快取（換裝置／被重置後會算錯）。
-               寫入用 update 語意的單節點 set，不會蓋掉 members/<uid> 的其他欄位。 */
-            if (!skipBump) {
+               寫入用 update 語意的單節點 set，不會蓋掉 members/<uid> 的其他欄位。
+               ⚠️ 2027-01-02 修正（使用者回報「很常不見」）：
+               抽到**陰筊**時根本沒有問 AI、也沒消耗館方金鑰，
+               卻照樣扣掉使用者 1 次額度 → 陰筊比例 1/10 會白白燒掉 10% 的額度，
+               讓入口提早消失、額度看起來比實際少。
+               所以只有「真的送出問題去問 AI」才計次。 */
+            if (!skipBump && drawnKind !== 'yin') {
                 let base = 0;
                 try {
                     const snap = await get(ref(db, oracleUsagePath(oracleUid(), oracleToday())));
@@ -16822,13 +16850,7 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                    代理需要 Firebase ID token 當身分證明；沒登入就拿不到。
                    這不是額度問題，所以要明確說「請先登入」而不是顯示陰筊。 */
                 if (e && e.oracleNeedsLogin) {
-                    if (!skipBump) {
-                        /* 同上：先更新本機快取再寫 Firebase，避免寫入失敗時白扣一次。 */
-                        const used = Math.max(0, oracleTotalUsed() - 1);
-                        oracleUsageCacheSet(oracleUid(), oracleToday(), used);
-                        oracleUsageSynced = { day: oracleToday(), value: used };
-                        try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e2) { }
-                    }
+                    await oracleRefundOne(skipBump);
                     oracleJiaobeiHide();
                     if (deityEl) deityEl.textContent = '神明要先確認身分';
                     if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = msg; }
@@ -16836,27 +16858,30 @@ html[data-layout="friendly"] .ms-my-diet-btn { font-size: 1.06rem; }
                     if (box) box.classList.remove('is-busy');
                 } else if (e && e.oracleDailyLimitReached) {
                     /* 服務端每日額度用完 → 不算使用者次數（他其實沒問到） */
-                    if (!skipBump) {
-                        /* ⚠️ 先更新本機快取，再嘗試寫入 Firebase。
-                           順序很重要：寫入可能因為未登入／權限失敗而 throw，
-                           如果先 await 寫入，失敗時本機快取就不會被扣回去，
-                           使用者會發現自己白被扣了一次。 */
-                        const used = Math.max(0, oracleTotalUsed() - 1);
-                        oracleUsageCacheSet(oracleUid(), oracleToday(), used);
-                        oracleUsageSynced = { day: oracleToday(), value: used };
-                        try { await oracleUsageWrite(oracleUid(), oracleToday(), used); } catch (e2) { }
-                    }
+                    await oracleRefundOne(skipBump);
                     oracleJiaobeiHide();
                     if (deityEl) deityEl.textContent = '神明今天下班了';
                     if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = msg; }
                     if (metaEl) metaEl.innerHTML = '';
                     if (box) box.classList.remove('is-busy');
                 } else {
-                    /* 問不到回應 → 陰筊（不管事前抽到什麼） */
+                    /* 問不到回應 → 陰筊（不管事前抽到什麼）
+                       ⚠️ 2027-01-02：這裡也退費。
+                       使用者沒拿到任何籤詩，卻被扣 1 次 → 額度看起來莫名被吃掉，
+                       入口提早消失（這正是「很常不見」的主因之一）。
+                       同時把真實原因寫出來，不要只說「今日無緣」——
+                       那會讓人以为是神明不應允，而不是系統出問題。 */
+                    await oracleRefundOne(skipBump);
                     await oracleWaitJiaobei(jbStartedAt);
                     oracleJiaobeiResult('yin');
                     if (deityEl) deityEl.textContent = '神明在打盹';
-                    if (textEl) { textEl.classList.add('is-empty'); textEl.textContent = '今日無緣，下次再會 🙏'; }
+                    if (textEl) {
+                        textEl.classList.add('is-empty');
+                        textEl.textContent = (e && e.oracleTimeout)
+                            ? '神明回應逾時，請再試一次 🙏（這次不扣額度）'
+                            : '神明暫時沒回應，請再試一次 🙏（這次不扣額度）';
+                    }
+                    if (metaEl) metaEl.innerHTML = '';
                     if (box) box.classList.remove('is-busy');
                     /* 免費額度用盡 → 倒數完自動再試一次（不必使用者手動重按） */
                     if (e && e.oracleRetry && e.oracleWait) {
